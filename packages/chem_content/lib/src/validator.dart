@@ -353,6 +353,66 @@ ValidationReport validate(ChemContent c) {
     }
   }
 
+  // 3 for the Factory: parts, maps, givers, contracts and what they unlock.
+  final f = c.factory;
+  void ferr(String id, String msg) => r.errors.add(Issue('factory.json', id, msg));
+  final unlockable = <String>{
+    ...c.machines.keys,
+    ...f.parts.keys,
+    for (final m in f.maps.values) ...m.depositUnlocks.values,
+    for (final m in f.maps.values) 'land.${m.id.split('.').last}',
+    for (var k = 1; k <= 10; k++) 'chapter.$k',
+  };
+  for (final u in f.startUnlocks) {
+    if (!unlockable.contains(u)) ferr('start_unlocks', 'unknown "$u"');
+  }
+  for (final p in f.parts.values) {
+    _names(p.id, p.names, ferr);
+    if (!FactoryPart.kinds.contains(p.kind)) ferr(p.id, 'unknown kind "${p.kind}"');
+  }
+  for (final m in f.maps.values) {
+    _names(m.id, m.names, ferr);
+    if (m.rows.any((row) => row.length != m.width)) ferr(m.id, 'rows differ in length');
+    for (final row in m.rows) {
+      for (final ch in row.split('')) {
+        if (!'.~#'.contains(ch) && !m.deposits.containsKey(ch)) ferr(m.id, 'unknown tile "$ch"');
+      }
+    }
+    m.deposits.forEach((k, sub) {
+      if (!isMatter(sub)) ferr(m.id, 'deposit "$k" is unknown "$sub"');
+    });
+    final (sx, sy) = m.storageAt;
+    for (var y = sy; y < sy + 3; y++) {
+      for (var x = sx; x < sx + 3; x++) {
+        if (y >= m.height || x >= m.buildWidth || m.rows[y][x] != '.') {
+          ferr(m.id, 'warehouse must stand on ground inside the plot');
+        }
+      }
+    }
+  }
+  for (final g in f.givers.values) {
+    _names(g.id, g.names, ferr);
+    if (!_hex.hasMatch(g.color)) ferr(g.id, 'bad color');
+  }
+  final contractIds = <String>{};
+  for (final k in f.contracts) {
+    if (!contractIds.add(k.id)) ferr(k.id, 'duplicate contract');
+    if (!f.givers.containsKey(k.giver)) ferr(k.id, 'unknown giver "${k.giver}"');
+    k.wants.forEach((sub, n) {
+      if (!isMatter(sub)) ferr(k.id, 'wants unknown "$sub"');
+      if (n <= 0) ferr(k.id, 'wants a positive amount');
+    });
+    for (final u in k.unlock) {
+      if (!unlockable.contains(u)) ferr(k.id, 'unlocks unknown "$u"');
+    }
+  }
+  for (final m in c.machines.values) {
+    final e = m.extract;
+    if (e != null && e.what != 'deposit' && !isMatter(e.what)) {
+      err(m.id, 'extracts unknown "${e.what}"');
+    }
+  }
+
   // 10: nothing from forbidden.json.
   final banned = {for (final f in c.forbiddenFormulas) _hillOrNull(f): f}..remove(null);
   for (final s in c.substances.values) {

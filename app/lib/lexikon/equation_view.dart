@@ -48,14 +48,27 @@ class EquationView extends StatelessWidget {
   const EquationView({
     super.key,
     required this.content,
-    required this.reaction,
+    required Reaction this.reaction,
     required this.level,
     this.reverse = false,
     this.color = Colors.white,
     this.fontSize = 20,
-  });
+  }) : sides = null;
+
+  /// Any two sides: Factory recipes and processes.
+  const EquationView.sides({
+    super.key,
+    required this.content,
+    required (List<EqTerm>, List<EqTerm>) this.sides,
+    required this.level,
+    this.color = Colors.white,
+    this.fontSize = 20,
+  }) : reaction = null,
+       reverse = false;
+
   final ChemContent content;
-  final Reaction reaction;
+  final Reaction? reaction;
+  final (List<EqTerm>, List<EqTerm>)? sides;
   final int level;
   final bool reverse;
   final Color color;
@@ -65,7 +78,7 @@ class EquationView extends StatelessWidget {
   Widget build(BuildContext context) {
     final lang = Localizations.localeOf(context).languageCode;
     final style = TextStyle(color: color, fontSize: fontSize, fontWeight: FontWeight.w700);
-    final (left, right) = eqSides(reaction, reverse: reverse);
+    final (left, right) = sides ?? eqSides(reaction!, reverse: reverse);
     if (level == 0 || level == 2) {
       Widget term(EqTerm t) => Column(
         mainAxisSize: MainAxisSize.min,
@@ -73,7 +86,7 @@ class EquationView extends StatelessWidget {
           if (level == 0)
             MatterDot(content, t.id)
           else
-            Text(formulaFor(content, t.id), style: style),
+            Text(formulaFor(content, t.id, lang), style: style),
           if (level == 2)
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -108,10 +121,10 @@ class EquationView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(equationText(content, reaction, level, lang, reverse: reverse), style: style),
+        Text(sidesText(content, left, right, level, lang), style: style),
         if (level >= 3)
           Text(
-            molarMassLine(content, reaction, lang, reverse: reverse),
+            sidesMolarMassLine(content, left, right, lang),
             style: TextStyle(color: color.withValues(alpha: 0.75), fontSize: fontSize * 0.6),
           ),
       ],

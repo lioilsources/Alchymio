@@ -764,6 +764,168 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Kolik je {a} × {b}?'**
   String gateQuestion(int a, int b);
+
+  /// No description provided for @factory.
+  ///
+  /// In cs, this message translates to:
+  /// **'Fabrika'**
+  String get factory;
+
+  /// No description provided for @lab.
+  ///
+  /// In cs, this message translates to:
+  /// **'LAB'**
+  String get lab;
+
+  /// No description provided for @coins.
+  ///
+  /// In cs, this message translates to:
+  /// **'Mince'**
+  String get coins;
+
+  /// No description provided for @energy.
+  ///
+  /// In cs, this message translates to:
+  /// **'Energie: vyrobeno / potřeba'**
+  String get energy;
+
+  /// No description provided for @eco.
+  ///
+  /// In cs, this message translates to:
+  /// **'Eko-skóre'**
+  String get eco;
+
+  /// No description provided for @flows.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co kam teče'**
+  String get flows;
+
+  /// No description provided for @rotate.
+  ///
+  /// In cs, this message translates to:
+  /// **'Otočit'**
+  String get rotate;
+
+  /// No description provided for @demolish.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zbourat'**
+  String get demolish;
+
+  /// No description provided for @deliver.
+  ///
+  /// In cs, this message translates to:
+  /// **'Odevzdat'**
+  String get deliver;
+
+  /// No description provided for @recipe.
+  ///
+  /// In cs, this message translates to:
+  /// **'Recept'**
+  String get recipe;
+
+  /// No description provided for @storageTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sklad'**
+  String get storageTitle;
+
+  /// No description provided for @dispense.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ťukni na látku, kterou má Sklad vydávat dolním hrdlem.'**
+  String get dispense;
+
+  /// No description provided for @filter.
+  ///
+  /// In cs, this message translates to:
+  /// **'Propustí jen'**
+  String get filter;
+
+  /// No description provided for @bridgeLength.
+  ///
+  /// In cs, this message translates to:
+  /// **'Délka mostu'**
+  String get bridgeLength;
+
+  /// No description provided for @statusRunning.
+  ///
+  /// In cs, this message translates to:
+  /// **'Běží'**
+  String get statusRunning;
+
+  /// No description provided for @statusWaiting.
+  ///
+  /// In cs, this message translates to:
+  /// **'Čeká na suroviny'**
+  String get statusWaiting;
+
+  /// No description provided for @statusFull.
+  ///
+  /// In cs, this message translates to:
+  /// **'Plný výstup: odveď produkty'**
+  String get statusFull;
+
+  /// No description provided for @statusNoPower.
+  ///
+  /// In cs, this message translates to:
+  /// **'Málo energie'**
+  String get statusNoPower;
+
+  /// No description provided for @statusIdle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vyber recept'**
+  String get statusIdle;
+
+  /// No description provided for @buildLocked.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ještě zamčeno: splň zakázku.'**
+  String get buildLocked;
+
+  /// No description provided for @buildNoCoins.
+  ///
+  /// In cs, this message translates to:
+  /// **'Málo mincí.'**
+  String get buildNoCoins;
+
+  /// No description provided for @buildOutOfPlot.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tenhle pozemek ještě nemáš.'**
+  String get buildOutOfPlot;
+
+  /// No description provided for @buildBlocked.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sem se stavět nedá.'**
+  String get buildBlocked;
+
+  /// No description provided for @buildNeedsWater.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pumpa patří na vodu.'**
+  String get buildNeedsWater;
+
+  /// No description provided for @buildNeedsDeposit.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vrták patří na odemčené ložisko.'**
+  String get buildNeedsDeposit;
+
+  /// No description provided for @buildUnique.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sklad je jen jeden.'**
+  String get buildUnique;
+
+  /// No description provided for @awayTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zatímco jsi byl pryč, fabrika vyrobila:'**
+  String get awayTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

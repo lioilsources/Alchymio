@@ -13,6 +13,7 @@ dart format --set-exit-if-changed packages tools
 dart analyze --fatal-infos packages tools
 (cd packages/chem_core && dart test)
 (cd packages/chem_content && dart test)
+(cd packages/factory_core && dart test)
 dart run chem_content:validate packages/chem_content/data
 (cd app && flutter analyze && flutter test)
 ```
@@ -21,10 +22,12 @@ disku (`rsync` bez `build/`, `.dart_tool/`, `run/`).
 
 ## Mapa
 - `packages/chem_core/` — čistý Dart: vzorce, bilance, modely, `Vessel`, `ReactionEngine`, pH, `Tuning`
+- `packages/factory_core/` — čistý Dart: Fabrika (mřížka, pásy, potrubí, stroje, energie, Sklad, zakázky, uložení, dopočet)
 - `packages/chem_content/data/` — veškerá chemie v JSON (jediný zdroj pravdy, U2)
 - `packages/chem_content/lib/` — loader, validátor (§11); `bin/validate.dart`
 - `app/` — Flutter + Flame: `lib/lab/` logika stolu (čistý Dart), `lib/lab/scene/` Flame, `lib/lab/widgets/`
-  `lib/lexikon/` Lexikon, úrovně zápisu, periodická tabulka; `lib/journal/` Deník
+  `lib/lexikon/` Lexikon, úrovně zápisu, periodická tabulka; `lib/journal/` Deník;
+  `lib/factory/` Fabrika (controller, Flame mapa, obrazovka)
 - `tools/` — `pubchem_fetch` (GHS z PubChem), `gen_sounds` (WAV), `gen_icon` (FLUX přes `sparkctl exec`)
 - `docs/` — GitHub Pages (index, privacy, support) a `release.md` s ručními kroky
 - `HANDOFF.md` — stav milníků, kde pokračovat, rozhodnutí bez plánu

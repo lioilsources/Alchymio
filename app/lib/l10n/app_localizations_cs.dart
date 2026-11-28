@@ -345,4 +345,85 @@ class AppLocalizationsCs extends AppLocalizations {
   String gateQuestion(int a, int b) {
     return 'Kolik je $a × $b?';
   }
+
+  @override
+  String get factory => 'Fabrika';
+
+  @override
+  String get lab => 'LAB';
+
+  @override
+  String get coins => 'Mince';
+
+  @override
+  String get energy => 'Energie: vyrobeno / potřeba';
+
+  @override
+  String get eco => 'Eko-skóre';
+
+  @override
+  String get flows => 'Co kam teče';
+
+  @override
+  String get rotate => 'Otočit';
+
+  @override
+  String get demolish => 'Zbourat';
+
+  @override
+  String get deliver => 'Odevzdat';
+
+  @override
+  String get recipe => 'Recept';
+
+  @override
+  String get storageTitle => 'Sklad';
+
+  @override
+  String get dispense => 'Ťukni na látku, kterou má Sklad vydávat dolním hrdlem.';
+
+  @override
+  String get filter => 'Propustí jen';
+
+  @override
+  String get bridgeLength => 'Délka mostu';
+
+  @override
+  String get statusRunning => 'Běží';
+
+  @override
+  String get statusWaiting => 'Čeká na suroviny';
+
+  @override
+  String get statusFull => 'Plný výstup: odveď produkty';
+
+  @override
+  String get statusNoPower => 'Málo energie';
+
+  @override
+  String get statusIdle => 'Vyber recept';
+
+  @override
+  String get buildLocked => 'Ještě zamčeno: splň zakázku.';
+
+  @override
+  String get buildNoCoins => 'Málo mincí.';
+
+  @override
+  String get buildOutOfPlot => 'Tenhle pozemek ještě nemáš.';
+
+  @override
+  String get buildBlocked => 'Sem se stavět nedá.';
+
+  @override
+  String get buildNeedsWater => 'Pumpa patří na vodu.';
+
+  @override
+  String get buildNeedsDeposit => 'Vrták patří na odemčené ložisko.';
+
+  @override
+  String get buildUnique => 'Sklad je jen jeden.';
+
+  @override
+  String get awayTitle => 'Zatímco jsi byl pryč, fabrika vyrobila:';
 }

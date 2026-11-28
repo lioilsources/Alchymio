@@ -32,16 +32,26 @@ String wordFor(ChemContent c, String id, String lang) {
   return id;
 }
 
-String formulaFor(ChemContent c, String id) => c.substances[id]?.formula.pretty ?? id;
+/// Formula at levels 2–3; materials (air, sea water) have none and keep a word.
+String formulaFor(ChemContent c, String id, [String lang = 'en']) =>
+    c.substances[id]?.formula.pretty ?? wordFor(c, id, lang);
+
+/// Number written before a term at level 3 (`2`, `0.5` stays `0.5`).
+String _coef(num n) => n == n.roundToDouble() ? '${n.round()}' : '$n';
 
 /// The equation as text at notation level 1–3 (level 0 is pictures only):
 /// 1 = words, 2 = formulas without numbers, 3 = balanced with coefficients.
 String equationText(ChemContent c, Reaction r, int level, String lang, {bool reverse = false}) {
   final (left, right) = eqSides(r, reverse: reverse);
+  return sidesText(c, left, right, level, lang);
+}
+
+/// Like [equationText] for any two sides (Factory recipes, processes).
+String sidesText(ChemContent c, List<EqTerm> left, List<EqTerm> right, int level, String lang) {
   String term(EqTerm t) => switch (level) {
     <= 1 => wordFor(c, t.id, lang),
-    2 => formulaFor(c, t.id),
-    _ => t.coef == 1 ? formulaFor(c, t.id) : '${t.coef} ${formulaFor(c, t.id)}',
+    2 => formulaFor(c, t.id, lang),
+    _ => t.coef == 1 ? formulaFor(c, t.id, lang) : '${_coef(t.coef)} ${formulaFor(c, t.id, lang)}',
   };
   return '${left.map(term).join(' + ')} → ${right.map(term).join(' + ')}';
 }
@@ -49,6 +59,10 @@ String equationText(ChemContent c, Reaction r, int level, String lang, {bool rev
 /// Molar masses for level 3, e.g. `H₂ 2,02 · O₂ 32,00 g/mol`.
 String molarMassLine(ChemContent c, Reaction r, String lang, {bool reverse = false}) {
   final (left, right) = eqSides(r, reverse: reverse);
+  return sidesMolarMassLine(c, left, right, lang);
+}
+
+String sidesMolarMassLine(ChemContent c, List<EqTerm> left, List<EqTerm> right, String lang) {
   final seen = <String>{};
   final parts = <String>[];
   for (final t in [...left, ...right]) {

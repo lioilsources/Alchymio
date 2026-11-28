@@ -13,7 +13,14 @@
       "mine"
     ],
     "chapter": 1,
-    "recipes": []
+    "recipes": [],
+    "cost": 80,
+    "power": -8,
+    "extract": {
+      "what": "deposit",
+      "per_tick": 0.05,
+      "on": "deposit"
+    }
   },
   {
     "id": "m.pump",
@@ -29,7 +36,14 @@
       "pump"
     ],
     "chapter": 1,
-    "recipes": []
+    "recipes": [],
+    "cost": 20,
+    "power": -2,
+    "extract": {
+      "what": "mat.morska_voda",
+      "per_tick": 0.2,
+      "on": "water"
+    }
   },
   {
     "id": "m.air_collector",
@@ -45,7 +59,13 @@
       "collect_air"
     ],
     "chapter": 1,
-    "recipes": []
+    "recipes": [],
+    "cost": 50,
+    "power": -5,
+    "extract": {
+      "what": "mat.vzduch",
+      "per_tick": 0.2
+    }
   },
   {
     "id": "m.evaporator",
@@ -67,7 +87,9 @@
         "process": "pr.odparka",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 60,
+    "power": -10
   },
   {
     "id": "m.air_separator",
@@ -89,7 +111,9 @@
         "process": "pr.deleni_vzduchu",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 120,
+    "power": -15
   },
   {
     "id": "m.electrolyzer",
@@ -120,7 +144,9 @@
         "rx": "rx.hlinik",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 150,
+    "power": -30
   },
   {
     "id": "m.furnace",
@@ -165,7 +191,9 @@
         "rx": "rx.med_redukce",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 150,
+    "power": -15
   },
   {
     "id": "m.stirred_reactor",
@@ -216,7 +244,9 @@
         "rx": "rx.aspirin",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 160,
+    "power": -10
   },
   {
     "id": "m.boiler",
@@ -243,7 +273,10 @@
         "rx": "rx.ch4_horeni",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 120,
+    "power": 0,
+    "power_when_running": 40
   },
   {
     "id": "m.catalytic_reactor",
@@ -296,7 +329,9 @@
         "process": "pr.krakovani",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 300,
+    "power": -20
   },
   {
     "id": "m.absorber",
@@ -327,7 +362,9 @@
         "process": "pr.rozpousteni_hcl",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 150,
+    "power": -8
   },
   {
     "id": "m.crystallizer",
@@ -349,7 +386,9 @@
         "dir": "reverse",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 120,
+    "power": -6
   },
   {
     "id": "m.scrubber",
@@ -371,7 +410,9 @@
         "rx": "rx.odsireni",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 150,
+    "power": -8
   },
   {
     "id": "m.blast_furnace",
@@ -393,7 +434,9 @@
         "rx": "rx.vysoka_pec_souhrn",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 400,
+    "power": -25
   },
   {
     "id": "m.glassworks",
@@ -418,7 +461,9 @@
         "process": "pr.laboratorni_sklo",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 400,
+    "power": -25
   },
   {
     "id": "m.solvay_tower",
@@ -440,7 +485,9 @@
         "rx": "rx.solvay_souhrn",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 400,
+    "power": -15
   },
   {
     "id": "m.farm",
@@ -456,7 +503,9 @@
       "grow"
     ],
     "chapter": 7,
-    "recipes": []
+    "recipes": [],
+    "cost": 80,
+    "power": 0
   },
   {
     "id": "m.fermentor",
@@ -483,7 +532,9 @@
         "rx": "rx.ocet_vyroba",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 120,
+    "power": -5
   },
   {
     "id": "m.distillation_column",
@@ -505,7 +556,9 @@
         "process": "pr.destilace_ropy",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 250,
+    "power": -15
   },
   {
     "id": "m.polymerization_reactor",
@@ -528,7 +581,9 @@
         "process": "pr.polymerace",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 250,
+    "power": -20
   },
   {
     "id": "m.solar_panel",
@@ -544,7 +599,9 @@
       "power"
     ],
     "chapter": 1,
-    "recipes": []
+    "recipes": [],
+    "cost": 40,
+    "power": 20
   },
   {
     "id": "m.fuel_cell",
@@ -566,7 +623,9 @@
         "rx": "rx.h2_o2",
         "cycle": 20
       }
-    ]
+    ],
+    "cost": 200,
+    "power": 0
   },
   {
     "id": "m.chimney",
@@ -582,6 +641,8 @@
       "vent"
     ],
     "chapter": 1,
-    "recipes": []
+    "recipes": [],
+    "cost": 10,
+    "power": 0
   }
 ]

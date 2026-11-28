@@ -1,3 +1,5 @@
+import 'package:chemomat/factory/factory_controller.dart';
+import 'package:chemomat/factory/factory_screen.dart';
 import 'package:chemomat/journal/journal_screen.dart';
 import 'package:chemomat/l10n/app_localizations.dart';
 import 'package:chemomat/main.dart' show chemoTheme;
@@ -7,6 +9,7 @@ import 'package:chemomat/lexikon/lexikon_screen.dart';
 import 'package:chemomat/settings_screen.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:factory_core/factory_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lab_controller_test.dart' show content, play;
@@ -107,5 +110,32 @@ void main() {
       await frames(t, 0.3);
       await shot('lab_${id.substring(4)}_start');
     }
+  });
+
+  testWidgets('Factory: guide, salt works, flows', (t) async {
+    setSize(t);
+    final c = FactoryController(content);
+    await t.pumpWidget(wrap(FactoryScreen(controller: c, notation: () => 1)));
+    await frames(t, 0.3);
+    await shot('factory_start');
+    for (final g in FactoryController.guide.take(10)) {
+      c.state.build(g.def, g.x, g.y, dir: g.dir);
+    }
+    for (final g in FactoryController.guide.skip(10)) {
+      c.state.build(g.def, g.x, g.y, dir: g.dir);
+    }
+    for (var i = 0; i < 1500; i++) {
+      c.state.step();
+    }
+    await frames(t, 0.3);
+    await shot('factory_salt');
+    c.tap((7, 10));
+    await frames(t, 0.2);
+    expect(c.inspectedEntity, isA<MachineEntity>());
+    await shot('factory_inspector');
+    c.closeInspector();
+    c.toggleFlows();
+    await frames(t, 0.2);
+    await shot('factory_flows');
   });
 }
