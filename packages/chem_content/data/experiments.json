@@ -1,0 +1,500 @@
+[
+  {
+    "id": "exp.sopka",
+    "stars": 1,
+    "title": {
+      "cs": "Sopka",
+      "en": "Volcano"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.spoon"
+      ],
+      "bottles": [
+        "bottle.soda",
+        "bottle.saponat",
+        "bottle.ocet"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.soda",
+        "to": "eq.beaker",
+        "min": 2
+      },
+      {
+        "do": "add",
+        "what": "bottle.saponat",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.foam",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.ocet",
+        "to": "eq.beaker",
+        "min": 2
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.soda_ocet"
+    },
+    "rewards": {
+      "cards": [
+        "spell.sopka"
+      ],
+      "stars": 1
+    },
+    "safety": "home_ok",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.sumiva_skorapka",
+    "stars": 1,
+    "title": {
+      "cs": "Šumivá skořápka",
+      "en": "Fizzy eggshell"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker"
+      ],
+      "bottles": [
+        "bottle.skorapka",
+        "bottle.ocet"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.skorapka",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.ocet",
+        "to": "eq.beaker",
+        "min": 2
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.skorapka_ocet"
+    },
+    "rewards": {
+      "cards": [
+        "spell.sumiva_skorapka"
+      ],
+      "stars": 1
+    },
+    "safety": "home_ok",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.duha_zeli",
+    "stars": 1,
+    "title": {
+      "cs": "Duha z červeného zelí",
+      "en": "Red cabbage rainbow"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube",
+        "eq.rack"
+      ],
+      "bottles": [
+        "bottle.ocet",
+        "bottle.voda",
+        "bottle.soda",
+        "bottle.mydlova_voda",
+        "bottle.zeli"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.ocet",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.soda",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.mydlova_voda",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.color",
+            "fx.colors",
+            "fx.nothing"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.zeli",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "colors",
+      "count": 4
+    },
+    "rewards": {
+      "cards": [
+        "spell.duha_zeli"
+      ],
+      "stars": 1
+    },
+    "safety": "home_ok",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.slon_pasta",
+    "stars": 1,
+    "title": {
+      "cs": "Sloní pasta",
+      "en": "Elephant toothpaste"
+    },
+    "needs": {
+      "equipment": [
+        "eq.flask",
+        "eq.spoon"
+      ],
+      "bottles": [
+        "bottle.peroxid",
+        "bottle.saponat",
+        "bottle.drozdi"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.peroxid",
+        "to": "eq.flask",
+        "min": 2
+      },
+      {
+        "do": "add",
+        "what": "bottle.saponat",
+        "to": "eq.flask",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.foam",
+            "fx.flame"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.drozdi",
+        "to": "eq.flask",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.peroxid_rozklad"
+    },
+    "rewards": {
+      "cards": [
+        "spell.slon_pasta"
+      ],
+      "stars": 1
+    },
+    "safety": "home_ok",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.modry_skrob",
+    "stars": 1,
+    "title": {
+      "cs": "Modrý škrob",
+      "en": "Blue starch"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube",
+        "eq.dropper"
+      ],
+      "bottles": [
+        "bottle.voda",
+        "bottle.skrob",
+        "bottle.jod"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.skrob",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.blue",
+            "fx.red"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.jod",
+        "to": "eq.test_tube",
+        "min": 0.1
+      }
+    ],
+    "success": {
+      "event": "detection",
+      "id": "det.skrob_jod"
+    },
+    "rewards": {
+      "cards": [
+        "spell.modry_skrob"
+      ],
+      "stars": 1
+    },
+    "safety": "home_ok",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.kouzelna_ruzova",
+    "stars": 2,
+    "title": {
+      "cs": "Kouzelná růžová",
+      "en": "Magic pink"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.dropper",
+        "eq.rod"
+      ],
+      "bottles": [
+        "bottle.naoh",
+        "bottle.fenolftalein",
+        "bottle.hcl"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.naoh",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.fenolftalein",
+        "to": "eq.beaker",
+        "min": 0.1
+      },
+      {
+        "do": "stir",
+        "in": "eq.beaker"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.pink",
+            "fx.clear",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.beaker",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.neutralizace_hcl_naoh",
+      "ph_max": 7
+    },
+    "rewards": {
+      "cards": [
+        "spell.kouzelna_ruzova"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.stekajici_vodik",
+    "stars": 2,
+    "title": {
+      "cs": "Štěkající vodík",
+      "en": "Barking hydrogen"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube",
+        "eq.rack",
+        "eq.burner",
+        "eq.splint"
+      ],
+      "bottles": [
+        "bottle.zn",
+        "bottle.hcl"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.zn",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.test_tube",
+        "min": 2
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bang",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "ignite",
+        "at": "eq.test_tube"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.h2_o2"
+    },
+    "rewards": {
+      "cards": [
+        "spell.stekajici_vodik"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.pomedeny_hrebik",
+    "stars": 2,
+    "title": {
+      "cs": "Poměděný hřebík",
+      "en": "Copper-plated nail"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker"
+      ],
+      "bottles": [
+        "bottle.skalice",
+        "bottle.voda",
+        "bottle.hrebik"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.skalice",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.beaker",
+        "min": 2
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.copper",
+            "fx.boil"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hrebik",
+        "to": "eq.beaker",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.fe_cuso4"
+    },
+    "rewards": {
+      "cards": [
+        "spell.pomedeny_hrebik"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  }
+]

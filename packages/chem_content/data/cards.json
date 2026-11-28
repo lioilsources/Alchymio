@@ -868,6 +868,19 @@
     "reviewed": false
   },
   {
+    "id": "spell.duha_zeli",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Duha z červeného zelí",
+      "en": "Red cabbage rainbow"
+    },
+    "name": {
+      "cs": "Indikátor z červeného zelí",
+      "en": "Red cabbage indicator"
+    },
+    "reviewed": false
+  },
+  {
     "id": "spell.modry_skrob",
     "type": "spell",
     "kid_name": {

@@ -1,0 +1,15 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+  errors:
+    # Flutter 3.50 deprecates package:flutter/material.dart in favour of
+    # material_ui, but cute_kid_fonts still builds on flutter/material and the
+    # two TextTheme types do not mix. Switch once cute_kid_fonts migrates.
+    deprecated_member_use: ignore
+
+formatter:
+  page_width: 100

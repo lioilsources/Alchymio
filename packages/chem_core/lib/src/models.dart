@@ -92,11 +92,26 @@ class Substance {
     required this.hazards,
     required this.safety,
     required this.source,
+    this.hydrateOf,
     this.reviewed = false,
   });
 
   final String id;
   final Formula formula;
+
+  /// For a crystal hydrate: the anhydrous substance it dissolves into.
+  final String? hydrateOf;
+
+  /// Crystal water per formula unit (from the formula, e.g. 5 in CuSO4.5H2O).
+  int get hydrateWater {
+    var n = 0;
+    for (var i = 1; i < formula.parts.length; i++) {
+      final (mult, comp) = formula.parts[i];
+      if (comp.length == 2 && comp['H'] == 2 && comp['O'] == 1) n += mult;
+    }
+    return n;
+  }
+
   final L10n names;
   final L10n? kidName;
   final MatterState state;
@@ -140,6 +155,7 @@ class Substance {
     hazards: _strings(j, 'hazards'),
     safety: _enum(Safety.values, j['safety'], 'safety'),
     source: _req<String>(j, 'source'),
+    hydrateOf: _opt<String>(j, 'hydrate_of'),
     reviewed: _opt<bool>(j, 'reviewed') ?? false,
   );
 }
@@ -245,7 +261,12 @@ class Conditions {
     this.hood = false,
     this.melt = false,
     this.fine = false,
+    this.scarceWater = false,
   });
+
+  /// Only when there is too little water to dissolve the product — e.g. a
+  /// few drops turn white CuSO4 blue, a lot of water just dissolves it.
+  final bool scarceWater;
 
   /// `aq`: water must be present; `dry`: no water when the reaction starts.
   final Medium? medium;
@@ -280,6 +301,7 @@ class Conditions {
       hood: _opt<bool>(j, 'hood') ?? false,
       melt: _opt<bool>(j, 'melt') ?? false,
       fine: _opt<bool>(j, 'fine') ?? false,
+      scarceWater: _opt<bool>(j, 'scarce_water') ?? false,
     );
   }
 }

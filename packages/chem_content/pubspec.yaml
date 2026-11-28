@@ -12,3 +12,8 @@ dev_dependencies:
   lints: ^6.0.0
 executables:
   validate: validate
+
+# Read by Flutter apps that depend on this package (packages/chem_content/data/...).
+flutter:
+  assets:
+    - data/

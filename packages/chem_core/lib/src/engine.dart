@@ -62,6 +62,7 @@ class ReactionEngine {
   List<FxEvent> step(Vessel v, double dt, [LabEnv env = const LabEnv()]) {
     final events = <FxEvent>[];
     _heat(v, dt, env);
+    _dissolveHydrates(v);
     for (final r in _reactions) {
       final forward = _matching(r, r.allConditions, v, env, r.equation.left, r.id, events);
       if (forward != null) {
@@ -81,7 +82,10 @@ class ReactionEngine {
         continue;
       }
       final rev = r.reverse;
-      if (r.reversible && rev != null) {
+      final forwardPossible = r.allConditions.any(
+        (c) => _conditionsMet(c, v, env, r.equation.left, r.id),
+      );
+      if (r.reversible && rev != null && !forwardPossible) {
         final back = _matching(
           r,
           [rev.conditions],
@@ -111,6 +115,31 @@ class ReactionEngine {
     _boil(v, dt, events);
     _escape(v, events);
     return events;
+  }
+
+  /// Whether the salt of [hydrate] is in solution rather than crystals:
+  /// all water (free + crystal) ≥ (crystal water + ratio) × all salt. One
+  /// rule decides both dissolving and re-forming, so they never fight.
+  bool _dissolved(Vessel v, Substance hydrate) {
+    final n = hydrate.hydrateWater;
+    final h = v.amount(hydrate.id);
+    final a = v.amount(hydrate.hydrateOf!);
+    final water = v.amount('h2o') + n * h;
+    return water >= (n + Tuning.hydrateDissolveRatio) * (h + a);
+  }
+
+  /// A soluble crystal hydrate in enough water gives up its crystal water:
+  /// in solution CuSO4.5H2O and CuSO4 are the same ions (atoms conserved).
+  void _dissolveHydrates(Vessel v) {
+    for (final id in v.contents.keys.toList()) {
+      final s = data.substances[id];
+      if (s == null || s.hydrateOf == null || s.soluble != Solubility.yes) continue;
+      if (!_dissolved(v, s)) continue;
+      final n = v.amount(id);
+      v.remove(id, n);
+      v.add(s.hydrateOf!, n);
+      v.add('h2o', n * s.hydrateWater);
+    }
   }
 
   void _heat(Vessel v, double dt, LabEnv env) {
@@ -174,11 +203,12 @@ class ReactionEngine {
     if (c.current && !env.current) return false;
     if (c.pressure && !env.pressure) return false;
     if (c.melt && !env.melt) return false;
-    if (c.fine &&
-        !reactants.every(
-          (t) => !(data.substances[t.id]?.isSolid ?? false) || v.fineSolids.contains(t.id),
-        )) {
-      return false;
+    if (c.scarceWater) {
+      for (final t in reactants) {
+        for (final h in data.substances.values) {
+          if (h.hydrateOf == t.id && _dissolved(v, h)) return false;
+        }
+      }
     }
     return true;
   }
