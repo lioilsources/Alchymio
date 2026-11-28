@@ -1,44 +1,69 @@
 # HANDOFF
 
-## Stav: M0 hotový (2026-11-28) → STOP na kontrolu
+## Stav: M1 — LAB: první stůl (2026-11-28) → STOP na kurátorství vzhledu
 
-**M0 — Jádro chemie a obsah (bez UI)**, commit `d2a9b65`.
+Větev `m1-lab`, PR do `main`. M0 je na `main` (`d2a9b65`).
 
 Hotové:
-- Vlna 1: kostra (Dart pub workspace), CI `.github/workflows/ci.yml`, `CLAUDE.md`; `chem_core`:
-  parser vzorců (závorky, hydráty s tečkou, ionty), molární hmotnost (118 prvků), bilance atomů,
-  modely látky, materiálu, lahve, reakce a procesu.
-- Vlna 2: `chem_content/data`: 80 látek, 16 materiálů, 42 lahví, 59 reakcí, 7 procesů, 59 karet,
-  23 strojů, 4 indikátory, škrob + jod, 2 vysvětlené nereakce, `forbidden.json`, `meta.json`
-  (`content_version` 1) a `CONTENT_CHANGELOG.md`. Validátor §11 body 1–5 a 10, počty
-  `reviewed` jen informačně. `Vessel`, `ReactionEngine` (limitující látka, rychlost, teplota,
-  var a odpařování, únik plynu, kyslík ze vzduchu, vratné reakce, digestoř, alarm, objevy),
-  pH model, indikátory, barva kapaliny.
-- Vlna 3: 107 testů. Ke každé reakci scénář „správný poměr → zbydou jen produkty“ (+ zpětné
-  směry), rozbitá data pro validátor, vlastnostní test zachování atomů (uzavřená i otevřená
-  nádoba), všechny dvojice lahví bez pádu, pokusy z M1 na úrovni enginu.
-- `tools/bin/pubchem_fetch.dart` doplnil všem látkám CID, GHS symboly a `source`.
+- **Appka** `app/` (Flutter + Flame, Riverpod), člen pub workspace. Bundle `com.ol1n.chemomat`,
+  jen na šířku, jméno Alchymio / ChemoMat (Android `values-cs`). Distribution pipeline
+  (`ci.yml` + job „Chemistry core & content“ jako odchylka, `release-ios.yml`,
+  `release-android.yml`), podpis Androidu z `key.properties`. Ruční kroky: `docs/release.md`.
+- **Ikona** z FLUX na SPARKu (`tools/bin/gen_icon.dart`, pilot + 4 varianty, vybraná 4301).
+- **Stránky** `docs/index.html`, `privacy.html`, `support.html` (cs + en), `docs/icon.png`.
+- **LAB logika** (`app/lib/lab/`, čistý Dart): `LabController` (stůl, nádoby, kahan, špejle,
+  kapátko, tyčinka, brýle, umyvadlo, přelévání, digestoř, alarm, „nic se nestalo“ + vysvětlení),
+  `ExperimentTracker` (samočinné odškrtávání, předpověď, hvězdy), `LabSupply` + `UnlimitedSupply`,
+  `ProgressStore` (JSON `schema: 1`, zápis přes dočasný soubor, záloha).
+- **Scéna** (`app/lib/lab/scene/`): procedurální sklo (kádinka, baňka, zkumavka), kapalina s hladinou
+  a přechodem barvy, usazeniny, pěna s přetečením, bubliny, obláčky plynu v jeho barvě, pára, chvění,
+  námraza, plameny, jiskry, štěknutí (záblesk + otřes), dým, vůně, černý had, alarm. Jeden systém
+  částic se stropem 1500.
+- **UI**: police (kuchyňská / školní, lahve ze šablony + GHS symboly), šuplík (přetahování na stůl),
+  maskot Bublík s hláškami, panel kroků z ikon, předpověď se třemi obrázky, katalog, výsledek.
+- **Zvuky** generované procedurálně (`tools/bin/gen_sounds.dart`, 9 WAV).
+- **Obsah**: `equipment.json`, `experiments.json` (pokusy 1–8), validace pokusů v §11 bod 3.
+  Modrá skalice se ve vodě rozpouští (`hydrate_of`), zpětná hydratace jen při nedostatku vody.
+- **Testy**: 19 + 88 jádro a obsah, 18 appka. Všech 8 pokusů dohraných jen ťukáním přes
+  `LabController`, všechny dvojice lahví z police bez pádu, vykreslení obrazovky.
 
-Akceptace M0: testy zelené; validátor 0 chyb a 59 reakcí; `h2 + o2 -> h2o` hlásí
-`not balanced: O (left has 1 more)`; „1 Zn + 2 HCl“ skončí bez zinku i kyseliny,
-„2 Zn + 2 HCl“ nechá 1 zinek (`packages/chem_content/test/engine_test.dart`).
+Akceptace M1:
+- 8 pokusů jde dokončit jen dotykem (`app/test/lab_controller_test.dart`), úroveň zápisu 0 =
+  bez čtení: kroky, předpověď i katalog jsou obrázky.
+- Žádná kombinace lahví appku neshodí a každá dá reakci, barvu nebo hlášku (tamtéž).
+- **Neověřeno: 60 fps** a běh na zařízení. Xcode leží na YOTTA a disk byl tak pomalý, že
+  `xcodebuild -showBuildSettings` vypršel; simulátor se nespustil. Ověřit při dogfoodingu.
+- Síť: appka nemá síťovou knihovnu; release manifest Androidu nemá `INTERNET`.
 
-## Kde pokračovat: M1 — LAB: první stůl
+## STOP — co je na Ol1novi
 
-1. `app/` (Flutter + Flame, Riverpod), hned skill `setup-flutter-app` (bundle id `com.ol1n.chemomat`,
-   Distribution pipeline, ikona, stránka na olin.now). Jméno appky lokalizované (přírůstek 01 §2.5).
-2. Rozhraní `LabSupply` s `UnlimitedSupply` (přírůstek 01 §2.2).
-3. Engine dává `FxEvent`y; scéna je mapuje na efekty §6.5. `LabEnv` nastavují pomůcky
-   (kahan → `burnerLevel`, kleště → `inFlame`, špejle → `ignite`, digestoř → `inHood`).
-4. Pokusy 1–8 do `experiments.json` + validace odkazů; `home_reviewed` (přírůstek 01 §2.3).
+1. **Kurátorství vzhledu** stolu, skla a maskota: screenshoty dělá
+   `flutter test test/lab_screen_test.dart --update-goldens --dart-define=SHOTS=true` (v `app/`).
+2. **Ikona**: varianty v `run/icon/` (lokálně, gitignore); použita 4301, změna = jiný soubor
+   do `app/assets/icon/icon.png` + `dart run flutter_launcher_icons` (pak vrátit v pbxproj
+   `ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES`).
+3. Merge PR; pak zapnout GitHub Pages ze `main /docs` (`gh api -X POST repos/lioilsources/Alchymio/pages -f 'source[branch]=main' -f 'source[path]=/docs'`).
+4. Stránka na olin.now: viz PR v repu ol1n.now (pokud vznikl), merge a deploy jen na pokyn.
+5. Dogfooding s dětmi.
+
+## Kde pokračovat: M2 — Lexikon Kouzel, Deník, ohřev (plán §14 + přírůstek 01 §3)
+
+1. Model karet, obrazovka Lexikonu, karty Kouzlo / Látka / Pomůcka, interní odkazy.
+2. Úrovně zápisu 0–3, periodická tabulka, Deník.
+3. Trojnožka, miska, kleště, balónek, hodiny; pokusy 9–12; texty karet cs + en.
+4. Přírůstek 01: „Našel jsi chybu?“ za rodičovskou bránou, `home_reviewed` řídí Zkus doma,
+   domácí návody jako samostatné texty (pokus 10 bez kahanu).
 
 ## Otevřené body (pro Ol1na)
 
-- **GitHub repo zatím neexistuje.** Rozhodni public/private; pak push a CI.
 - Odborná kontrola (neblokuje): GHS NaCl je nastavené ručně (`hazards_note`), štítky reakcí
   jsou výchozí z plánu, stav `reviewed` všude `false`.
 - Licence přebíraných dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
 - `feedbackEmail` doplní Ol1n (přírůstek 01 §2.4, M2).
+- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings` v Xcode projektu.
+- Hlas maskota (§12) zatím není; hlášky jsou text. Předgenerovat přes TTS na SPARKu.
+- Kuchyňské lahve (`home_ok`) neukazují GHS symboly čisté látky (ocet ≠ ledová kyselina octová);
+  školní ano. Ověřit při odborné kontrole.
 
 ## Rozhodnuto bez plánu
 
@@ -74,3 +99,13 @@ Akceptace M0: testy zelené; validátor 0 chyb a 59 reakcí; `h2 + o2 -> h2o` hl
 18. **Validátor navíc:** id ze vzorce, ionty (náboj a složení), katalyzátor nesmí být reaktant,
     alarm potřebuje kartu Varování, zakázané názvy se hledají celými slovy.
 19. **Teplo reakce** je herní °C na jednotku rozsahu; znaménko odpovídá skutečné entalpii.
+20. **Lžička je implicitní:** ťuk na lahev s pevnou látkou a pak na nádobu přidá dávku; kapátko
+    (nástroj) dává 0,1 dávky. Nalévání z nádoby do nádoby = přetažení jedné na druhou.
+21. **Špejle:** zapálí se ťuknutím na hořící kahan; u nádoby, ze které nedávno unikl kyslík,
+    vzplane, u oxidu uhličitého zhasne, vodík štěkne reakcí `rx.h2_o2` z dat.
+22. **Pokusy s „colors“** (duha) dostanou na stůl tolik zkumavek, kolik chce `success.count`.
+23. **Výsledek** se ukáže 2,5 s po úspěchu, ať efekt dohraje.
+24. **Rozpouštění hydrátů:** jedno kritérium (všechna voda ≥ (krystalová voda + 2) × sůl) řídí
+    rozpuštění i zpětnou hydrataci (`hydrate_of`, `scarce_water`).
+25. **flutter/material** místo `material_ui`: `cute_kid_fonts` ještě nemigroval, deprecace je
+    v `app/analysis_options.yaml` vypnutá s komentářem.

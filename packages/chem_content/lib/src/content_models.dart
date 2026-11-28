@@ -118,3 +118,157 @@ Set<String> requiredCaps(Conditions c) => {
   if (c.pressure) 'pressure',
   if (c.melt) 'melt',
 };
+
+/// A piece of LAB equipment (§6.2).
+class Equipment {
+  Equipment({
+    required this.id,
+    required this.names,
+    required this.kind,
+    this.capacityMl,
+    required this.milestone,
+  });
+  final String id;
+  final L10n names;
+
+  /// `vessel` or `tool`.
+  final String kind;
+  final double? capacityMl;
+  final String milestone;
+
+  bool get isVessel => kind == 'vessel';
+
+  factory Equipment.fromJson(Map<String, Object?> j) => Equipment(
+    id: _str(j, 'id'),
+    names: _l10n(j['names'], 'names'),
+    kind: _str(j, 'kind'),
+    capacityMl: (j['capacity_ml'] as num?)?.toDouble(),
+    milestone: _str(j, 'milestone'),
+  );
+}
+
+/// One step of a catalogue experiment; it ticks itself from engine events.
+sealed class ExperimentStep {
+  const ExperimentStep();
+
+  factory ExperimentStep.fromJson(Map<String, Object?> j) {
+    final p = j['predict'];
+    if (p is Map) {
+      return PredictStep(
+        (p['options'] as List<Object?>).cast<String>().toList(),
+        p['answer'] as int,
+      );
+    }
+    return switch (j['do']) {
+      'add' => AddStep(_str(j, 'what'), _str(j, 'to'), (j['min'] as num).toDouble()),
+      'stir' => StirStep(_str(j, 'in')),
+      'ignite' => IgniteStep(_str(j, 'at')),
+      _ => throw RecordException('unknown step ${j['do']}'),
+    };
+  }
+}
+
+/// Add at least [min] doses of bottle [what] into a vessel of kind [to].
+class AddStep extends ExperimentStep {
+  const AddStep(this.what, this.to, this.min);
+  final String what;
+  final String to;
+  final double min;
+}
+
+class StirStep extends ExperimentStep {
+  const StirStep(this.vessel);
+  final String vessel;
+}
+
+class IgniteStep extends ExperimentStep {
+  const IgniteStep(this.vessel);
+  final String vessel;
+}
+
+/// "What do you think will happen?" — three picture options (§6.7).
+class PredictStep extends ExperimentStep {
+  const PredictStep(this.options, this.answer);
+  final List<String> options;
+  final int answer;
+}
+
+/// How an experiment is won.
+class Success {
+  Success({required this.event, this.rx, this.detection, this.count, this.phMax});
+
+  /// `reaction`, `detection` or `colors` (that many vessels with distinct colours).
+  final String event;
+  final String? rx;
+  final String? detection;
+  final int? count;
+  final int? phMax;
+
+  factory Success.fromJson(Map<String, Object?> j) => Success(
+    event: _str(j, 'event'),
+    rx: j['rx'] as String?,
+    detection: j['id'] as String?,
+    count: j['count'] as int?,
+    phMax: j['ph_max'] as int?,
+  );
+}
+
+/// A catalogue experiment (§6.6, §8.4).
+class Experiment {
+  Experiment({
+    required this.id,
+    required this.stars,
+    required this.title,
+    required this.equipment,
+    required this.bottles,
+    required this.steps,
+    required this.success,
+    required this.rewardCards,
+    required this.rewardStars,
+    required this.safety,
+    required this.homeReviewed,
+  });
+  final String id;
+  final int stars;
+  final L10n title;
+  final List<String> equipment;
+  final List<String> bottles;
+  final List<ExperimentStep> steps;
+  final Success success;
+  final List<String> rewardCards;
+  final int rewardStars;
+  final Safety safety;
+
+  /// "Try at home" is offered only when an adult checked the home guide
+  /// (DECISIONS §2.3).
+  final bool homeReviewed;
+
+  factory Experiment.fromJson(Map<String, Object?> j) {
+    final needs = (j['needs'] as Map).cast<String, Object?>();
+    final rewards = (j['rewards'] as Map).cast<String, Object?>();
+    return Experiment(
+      id: _str(j, 'id'),
+      stars: j['stars'] as int,
+      title: _l10n(j['title'], 'title'),
+      equipment: (needs['equipment'] as List<Object?>).cast<String>().toList(),
+      bottles: (needs['bottles'] as List<Object?>).cast<String>().toList(),
+      steps: (j['steps'] as List<Object?>)
+          .map((s) => ExperimentStep.fromJson((s as Map).cast<String, Object?>()))
+          .toList(),
+      success: Success.fromJson((j['success'] as Map).cast<String, Object?>()),
+      rewardCards: ((rewards['cards'] as List<Object?>?) ?? const []).cast<String>().toList(),
+      rewardStars: rewards['stars'] as int? ?? 0,
+      safety: Safety.values.firstWhere(
+        (s) => s.name == j['safety'],
+        orElse: () => throw RecordException('bad safety ${j['safety']}'),
+      ),
+      homeReviewed: j['home_reviewed'] as bool? ?? false,
+    );
+  }
+}
+
+/// Picture options a prediction may offer; the app draws each one.
+const predictOptions = {
+  'fx.nothing', 'fx.foam', 'fx.bubbles', 'fx.color', 'fx.colors', 'fx.flame', //
+  'fx.blue', 'fx.red', 'fx.pink', 'fx.clear', 'fx.bang', 'fx.copper', 'fx.boil',
+};

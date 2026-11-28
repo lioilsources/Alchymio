@@ -198,7 +198,9 @@
     "heat": -8,
     "reversible": true,
     "reverse": {
-      "conditions": {},
+      "conditions": {
+        "scarce_water": true
+      },
       "rate": "fast",
       "heat": 8
     },

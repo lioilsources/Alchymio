@@ -970,7 +970,8 @@
     "pubchem": "copper(II) sulfate pentahydrate",
     "source": "PubChem CID 24463 (vzorec a GHS, 2026-11-28)",
     "reviewed": false,
-    "pubchem_cid": 24463
+    "pubchem_cid": 24463,
+    "hydrate_of": "cuso4"
   },
   {
     "id": "feso4",

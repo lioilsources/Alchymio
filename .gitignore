@@ -15,3 +15,6 @@ build/
 .flutter-plugins-dependencies
 lib/**/secrets.dart
 # devconv:end
+
+# Runtime data (generated candidates, logs)
+run/

@@ -23,6 +23,8 @@ const contentFiles = [
   'reactions.json',
   'processes.json',
   'cards.json',
+  'equipment.json',
+  'experiments.json',
   'machines.json',
   'indicators.json',
   'detections.json',
@@ -47,6 +49,8 @@ class ChemContent {
   final Map<String, Process> processes = {};
   final Map<String, Card> cards = {};
   final Map<String, Machine> machines = {};
+  final Map<String, Equipment> equipment = {};
+  final Map<String, Experiment> experiments = {};
   final List<Indicator> indicators = [];
   final List<Detection> detections = [];
   final List<NonReaction> nonReactions = [];
@@ -117,6 +121,8 @@ class ChemContent {
     each('processes.json', Process.fromJson, (id, v) => processes[id] = v);
     each('cards.json', Card.fromJson, (id, v) => cards[id] = v);
     each('machines.json', Machine.fromJson, (id, v) => machines[id] = v);
+    each('equipment.json', Equipment.fromJson, (id, v) => equipment[id] = v);
+    each('experiments.json', Experiment.fromJson, (id, v) => experiments[id] = v);
     each('indicators.json', Indicator.fromJson, (_, v) => indicators.add(v));
     each('detections.json', Detection.fromJson, (_, v) => detections.add(v));
     each('non_reactions.json', NonReaction.fromJson, (_, v) => nonReactions.add(v));

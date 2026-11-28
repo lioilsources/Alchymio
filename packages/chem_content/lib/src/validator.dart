@@ -51,6 +51,16 @@ ValidationReport validate(ChemContent c) {
     }
     final aq = s.aq;
     if (aq != null) _checkIons(s, aq, err);
+    final h = s.hydrateOf;
+    if (h != null) {
+      final base = c.substances[h];
+      if (base == null) {
+        err(s.id, 'hydrate_of: unknown "$h"');
+      } else if (s.hydrateWater == 0 ||
+          Formula.hillKey(s.formula.anhydrous) != Formula.hillKey(base.formula.composition)) {
+        err(s.id, 'hydrate_of "$h" does not match the formula');
+      }
+    }
   }
   for (final m in c.materials.values) {
     _names(m.id, m.names, err);
@@ -160,6 +170,60 @@ ValidationReport validate(ChemContent c) {
       if (!isMatter(id)) err(n.id, 'unknown "$id"');
     }
     _names(n.id, n.why, err);
+  }
+
+  // 3: equipment and experiments.
+  for (final q in c.equipment.values) {
+    _names(q.id, q.names, err);
+    if (!{'vessel', 'tool'}.contains(q.kind)) err(q.id, 'kind must be vessel or tool');
+    if (q.isVessel && q.capacityMl == null) err(q.id, 'vessel needs capacity_ml');
+  }
+  for (final x in c.experiments.values) {
+    _names(x.id, x.title, err);
+    for (final q in x.equipment) {
+      if (!c.equipment.containsKey(q)) err(x.id, 'unknown equipment "$q"');
+    }
+    for (final b in x.bottles) {
+      if (!c.reagents.containsKey(b)) err(x.id, 'unknown bottle "$b"');
+    }
+    var predicts = 0;
+    for (var i = 0; i < x.steps.length; i++) {
+      final s = x.steps[i];
+      switch (s) {
+        case AddStep(:final what, :final to):
+          if (!x.bottles.contains(what)) err(x.id, 'step adds "$what" not in needs.bottles');
+          if (!x.equipment.contains(to)) err(x.id, 'step uses "$to" not in needs.equipment');
+          if (c.equipment[to]?.isVessel == false) err(x.id, '"$to" is not a vessel');
+        case StirStep(:final vessel) || IgniteStep(:final vessel):
+          if (!x.equipment.contains(vessel)) err(x.id, 'step uses "$vessel" not in needs');
+        case PredictStep(:final options, :final answer):
+          predicts++;
+          if (i != x.steps.length - 2) err(x.id, 'prediction must come before the last step');
+          if (options.length != 3) err(x.id, 'prediction needs three options');
+          if (answer < 0 || answer >= options.length) err(x.id, 'answer out of range');
+          for (final o in options) {
+            if (!predictOptions.contains(o)) err(x.id, 'unknown prediction option "$o"');
+          }
+      }
+    }
+    if (predicts != 1) err(x.id, 'needs exactly one prediction');
+    final su = x.success;
+    switch (su.event) {
+      case 'reaction':
+        if (!c.reactions.containsKey(su.rx)) err(x.id, 'success: unknown reaction "${su.rx}"');
+      case 'detection':
+        if (!c.detections.any((d) => d.id == su.detection)) {
+          err(x.id, 'success: unknown detection "${su.detection}"');
+        }
+      case 'colors':
+        if ((su.count ?? 0) < 2) err(x.id, 'success: colors needs count >= 2');
+      default:
+        err(x.id, 'success: unknown event "${su.event}"');
+    }
+    for (final k in x.rewardCards) {
+      if (!c.cards.containsKey(k)) err(x.id, 'reward card "$k" missing');
+    }
+    if (x.safety == Safety.alarm) err(x.id, 'an experiment cannot be an alarm');
   }
 
   // 5: every Factory recipe runs in a machine that can meet its conditions.

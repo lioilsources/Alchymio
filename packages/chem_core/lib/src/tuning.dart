@@ -31,6 +31,10 @@ abstract final class Tuning {
     Rate.slow => 20,
   };
 
+  /// A crystal hydrate dissolves once there are at least this many doses of
+  /// free water per dose of salt; below it, water re-forms the crystals.
+  static const double hydrateDissolveRatio = 2;
+
   /// Amounts below this are treated as zero and removed.
   static const double epsilon = 1e-9;
 }

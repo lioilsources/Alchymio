@@ -1,0 +1,95 @@
+[
+  {
+    "id": "eq.goggles",
+    "names": {
+      "cs": "ochranné brýle",
+      "en": "safety goggles"
+    },
+    "kind": "tool",
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.beaker",
+    "names": {
+      "cs": "kádinka",
+      "en": "beaker"
+    },
+    "kind": "vessel",
+    "capacity_ml": 250,
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.flask",
+    "names": {
+      "cs": "Erlenmeyerova baňka",
+      "en": "Erlenmeyer flask"
+    },
+    "kind": "vessel",
+    "capacity_ml": 250,
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.test_tube",
+    "names": {
+      "cs": "zkumavka",
+      "en": "test tube"
+    },
+    "kind": "vessel",
+    "capacity_ml": 30,
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.rack",
+    "names": {
+      "cs": "stojan na zkumavky",
+      "en": "test tube rack"
+    },
+    "kind": "tool",
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.spoon",
+    "names": {
+      "cs": "lžička",
+      "en": "spoon"
+    },
+    "kind": "tool",
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.dropper",
+    "names": {
+      "cs": "kapátko",
+      "en": "dropper"
+    },
+    "kind": "tool",
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.rod",
+    "names": {
+      "cs": "skleněná tyčinka",
+      "en": "glass rod"
+    },
+    "kind": "tool",
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.burner",
+    "names": {
+      "cs": "kahan",
+      "en": "burner"
+    },
+    "kind": "tool",
+    "milestone": "M1"
+  },
+  {
+    "id": "eq.splint",
+    "names": {
+      "cs": "špejle",
+      "en": "wooden splint"
+    },
+    "kind": "tool",
+    "milestone": "M1"
+  }
+]
