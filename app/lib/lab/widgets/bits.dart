@@ -58,6 +58,10 @@ String fxLabel(AppLocalizations l, String id) => switch (id) {
   'fx.bang' => l.fx_bang,
   'fx.copper' => l.fx_copper,
   'fx.boil' => l.fx_boil,
+  'fx.balloon' => l.fx_balloon,
+  'fx.crystals' => l.fx_crystals,
+  'fx.light' => l.fx_light,
+  'fx.precipitate' => l.fx_precipitate,
   _ => id,
 };
 
@@ -82,6 +86,11 @@ String lineText(BuildContext context, MascotLine line) {
       'emptied' => l.lineEmptied,
       'relight' => l.lineRelight,
       'extinguish' => l.lineExtinguish,
+      'solidsOnly' => l.lineSolidsOnly,
+      'balloonNo' => l.lineBalloonNo,
+      'coolFirst' => l.lineCoolFirst,
+      'hourglassOn' => l.lineHourglassOn,
+      'hourglassOff' => l.lineHourglassOff,
       _ => key,
     },
   };

@@ -392,6 +392,378 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Zavřít'**
   String get close;
+
+  /// No description provided for @fx_balloon.
+  ///
+  /// In cs, this message translates to:
+  /// **'Balónek se nafoukne'**
+  String get fx_balloon;
+
+  /// No description provided for @fx_crystals.
+  ///
+  /// In cs, this message translates to:
+  /// **'Krystalky'**
+  String get fx_crystals;
+
+  /// No description provided for @fx_light.
+  ///
+  /// In cs, this message translates to:
+  /// **'Oslnivé světlo'**
+  String get fx_light;
+
+  /// No description provided for @fx_precipitate.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sraženina'**
+  String get fx_precipitate;
+
+  /// No description provided for @lineSolidsOnly.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kleště udrží jen kousek pevné látky.'**
+  String get lineSolidsOnly;
+
+  /// No description provided for @lineBalloonNo.
+  ///
+  /// In cs, this message translates to:
+  /// **'Balónek jde navléknout jen na úzké hrdlo: na baňku nebo zkumavku.'**
+  String get lineBalloonNo;
+
+  /// No description provided for @lineCoolFirst.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nejdřív zhasni kahan a nech misku vychladnout.'**
+  String get lineCoolFirst;
+
+  /// No description provided for @lineHourglassOn.
+  ///
+  /// In cs, this message translates to:
+  /// **'Přesýpací hodiny: čas běží desetkrát rychleji.'**
+  String get lineHourglassOn;
+
+  /// No description provided for @lineHourglassOff.
+  ///
+  /// In cs, this message translates to:
+  /// **'Čas zase běží normálně.'**
+  String get lineHourglassOff;
+
+  /// No description provided for @lexikon.
+  ///
+  /// In cs, this message translates to:
+  /// **'Lexikon kouzel'**
+  String get lexikon;
+
+  /// No description provided for @journal.
+  ///
+  /// In cs, this message translates to:
+  /// **'Deník'**
+  String get journal;
+
+  /// No description provided for @settings.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nastavení'**
+  String get settings;
+
+  /// No description provided for @typeSpell.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kouzla'**
+  String get typeSpell;
+
+  /// No description provided for @typeSubstance.
+  ///
+  /// In cs, this message translates to:
+  /// **'Látky'**
+  String get typeSubstance;
+
+  /// No description provided for @typeEquipment.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pomůcky'**
+  String get typeEquipment;
+
+  /// No description provided for @typeProcess.
+  ///
+  /// In cs, this message translates to:
+  /// **'Postupy'**
+  String get typeProcess;
+
+  /// No description provided for @typeElement.
+  ///
+  /// In cs, this message translates to:
+  /// **'Prvky'**
+  String get typeElement;
+
+  /// No description provided for @locked.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tahle karta je zatím zamčená.'**
+  String get locked;
+
+  /// No description provided for @tryIt.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vyzkoušej'**
+  String get tryIt;
+
+  /// No description provided for @tryHome.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zkus doma s dospělým'**
+  String get tryHome;
+
+  /// No description provided for @reportMistake.
+  ///
+  /// In cs, this message translates to:
+  /// **'Našel jsi chybu?'**
+  String get reportMistake;
+
+  /// No description provided for @sectionEquation.
+  ///
+  /// In cs, this message translates to:
+  /// **'Rovnice'**
+  String get sectionEquation;
+
+  /// No description provided for @sectionSee.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co uvidíš'**
+  String get sectionSee;
+
+  /// No description provided for @sectionWhy.
+  ///
+  /// In cs, this message translates to:
+  /// **'Proč se to děje'**
+  String get sectionWhy;
+
+  /// No description provided for @sectionAbout.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co to je'**
+  String get sectionAbout;
+
+  /// No description provided for @sectionSimplification.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co hra zjednodušuje'**
+  String get sectionSimplification;
+
+  /// No description provided for @sectionWhere.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kde to potkáš'**
+  String get sectionWhere;
+
+  /// No description provided for @sectionSafety.
+  ///
+  /// In cs, this message translates to:
+  /// **'Bezpečnost'**
+  String get sectionSafety;
+
+  /// No description provided for @sectionNeeds.
+  ///
+  /// In cs, this message translates to:
+  /// **'Budeš potřebovat'**
+  String get sectionNeeds;
+
+  /// No description provided for @sectionRelated.
+  ///
+  /// In cs, this message translates to:
+  /// **'Souvisí'**
+  String get sectionRelated;
+
+  /// No description provided for @sectionFormula.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vzorec'**
+  String get sectionFormula;
+
+  /// No description provided for @depthWizard.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kouzelník'**
+  String get depthWizard;
+
+  /// No description provided for @depthApprentice.
+  ///
+  /// In cs, this message translates to:
+  /// **'Učeň'**
+  String get depthApprentice;
+
+  /// No description provided for @depthMaster.
+  ///
+  /// In cs, this message translates to:
+  /// **'Mistr'**
+  String get depthMaster;
+
+  /// No description provided for @safetyHome.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jde i doma s dospělým'**
+  String get safetyHome;
+
+  /// No description provided for @safetySchool.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jen ve škole s učitelem'**
+  String get safetySchool;
+
+  /// No description provided for @safetyGame.
+  ///
+  /// In cs, this message translates to:
+  /// **'Jen ve hře'**
+  String get safetyGame;
+
+  /// No description provided for @homeItems.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co budeš potřebovat'**
+  String get homeItems;
+
+  /// No description provided for @homeSteps.
+  ///
+  /// In cs, this message translates to:
+  /// **'Postup'**
+  String get homeSteps;
+
+  /// No description provided for @homeSafety.
+  ///
+  /// In cs, this message translates to:
+  /// **'Než začneš'**
+  String get homeSafety;
+
+  /// No description provided for @elementPure.
+  ///
+  /// In cs, this message translates to:
+  /// **'Máš ho čistý.'**
+  String get elementPure;
+
+  /// No description provided for @elementCompound.
+  ///
+  /// In cs, this message translates to:
+  /// **'Potkal jsi ho ve sloučenině.'**
+  String get elementCompound;
+
+  /// No description provided for @elementNone.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ještě jsi ho nepotkal.'**
+  String get elementNone;
+
+  /// No description provided for @elementMet.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kde jsi ho potkal'**
+  String get elementMet;
+
+  /// No description provided for @journalEmpty.
+  ///
+  /// In cs, this message translates to:
+  /// **'Deník je zatím prázdný. Udělej pokus!'**
+  String get journalEmpty;
+
+  /// No description provided for @journalMixed.
+  ///
+  /// In cs, this message translates to:
+  /// **'Smíchal jsi'**
+  String get journalMixed;
+
+  /// No description provided for @journalSeen.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co bylo vidět'**
+  String get journalSeen;
+
+  /// No description provided for @journalPredicted.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tvůj tip'**
+  String get journalPredicted;
+
+  /// No description provided for @journalDraw.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nakresli'**
+  String get journalDraw;
+
+  /// No description provided for @journalClear.
+  ///
+  /// In cs, this message translates to:
+  /// **'Smazat'**
+  String get journalClear;
+
+  /// No description provided for @journalDone.
+  ///
+  /// In cs, this message translates to:
+  /// **'Hotovo'**
+  String get journalDone;
+
+  /// No description provided for @journalDiscovery.
+  ///
+  /// In cs, this message translates to:
+  /// **'Objev u volného stolu'**
+  String get journalDiscovery;
+
+  /// No description provided for @notationTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Úroveň zápisu rovnic'**
+  String get notationTitle;
+
+  /// No description provided for @notation0.
+  ///
+  /// In cs, this message translates to:
+  /// **'Obrázky'**
+  String get notation0;
+
+  /// No description provided for @notation1.
+  ///
+  /// In cs, this message translates to:
+  /// **'Slova'**
+  String get notation1;
+
+  /// No description provided for @notation2.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vzorce'**
+  String get notation2;
+
+  /// No description provided for @notation3.
+  ///
+  /// In cs, this message translates to:
+  /// **'Rovnice'**
+  String get notation3;
+
+  /// No description provided for @gateTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pro dospělé'**
+  String get gateTitle;
+
+  /// No description provided for @gateOk.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pokračovat'**
+  String get gateOk;
+
+  /// No description provided for @gateWrong.
+  ///
+  /// In cs, this message translates to:
+  /// **'To není ono.'**
+  String get gateWrong;
+
+  /// No description provided for @feedbackSubject.
+  ///
+  /// In cs, this message translates to:
+  /// **'ChemoMat: chyba v obsahu'**
+  String get feedbackSubject;
+
+  /// No description provided for @gateQuestion.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kolik je {a} × {b}?'**
+  String gateQuestion(int a, int b);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -19,9 +19,12 @@ abstract final class LabLayout {
   static const double hoodLeft = 1360;
   static const double burnerReach = 75;
   static const double pourReach = 110;
+
+  /// A vessel on the tripod stands this much above the table.
+  static const double tripodLift = 46;
 }
 
-enum LabTool { none, spoon, dropper, rod, splint }
+enum LabTool { none, spoon, dropper, rod, splint, balloon }
 
 /// What the mascot says. The UI turns it into localized text.
 sealed class MascotLine {
@@ -33,7 +36,8 @@ class SimpleLine extends MascotLine {
 
   /// welcome, goggles, hood, nothing, splintUnlit, splintLit, alarm,
   /// predictionRight, predictionWrong, success, full, locked, emptied,
-  /// relight, extinguish, pickBottle
+  /// relight, extinguish, pickBottle, solidsOnly, balloonNo, coolFirst,
+  /// hourglassOn, hourglassOff, tripodNeedsBurner
   final String key;
 }
 
@@ -49,7 +53,8 @@ class LabFx {
   final int vesselId;
   final FxEvent? event;
 
-  /// App-level effects: add, pour, stir, splintRelight, splintOut, overflow, ignite.
+  /// App-level effects: add, pour, stir, splintRelight, splintOut, overflow,
+  /// ignite, balloon, crystals.
   final String? kind;
 }
 
@@ -73,6 +78,16 @@ class TableVessel {
   /// Foam height in ml above the liquid; grows with gas + soap.
   double foamMl = 0;
   bool reactedDuringWatch = false;
+
+  /// Height above the table (on the tripod); set by the controller.
+  double lift = 0;
+
+  /// Held right in the flame this tick.
+  bool inFlame = false;
+
+  /// For the journal: bottles poured in and pictures of what was seen.
+  final List<String> bottles = [];
+  final Set<String> seen = {};
 }
 
 /// The LAB table: vessels, tools, burner, engine ticks and experiments.
@@ -94,6 +109,9 @@ class LabController extends ChangeNotifier {
   final ProgressStore progress;
   late final ReactionEngine engine;
 
+  /// What the LAB alone can reach (shared with the Lexikon).
+  late final LabReach reach = LabReach.of(content);
+
   final List<TableVessel> vessels = [];
   int _nextId = 1;
 
@@ -103,6 +121,19 @@ class LabController extends ChangeNotifier {
   double? burnerX;
   int burnerLevel = 0;
   bool splintLit = false;
+
+  /// The tripod stands over the burner when placed (§6.2).
+  bool tripod = false;
+
+  /// Hourglass: time on the table runs [Tuning.hourglassSpeed] times faster.
+  bool fastTime = false;
+
+  /// Bottles to try, highlighted on the shelf after "Vyzkoušej" on a card
+  /// that has no catalogue experiment.
+  Set<String> suggested = {};
+
+  /// Called when a journal page or a card was added (to save progress).
+  VoidCallback? onJournal;
 
   ExperimentTracker? tracker;
 
@@ -152,6 +183,71 @@ class LabController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The catalogue experiment that unlocks [cardId], if any.
+  Experiment? experimentFor(String cardId) {
+    for (final x in content.experiments.values) {
+      if (x.rewardCards.contains(cardId)) return x;
+    }
+    return null;
+  }
+
+  /// "Vyzkoušej" on a Lexikon card (§6.6): the matching experiment, or a
+  /// free table with the bottles that hold the reactants highlighted.
+  void tryCard(String cardId) {
+    final x = experimentFor(cardId);
+    if (x != null) {
+      startExperiment(x.id);
+      return;
+    }
+    freeTable();
+    final card = content.cards[cardId];
+    if (card == null) return;
+    final needs = <String>{};
+    var heat = false;
+    for (final id in card.rx) {
+      final r = content.reactions[id];
+      if (r == null) continue;
+      if (reach.reactions.contains(id)) {
+        needs.addAll(r.equation.left.map((t) => t.id));
+      } else if (reach.reactions.contains('$id:reverse')) {
+        // Soda water: only the backward direction runs in the LAB.
+        needs.addAll(r.equation.right.map((t) => t.id));
+      } else {
+        continue;
+      }
+      needs.addAll(r.conditions.catalysts);
+      heat |= r.conditions.temp != TempLevel.room || r.conditions.ignite;
+    }
+    for (final d in content.detections) {
+      if (d.card == cardId) needs.addAll(d.needs);
+    }
+    needs.remove('o2');
+    // A reactant no bottle holds (copper hydroxide…) is made first: add the
+    // reactants of the reactions that produce it, two levels deep.
+    final inBottles = {
+      for (final b in content.reagents.values)
+        if (!b.later) ...b.perDose.keys,
+    };
+    for (var depth = 0; depth < 2; depth++) {
+      for (final id in needs.where((n) => !inBottles.contains(n)).toList()) {
+        for (final r in content.reactions.values) {
+          if (reach.reactions.contains(r.id) && r.equation.right.any((t) => t.id == id)) {
+            needs.addAll(r.equation.left.map((t) => t.id));
+            break;
+          }
+        }
+      }
+    }
+    needs.remove('o2');
+    suggested = {
+      for (final b in shelf(Shelf.kitchen) + shelf(Shelf.school))
+        if (b.perDose.keys.any((k) => k != 'h2o' && needs.contains(k))) b.id,
+    };
+    placeVessel('eq.beaker', 640);
+    if (heat) burnerX = 900;
+    say(goggles ? const SimpleLine('pickBottle') : const SimpleLine('goggles'));
+  }
+
   /// Opens a catalogue experiment with its table ready (§6.6 "Vyzkoušej").
   void startExperiment(String id) {
     final x = content.experiments[id]!;
@@ -169,6 +265,17 @@ class LabController extends ChangeNotifier {
       }
     }
     if (x.equipment.contains('eq.burner')) burnerX = 1040;
+    if (x.equipment.contains('eq.tripod')) tripod = true;
+    // Vessels that heat on the tripod start on it; tongs wait next to the flame.
+    for (final tv in vessels) {
+      if (burnerX == null) continue;
+      if (tv.equipment.heat == 'stand' && !vessels.any((o) => o != tv && o.x == burnerX)) {
+        tv.x = burnerX!;
+      } else if (tv.equipment.heat == 'flame') {
+        tv.x = burnerX! - 220;
+      }
+    }
+    _layout();
     say(goggles ? const SimpleLine('pickBottle') : const SimpleLine('goggles'));
   }
 
@@ -178,6 +285,9 @@ class LabController extends ChangeNotifier {
     burnerX = null;
     burnerLevel = 0;
     splintLit = false;
+    tripod = false;
+    fastTime = false;
+    suggested = {};
     heldBottle = null;
     tool = LabTool.none;
     result = null;
@@ -187,9 +297,18 @@ class LabController extends ChangeNotifier {
   TableVessel? placeVessel(String equipmentId, double x) {
     final eq = content.equipment[equipmentId];
     if (eq == null) return null;
-    if (equipmentId == 'eq.burner') {
-      burnerX = x.clamp(LabLayout.sinkRight + 60, LabLayout.width - 60);
+    if (equipmentId == 'eq.burner' || equipmentId == 'eq.tripod') {
+      // The tripod always stands over the burner; it brings one along.
+      if (equipmentId == 'eq.tripod') tripod = true;
+      if (equipmentId == 'eq.burner' || burnerX == null) {
+        burnerX = x.clamp(LabLayout.sinkRight + 60, LabLayout.width - 60);
+      }
+      _layout();
       notifyListeners();
+      return null;
+    }
+    if (equipmentId == 'eq.hourglass') {
+      toggleHourglass();
       return null;
     }
     if (!eq.isVessel) {
@@ -198,14 +317,54 @@ class LabController extends ChangeNotifier {
         'eq.dropper' => LabTool.dropper,
         'eq.rod' => LabTool.rod,
         'eq.splint' => LabTool.splint,
+        'eq.balloon' => LabTool.balloon,
         _ => LabTool.none,
       });
       return null;
     }
-    final v = TableVessel(_nextId++, eq, Vessel(capacityMl: eq.capacityMl!), x);
+    final vessel = Vessel(
+      capacityMl: eq.capacityMl!,
+      coolingTauS: eq.heat == 'burner' ? Tuning.coolingTauS : Tuning.smallCoolingTauS,
+    );
+    final v = TableVessel(_nextId++, eq, vessel, x);
     vessels.add(v);
+    _layout();
     notifyListeners();
     return v;
+  }
+
+  /// Notation level 0–3 for every equation (§3).
+  void setNotation(int level) {
+    progress.notation = level.clamp(0, 3);
+    notifyListeners();
+  }
+
+  void toggleHourglass() {
+    if (!fastTime && tracker != null && !tracker!.allows((s) => s is HourglassStep)) {
+      say(const SimpleLine('locked'));
+      return;
+    }
+    fastTime = !fastTime;
+    if (fastTime) tracker?.hourglass();
+    say(SimpleLine(fastTime ? 'hourglassOn' : 'hourglassOff'));
+  }
+
+  bool _atBurner(TableVessel tv) =>
+      burnerX != null && (tv.x - burnerX!).abs() < LabLayout.burnerReach;
+
+  /// Burner level that reaches this vessel, by how it takes heat.
+  int _heatLevel(TableVessel tv) {
+    if (!_atBurner(tv)) return 0;
+    return switch (tv.equipment.heat) {
+      'stand' => tripod ? burnerLevel : 0,
+      _ => burnerLevel,
+    };
+  }
+
+  void _layout() {
+    for (final tv in vessels) {
+      tv.lift = tripod && _atBurner(tv) && tv.equipment.heat != 'flame' ? LabLayout.tripodLift : 0;
+    }
   }
 
   void selectTool(LabTool t) {
@@ -247,6 +406,9 @@ class LabController extends ChangeNotifier {
       case LabTool.splint:
         _splint(tv);
         return;
+      case LabTool.balloon:
+        _balloon(tv);
+        return;
       default:
     }
     final bottleId = heldBottle;
@@ -271,6 +433,16 @@ class LabController extends ChangeNotifier {
     final doses = tool == LabTool.dropper ? 0.1 : 1.0;
     if (!supply.canTake(bottle, doses)) return false;
     final v = tv.vessel;
+    if (tv.equipment.solidsOnly) {
+      if (bottle.perDose.keys.any(content.chemData.isLiquid)) {
+        say(const SimpleLine('solidsOnly'));
+        return false;
+      }
+      if (v.contents.values.fold(0.0, (a, b) => a + b) >= 1 - 1e-9) {
+        say(const SimpleLine('full'));
+        return false;
+      }
+    }
     final extraMl = bottle.perDose.entries
         .where((e) => content.chemData.isLiquid(e.key))
         .fold(0.0, (s, e) => s + e.value * doses * Tuning.mlPerLiquidUnit);
@@ -282,7 +454,11 @@ class LabController extends ChangeNotifier {
     final hadSomething = v.contents.isNotEmpty;
     v.addReagent(bottle, doses);
     tracker?.added(bottleId, tv.equipment.id, tv.id, doses);
+    if (!tv.bottles.contains(bottleId)) tv.bottles.add(bottleId);
     _fx.add(LabFx(tv.id, kind: 'add'));
+    if ((tracker?.experiment.success.reverse ?? false) && v.temperature >= Tuning.hotC) {
+      say(const SimpleLine('coolFirst'));
+    }
     if (hadSomething) {
       tv.watchNothing = 2.5;
       tv.reactedDuringWatch = false;
@@ -315,11 +491,34 @@ class LabController extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Puts a balloon on a narrow neck, or takes it off (gas then escapes).
+  void _balloon(TableVessel tv) {
+    final v = tv.vessel;
+    if (v.closure == Closure.balloon) {
+      v.closure = Closure.open;
+      notifyListeners();
+      return;
+    }
+    if (!{'eq.flask', 'eq.test_tube'}.contains(tv.equipment.id)) {
+      say(const SimpleLine('balloonNo'));
+      return;
+    }
+    if (tracker != null && !tracker!.allows((s) => s is BalloonStep)) {
+      say(const SimpleLine('locked'));
+      return;
+    }
+    v.closure = Closure.balloon;
+    tracker?.balloon(tv.equipment.id);
+    _fx.add(LabFx(tv.id, kind: 'balloon'));
+    notifyListeners();
+  }
+
   /// Moves a vessel; returns its clamped position.
   void moveVessel(int id, double x) {
     final tv = vesselById(id);
     if (tv == null) return;
     tv.x = x.clamp(40, LabLayout.width - 40);
+    tv.lift = 0;
   }
 
   /// Dropped after a drag: sink empties it, another vessel gets poured into.
@@ -337,7 +536,12 @@ class LabController extends ChangeNotifier {
     for (final o in vessels) {
       if (o.id != id && (o.x - tv.x).abs() < LabLayout.pourReach) target = o;
     }
-    if (target != null && tv.vessel.contents.isNotEmpty) _pour(tv, target);
+    if (target != null && tv.vessel.contents.isNotEmpty && target.equipment.solidsOnly) {
+      say(const SimpleLine('solidsOnly'));
+    } else if (target != null && tv.vessel.contents.isNotEmpty) {
+      _pour(tv, target);
+    }
+    _layout();
     notifyListeners();
   }
 
@@ -357,6 +561,10 @@ class LabController extends ChangeNotifier {
     to.vessel.temperature = (to.vessel.temperature + from.vessel.temperature) / 2;
     to.watchNothing = 2.5;
     to.reactedDuringWatch = false;
+    for (final b in from.bottles) {
+      if (!to.bottles.contains(b)) to.bottles.add(b);
+    }
+    tracker?.poured(from.equipment.id, to.equipment.id);
     _fx.add(LabFx(to.id, kind: 'pour'));
   }
 
@@ -373,41 +581,84 @@ class LabController extends ChangeNotifier {
   void tick(double dt) {
     final data = content.chemData;
     var changed = false;
+    // The hourglass runs the chemistry in ten small steps per frame.
+    final steps = fastTime ? Tuning.hourglassSpeed.round() : 1;
     for (final tv in vessels.toList()) {
-      final onBurner = burnerX != null && (tv.x - burnerX!).abs() < LabLayout.burnerReach;
+      final level = _heatLevel(tv);
+      tv.inFlame = tv.equipment.heat == 'flame' && level > 0;
       final env = LabEnv(
-        burnerLevel: onBurner ? burnerLevel : 0,
+        burnerLevel: level,
+        inFlame: tv.inFlame,
         ignite: tv.igniteFor > 0,
         inHood: tv.x > LabLayout.hoodLeft,
       );
       tv.igniteFor = math.max(0, tv.igniteFor - dt);
       tv.recentGas.updateAll((_, t) => t + dt);
       final soap = tv.vessel.amount('mat.saponat') > 0;
-      for (final e in engine.step(tv.vessel, dt, env)) {
-        _fx.add(LabFx(tv.id, event: e));
-        switch (e) {
-          case ReactionProgressed(:final rx):
-            tv.reactedDuringWatch = true;
-            tracker?.reacted(tv.id, rx);
-          case GasEvolved(:final substance, :final amount, :final inLiquid):
-            if (inLiquid && soap) tv.foamMl += amount * 160;
-            tv.recentGas[substance] = 0;
-          case GasEscaped(:final substance):
-            tv.recentGas[substance] = 0;
-          case HoodRequired():
-            if (line is! SimpleLine || (line as SimpleLine).key != 'hood') {
-              say(const SimpleLine('hood'));
-            }
-          case Alarm():
-            _alarm(tv);
-            changed = true;
-          default:
+      final kind = tv.equipment.id;
+      for (var k = 0; k < steps; k++) {
+        for (final e in engine.step(tv.vessel, dt, env)) {
+          _fx.add(LabFx(tv.id, event: e));
+          switch (e) {
+            case ReactionProgressed(:final rx, :final reverse):
+              tv.reactedDuringWatch = true;
+              tracker?.reacted(tv.id, reverse ? '$rx:reverse' : rx);
+            case Discovered(:final rx):
+              if (_unlock(content.reactions[rx]?.card)) changed = true;
+              if (tracker == null) _journalDiscovery(tv, rx);
+            case GasEvolved(:final substance, :final amount, :final inLiquid):
+              if (inLiquid && soap) tv.foamMl += amount * 160;
+              tv.recentGas[substance] = 0;
+              if (inLiquid) tv.seen.add(soap ? 'fx.foam' : 'fx.bubbles');
+            case GasEscaped(:final substance):
+              tv.recentGas[substance] = 0;
+            case PrecipitateFormed():
+              tv.seen.add('fx.precipitate');
+            case Boiling():
+              tv.seen.add('fx.boil');
+            case EvaporatedDry():
+              tracker?.dried(kind, tv.id);
+              if (tv.vessel.contents.isNotEmpty) {
+                tv.seen.add('fx.crystals');
+                _fx.add(LabFx(tv.id, kind: 'crystals'));
+                for (final c in content.cards.values) {
+                  if (c.labEvent == 'dried' && _unlock(c.id)) changed = true;
+                }
+              }
+            case ManualFx(:final fx):
+              if (fx.type == 'flame') {
+                tv.seen.add(fx.params['color'] == '#FFFFFF' ? 'fx.light' : 'fx.flame');
+              }
+              if (fx.type == 'bang') tv.seen.add('fx.bang');
+            case HoodRequired():
+              if (line is! SimpleLine || (line as SimpleLine).key != 'hood') {
+                say(const SimpleLine('hood'));
+              }
+            case Alarm(:final rx):
+              _alarm(tv, rx);
+              changed = true;
+            default:
+          }
+        }
+        if (!vessels.contains(tv) || tracker == null && result != null) break;
+      }
+      if (tv.vessel.temperature >= Tuning.hotC || tv.inFlame) tracker?.heated(kind);
+      if (tv.inFlame) tracker?.flamed(kind);
+      if (tv.vessel.closure == Closure.balloon && _gasIn(tv) > 0.05) tv.seen.add('fx.balloon');
+      final seenBefore = progress.seen.length;
+      progress.seen.addAll(tv.vessel.contents.keys);
+      if (progress.seen.length > seenBefore) changed = true;
+      final color = liquidColor(tv.vessel, data);
+      if (color != null) tv.seen.add('fx.color');
+      for (final d in content.detections) {
+        if (color == d.color && d.needs.every(tv.vessel.contents.containsKey) && _unlock(d.card)) {
+          changed = true;
         }
       }
       tv.foamMl = math.max(0, tv.foamMl - dt * 4);
       final w = tv.watchNothing;
       if (w != null) {
-        if (indicatorColor(tv.vessel, data) != null || liquidColor(tv.vessel, data) != null) {
+        if (indicatorColor(tv.vessel, data) != null || color != null) {
           tv.reactedDuringWatch = true;
         }
         if (tv.reactedDuringWatch) {
@@ -433,11 +684,41 @@ class LabController extends ChangeNotifier {
     if (changed) notifyListeners();
   }
 
-  void _alarm(TableVessel tv) {
+  /// Gas doses held in the vessel (a balloon inflates with it).
+  double _gasIn(TableVessel tv) {
+    var n = 0.0;
+    tv.vessel.contents.forEach((id, a) {
+      if (content.substances[id]?.state == MatterState.g) n += a;
+    });
+    return n;
+  }
+
+  double gasIn(TableVessel tv) => _gasIn(tv);
+
+  bool _unlock(String? card) {
+    if (card == null || !content.cards.containsKey(card)) return false;
+    final added = progress.cards.add(card);
+    if (added) onJournal?.call();
+    return added;
+  }
+
+  void _journalDiscovery(TableVessel tv, String rx) {
+    progress.journal.add(
+      JournalEntry(
+        date: DateTime.now(),
+        reactions: [rx],
+        bottles: List.of(tv.bottles),
+        seen: tv.seen.toList(),
+      ),
+    );
+    onJournal?.call();
+  }
+
+  void _alarm(TableVessel tv, String rx) {
     tv.vessel.clear();
     tv.foamMl = 0;
     tracker = null;
-    final id = 'warn.necisti_cistice';
+    final id = content.reactions[rx]!.card;
     progress.cards.add(id);
     result = ExperimentResult.alarm(id);
     say(const SimpleLine('alarm'));
@@ -452,8 +733,9 @@ class LabController extends ChangeNotifier {
     var won = false;
     switch (s.event) {
       case 'reaction':
+        final key = s.reverse ? '${s.rx}:reverse' : s.rx;
         for (final tv in vessels) {
-          if (!(t.reactionsIn[tv.id]?.contains(s.rx) ?? false)) continue;
+          if (!(t.reactionsIn[tv.id]?.contains(key) ?? false)) continue;
           final ph = phStep(tv.vessel, data);
           if (s.phMax == null || (ph != null && ph <= s.phMax!)) won = true;
         }
@@ -463,6 +745,20 @@ class LabController extends ChangeNotifier {
       case 'colors':
         final colors = {for (final tv in vessels) indicatorColor(tv.vessel, data)}..remove(null);
         won = colors.length >= (s.count ?? 99);
+      case 'dried':
+        won = vessels.any(
+          (tv) =>
+              tv.equipment.id == s.vessel &&
+              t.driedIds.contains(tv.id) &&
+              !tv.vessel.hasWater() &&
+              tv.vessel.amount(s.substance!) > 0,
+        );
+      case 'balloon':
+        won = vessels.any(
+          (tv) =>
+              tv.vessel.closure == Closure.balloon &&
+              tv.vessel.amount(s.substance!) >= (s.min ?? 0),
+        );
     }
     if (!won) return false;
     t.finished = true;
@@ -470,6 +766,19 @@ class LabController extends ChangeNotifier {
     final stars = t.starsEarned;
     progress.recordStars(x.id, stars);
     progress.cards.addAll(x.rewardCards);
+    final ran = <String>{for (final r in t.reactionsIn.values) ...r};
+    progress.journal.add(
+      JournalEntry(
+        date: DateTime.now(),
+        experiment: x.id,
+        reactions: ran.toList(),
+        bottles: List.of(t.bottlesUsed),
+        seen: {for (final tv in vessels) ...tv.seen}.toList(),
+        predicted: t.predictedOption,
+        predictedRight: t.predictionRight,
+        stars: stars,
+      ),
+    );
     // Let the effect play before the result covers the table.
     _pending = ExperimentResult(x.id, stars, x.rewardCards);
     _pendingIn = resultDelay;

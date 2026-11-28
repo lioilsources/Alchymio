@@ -1,0 +1,949 @@
+{
+ "source": "IUPAC periodic table; Czech names per Czech chemical nomenclature",
+ "elements": [
+  {
+   "z": 1,
+   "symbol": "H",
+   "names": {
+    "cs": "vodík",
+    "en": "hydrogen"
+   }
+  },
+  {
+   "z": 2,
+   "symbol": "He",
+   "names": {
+    "cs": "helium",
+    "en": "helium"
+   }
+  },
+  {
+   "z": 3,
+   "symbol": "Li",
+   "names": {
+    "cs": "lithium",
+    "en": "lithium"
+   }
+  },
+  {
+   "z": 4,
+   "symbol": "Be",
+   "names": {
+    "cs": "beryllium",
+    "en": "beryllium"
+   }
+  },
+  {
+   "z": 5,
+   "symbol": "B",
+   "names": {
+    "cs": "bor",
+    "en": "boron"
+   }
+  },
+  {
+   "z": 6,
+   "symbol": "C",
+   "names": {
+    "cs": "uhlík",
+    "en": "carbon"
+   }
+  },
+  {
+   "z": 7,
+   "symbol": "N",
+   "names": {
+    "cs": "dusík",
+    "en": "nitrogen"
+   }
+  },
+  {
+   "z": 8,
+   "symbol": "O",
+   "names": {
+    "cs": "kyslík",
+    "en": "oxygen"
+   }
+  },
+  {
+   "z": 9,
+   "symbol": "F",
+   "names": {
+    "cs": "fluor",
+    "en": "fluorine"
+   }
+  },
+  {
+   "z": 10,
+   "symbol": "Ne",
+   "names": {
+    "cs": "neon",
+    "en": "neon"
+   }
+  },
+  {
+   "z": 11,
+   "symbol": "Na",
+   "names": {
+    "cs": "sodík",
+    "en": "sodium"
+   }
+  },
+  {
+   "z": 12,
+   "symbol": "Mg",
+   "names": {
+    "cs": "hořčík",
+    "en": "magnesium"
+   }
+  },
+  {
+   "z": 13,
+   "symbol": "Al",
+   "names": {
+    "cs": "hliník",
+    "en": "aluminium"
+   }
+  },
+  {
+   "z": 14,
+   "symbol": "Si",
+   "names": {
+    "cs": "křemík",
+    "en": "silicon"
+   }
+  },
+  {
+   "z": 15,
+   "symbol": "P",
+   "names": {
+    "cs": "fosfor",
+    "en": "phosphorus"
+   }
+  },
+  {
+   "z": 16,
+   "symbol": "S",
+   "names": {
+    "cs": "síra",
+    "en": "sulfur"
+   }
+  },
+  {
+   "z": 17,
+   "symbol": "Cl",
+   "names": {
+    "cs": "chlor",
+    "en": "chlorine"
+   }
+  },
+  {
+   "z": 18,
+   "symbol": "Ar",
+   "names": {
+    "cs": "argon",
+    "en": "argon"
+   }
+  },
+  {
+   "z": 19,
+   "symbol": "K",
+   "names": {
+    "cs": "draslík",
+    "en": "potassium"
+   }
+  },
+  {
+   "z": 20,
+   "symbol": "Ca",
+   "names": {
+    "cs": "vápník",
+    "en": "calcium"
+   }
+  },
+  {
+   "z": 21,
+   "symbol": "Sc",
+   "names": {
+    "cs": "skandium",
+    "en": "scandium"
+   }
+  },
+  {
+   "z": 22,
+   "symbol": "Ti",
+   "names": {
+    "cs": "titan",
+    "en": "titanium"
+   }
+  },
+  {
+   "z": 23,
+   "symbol": "V",
+   "names": {
+    "cs": "vanad",
+    "en": "vanadium"
+   }
+  },
+  {
+   "z": 24,
+   "symbol": "Cr",
+   "names": {
+    "cs": "chrom",
+    "en": "chromium"
+   }
+  },
+  {
+   "z": 25,
+   "symbol": "Mn",
+   "names": {
+    "cs": "mangan",
+    "en": "manganese"
+   }
+  },
+  {
+   "z": 26,
+   "symbol": "Fe",
+   "names": {
+    "cs": "železo",
+    "en": "iron"
+   }
+  },
+  {
+   "z": 27,
+   "symbol": "Co",
+   "names": {
+    "cs": "kobalt",
+    "en": "cobalt"
+   }
+  },
+  {
+   "z": 28,
+   "symbol": "Ni",
+   "names": {
+    "cs": "nikl",
+    "en": "nickel"
+   }
+  },
+  {
+   "z": 29,
+   "symbol": "Cu",
+   "names": {
+    "cs": "měď",
+    "en": "copper"
+   }
+  },
+  {
+   "z": 30,
+   "symbol": "Zn",
+   "names": {
+    "cs": "zinek",
+    "en": "zinc"
+   }
+  },
+  {
+   "z": 31,
+   "symbol": "Ga",
+   "names": {
+    "cs": "gallium",
+    "en": "gallium"
+   }
+  },
+  {
+   "z": 32,
+   "symbol": "Ge",
+   "names": {
+    "cs": "germanium",
+    "en": "germanium"
+   }
+  },
+  {
+   "z": 33,
+   "symbol": "As",
+   "names": {
+    "cs": "arsen",
+    "en": "arsenic"
+   }
+  },
+  {
+   "z": 34,
+   "symbol": "Se",
+   "names": {
+    "cs": "selen",
+    "en": "selenium"
+   }
+  },
+  {
+   "z": 35,
+   "symbol": "Br",
+   "names": {
+    "cs": "brom",
+    "en": "bromine"
+   }
+  },
+  {
+   "z": 36,
+   "symbol": "Kr",
+   "names": {
+    "cs": "krypton",
+    "en": "krypton"
+   }
+  },
+  {
+   "z": 37,
+   "symbol": "Rb",
+   "names": {
+    "cs": "rubidium",
+    "en": "rubidium"
+   }
+  },
+  {
+   "z": 38,
+   "symbol": "Sr",
+   "names": {
+    "cs": "stroncium",
+    "en": "strontium"
+   }
+  },
+  {
+   "z": 39,
+   "symbol": "Y",
+   "names": {
+    "cs": "yttrium",
+    "en": "yttrium"
+   }
+  },
+  {
+   "z": 40,
+   "symbol": "Zr",
+   "names": {
+    "cs": "zirkonium",
+    "en": "zirconium"
+   }
+  },
+  {
+   "z": 41,
+   "symbol": "Nb",
+   "names": {
+    "cs": "niob",
+    "en": "niobium"
+   }
+  },
+  {
+   "z": 42,
+   "symbol": "Mo",
+   "names": {
+    "cs": "molybden",
+    "en": "molybdenum"
+   }
+  },
+  {
+   "z": 43,
+   "symbol": "Tc",
+   "names": {
+    "cs": "technecium",
+    "en": "technetium"
+   }
+  },
+  {
+   "z": 44,
+   "symbol": "Ru",
+   "names": {
+    "cs": "ruthenium",
+    "en": "ruthenium"
+   }
+  },
+  {
+   "z": 45,
+   "symbol": "Rh",
+   "names": {
+    "cs": "rhodium",
+    "en": "rhodium"
+   }
+  },
+  {
+   "z": 46,
+   "symbol": "Pd",
+   "names": {
+    "cs": "palladium",
+    "en": "palladium"
+   }
+  },
+  {
+   "z": 47,
+   "symbol": "Ag",
+   "names": {
+    "cs": "stříbro",
+    "en": "silver"
+   }
+  },
+  {
+   "z": 48,
+   "symbol": "Cd",
+   "names": {
+    "cs": "kadmium",
+    "en": "cadmium"
+   }
+  },
+  {
+   "z": 49,
+   "symbol": "In",
+   "names": {
+    "cs": "indium",
+    "en": "indium"
+   }
+  },
+  {
+   "z": 50,
+   "symbol": "Sn",
+   "names": {
+    "cs": "cín",
+    "en": "tin"
+   }
+  },
+  {
+   "z": 51,
+   "symbol": "Sb",
+   "names": {
+    "cs": "antimon",
+    "en": "antimony"
+   }
+  },
+  {
+   "z": 52,
+   "symbol": "Te",
+   "names": {
+    "cs": "tellur",
+    "en": "tellurium"
+   }
+  },
+  {
+   "z": 53,
+   "symbol": "I",
+   "names": {
+    "cs": "jod",
+    "en": "iodine"
+   }
+  },
+  {
+   "z": 54,
+   "symbol": "Xe",
+   "names": {
+    "cs": "xenon",
+    "en": "xenon"
+   }
+  },
+  {
+   "z": 55,
+   "symbol": "Cs",
+   "names": {
+    "cs": "cesium",
+    "en": "caesium"
+   }
+  },
+  {
+   "z": 56,
+   "symbol": "Ba",
+   "names": {
+    "cs": "baryum",
+    "en": "barium"
+   }
+  },
+  {
+   "z": 57,
+   "symbol": "La",
+   "names": {
+    "cs": "lanthan",
+    "en": "lanthanum"
+   }
+  },
+  {
+   "z": 58,
+   "symbol": "Ce",
+   "names": {
+    "cs": "cer",
+    "en": "cerium"
+   }
+  },
+  {
+   "z": 59,
+   "symbol": "Pr",
+   "names": {
+    "cs": "praseodym",
+    "en": "praseodymium"
+   }
+  },
+  {
+   "z": 60,
+   "symbol": "Nd",
+   "names": {
+    "cs": "neodym",
+    "en": "neodymium"
+   }
+  },
+  {
+   "z": 61,
+   "symbol": "Pm",
+   "names": {
+    "cs": "promethium",
+    "en": "promethium"
+   }
+  },
+  {
+   "z": 62,
+   "symbol": "Sm",
+   "names": {
+    "cs": "samarium",
+    "en": "samarium"
+   }
+  },
+  {
+   "z": 63,
+   "symbol": "Eu",
+   "names": {
+    "cs": "europium",
+    "en": "europium"
+   }
+  },
+  {
+   "z": 64,
+   "symbol": "Gd",
+   "names": {
+    "cs": "gadolinium",
+    "en": "gadolinium"
+   }
+  },
+  {
+   "z": 65,
+   "symbol": "Tb",
+   "names": {
+    "cs": "terbium",
+    "en": "terbium"
+   }
+  },
+  {
+   "z": 66,
+   "symbol": "Dy",
+   "names": {
+    "cs": "dysprosium",
+    "en": "dysprosium"
+   }
+  },
+  {
+   "z": 67,
+   "symbol": "Ho",
+   "names": {
+    "cs": "holmium",
+    "en": "holmium"
+   }
+  },
+  {
+   "z": 68,
+   "symbol": "Er",
+   "names": {
+    "cs": "erbium",
+    "en": "erbium"
+   }
+  },
+  {
+   "z": 69,
+   "symbol": "Tm",
+   "names": {
+    "cs": "thulium",
+    "en": "thulium"
+   }
+  },
+  {
+   "z": 70,
+   "symbol": "Yb",
+   "names": {
+    "cs": "ytterbium",
+    "en": "ytterbium"
+   }
+  },
+  {
+   "z": 71,
+   "symbol": "Lu",
+   "names": {
+    "cs": "lutecium",
+    "en": "lutetium"
+   }
+  },
+  {
+   "z": 72,
+   "symbol": "Hf",
+   "names": {
+    "cs": "hafnium",
+    "en": "hafnium"
+   }
+  },
+  {
+   "z": 73,
+   "symbol": "Ta",
+   "names": {
+    "cs": "tantal",
+    "en": "tantalum"
+   }
+  },
+  {
+   "z": 74,
+   "symbol": "W",
+   "names": {
+    "cs": "wolfram",
+    "en": "tungsten"
+   }
+  },
+  {
+   "z": 75,
+   "symbol": "Re",
+   "names": {
+    "cs": "rhenium",
+    "en": "rhenium"
+   }
+  },
+  {
+   "z": 76,
+   "symbol": "Os",
+   "names": {
+    "cs": "osmium",
+    "en": "osmium"
+   }
+  },
+  {
+   "z": 77,
+   "symbol": "Ir",
+   "names": {
+    "cs": "iridium",
+    "en": "iridium"
+   }
+  },
+  {
+   "z": 78,
+   "symbol": "Pt",
+   "names": {
+    "cs": "platina",
+    "en": "platinum"
+   }
+  },
+  {
+   "z": 79,
+   "symbol": "Au",
+   "names": {
+    "cs": "zlato",
+    "en": "gold"
+   }
+  },
+  {
+   "z": 80,
+   "symbol": "Hg",
+   "names": {
+    "cs": "rtuť",
+    "en": "mercury"
+   }
+  },
+  {
+   "z": 81,
+   "symbol": "Tl",
+   "names": {
+    "cs": "thallium",
+    "en": "thallium"
+   }
+  },
+  {
+   "z": 82,
+   "symbol": "Pb",
+   "names": {
+    "cs": "olovo",
+    "en": "lead"
+   }
+  },
+  {
+   "z": 83,
+   "symbol": "Bi",
+   "names": {
+    "cs": "bismut",
+    "en": "bismuth"
+   }
+  },
+  {
+   "z": 84,
+   "symbol": "Po",
+   "names": {
+    "cs": "polonium",
+    "en": "polonium"
+   }
+  },
+  {
+   "z": 85,
+   "symbol": "At",
+   "names": {
+    "cs": "astat",
+    "en": "astatine"
+   }
+  },
+  {
+   "z": 86,
+   "symbol": "Rn",
+   "names": {
+    "cs": "radon",
+    "en": "radon"
+   }
+  },
+  {
+   "z": 87,
+   "symbol": "Fr",
+   "names": {
+    "cs": "francium",
+    "en": "francium"
+   }
+  },
+  {
+   "z": 88,
+   "symbol": "Ra",
+   "names": {
+    "cs": "radium",
+    "en": "radium"
+   }
+  },
+  {
+   "z": 89,
+   "symbol": "Ac",
+   "names": {
+    "cs": "aktinium",
+    "en": "actinium"
+   }
+  },
+  {
+   "z": 90,
+   "symbol": "Th",
+   "names": {
+    "cs": "thorium",
+    "en": "thorium"
+   }
+  },
+  {
+   "z": 91,
+   "symbol": "Pa",
+   "names": {
+    "cs": "protaktinium",
+    "en": "protactinium"
+   }
+  },
+  {
+   "z": 92,
+   "symbol": "U",
+   "names": {
+    "cs": "uran",
+    "en": "uranium"
+   }
+  },
+  {
+   "z": 93,
+   "symbol": "Np",
+   "names": {
+    "cs": "neptunium",
+    "en": "neptunium"
+   }
+  },
+  {
+   "z": 94,
+   "symbol": "Pu",
+   "names": {
+    "cs": "plutonium",
+    "en": "plutonium"
+   }
+  },
+  {
+   "z": 95,
+   "symbol": "Am",
+   "names": {
+    "cs": "americium",
+    "en": "americium"
+   }
+  },
+  {
+   "z": 96,
+   "symbol": "Cm",
+   "names": {
+    "cs": "curium",
+    "en": "curium"
+   }
+  },
+  {
+   "z": 97,
+   "symbol": "Bk",
+   "names": {
+    "cs": "berkelium",
+    "en": "berkelium"
+   }
+  },
+  {
+   "z": 98,
+   "symbol": "Cf",
+   "names": {
+    "cs": "kalifornium",
+    "en": "californium"
+   }
+  },
+  {
+   "z": 99,
+   "symbol": "Es",
+   "names": {
+    "cs": "einsteinium",
+    "en": "einsteinium"
+   }
+  },
+  {
+   "z": 100,
+   "symbol": "Fm",
+   "names": {
+    "cs": "fermium",
+    "en": "fermium"
+   }
+  },
+  {
+   "z": 101,
+   "symbol": "Md",
+   "names": {
+    "cs": "mendelevium",
+    "en": "mendelevium"
+   }
+  },
+  {
+   "z": 102,
+   "symbol": "No",
+   "names": {
+    "cs": "nobelium",
+    "en": "nobelium"
+   }
+  },
+  {
+   "z": 103,
+   "symbol": "Lr",
+   "names": {
+    "cs": "lawrencium",
+    "en": "lawrencium"
+   }
+  },
+  {
+   "z": 104,
+   "symbol": "Rf",
+   "names": {
+    "cs": "rutherfordium",
+    "en": "rutherfordium"
+   }
+  },
+  {
+   "z": 105,
+   "symbol": "Db",
+   "names": {
+    "cs": "dubnium",
+    "en": "dubnium"
+   }
+  },
+  {
+   "z": 106,
+   "symbol": "Sg",
+   "names": {
+    "cs": "seaborgium",
+    "en": "seaborgium"
+   }
+  },
+  {
+   "z": 107,
+   "symbol": "Bh",
+   "names": {
+    "cs": "bohrium",
+    "en": "bohrium"
+   }
+  },
+  {
+   "z": 108,
+   "symbol": "Hs",
+   "names": {
+    "cs": "hassium",
+    "en": "hassium"
+   }
+  },
+  {
+   "z": 109,
+   "symbol": "Mt",
+   "names": {
+    "cs": "meitnerium",
+    "en": "meitnerium"
+   }
+  },
+  {
+   "z": 110,
+   "symbol": "Ds",
+   "names": {
+    "cs": "darmstadtium",
+    "en": "darmstadtium"
+   }
+  },
+  {
+   "z": 111,
+   "symbol": "Rg",
+   "names": {
+    "cs": "roentgenium",
+    "en": "roentgenium"
+   }
+  },
+  {
+   "z": 112,
+   "symbol": "Cn",
+   "names": {
+    "cs": "kopernicium",
+    "en": "copernicium"
+   }
+  },
+  {
+   "z": 113,
+   "symbol": "Nh",
+   "names": {
+    "cs": "nihonium",
+    "en": "nihonium"
+   }
+  },
+  {
+   "z": 114,
+   "symbol": "Fl",
+   "names": {
+    "cs": "flerovium",
+    "en": "flerovium"
+   }
+  },
+  {
+   "z": 115,
+   "symbol": "Mc",
+   "names": {
+    "cs": "moscovium",
+    "en": "moscovium"
+   }
+  },
+  {
+   "z": 116,
+   "symbol": "Lv",
+   "names": {
+    "cs": "livermorium",
+    "en": "livermorium"
+   }
+  },
+  {
+   "z": 117,
+   "symbol": "Ts",
+   "names": {
+    "cs": "tennessin",
+    "en": "tennessine"
+   }
+  },
+  {
+   "z": 118,
+   "symbol": "Og",
+   "names": {
+    "cs": "oganesson",
+    "en": "oganesson"
+   }
+  }
+ ]
+}

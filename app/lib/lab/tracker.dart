@@ -11,6 +11,18 @@ class ExperimentTracker {
   final Map<(String, String, int), double> _added = {};
   final Set<String> _stirred = {};
   final Set<String> _ignited = {};
+  final Set<(String, String)> _poured = {};
+  final Set<String> _heated = {};
+  final Set<String> _flamed = {};
+  final Set<String> _dried = {};
+  final Set<String> _balloons = {};
+  bool _hourglass = false;
+
+  /// Vessel ids that boiled dry since the start.
+  final Set<int> driedIds = {};
+
+  /// Bottles used, in order, for the journal.
+  final List<String> bottlesUsed = [];
 
   /// Reactions that ran in each vessel since the start.
   final Map<int, Set<String>> reactionsIn = {};
@@ -28,6 +40,12 @@ class ExperimentTracker {
     ),
     StirStep(:final vessel) => _stirred.contains(vessel),
     IgniteStep(:final vessel) => _ignited.contains(vessel),
+    PourStep(:final from, :final to) => _poured.contains((from, to)),
+    HeatStep(:final vessel) => _heated.contains(vessel),
+    DryStep(:final vessel) => _dried.contains(vessel),
+    FlameStep(:final vessel) => _flamed.contains(vessel),
+    BalloonStep(:final vessel) => _balloons.contains(vessel),
+    HourglassStep() => _hourglass,
     PredictStep() => predictionChoice != null,
   };
 
@@ -62,15 +80,48 @@ class ExperimentTracker {
     return true;
   }
 
-  bool get allowsIgnite => !lockedAfterPrediction;
+  bool get allowsIgnite => allows((s) => s is IgniteStep);
+
+  /// Whether an action of a kind is allowed now: held back only when a step
+  /// of that kind waits after an unanswered prediction.
+  bool allows(bool Function(ExperimentStep) isKind) {
+    if (!lockedAfterPrediction) return true;
+    for (var i = 0; i < predictIndex; i++) {
+      if (isKind(steps[i]) && !isDone(i)) return true;
+    }
+    for (var i = predictIndex + 1; i < steps.length; i++) {
+      if (isKind(steps[i])) return false;
+    }
+    return true;
+  }
 
   void added(String bottle, String vesselKind, int vesselId, double doses) {
     final k = (bottle, vesselKind, vesselId);
     _added[k] = (_added[k] ?? 0) + doses;
+    if (!bottlesUsed.contains(bottle)) bottlesUsed.add(bottle);
   }
 
   void stirred(String vesselKind) => _stirred.add(vesselKind);
   void ignited(String vesselKind) => _ignited.add(vesselKind);
+  void poured(String fromKind, String toKind) => _poured.add((fromKind, toKind));
+  void heated(String vesselKind) => _heated.add(vesselKind);
+  void flamed(String vesselKind) => _flamed.add(vesselKind);
+  void balloon(String vesselKind) => _balloons.add(vesselKind);
+  void hourglass() => _hourglass = true;
+
+  void dried(String vesselKind, int vesselId) {
+    _dried.add(vesselKind);
+    driedIds.add(vesselId);
+  }
+
+  /// The picked prediction option, for the journal.
+  String? get predictedOption {
+    final p = predictIndex;
+    final c = predictionChoice;
+    if (p < 0 || c == null) return null;
+    return (steps[p] as PredictStep).options[c];
+  }
+
   void reacted(int vesselId, String rx) => (reactionsIn[vesselId] ??= {}).add(rx);
 
   void predict(int choice) => predictionChoice = choice;

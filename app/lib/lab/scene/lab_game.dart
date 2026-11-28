@@ -207,6 +207,21 @@ class BurnerComponent extends PositionComponent with TapCallbacks, HasGameRefere
   @override
   void render(Canvas canvas) {
     if (game.controller.burnerX == null) return;
+    if (game.controller.tripod) {
+      // Tripod with gauze: vessels on it stand [LabLayout.tripodLift] higher.
+      final leg = Paint()
+        ..strokeWidth = 6
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xFF37474F);
+      const top = -LabLayout.tripodLift;
+      canvas.drawLine(const Offset(-10, 88), const Offset(0, top), leg);
+      canvas.drawLine(const Offset(100, 88), const Offset(90, top), leg);
+      canvas.drawLine(const Offset(45, 92), const Offset(45, top + 6), leg..strokeWidth = 4);
+      canvas.drawRect(
+        const Rect.fromLTRB(-14, top - 4, 104, top + 2),
+        Paint()..color = const Color(0xFF90A4AE),
+      );
+    }
     final base = Paint()..color = const Color(0xFF546E7A);
     canvas.drawRRect(RRect.fromLTRBR(10, 70, 80, 90, const Radius.circular(6)), base);
     canvas.drawRect(const Rect.fromLTWH(36, 20, 18, 52), Paint()..color = const Color(0xFF78909C));
@@ -236,6 +251,26 @@ class _Overlay extends Component {
 
   @override
   void render(Canvas canvas) {
+    if (game.controller.fastTime) {
+      // Hourglass on: a small turning glass in the corner of the table.
+      final a = game._clock * 2;
+      canvas.save();
+      canvas.translate(LabLayout.width - 300, 110);
+      canvas.rotate(math.sin(a) * 0.2);
+      final glass = Paint()..color = const Color(0xCCFFE066);
+      canvas.drawPath(
+        Path()
+          ..moveTo(-24, -34)
+          ..lineTo(24, -34)
+          ..lineTo(0, 0)
+          ..lineTo(24, 34)
+          ..lineTo(-24, 34)
+          ..lineTo(0, 0)
+          ..close(),
+        glass,
+      );
+      canvas.restore();
+    }
     if (game._flash > 0) {
       canvas.drawRect(
         const Rect.fromLTWH(-200, -200, LabLayout.width + 400, LabLayout.height + 400),

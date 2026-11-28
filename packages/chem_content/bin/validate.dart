@@ -17,7 +17,7 @@ void main(List<String> args) {
     '${content.substances.length} substances, ${content.materials.length} materials, '
     '${content.reagents.length} bottles, ${report.reactionCount} reactions, '
     '${report.processCount} processes, ${content.cards.length} cards, '
-    '${content.machines.length} machines',
+    '${content.machines.length} machines, ${report.reachableCards} cards reachable in the LAB',
   );
   report.reviewed.forEach((type, v) {
     stdout.writeln('  reviewed $type: ${v.$1} yes, ${v.$2} no');

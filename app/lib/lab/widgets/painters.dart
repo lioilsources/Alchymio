@@ -282,6 +282,48 @@ class FxIconPainter extends CustomPainter {
           canvas.drawCircle(c + Offset((i - 1) * u * 1.4, u * 0.8), u * 0.6, white);
         }
         canvas.drawCircle(c + Offset(0, -u * 2.2), u * 1.2, Paint()..color = Colors.white54);
+      case 'fx.balloon':
+        canvas.drawOval(
+          Rect.fromCenter(center: c + Offset(0, -u * 2.8), width: u * 3.6, height: u * 4.2),
+          Paint()..color = const Color(0xFFFF6F91),
+        );
+        canvas.drawLine(
+          c + Offset(0, -u * 0.7),
+          c + Offset(0, u * 0.3),
+          Paint()
+            ..strokeWidth = u * 0.5
+            ..color = const Color(0xFFFF6F91),
+        );
+      case 'fx.crystals':
+        for (final o in [const Offset(-1.4, 2.4), const Offset(0, 2.0), const Offset(1.3, 2.5)]) {
+          canvas.save();
+          canvas.translate(c.dx + o.dx * u, c.dy + o.dy * u);
+          canvas.rotate(0.6);
+          canvas.drawRect(
+            Rect.fromCenter(center: Offset.zero, width: u * 1.2, height: u * 1.2),
+            Paint()..color = const Color(0xFFF5F9FF),
+          );
+          canvas.restore();
+        }
+        canvas.drawCircle(c + Offset(u * 1.8, -u * 1.4), u * 0.35, white);
+      case 'fx.light':
+        for (var i = 0; i < 12; i++) {
+          final a = i * math.pi / 6;
+          canvas.drawLine(
+            c + Offset(0, -u * 2) + Offset(math.cos(a), math.sin(a)) * u * 1.4,
+            c + Offset(0, -u * 2) + Offset(math.cos(a), math.sin(a)) * u * 3.2,
+            Paint()
+              ..strokeWidth = u * 0.35
+              ..strokeCap = StrokeCap.round
+              ..color = const Color(0xFFFFF8D6),
+          );
+        }
+        canvas.drawCircle(c + Offset(0, -u * 2), u * 1.2, white);
+      case 'fx.precipitate':
+        canvas.drawRect(
+          Rect.fromLTRB(c.dx - u * 2.3, c.dy + u * 2.6, c.dx + u * 2.3, c.dy + u * 3.8),
+          Paint()..color = const Color(0xFF4FA3E0),
+        );
       case 'fx.nothing':
         final tp = TextPainter(
           text: TextSpan(

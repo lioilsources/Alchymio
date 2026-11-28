@@ -13,6 +13,35 @@
     "rx": [
       "rx.soda_ocet"
     ],
+    "hint": {
+      "cs": "V kuchyni se skrývá kyselá tekutina a bílý prášek, kteří se spolu vůbec nesnesou.",
+      "en": "The kitchen hides a sour liquid and a white powder that really don't get along."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když se jedlá soda potká s octem, vznikne neviditelný plyn a udělá spoustu bublin. Saponát ty bubliny chytí do pěny, a tak to vypadá jako sopka.",
+        "en": "When baking soda meets vinegar, an invisible gas forms and makes lots of bubbles. Dish soap traps the bubbles in foam, so it looks like a volcano."
+      },
+      "apprentice": {
+        "cs": "Ocet obsahuje kyselinu octovou a jedlá soda je hydrogenuhličitan sodný. Kyselina sodu rozloží a vznikne oxid uhličitý, plyn, který znáš z bublinek v limonádě. Zbytek je voda a octan sodný, sůl, která zůstane rozpuštěná. Saponát jen drží plyn v pěně, sám nereaguje.",
+        "en": "Vinegar contains acetic acid, and baking soda is sodium hydrogen carbonate. The acid breaks the soda apart and carbon dioxide forms, the same gas that makes the bubbles in fizzy drinks. What is left is water and sodium acetate, a salt that stays dissolved. The dish soap only holds the gas in foam; it does not react itself."
+      },
+      "master": {
+        "cs": "NaHCO3 + CH3COOH → CH3COONa + H2O + CO2. Kyselina octová odevzdá ion H⁺ hydrogenuhličitanovému aniontu HCO3⁻; vznikne nestálá kyselina uhličitá, která se hned rozpadne na vodu a oxid uhličitý. Ionty Na⁺ se nemění a zůstanou v roztoku s octanovými ionty CH3COO⁻. Je to acidobazická reakce, ne redoxní, a teplo spíš spotřebuje, takže se směs trochu ochladí.",
+        "en": "NaHCO3 + CH3COOH → CH3COONa + H2O + CO2. Acetic acid gives an H⁺ ion to the hydrogen carbonate anion HCO3⁻; this forms unstable carbonic acid, which at once falls apart into water and carbon dioxide. The Na⁺ ions do not change and stay in solution with the acetate ions CH3COO⁻. It is an acid–base reaction, not a redox one, and it takes in a little heat, so the mixture gets slightly cooler."
+      }
+    },
+    "where": {
+      "cs": "Jedlá soda s kyselou složkou je v kypřicím prášku: oxid uhličitý nafoukne těsto při pečení. Stejné bublinky dělají šumivé tablety.",
+      "en": "Baking powder is baking soda plus an acidic ingredient: carbon dioxide puffs up the dough as it bakes. Fizzy tablets make the same bubbles."
+    },
+    "related": [
+      "spell.sumiva_skorapka",
+      "spell.vapenec_kyselina",
+      "spell.vapenna_voda",
+      "spell.sodovka",
+      "spell.solvay"
+    ],
     "reviewed": false
   },
   {
@@ -29,6 +58,34 @@
     "rx": [
       "rx.skorapka_ocet"
     ],
+    "hint": {
+      "cs": "Tvrdý obal od snídaně vede s jednou kyselinou tichou, pomalou hádku.",
+      "en": "A hard shell from breakfast has a quiet, slow argument with a certain acid."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Skořápka je skoro celá z vápence a ocet ji pomaloučku rozpouští. Z jejího povrchu přitom stoupají drobné bublinky plynu.",
+        "en": "An eggshell is almost all limestone, and vinegar slowly dissolves it. Tiny gas bubbles rise from its surface as it goes."
+      },
+      "apprentice": {
+        "cs": "Vaječná skořápka je převážně uhličitan vápenatý, stejná látka jako vápenec nebo křída. Kyselina octová ji mění na octan vápenatý, který se rozpustí ve vodě, a na oxid uhličitý, který uniká v bublinkách. Ocet je slabá kyselina, proto to jde pomalu, třeba celou noc. Ve hře je skořápka čistý uhličitan vápenatý; skutečná obsahuje i trochu bílkovin.",
+        "en": "An eggshell is mostly calcium carbonate, the same substance as limestone or chalk. Acetic acid turns it into calcium acetate, which dissolves in water, and carbon dioxide, which escapes as bubbles. Vinegar is a weak acid, so this is slow and can take all night. In the game the shell is pure calcium carbonate; a real one also contains a little protein."
+      },
+      "master": {
+        "cs": "CaCO3 + 2 CH3COOH → Ca(CH3COO)2 + H2O + CO2. Uhličitanový anion CO3²⁻ přijme dva ionty H⁺ ze dvou molekul kyseliny octové a rozpadne se na vodu a oxid uhličitý. Ionty Ca²⁺ zůstanou v roztoku s octanovými ionty CH3COO⁻. Kyselina octová je slabá, v roztoku je jen málo iontů H⁺, a proto reakce běží pomalu a jen na povrchu pevné skořápky.",
+        "en": "CaCO3 + 2 CH3COOH → Ca(CH3COO)2 + H2O + CO2. The carbonate anion CO3²⁻ takes two H⁺ ions from two molecules of acetic acid and falls apart into water and carbon dioxide. The Ca²⁺ ions stay in solution with the acetate ions CH3COO⁻. Acetic acid is weak, so there are few H⁺ ions in the solution, and the reaction runs slowly and only on the surface of the solid shell."
+      }
+    },
+    "where": {
+      "cs": "Kyseliny stejně rozpouštějí vodní kámen v konvici, který je také z uhličitanu vápenatého. Proto se ocet nedává na mramor: vyleptal by do něj matná místa.",
+      "en": "Acids dissolve limescale in a kettle the same way, because limescale is calcium carbonate too. That is also why vinegar should not go on marble: it would etch dull spots into it."
+    },
+    "related": [
+      "spell.sopka",
+      "spell.vapenec_kyselina",
+      "spell.vapenna_voda",
+      "spell.odsireni"
+    ],
     "reviewed": false
   },
   {
@@ -44,6 +101,33 @@
     },
     "rx": [
       "rx.peroxid_rozklad"
+    ],
+    "hint": {
+      "cs": "Některé látky se rozpadají samy, jen strašně pomalu. Co kdyby jim někdo pomohl?",
+      "en": "Some substances fall apart on their own, just terribly slowly. What if someone gave them a hand?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Peroxid vodíku se sám pomalu rozpadá na vodu a kyslík. Droždí to obrovsky urychlí a saponát kyslík zachytí do hory teplé pěny.",
+        "en": "Hydrogen peroxide slowly breaks down into water and oxygen by itself. Yeast speeds this up hugely, and dish soap catches the oxygen in a mountain of warm foam."
+      },
+      "apprentice": {
+        "cs": "Peroxid vodíku z lékárny je slabý roztok, jen 3 procenta. Sám se rozkládá na vodu a kyslík velmi pomalu. Droždí obsahuje enzym katalázu, který rozklad urychlí, ale sám se nespotřebuje: je to katalyzátor. Kyslík se chytí do saponátu a vznikne pěna, která je teplá, protože reakce uvolňuje teplo.",
+        "en": "Hydrogen peroxide from the chemist's is a weak solution, only 3 percent. On its own it breaks down into water and oxygen very slowly. Yeast contains an enzyme called catalase that speeds this up without being used up: it is a catalyst. The oxygen gets trapped in the soap and makes foam, which is warm because the reaction gives off heat."
+      },
+      "master": {
+        "cs": "2 H2O2 → 2 H2O + O2. Kyslík má v peroxidu oxidační číslo −I; při rozkladu se část atomů oxiduje na O2 (0) a část redukuje ve vodě (−II). Takové reakci se říká disproporcionace. Katalyzátor, enzym kataláza z droždí nebo oxid manganičitý MnO2 (burel), sníží aktivační energii, takže reakce běží rychle, a na konci zůstane nezměněný. Reakce je exotermní, směs se zahřeje.",
+        "en": "2 H2O2 → 2 H2O + O2. Oxygen in peroxide has the oxidation number −1; as it breaks down, some atoms are oxidised to O2 (0) and some are reduced in water (−2). This is called disproportionation. The catalyst, the enzyme catalase from yeast or manganese dioxide MnO2, lowers the activation energy so the reaction runs fast, and is left unchanged at the end. The reaction is exothermic, so the mixture warms up."
+      }
+    },
+    "where": {
+      "cs": "Kataláza chrání buňky i v našem těle: rozkládá peroxid vodíku, který v nich vzniká při látkové výměně. Peroxid vodíku se používá k bělení papíru a k dezinfekci.",
+      "en": "Catalase protects the cells in our own bodies too, breaking down hydrogen peroxide that forms in them as they work. Hydrogen peroxide is used to bleach paper and to disinfect."
+    },
+    "related": [
+      "spell.kvaseni",
+      "spell.sopka",
+      "spell.hydrolyza_sacharozy"
     ],
     "reviewed": false
   },
@@ -65,6 +149,35 @@
       "cs": "Souhrnná rovnice; v kvasinkách to je řada kroků řízených enzymy.",
       "en": "Summary equation; in yeast it is a chain of enzyme steps."
     },
+    "hint": {
+      "cs": "Malí živí pomocníci z kuchyně mají rádi sladké a teplo. Co z toho asi udělají?",
+      "en": "Tiny living helpers from the kitchen love sweet things and warmth. What might they make of them?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Droždí jsou drobounké živé houbičky, které jedí cukr. Při jídle vypouštějí plyn, který nafoukne balónek nebo těsto.",
+        "en": "Yeast is made of tiny living fungi that eat sugar. As they eat, they give off a gas that blows up a balloon or makes dough rise."
+      },
+      "apprentice": {
+        "cs": "Droždí tvoří miliony kvasinek, jednobuněčných hub. Když nemají dost kyslíku, mění hroznový cukr (glukózu) na líh (ethanol) a oxid uhličitý. Plyn nafukuje těsto i balónek, líh při pečení chleba z těsta vyprchá. Kvasinkám se daří v teple, ale velké horko je zabije. Rovnice je zjednodušená: v kvasince to probíhá v řadě kroků a každý řídí jiný enzym.",
+        "en": "Yeast is millions of tiny single-celled fungi. When they are short of oxygen, they turn grape sugar (glucose) into alcohol (ethanol) and carbon dioxide. The gas puffs up dough and balloons, and the alcohol bakes off when bread goes in the oven. Yeast likes warmth, but great heat kills it. The equation is simplified: inside the yeast cell it is a chain of steps, each run by a different enzyme."
+      },
+      "master": {
+        "cs": "C6H12O6 → 2 C2H5OH + 2 CO2. Je to souhrnná rovnice; v kvasince probíhá řetěz asi dvanácti kroků (glykolýza a pak alkoholové kvašení) a každý katalyzuje jiný enzym. Část atomů uhlíku se oxiduje až na CO2, jiná se redukuje v ethanolu, takže bilance elektronů sedí i bez kyslíku ze vzduchu. Z jednoho molu glukózy vzniknou dva moly ethanolu a dva moly oxidu uhličitého a buňka přitom získá energii k životu.",
+        "en": "C6H12O6 → 2 C2H5OH + 2 CO2. This is a summary equation; inside the yeast a chain of about twelve steps runs (glycolysis, then alcoholic fermentation), each catalysed by a different enzyme. Some carbon atoms are oxidised all the way to CO2 while others are reduced in ethanol, so the electrons balance without any oxygen from the air. One mole of glucose gives two moles of ethanol and two moles of carbon dioxide, and the cell gains the energy it needs to live."
+      }
+    },
+    "where": {
+      "cs": "Kvašení kypří chleba a koláče z kynutého těsta. Stejný děj se využívá při výrobě vína, piva a lihu.",
+      "en": "Fermentation makes bread and yeast cakes rise. The same process is used to make wine, beer and alcohol fuel."
+    },
+    "related": [
+      "spell.slon_pasta",
+      "spell.horeni_lihu",
+      "spell.hydrolyza_sacharozy",
+      "spell.vapenna_voda",
+      "spell.sopka"
+    ],
     "reviewed": false
   },
   {
@@ -80,6 +193,34 @@
     },
     "rx": [
       "rx.neutralizace_hcl_naoh"
+    ],
+    "hint": {
+      "cs": "Barva, která se objeví, umí zase zmizet. Stačí jí poslat protivníka.",
+      "en": "A colour that appears can vanish again. You just need to send in its opposite."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Kapka indikátoru zbarví louh růžově, jako mávnutím hůlky. Když přiliješ kyselinu, obě látky se navzájem zruší a růžová zmizí.",
+        "en": "A drop of indicator turns the lye pink, as if by a wave of a wand. When you pour in acid, the two cancel each other out and the pink disappears."
+      },
+      "apprentice": {
+        "cs": "Hydroxid sodný je zásada a kyselina chlorovodíková je kyselina; obě jsou žíravé, proto se s nimi pracuje jen ve škole a s brýlemi. Fenolftalein je indikátor: v zásaditém roztoku je růžový, v neutrálním a kyselém bezbarvý. Když se kyselina a zásada potkají, vznikne obyčejná kuchyňská sůl a voda a roztok se ohřeje. Tomu se říká neutralizace.",
+        "en": "Sodium hydroxide is a base and hydrochloric acid is an acid; both are corrosive, so they are only used at school, with goggles. Phenolphthalein is an indicator: it is pink in a basic solution and colourless in a neutral or acidic one. When the acid and the base meet, they make ordinary table salt and water, and the solution warms up. This is called neutralisation."
+      },
+      "master": {
+        "cs": "HCl + NaOH → NaCl + H2O. V roztoku jsou obě látky rozštěpené na ionty, takže skutečná změna je H⁺ + OH⁻ → H2O; ionty Na⁺ a Cl⁻ jen přihlížejí. Ubývá iontů OH⁻, pH klesá k 7 a fenolftalein, který je růžový zhruba nad pH 8, se odbarví. Neutralizace silné kyseliny silnou zásadou je exotermní, a proto roztok hřeje. Když přidáváš kyselinu po kapkách a hlídáš barvu, děláš titraci.",
+        "en": "HCl + NaOH → NaCl + H2O. In solution both substances are split into ions, so the real change is H⁺ + OH⁻ → H2O; the Na⁺ and Cl⁻ ions just watch. As OH⁻ ions are used up, the pH falls towards 7 and phenolphthalein, which is pink above roughly pH 8, loses its colour. Neutralising a strong acid with a strong base is exothermic, so the solution gets warm. Adding acid drop by drop while watching the colour is called a titration."
+      }
+    },
+    "where": {
+      "cs": "Léky proti pálení žáhy neutralizují část žaludeční kyseliny. Zemědělci vápní kyselou půdu a chemici titrací zjišťují, kolik kyseliny je ve vzorku.",
+      "en": "Heartburn remedies neutralise some of the acid in the stomach. Farmers spread lime on acidic soil, and chemists use titration to find out how much acid a sample contains."
+    },
+    "related": [
+      "spell.duha_zeli",
+      "spell.sodovka",
+      "spell.horcik_kyselina",
+      "spell.vapenec_kyselina"
     ],
     "reviewed": false
   },
@@ -98,6 +239,34 @@
       "rx.zn_hcl",
       "rx.h2_o2"
     ],
+    "hint": {
+      "cs": "Některé plyny jsou tiché, dokud nepotkají plamen. Pak se ozvou.",
+      "en": "Some gases stay quiet until they meet a flame. Then they speak up."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Zinek v kyselině vyrábí vodík, nejlehčí plyn na světě. Když k němu přiblížíš hořící špejli, vodík se spojí se vzduchem a hlasitě štěkne.",
+        "en": "Zinc in acid makes hydrogen, the lightest gas in the world. When you bring a burning splint close, the hydrogen joins with the air and gives a loud bark."
+      },
+      "apprentice": {
+        "cs": "Kyselina chlorovodíková rozpouští zinek; vzniká chlorid zinečnatý, sůl, která zůstane v roztoku, a plynný vodík. Vodík se ve zkumavce smíchá se vzduchem. Když přijde plamen, shoří s kyslíkem tak rychle, že to lupne, a vznikne voda, proto se zkumavka zevnitř orosí. Pokus patří jen do školní laboratoře s učitelem, protože kyselina je žíravá a vodík hořlavý.",
+        "en": "Hydrochloric acid dissolves zinc, making zinc chloride, a salt that stays in solution, and hydrogen gas. In the test tube the hydrogen mixes with air. When the flame arrives, it burns with oxygen so fast that it pops, and water forms, which is why the inside of the tube mists up. This experiment belongs only in a school lab with a teacher, because the acid is corrosive and hydrogen is flammable."
+      },
+      "master": {
+        "cs": "Zn + 2 HCl → ZnCl2 + H2, pak 2 H2 + O2 → 2 H2O. V prvním kroku se zinek oxiduje (Zn → Zn²⁺ + 2 e⁻) a ionty H⁺ z kyseliny se redukují na molekuly H2. Ve druhém kroku se vodík oxiduje kyslíkem ze vzduchu; směs vodíku se vzduchem shoří velmi rychle a tlaková vlna ve zkumavce je to štěknutí. Stejnou reakci umí spustit i platina jako katalyzátor, bez plamene. Uvolní se hodně tepla, a proto je vodík zajímavé palivo.",
+        "en": "Zn + 2 HCl → ZnCl2 + H2, then 2 H2 + O2 → 2 H2O. In the first step zinc is oxidised (Zn → Zn²⁺ + 2 e⁻) and H⁺ ions from the acid are reduced to H2 molecules. In the second step hydrogen is oxidised by oxygen from the air; a hydrogen–air mixture burns very fast, and the pressure wave in the tube is the bark. Platinum can also start the same reaction as a catalyst, without a flame. A lot of heat is released, which makes hydrogen an interesting fuel."
+      }
+    },
+    "where": {
+      "cs": "Vodík pohání rakety a vozidla s palivovými články, kde z něj stejnou reakcí vzniká jen voda. Štěkavou zkouškou se ve škole dokazuje, že v nádobě je vodík.",
+      "en": "Hydrogen powers rockets and fuel-cell vehicles, where the same reaction produces nothing but water. At school the barking test shows that a container holds hydrogen."
+    },
+    "related": [
+      "spell.horcik_kyselina",
+      "spell.oslnivy_horcik",
+      "spell.horeni_lihu",
+      "spell.pomedeny_hrebik"
+    ],
     "reviewed": false
   },
   {
@@ -113,6 +282,34 @@
     },
     "rx": [
       "rx.mg_hcl"
+    ],
+    "hint": {
+      "cs": "Některé kovy v kyselině jen pomalu bublají, jiné spěchají a hřejí.",
+      "en": "Some metals bubble lazily in acid; others rush and get hot."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Hořčík se v kyselině rychle rozpouští a pění bublinkami vodíku. Zkumavka se přitom citelně ohřeje.",
+        "en": "Magnesium dissolves quickly in acid, foaming with hydrogen bubbles. The test tube gets noticeably warm."
+      },
+      "apprentice": {
+        "cs": "Hořčík je velmi reaktivní kov, ochotnější než zinek nebo železo. V kyselině chlorovodíkové z něj vzniká chlorid hořečnatý, který zůstane rozpuštěný, a plynný vodík. Reakce uvolňuje hodně tepla, proto zkumavka hřeje. Je to školní pokus s žíravou kyselinou, jen v laboratoři s učitelem.",
+        "en": "Magnesium is a very reactive metal, keener than zinc or iron. In hydrochloric acid it forms magnesium chloride, which stays dissolved, and hydrogen gas. The reaction gives off a lot of heat, so the test tube gets warm. It is a school experiment with a corrosive acid, only in a lab with a teacher."
+      },
+      "master": {
+        "cs": "Mg + 2 HCl → MgCl2 + H2. Hořčík odevzdá dva elektrony a oxiduje se na ion Mg²⁺, dva ionty H⁺ je přijmou a redukují se na molekulu H2. V řadě napětí kovů stojí hořčík daleko před zinkem i železem, je silnější redukční činidlo, a proto reaguje rychleji. Reakce je silně exotermní a s rostoucí teplotou se ještě zrychluje.",
+        "en": "Mg + 2 HCl → MgCl2 + H2. Magnesium gives up two electrons and is oxidised to the Mg²⁺ ion; two H⁺ ions take them and are reduced to an H2 molecule. In the reactivity series magnesium sits well above zinc and iron; it is a stronger reducing agent, so it reacts faster. The reaction is strongly exothermic and speeds up further as it heats up."
+      }
+    },
+    "where": {
+      "cs": "Proto se kyseliny neskladují v kovových nádobách. Hořčík je lehký kov a jeho slitiny se dávají do kol, letadel a pouzder notebooků.",
+      "en": "This is why acids are not stored in metal containers. Magnesium is a light metal, and its alloys go into bikes, aircraft and laptop cases."
+    },
+    "related": [
+      "spell.stekajici_vodik",
+      "spell.oslnivy_horcik",
+      "spell.pomedeny_hrebik",
+      "spell.kouzelna_ruzova"
     ],
     "reviewed": false
   },
@@ -130,6 +327,35 @@
     "rx": [
       "rx.caco3_hcl"
     ],
+    "hint": {
+      "cs": "Geologové poznají jeden kámen tak, že na něj kápnou něco ostrého a pozorují.",
+      "en": "Geologists recognise one kind of rock by dripping something sharp on it and watching."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Vápenec v kyselině bouřlivě šumí. Uniká z něj stejný plyn, jaký dělá bublinky v limonádě.",
+        "en": "Limestone fizzes wildly in acid. The gas that escapes is the same one that makes the bubbles in lemonade."
+      },
+      "apprentice": {
+        "cs": "Vápenec, mramor i křída jsou z uhličitanu vápenatého. Kyselina chlorovodíková je silná kyselina, a proto si s ním poradí mnohem rychleji než ocet. Vznikne chlorid vápenatý, který se rozpustí, voda a oxid uhličitý, který šumí. Kyselina je žíravá, je to pokus jen do školy.",
+        "en": "Limestone, marble and chalk are all calcium carbonate. Hydrochloric acid is a strong acid, so it deals with it much faster than vinegar does. It makes calcium chloride, which dissolves, water, and carbon dioxide, which fizzes. The acid is corrosive, so this experiment is for school only."
+      },
+      "master": {
+        "cs": "CaCO3 + 2 HCl → CaCl2 + H2O + CO2. Silná kyselina je ve vodě úplně rozštěpená na ionty, iontů H⁺ je hodně a reakce je rychlá; uhličitan CO3²⁻ přijme dva ionty H⁺ a rozpadne se na H2O a CO2. Na rozdíl od zinku v kyselině to není redoxní reakce: žádný atom nemění oxidační číslo. Vzniklý oxid uhličitý dokážeš vápennou vodou.",
+        "en": "CaCO3 + 2 HCl → CaCl2 + H2O + CO2. A strong acid is fully split into ions in water, so there are plenty of H⁺ ions and the reaction is fast; the carbonate CO3²⁻ takes two H⁺ ions and falls apart into H2O and CO2. Unlike zinc in acid, this is not a redox reaction: no atom changes its oxidation number. You can prove the carbon dioxide with limewater."
+      }
+    },
+    "where": {
+      "cs": "Geologové kapou zředěnou kyselinu na kámen: když šumí, je v něm vápenec. Kyselé deště stejně pomalu rozežírají vápencové a mramorové sochy.",
+      "en": "Geologists drip dilute acid on rock: if it fizzes, there is limestone in it. Acid rain slowly eats away limestone and marble statues in the same way."
+    },
+    "related": [
+      "spell.sumiva_skorapka",
+      "spell.sopka",
+      "spell.vapenna_voda",
+      "spell.odsireni",
+      "spell.solvay"
+    ],
     "reviewed": false
   },
   {
@@ -145,6 +371,35 @@
     },
     "rx": [
       "rx.fe_cuso4"
+    ],
+    "hint": {
+      "cs": "Ne každý kov chce zůstat rozpuštěný. Zkus, kdo koho z roztoku vystrčí.",
+      "en": "Not every metal wants to stay dissolved. Find out who pushes whom out of the solution."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Železný hřebík v modrém roztoku se pomalu pokryje červenohnědou mědí. Železo si s mědí vymění místo: železo jde do roztoku a měď vyleze ven.",
+        "en": "An iron nail in a blue solution slowly gets coated with reddish-brown copper. Iron and copper swap places: the iron goes into the solution and the copper comes out."
+      },
+      "apprentice": {
+        "cs": "Modrá skalice je síran měďnatý a její roztok je plný rozpuštěné mědi. Železo je reaktivnější kov než měď, a proto ji z roztoku vytlačí. Na hřebíku se usadí kovová měď a do roztoku přejde síran železnatý, takže modrá barva slábne a roztok zezelená. Modrá skalice je jedovatá, proto je to školní pokus.",
+        "en": "Blue vitriol is copper(II) sulfate, and its solution is full of dissolved copper. Iron is a more reactive metal than copper, so it pushes copper out of the solution. Metallic copper settles on the nail and iron(II) sulfate goes into the solution, so the blue fades and the liquid turns greenish. Blue vitriol is poisonous, so this is a school experiment."
+      },
+      "master": {
+        "cs": "Fe + CuSO4 → FeSO4 + Cu. Železo se oxiduje (Fe → Fe²⁺ + 2 e⁻) a ionty mědi se redukují (Cu²⁺ + 2 e⁻ → Cu); síranové ionty SO4²⁻ se nemění. Železo stojí v řadě napětí kovů před mědí, je silnější redukční činidlo, a proto reakce běží jen tímto směrem: měď by železo z roztoku nevytlačila. Ubývá modrých iontů Cu²⁺ a přibývá bledě zelených Fe²⁺.",
+        "en": "Fe + CuSO4 → FeSO4 + Cu. Iron is oxidised (Fe → Fe²⁺ + 2 e⁻) and copper ions are reduced (Cu²⁺ + 2 e⁻ → Cu); the sulfate ions SO4²⁻ do not change. Iron is above copper in the reactivity series and is the stronger reducing agent, so the reaction only goes this way: copper would not push iron out of solution. Blue Cu²⁺ ions are used up and pale green Fe²⁺ ions appear."
+      }
+    },
+    "where": {
+      "cs": "Takhle se kdysi získávala měď z důlních vod: házelo se do nich staré železo. Na stejném principu, kdy jeden kov odevzdává elektrony druhému, fungují baterie.",
+      "en": "This is how copper was once won from mine water: old scrap iron was thrown into it. Batteries work on the same idea, with one metal handing electrons to another."
+    },
+    "related": [
+      "spell.horcik_kyselina",
+      "spell.stekajici_vodik",
+      "spell.modra_sracenina",
+      "spell.modra_bila_modra",
+      "spell.malachit"
     ],
     "reviewed": false
   },
@@ -162,6 +417,35 @@
     "rx": [
       "rx.cuso4_naoh"
     ],
+    "hint": {
+      "cs": "Smíchej dvě tekutiny a možná v kádince začne sněžit. Jen ten sníh nebude bílý.",
+      "en": "Mix two liquids and it might start snowing in the beaker. Only the snow won't be white."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když se roztok modré skalice potká s louhem, okamžitě se v něm objeví modré vločky. Je to nová látka, která se ve vodě nerozpouští.",
+        "en": "When a blue vitriol solution meets lye, blue flakes appear in it at once. They are a new substance that does not dissolve in water."
+      },
+      "apprentice": {
+        "cs": "Síran měďnatý i hydroxid sodný jsou rozpuštěné ve vodě. Po smíchání vznikne hydroxid měďnatý, který se ve vodě nerozpouští, a tak vypadne jako modrá rosolovitá sraženina. Druhý produkt, síran sodný, zůstane rozpuštěný a není vidět. Obě výchozí látky jsou nebezpečné, proto je to školní pokus.",
+        "en": "Copper(II) sulfate and sodium hydroxide are both dissolved in water. When they are mixed, copper(II) hydroxide forms; it does not dissolve in water, so it drops out as a blue, jelly-like precipitate. The other product, sodium sulfate, stays dissolved and cannot be seen. Both starting substances are hazardous, so this is a school experiment."
+      },
+      "master": {
+        "cs": "CuSO4 + 2 NaOH → Cu(OH)2 + Na2SO4. V roztoku se potkají ionty Cu²⁺ a OH⁻ a spojí se do nerozpustného hydroxidu: Cu²⁺ + 2 OH⁻ → Cu(OH)2. Ionty Na⁺ a SO4²⁻ zůstanou volně v roztoku. Je to srážecí reakce, oxidační čísla se nemění. Na jeden ion Cu²⁺ jsou potřeba dva ionty OH⁻, proto je ve vyčíslené rovnici 2 NaOH.",
+        "en": "CuSO4 + 2 NaOH → Cu(OH)2 + Na2SO4. In solution Cu²⁺ and OH⁻ ions meet and join into the insoluble hydroxide: Cu²⁺ + 2 OH⁻ → Cu(OH)2. The Na⁺ and SO4²⁻ ions stay free in the solution. It is a precipitation reaction, and no oxidation numbers change. Each Cu²⁺ ion needs two OH⁻ ions, which is why the balanced equation has 2 NaOH."
+      }
+    },
+    "where": {
+      "cs": "Podle barvy sraženiny chemici poznají, které ionty kovů jsou v roztoku. Při čištění odpadních vod se rozpuštěné kovy srážejí jako hydroxidy a pak se odfiltrují.",
+      "en": "From the colour of a precipitate, chemists can tell which metal ions are in a solution. In wastewater treatment, dissolved metals are precipitated as hydroxides and then filtered out."
+    },
+    "related": [
+      "spell.cerna_sracenina",
+      "spell.pomedeny_hrebik",
+      "spell.modra_bila_modra",
+      "spell.malachit",
+      "spell.kouzelna_ruzova"
+    ],
     "reviewed": false
   },
   {
@@ -177,6 +461,34 @@
     },
     "rx": [
       "rx.cuoh2_rozklad"
+    ],
+    "hint": {
+      "cs": "Modrý sníh má ještě jedno tajemství. Stačí mu trochu horka.",
+      "en": "The blue snow has one more secret. All it needs is a little heat."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když modrý sníh z hydroxidu mědi zahřeješ, zčerná. Teplo z něj vyžene vodu a zbude černý oxid mědi.",
+        "en": "When you heat the blue snow of copper hydroxide, it turns black. The heat drives water out of it and black copper oxide is left."
+      },
+      "apprentice": {
+        "cs": "Hydroxid měďnatý je nestálý. Při zahřátí se rozloží na černý oxid měďnatý a vodu. Je to rozklad: z jedné látky vzniknou dvě jednodušší. Teplo se musí pořád dodávat, proto se bez kahanu nic neděje. Zahřívání patří jen do školní laboratoře.",
+        "en": "Copper(II) hydroxide is unstable. When heated, it breaks down into black copper(II) oxide and water. This is a decomposition: one substance becomes two simpler ones. Heat has to keep being supplied, so nothing happens without the burner. Heating belongs in a school lab only."
+      },
+      "master": {
+        "cs": "Cu(OH)2 → CuO + H2O. Při tepelném rozkladu dají dva hydroxidové ionty OH⁻ jeden oxidový ion O²⁻ a molekulu vody. Měď zůstává v oxidačním stavu +II, takže nejde o redox. Reakce je endotermní, teplo je potřeba stále dodávat. Barva se mění z modré na černou, protože CuO má jinou stavbu a pohlcuje skoro všechno viditelné světlo.",
+        "en": "Cu(OH)2 → CuO + H2O. In thermal decomposition two hydroxide ions OH⁻ give one oxide ion O²⁻ and a water molecule. Copper stays in the +2 oxidation state, so this is not redox. The reaction is endothermic and needs a steady supply of heat. The colour goes from blue to black because CuO has a different structure that absorbs almost all visible light."
+      }
+    },
+    "where": {
+      "cs": "Oxid měďnatý se používá k barvení skla a keramiky a jako výchozí látka pro jiné sloučeniny mědi. Ve Fabrice z něj s uhlíkem vznikne kovová měď.",
+      "en": "Copper(II) oxide is used to colour glass and ceramics and as a starting material for other copper compounds. In the Factory, heating it with carbon gives metallic copper."
+    },
+    "related": [
+      "spell.modra_sracenina",
+      "spell.malachit",
+      "spell.modra_bila_modra",
+      "spell.horeni_uhliku"
     ],
     "reviewed": false
   },
@@ -194,6 +506,35 @@
     "rx": [
       "rx.skalice_dehydratace"
     ],
+    "hint": {
+      "cs": "Některé barvy umí cestu tam i zpátky. Stačí teplo a pak pár kapek.",
+      "en": "Some colours can make the trip there and back. All it takes is heat, then a few drops."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Modrá skalice má v krystalech schovanou vodu. Zahřátím ji vyženeš a krystaly zbělají; kapka vody je zase zmodří a přitom zahřeje.",
+        "en": "Blue vitriol hides water inside its crystals. Heating drives it out and the crystals turn white; a drop of water turns them blue again and makes them warm."
+      },
+      "apprentice": {
+        "cs": "Modrá skalice je síran měďnatý s vodou zabudovanou přímo v krystalech: na každou jednotku síranu připadá pět molekul vody. Říká se jí krystalová voda a právě ona dělá barvu modrou. Při zahřátí voda unikne jako pára a zbude bílý bezvodý síran měďnatý. Po přidání vody se zase naváže, prášek zmodrá a uvolní teplo. Skalice je jedovatá, proto se s ní pracuje jen ve škole.",
+        "en": "Blue vitriol is copper(II) sulfate with water built right into its crystals: five water molecules for every unit of sulfate. This is called water of crystallisation, and it is what makes the colour blue. When heated, the water escapes as steam and white anhydrous copper(II) sulfate is left. Add water and it binds again, the powder turns blue and gives off heat. Blue vitriol is poisonous, so it is only handled at school."
+      },
+      "master": {
+        "cs": "CuSO4·5H2O → CuSO4 + 5 H2O. Čtyři z pěti molekul vody sedí přímo kolem iontu Cu²⁺ jako ligandy a mění, jakou část světla ion pohlcuje; pátá je vázaná v mřížce. Bez vody je síran bílý. Dehydratace je endotermní a reakce je vratná: zpětné navázání vody (CuSO4 + 5 H2O → CuSO4·5H2O) teplo uvolní. Bezvodý CuSO4 je na vodu tak citlivý, že slouží jako její důkaz.",
+        "en": "CuSO4·5H2O → CuSO4 + 5 H2O. Four of the five water molecules sit right around the Cu²⁺ ion as ligands and change which part of the light the ion absorbs; the fifth is held in the lattice. Without water the sulfate is white. Dehydration is endothermic and the reaction is reversible: binding the water again (CuSO4 + 5 H2O → CuSO4·5H2O) releases heat. Anhydrous CuSO4 is so sensitive to water that it is used to test for it."
+      }
+    },
+    "where": {
+      "cs": "Bílý bezvodý síran měďnatý slouží jako zkouška na vodu. Modrá skalice se ve vinicích a sadech používá proti plísním.",
+      "en": "White anhydrous copper(II) sulfate is used as a test for water. Blue vitriol is used in vineyards and orchards against moulds."
+    },
+    "related": [
+      "spell.modra_sracenina",
+      "spell.cerna_sracenina",
+      "spell.pomedeny_hrebik",
+      "spell.malachit",
+      "proc.krystalizace"
+    ],
     "reviewed": false
   },
   {
@@ -209,6 +550,35 @@
     },
     "rx": [
       "rx.malachit_rozklad"
+    ],
+    "hint": {
+      "cs": "Krásný zelený kámen ukrývá kov. První krok k němu je horko.",
+      "en": "A beautiful green stone hides a metal. The first step towards it is heat."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Malachit je zelený kámen, ve kterém je schovaná měď. Když ho silně zahřeješ, zčerná a vypustí plyn a páru.",
+        "en": "Malachite is a green stone with copper hidden inside. When you heat it strongly, it turns black and lets out gas and steam."
+      },
+      "apprentice": {
+        "cs": "Malachit je nerost, zásaditý uhličitan měďnatý. Žárem se rozloží na černý oxid měďnatý, oxid uhličitý a vodní páru. Je to rozklad podobný pálení vápna. Z černého oxidu se pak dá s uhlíkem získat kovová měď; tak lidé v pravěku vyráběli první měď. Žíhání patří do školní laboratoře.",
+        "en": "Malachite is a mineral, a basic copper(II) carbonate. Strong heat breaks it down into black copper(II) oxide, carbon dioxide and steam. It is a decomposition much like burning limestone to make lime. Heating the black oxide with carbon then gives metallic copper; that is how people in prehistoric times made the first copper. Strong heating belongs in a school lab."
+      },
+      "master": {
+        "cs": "Cu2CO3(OH)2 → 2 CuO + CO2 + H2O. Zásaditý uhličitan měďnatý obsahuje ionty Cu²⁺, CO3²⁻ a OH⁻; teplem se uhličitan rozpadne na O²⁻ a CO2 a dva hydroxidy na O²⁻ a H2O. Měď zůstává v oxidačním stavu +II, nejde o redox. Rozklad je endotermní. Vzniklý CuO je surovina pro redukci uhlíkem: 2 CuO + C → 2 Cu + CO2.",
+        "en": "Cu2CO3(OH)2 → 2 CuO + CO2 + H2O. Basic copper(II) carbonate contains Cu²⁺, CO3²⁻ and OH⁻ ions; heat breaks the carbonate into O²⁻ and CO2 and the two hydroxides into O²⁻ and H2O. Copper stays in the +2 oxidation state, so this is not redox. The decomposition is endothermic. The CuO formed is the raw material for reduction with carbon: 2 CuO + C → 2 Cu + CO2."
+      }
+    },
+    "where": {
+      "cs": "Malachit se brousí na šperky a ozdoby. Zelená měděnka na starých měděných střechách je mu příbuzná: také je to zásaditá sůl mědi.",
+      "en": "Malachite is cut and polished into jewellery and ornaments. The green patina on old copper roofs is a relative: it is also a basic copper salt."
+    },
+    "related": [
+      "spell.cerna_sracenina",
+      "spell.modra_sracenina",
+      "spell.horeni_uhliku",
+      "spell.vapenec_kyselina",
+      "spell.pomedeny_hrebik"
     ],
     "reviewed": false
   },
@@ -226,6 +596,39 @@
     "rx": [
       "rx.mg_horeni"
     ],
+    "hint": {
+      "cs": "Některé kovy v plameni jen zčernají. Jeden tě ale oslní.",
+      "en": "Some metals just blacken in a flame. One of them will dazzle you."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Hořčíková páska v plameni vzplane oslnivě bílým světlem. Zbude z ní bílý prášek, ve kterém je hořčík spojený s kyslíkem.",
+        "en": "Magnesium ribbon in a flame bursts into dazzling white light. What is left is a white powder: magnesium joined with oxygen."
+      },
+      "apprentice": {
+        "cs": "Hořčík je kov, který se v plameni rychle slučuje s kyslíkem ze vzduchu. Vzniká oxid hořečnatý, bílý prášek, a uvolní se spousta tepla a světla. Světlo je tak silné, že se do něj nemá dívat přímo, a hořící hořčík se nedá uhasit vodou. Proto se s ním pracuje jen ve škole, v kleštích a pod dohledem učitele.",
+        "en": "Magnesium is a metal that combines quickly with oxygen from the air in a flame. It forms magnesium oxide, a white powder, and gives off lots of heat and light. The light is so bright that you should not look straight at it, and burning magnesium cannot be put out with water. That is why it is only handled at school, with tongs and a teacher watching."
+      },
+      "master": {
+        "cs": "2 Mg + O2 → 2 MgO. Hořčík se oxiduje (Mg → Mg²⁺ + 2 e⁻) a kyslík se redukuje (O2 + 4 e⁻ → 2 O²⁻); vznikne iontová sloučenina MgO. Reakce je silně exotermní a teplota je tak vysoká, že rozžhavené částice MgO září bílým světlem, včetně ultrafialového. Na vzduchu se navíc trochu hořčíku sloučí i s dusíkem; hra počítá jen s kyslíkem.",
+        "en": "2 Mg + O2 → 2 MgO. Magnesium is oxidised (Mg → Mg²⁺ + 2 e⁻) and oxygen is reduced (O2 + 4 e⁻ → 2 O²⁻), forming the ionic compound MgO. The reaction is strongly exothermic and so hot that the glowing MgO particles shine with white light, ultraviolet included. In air a little magnesium also combines with nitrogen; the game counts only oxygen."
+      }
+    },
+    "where": {
+      "cs": "Dřív si fotografové svítili hořčíkem při focení. Oxid hořečnatý snese obrovský žár, a proto se z něj dělá vyzdívka pecí.",
+      "en": "Photographers once used burning magnesium as a flash. Magnesium oxide can take enormous heat, so it is used to line furnaces."
+    },
+    "related": [
+      "spell.horcik_kyselina",
+      "spell.horeni_zeleza",
+      "spell.horeni_uhliku",
+      "spell.horeni_siry",
+      "spell.stekajici_vodik"
+    ],
+    "simplification": {
+      "cs": "Na vzduchu vzniká kromě oxidu hořečnatého i trochu nitridu hořečnatého; hra ho nepočítá.",
+      "en": "In air a little magnesium nitride forms besides magnesium oxide; the game leaves it out."
+    },
     "reviewed": false
   },
   {
@@ -241,6 +644,35 @@
     },
     "rx": [
       "rx.c_horeni"
+    ],
+    "hint": {
+      "cs": "Některé věci v plameni nehoří plamenem, ale jen tiše žhnou.",
+      "en": "Some things don't burn with a flame at all; they just glow quietly."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Uhlík v plameni oranžově žhne jako uhlíky v ohništi. Spojuje se s kyslíkem a mění se v neviditelný plyn.",
+        "en": "Carbon glows orange in a flame, like embers in a fireplace. It joins with oxygen and turns into an invisible gas."
+      },
+      "apprentice": {
+        "cs": "Dřevěné uhlí je skoro čistý uhlík. Při hoření se slučuje s kyslíkem ze vzduchu na oxid uhličitý, plyn, který vydechujeme i my. Neplápolá velkým plamenem, ale žhne, protože hoří přímo na povrchu pevné látky. Uvolňuje se hodně tepla, proto se uhlím topí a griluje. S ohněm se pracuje jen s dospělým, v laboratoři s učitelem.",
+        "en": "Charcoal is almost pure carbon. When it burns, it combines with oxygen from the air to make carbon dioxide, the gas we breathe out too. It does not blaze with big flames; it glows, because it burns right on the surface of the solid. It gives off a lot of heat, which is why coal and charcoal are used for heating and grilling. Fire is only for working with an adult, and in the lab with a teacher."
+      },
+      "master": {
+        "cs": "C + O2 → CO2. Uhlík se oxiduje z oxidačního čísla 0 na +IV, kyslík se redukuje z 0 na −II. Reakce probíhá na povrchu pevného uhlíku, a proto je vidět žhnutí místo plamene. Je silně exotermní: spálením jednoho molu uhlíku (12 g) se uvolní asi 394 kJ. Když kyslík chybí, vzniká jedovatý oxid uhelnatý CO, a proto se gril ani kamna nesmí používat v uzavřené místnosti.",
+        "en": "C + O2 → CO2. Carbon is oxidised from oxidation number 0 to +4, and oxygen is reduced from 0 to −2. The reaction happens on the surface of the solid carbon, so you see a glow instead of a flame. It is strongly exothermic: burning one mole of carbon (12 g) releases about 394 kJ. When oxygen is short, poisonous carbon monoxide CO forms instead, which is why grills and stoves must never be used in a closed room."
+      }
+    },
+    "where": {
+      "cs": "Uhlí se pálí v elektrárnách a teplárnách, dřevěné uhlí na grilu. Koks z uhlí je ve vysoké peci palivem i látkou, která z rudy vyrábí železo.",
+      "en": "Coal is burned in power and heating plants, and charcoal on the grill. In a blast furnace, coke made from coal is both the fuel and the substance that turns ore into iron."
+    },
+    "related": [
+      "spell.horeni_siry",
+      "spell.oslnivy_horcik",
+      "spell.horeni_lihu",
+      "spell.vapenna_voda",
+      "spell.malachit"
     ],
     "reviewed": false
   },
@@ -258,6 +690,34 @@
     "rx": [
       "rx.s_horeni"
     ],
+    "hint": {
+      "cs": "Někdy má plamen úplně jinou barvu, než má látka, která hoří.",
+      "en": "Sometimes a flame is a completely different colour from the thing that is burning."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Žlutá síra hoří malým modrým plamenem. Vzniká z ní štiplavý plyn, který páchne jako škrtnutá zápalka, a proto se pokus dělá v digestoři.",
+        "en": "Yellow sulfur burns with a small blue flame. It makes a sharp gas that smells like a struck match, so the experiment is done in a fume hood."
+      },
+      "apprentice": {
+        "cs": "Síra je žlutý nekov. Při hoření se slučuje s kyslíkem na oxid siřičitý, bezbarvý plyn se štiplavým zápachem, který dráždí nos a plíce. Proto se síra pálí jen ve škole a jen v digestoři, která plyn odsává. Ze stejného plynu v kouři z uhlí vznikají kyselé deště.",
+        "en": "Sulfur is a yellow non-metal. When it burns, it combines with oxygen to form sulfur dioxide, a colourless gas with a sharp smell that irritates the nose and lungs. That is why sulfur is burned only at school and only in a fume hood that sucks the gas away. The same gas in smoke from coal causes acid rain."
+      },
+      "master": {
+        "cs": "S + O2 → SO2. Síra se oxiduje z oxidačního čísla 0 na +IV, kyslík se redukuje na −II. Modrou barvu plamene vyzařují excitované částice síry v plameni. Oxid siřičitý je kyselý oxid: s vodou dává kyselý roztok a v ovzduší se dál oxiduje, a proto přispívá ke kyselým dešťům.",
+        "en": "S + O2 → SO2. Sulfur is oxidised from oxidation number 0 to +4, and oxygen is reduced to −2. The blue colour of the flame is light given off by excited sulfur particles in the flame. Sulfur dioxide is an acidic oxide: with water it gives an acidic solution, and in the air it is oxidised further, which is how it adds to acid rain."
+      }
+    },
+    "where": {
+      "cs": "Ve velkém se síra pálí jako první krok výroby kyseliny sírové. Oxid siřičitý se v malém množství používá ke konzervování vína a sušeného ovoce.",
+      "en": "On a large scale, burning sulfur is the first step in making sulfuric acid. In small amounts, sulfur dioxide is used to preserve wine and dried fruit."
+    },
+    "related": [
+      "spell.odsireni",
+      "spell.horeni_uhliku",
+      "spell.oslnivy_horcik",
+      "spell.horeni_zeleza"
+    ],
     "reviewed": false
   },
   {
@@ -274,6 +734,38 @@
     "rx": [
       "rx.fe_horeni"
     ],
+    "hint": {
+      "cs": "Kus kovu v plameni jen zčervená. Tisíc tenoučkých vláken je ale jiný příběh.",
+      "en": "A lump of metal in a flame just glows red. A thousand thin threads are another story."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Hřebík v plameni nehoří, ale tenoučká ocelová vata vzplane a jiskří. Železo se přitom spojuje s kyslíkem a vznikne černá křehká hmota.",
+        "en": "A nail won't burn in a flame, but thin steel wool catches fire and sparkles. The iron joins with oxygen and becomes a black, brittle mass."
+      },
+      "apprentice": {
+        "cs": "Železo s kyslíkem reaguje vždycky, jen obvykle pomalu. Ocelová vata má ale obrovský povrch, kyslík se dostane ke každému vláknu, a tak železo v plameni opravdu hoří a sype jiskry. Vzniká černý oxid železnato-železitý. Pokus je jen pro školu, protože jiskry létají a pálí.",
+        "en": "Iron always reacts with oxygen, just usually slowly. Steel wool, though, has a huge surface, so oxygen reaches every thread, and the iron really burns in the flame, throwing sparks. Black iron(II,III) oxide forms. This experiment is for school only, because the sparks fly and burn."
+      },
+      "master": {
+        "cs": "3 Fe + 2 O2 → Fe3O4. Fe3O4 je smíšený oxid s ionty Fe²⁺ a Fe³⁺ v poměru 1 : 2; železo se tedy oxiduje zčásti na +II a zčásti na +III a kyslík se redukuje na −II. Rychlost závisí na povrchu: jemná vlákna mají na stejnou hmotnost mnohem víc povrchu než hřebík a rychle se prohřejí. Ve skutečnosti vzniká směs oxidů železa, hra počítá jen s Fe3O4. Rez je jiná látka, hydratovaný oxid železitý, a vzniká pomalu za přítomnosti vody.",
+        "en": "3 Fe + 2 O2 → Fe3O4. Fe3O4 is a mixed oxide with Fe²⁺ and Fe³⁺ ions in a 1 : 2 ratio, so iron is oxidised partly to +2 and partly to +3, and oxygen is reduced to −2. The rate depends on surface area: fine threads have far more surface per gram than a nail and heat up quickly. In reality a mixture of iron oxides forms; the game counts only Fe3O4. Rust is a different substance, hydrated iron(III) oxide, which forms slowly when water is present."
+      }
+    },
+    "where": {
+      "cs": "Jiskry od brusky jsou drobné kousky železa, které hoří ve vzduchu. Fe3O4 se v přírodě vyskytuje jako magnetit, nerost, který přitahuje magnet.",
+      "en": "The sparks from a grinder are tiny bits of iron burning in the air. In nature Fe3O4 occurs as magnetite, a mineral that is attracted to magnets."
+    },
+    "related": [
+      "spell.oslnivy_horcik",
+      "spell.horeni_uhliku",
+      "spell.horeni_siry",
+      "spell.pomedeny_hrebik"
+    ],
+    "simplification": {
+      "cs": "Hra počítá jen s oxidem železnato-železitým; při hoření vzniká směs oxidů železa.",
+      "en": "The game counts only iron(II,III) oxide; burning iron gives a mix of iron oxides."
+    },
     "reviewed": false
   },
   {
@@ -306,6 +798,35 @@
     "rx": [
       "rx.vapenna_voda_co2"
     ],
+    "hint": {
+      "cs": "Jak dokázat plyn, který není vidět ani cítit? Pomůže ti někdo čirý.",
+      "en": "How do you prove a gas you can neither see nor smell? Someone clear can help."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Vápenná voda je čirá, dokud do ní nepřijde oxid uhličitý. Pak se zakalí, protože v ní vznikne drobounký vápenec.",
+        "en": "Limewater stays clear until carbon dioxide gets into it. Then it turns cloudy, because tiny bits of limestone form in it."
+      },
+      "apprentice": {
+        "cs": "Vápenná voda je roztok hydroxidu vápenatého. Když s ní reaguje oxid uhličitý, vznikne uhličitan vápenatý, tedy vápenec, který se ve vodě nerozpouští. Drobné částečky vápence roztok zakalí do mléčně bílé. Tak chemici poznají, že plyn z pokusu je opravdu oxid uhličitý. Vápenná voda je zásaditá a dráždivá, proto patří do školy.",
+        "en": "Limewater is a solution of calcium hydroxide. When carbon dioxide reacts with it, calcium carbonate forms, which is limestone, and it does not dissolve in water. Tiny particles of it turn the solution milky white. That is how chemists know a gas from an experiment really is carbon dioxide. Limewater is alkaline and irritating, so it belongs at school."
+      },
+      "master": {
+        "cs": "Ca(OH)2 + CO2 → CaCO3 + H2O. Oxid uhličitý je kyselý oxid a hydroxid vápenatý zásada, jde tedy o acidobazickou reakci. Ionty Ca²⁺ se spojí s uhličitanovými ionty CO3²⁻ a vznikne nerozpustná sraženina CaCO3. Je to důkazová reakce: zákal ukáže CO2, i když ho není vidět ani cítit. Při dlouhém probublávání se zákal znovu rozpustí, protože vzniká rozpustný hydrogenuhličitan; hra tento krok nepočítá.",
+        "en": "Ca(OH)2 + CO2 → CaCO3 + H2O. Carbon dioxide is an acidic oxide and calcium hydroxide a base, so this is an acid–base reaction. Ca²⁺ ions join carbonate ions CO3²⁻ to form an insoluble CaCO3 precipitate. It is a test reaction: the cloudiness reveals CO2 even though you cannot see or smell it. If you bubble gas through for a long time, the cloudiness dissolves again because soluble hydrogen carbonate forms; the game does not include this step."
+      }
+    },
+    "where": {
+      "cs": "Takhle tvrdne vápenná malta ve starých zdech: pomalu si bere oxid uhličitý ze vzduchu a mění se zpět na vápenec. Příbuzné reakce uhličitanu vápenatého stojí i za krápníky v jeskyních.",
+      "en": "This is how lime mortar hardens in old walls: it slowly takes carbon dioxide from the air and turns back into limestone. Related reactions of calcium carbonate build the stalactites in caves."
+    },
+    "related": [
+      "spell.sopka",
+      "spell.vapenec_kyselina",
+      "spell.sodovka",
+      "spell.kvaseni",
+      "spell.horeni_uhliku"
+    ],
     "reviewed": false
   },
   {
@@ -326,6 +847,34 @@
       "cs": "Většina oxidu uhličitého je ve vodě jen rozpuštěná; kyselina uhličitá z něj vzniká jen z malé části.",
       "en": "Most carbon dioxide just dissolves in water; only a small part becomes carbonic acid."
     },
+    "hint": {
+      "cs": "Proč bublinky vyskočí, až když lahev otevřeš?",
+      "en": "Why do the bubbles only appear once you open the bottle?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "V sodovce je oxid uhličitý natlačený do vody pod tlakem. Když lahev otevřeš, tlak povolí a plyn uniká v bublinkách.",
+        "en": "Soda water has carbon dioxide squeezed into it under pressure. When you open the bottle, the pressure drops and the gas escapes as bubbles."
+      },
+      "apprentice": {
+        "cs": "Oxid uhličitý se pod tlakem rozpustí ve vodě a malá část z něj s vodou vytvoří kyselinu uhličitou. Proto má sodovka trochu kyselou, štiplavou chuť. Po otevření lahve tlak klesne a plyn pomalu vyprchává, sodovka zvětrá. Ve hře se všechen oxid uhličitý mění na kyselinu uhličitou; ve skutečnosti je většina jen rozpuštěná.",
+        "en": "Under pressure, carbon dioxide dissolves in water, and a small part of it reacts with the water to make carbonic acid. That gives soda water its slightly sour, tingly taste. When the bottle is opened, the pressure falls and the gas slowly escapes, so the drink goes flat. In the game all the carbon dioxide becomes carbonic acid; in reality most of it is simply dissolved."
+      },
+      "master": {
+        "cs": "CO2 + H2O ⇌ H2CO3. Reakce je vratná: pod tlakem se rovnováha posouvá doprava, po otevření lahve doleva a CO2 uniká. Ve skutečnosti se na H2CO3 změní jen asi jedna molekula CO2 z několika set, zbytek je pouze rozpuštěný; hra to zjednodušuje. Kyselina uhličitá je slabá a odštěpí jen málo iontů H⁺ (H2CO3 ⇌ H⁺ + HCO3⁻), přesto má sodovka pH kolem 4.",
+        "en": "CO2 + H2O ⇌ H2CO3. The reaction is reversible: under pressure the equilibrium shifts to the right, and when the bottle is opened it shifts to the left and CO2 escapes. In reality only about one CO2 molecule in several hundred becomes H2CO3; the rest is just dissolved, and the game simplifies this. Carbonic acid is weak and releases only a few H⁺ ions (H2CO3 ⇌ H⁺ + HCO3⁻), yet soda water still has a pH of about 4."
+      }
+    },
+    "where": {
+      "cs": "Sodovka, limonády a minerálky s bublinkami. Oxid uhličitý rozpuštěný v mořích okyseluje vodu a škodí korálům a mlžům.",
+      "en": "Soda water, fizzy drinks and sparkling mineral water. Carbon dioxide dissolving in the oceans makes the water more acidic and harms corals and shellfish."
+    },
+    "related": [
+      "spell.vapenna_voda",
+      "spell.sopka",
+      "spell.duha_zeli",
+      "spell.kouzelna_ruzova"
+    ],
     "reviewed": false
   },
   {
@@ -477,6 +1026,34 @@
     },
     "rx": [
       "rx.lih_horeni"
+    ],
+    "hint": {
+      "cs": "Některé plameny jsou tak bledé, že je ve dne skoro nevidíš.",
+      "en": "Some flames are so pale you can hardly see them in daylight."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Líh hoří bledým, skoro neviditelným plamenem. Mění se přitom na vodní páru a na stejný plyn, jaký vydechujeme.",
+        "en": "Spirit burns with a pale, almost invisible flame. It turns into water vapour and the same gas we breathe out."
+      },
+      "apprentice": {
+        "cs": "Líh, odborně ethanol, je hořlavá kapalina. Při hoření se slučuje s kyslíkem a vzniká oxid uhličitý a vodní pára. Plamen je bledě modrý a málo svítí, proto je hořící líh zrádný: snadno ho přehlédneš. Ve škole se jím topí v lihovém kahanu; s ohněm vždy jen s dospělým.",
+        "en": "Spirit, properly called ethanol, is a flammable liquid. When it burns, it combines with oxygen to make carbon dioxide and water vapour. The flame is pale blue and gives little light, which makes burning spirit treacherous: it is easy to miss. At school it fuels the spirit burner; fire is always for working with an adult."
+      },
+      "master": {
+        "cs": "C2H5OH + 3 O2 → 2 CO2 + 3 H2O. Ethanol se úplně oxiduje: oba atomy uhlíku skončí v CO2 a všech šest atomů vodíku ve vodě. Na jednu molekulu ethanolu jsou potřeba tři molekuly kyslíku. Plamen je bledý, protože v něm skoro nevznikají žhavé částečky sazí, které dávají plameni svíčky žlutou barvu. Reakce je silně exotermní.",
+        "en": "C2H5OH + 3 O2 → 2 CO2 + 3 H2O. Ethanol is fully oxidised: both carbon atoms end up in CO2 and all six hydrogen atoms in water. One molecule of ethanol needs three molecules of oxygen. The flame is pale because hardly any glowing soot particles form in it, and soot is what makes a candle flame yellow. The reaction is strongly exothermic."
+      }
+    },
+    "where": {
+      "cs": "Líh se pálí v lihových kahanech a vařičích a přimíchává se do benzínu jako palivo z rostlin. Vyrábí se kvašením cukru.",
+      "en": "Spirit burns in spirit lamps and camping stoves, and it is blended into petrol as a fuel made from plants. It is made by fermenting sugar."
+    },
+    "related": [
+      "spell.kvaseni",
+      "spell.horeni_uhliku",
+      "spell.stekajici_vodik",
+      "spell.vapenna_voda"
     ],
     "reviewed": false
   },
@@ -663,6 +1240,34 @@
       "cs": "Souhrnná rovnice; čpavek ve věži obíhá a nespotřebovává se.",
       "en": "Summary equation; ammonia circulates inside the tower and is not used up."
     },
+    "hint": {
+      "cs": "Sůl z moře a kámen z lomu se samy nedomluví. S pomocníkem, který se pořád vrací, to jde.",
+      "en": "Salt from the sea and stone from the quarry can't agree on their own. With a helper that keeps coming back, they can."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Ve velké fabrice se z kuchyňské soli a vápence vyrábí soda pro výrobu skla a mýdla. Pomáhá jí čpavek, který pořád obíhá dokola.",
+        "en": "In a big factory, table salt and limestone are turned into soda for making glass and soap. Ammonia helps, going round and round."
+      },
+      "apprentice": {
+        "cs": "Solvayův způsob vymyslel belgický chemik Ernest Solvay před víc než sto padesáti lety. Do slaného roztoku s čpavkem se vhání oxid uhličitý z pálení vápence. Vypadne jedlá soda, hydrogenuhličitan sodný, a ta se zahřátím změní na sodu, uhličitan sodný. Čpavek se získává zpět a použije znovu, proto v souhrnné rovnici vůbec není. Jako odpad zbude chlorid vápenatý.",
+        "en": "The Solvay process was invented by the Belgian chemist Ernest Solvay more than 150 years ago. Carbon dioxide from burning limestone is bubbled into salty water containing ammonia. Baking soda, sodium hydrogen carbonate, drops out, and heating turns it into soda ash, sodium carbonate. The ammonia is recovered and used again, which is why it does not appear in the summary equation at all. Calcium chloride is left over as waste."
+      },
+      "master": {
+        "cs": "Souhrn: 2 NaCl + CaCO3 → Na2CO3 + CaCl2. Přímo by reakce běžela spíš obráceně, protože CaCO3 je nerozpustný; proto jde přes kroky. NaCl + NH3 + CO2 + H2O → NaHCO3 + NH4Cl, kde se NaHCO3 vysráží, protože je ve studeném roztoku málo rozpustný; pak zahřátím 2 NaHCO3 → Na2CO3 + H2O + CO2. CO2 se vrací do věže a čpavek se z NH4Cl regeneruje, takže se v souhrnu nespotřebuje. Oxidační čísla se nikde nemění: kroky jsou acidobazické a srážecí.",
+        "en": "Summary: 2 NaCl + CaCO3 → Na2CO3 + CaCl2. Directly, the reaction would rather run backwards, because CaCO3 is insoluble; so it goes in steps. NaCl + NH3 + CO2 + H2O → NaHCO3 + NH4Cl, where NaHCO3 precipitates because it dissolves poorly in cold solution; then heating gives 2 NaHCO3 → Na2CO3 + H2O + CO2. The CO2 goes back into the tower and the ammonia is regenerated from NH4Cl, so overall it is not used up. No oxidation numbers change anywhere: the steps are acid–base and precipitation reactions."
+      }
+    },
+    "where": {
+      "cs": "Soda se spotřebuje hlavně při výrobě skla, dále do pracích prostředků a mýdel. Jedlá soda z prostředního kroku končí v kuchyni a v kypřicím prášku.",
+      "en": "Most soda ash goes into making glass, and more into washing powders and soaps. Baking soda from the middle step ends up in kitchens and in baking powder."
+    },
+    "related": [
+      "spell.sopka",
+      "spell.vapenec_kyselina",
+      "spell.odsireni",
+      "spell.vapenna_voda"
+    ],
     "reviewed": false
   },
   {
@@ -699,6 +1304,35 @@
       "cs": "Souhrnná rovnice několika kroků v pračce plynů.",
       "en": "Summary of several steps in the scrubber."
     },
+    "hint": {
+      "cs": "Kouř se dá vyprat jako tričko. Zkus, co v pračce zůstane.",
+      "en": "Smoke can be washed like a T-shirt. See what is left in the washer."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když se pálí uhlí, vzniká škodlivý plyn, ze kterého jsou kyselé deště. V pračce plynů ho chytí rozemletý vápenec a vznikne z toho sádra.",
+        "en": "Burning coal makes a harmful gas that causes acid rain. In a gas scrubber, ground limestone catches it and turns it into gypsum."
+      },
+      "apprentice": {
+        "cs": "Uhlí obsahuje trochu síry a při hoření z ní vzniká oxid siřičitý. V pračce plynů se kouř prohání vodou s rozemletým vápencem. Oxid siřičitý se spolu s kyslíkem sloučí s vápencem na sádrovec a uvolní se oxid uhličitý. Ze sádrovce se pak vyrábí sádrokartonové desky. Rovnice je souhrnná, ve skutečnosti jde o několik kroků.",
+        "en": "Coal contains a little sulfur, and burning it makes sulfur dioxide. In a scrubber, the smoke is pushed through water with ground limestone. Together with oxygen, the sulfur dioxide combines with the limestone to form gypsum, and carbon dioxide is released. The gypsum is then made into plasterboard. The equation is a summary; really there are several steps."
+      },
+      "master": {
+        "cs": "2 CaCO3 + 2 SO2 + O2 + 4 H2O → 2 CaSO4·2H2O + 2 CO2. Je to souhrn několika kroků: SO2 se rozpustí ve vodě, reaguje s uhličitanem a vytlačí z něj CO2, a vzniklý siřičitan se kyslíkem oxiduje na síran. Síra se oxiduje z +IV na +VI, kyslík se redukuje na −II. Produkt je dihydrát síranu vápenatého, sádrovec; čtyři molekuly vody z rovnice se stanou jeho krystalovou vodou.",
+        "en": "2 CaCO3 + 2 SO2 + O2 + 4 H2O → 2 CaSO4·2H2O + 2 CO2. This sums up several steps: SO2 dissolves in water, reacts with the carbonate and drives out CO2, and the sulfite formed is oxidised by oxygen to sulfate. Sulfur is oxidised from +4 to +6, and oxygen is reduced to −2. The product is calcium sulfate dihydrate, gypsum; the four water molecules in the equation become its water of crystallisation."
+      }
+    },
+    "where": {
+      "cs": "Pračky plynů stojí u uhelných elektráren a tepláren. Když je v Česku v devadesátých letech postavili, kyselých dešťů ubylo a lesy v Krušných horách se začaly zotavovat.",
+      "en": "Scrubbers stand at coal-fired power and heating plants. When Czechia built them in the 1990s, acid rain decreased and the forests of the Ore Mountains began to recover."
+    },
+    "related": [
+      "spell.horeni_siry",
+      "spell.vapenec_kyselina",
+      "spell.horeni_uhliku",
+      "spell.modra_bila_modra",
+      "spell.solvay"
+    ],
     "reviewed": false
   },
   {
@@ -812,6 +1446,33 @@
       "cs": "Vzniká glukóza a fruktóza; v datech jsou jedna látka. V praxi reakci urychluje kyselina nebo enzym.",
       "en": "It gives glucose and fructose, one substance in the data. In practice an acid or enzyme speeds it up."
     },
+    "hint": {
+      "cs": "Jeden cukr jsou ve skutečnosti dva cukry, které se drží za ruce.",
+      "en": "One sugar is really two sugars holding hands."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Obyčejný cukr je vlastně dva menší cukry spojené dohromady. S vodou a teplem se rozpojí a vznikne sladší sirup.",
+        "en": "Ordinary sugar is really two smaller sugars joined together. With water and warmth they come apart and make a sweeter syrup."
+      },
+      "apprentice": {
+        "cs": "Řepný cukr, sacharóza, má molekulu ze dvou menších cukrů: glukózy (hroznového cukru) a fruktózy (ovocného cukru). Při hydrolýze se k ní připojí voda a molekula se rozdělí. Samo to jde velmi pomalu, v praxi to urychlí kyselina nebo enzym. Ve hře jsou glukóza a fruktóza jedna látka, protože mají stejný vzorec.",
+        "en": "Table sugar, sucrose, has a molecule made of two smaller sugars: glucose (grape sugar) and fructose (fruit sugar). In hydrolysis, water joins the molecule and splits it in two. On its own this is very slow; in practice an acid or an enzyme speeds it up. In the game glucose and fructose are one substance, because they have the same formula."
+      },
+      "master": {
+        "cs": "C12H22O11 + H2O → 2 C6H12O6. Voda štěpí glykosidovou vazbu mezi glukózou a fruktózou; vznikne jeden mol glukózy a jeden mol fruktózy. Obě mají stejný souhrnný vzorec C6H12O6, ale jinou stavbu molekuly, jsou to izomery. Hra je zapisuje jako jednu látku, proto 2 C6H12O6. Reakci katalyzují ionty H⁺ z kyseliny nebo enzym invertáza; bez katalyzátoru je velmi pomalá.",
+        "en": "C12H22O11 + H2O → 2 C6H12O6. Water breaks the glycosidic bond between glucose and fructose, giving one mole of glucose and one mole of fructose. Both have the same formula C6H12O6 but differently built molecules: they are isomers. The game writes them as one substance, hence 2 C6H12O6. The reaction is catalysed by H⁺ ions from an acid or by the enzyme invertase; without a catalyst it is very slow."
+      }
+    },
+    "where": {
+      "cs": "Včely enzymem štěpí sacharózu z nektaru, a proto je v medu hlavně glukóza a fruktóza. Stejnou chemií se vyrábí invertní sirup pro cukráře.",
+      "en": "Bees split the sucrose in nectar with an enzyme, which is why honey is mostly glucose and fructose. Invert syrup for confectioners is made by the same chemistry."
+    },
+    "related": [
+      "spell.kvaseni",
+      "spell.slon_pasta",
+      "spell.modry_skrob"
+    ],
     "reviewed": false
   },
   {
@@ -878,6 +1539,34 @@
       "cs": "Indikátor z červeného zelí",
       "en": "Red cabbage indicator"
     },
+    "hint": {
+      "cs": "Jedna zelenina umí malovat. Barvy jí dodají věci, které máš v kuchyni.",
+      "en": "One vegetable can paint. Things from your kitchen give it the colours."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Šťáva z červeného zelí mění barvu podle toho, co potká. Kyselé ji zbarví do červena, zásadité do modra a zelena.",
+        "en": "Red cabbage juice changes colour depending on what it meets. Sour things turn it red; their opposites, bases, turn it blue and green."
+      },
+      "apprentice": {
+        "cs": "Červené zelí obsahuje barviva antokyany. Ta mění tvar podle toho, jestli je okolí kyselé, neutrální, nebo zásadité, a s tvarem mění i barvu. Ocet je kyselý a zbarví šťávu červeně až růžově, voda ji nechá modrofialovou, jedlá soda a mýdlová voda jsou zásadité a dají modrozelenou až zelenou. Takové látce se říká indikátor.",
+        "en": "Red cabbage contains pigments called anthocyanins. They change shape depending on whether their surroundings are acidic, neutral or basic, and with the shape they change colour. Vinegar is acidic and turns the juice red to pink, water leaves it blue-violet, and baking soda and soapy water are basic and give blue-green to green. A substance like this is called an indicator."
+      },
+      "master": {
+        "cs": "Tato karta nemá rovnici: barvy se řídí stupnicí pH, ne jednou reakcí. Molekuly antokyanů přijímají nebo odevzdávají ionty H⁺, mění tím stavbu a s ní i to, jaké světlo pohlcují. V kyselém roztoku (pH 1–3) jsou červené až růžové, kolem pH 7 modrofialové, v zásaditém (pH 9–11) modrozelené až zelené a ve velmi zásaditém žluté. pH měří koncentraci iontů H⁺: každý stupeň znamená desetkrát víc, nebo desetkrát míň.",
+        "en": "This card has no equation: the colours follow the pH scale, not a single reaction. Anthocyanin molecules take up or give away H⁺ ions, which changes their structure and so the light they absorb. In acidic solution (pH 1–3) they are red to pink, around pH 7 blue-violet, in basic solution (pH 9–11) blue-green to green, and in very basic solution yellow. pH measures the concentration of H⁺ ions: each step means ten times more or ten times less."
+      }
+    },
+    "where": {
+      "cs": "Na stejném principu fungují indikátorové papírky, kterými se měří pH v laboratoři i v bazénu. Červené zelí vařené s octem zůstane červené, bez kyseliny může zmodrat.",
+      "en": "Indicator papers that measure pH in labs and swimming pools work the same way. Red cabbage cooked with vinegar stays red; without acid it can turn blue."
+    },
+    "related": [
+      "spell.kouzelna_ruzova",
+      "spell.sodovka",
+      "spell.sopka",
+      "spell.modry_skrob"
+    ],
     "reviewed": false
   },
   {
@@ -891,6 +1580,33 @@
       "cs": "Důkaz škrobu jodem",
       "en": "Starch test with iodine"
     },
+    "hint": {
+      "cs": "Některé látky se prozradí barvou, kterou dostanou od jediné kapky.",
+      "en": "Some substances give themselves away by the colour a single drop gives them."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Škrob je v bramborách, rýži i mouce a jod ho prozradí. Kapka jodu zbarví škrob tmavě modře, skoro černě.",
+        "en": "Starch is in potatoes, rice and flour, and iodine gives it away. A drop of iodine turns starch dark blue, almost black."
+      },
+      "apprentice": {
+        "cs": "Škrob je zásobní látka rostlin, dlouhé řetězce poskládané z glukózy. Část těch řetězců je stočená do šroubovice a jod z jodové tinktury se do ní vmáčkne; vznikne tmavě modré zbarvení. Není to obyčejná reakce, při které vzniká nová látka: jod jen sedí uvnitř škrobu. Díky tomu se škrob pozná i v malém množství. Jodová tinktura barví a nesmí se pít, proto jen s dospělým.",
+        "en": "Starch is the food store of plants: long chains built from glucose. Some of these chains are coiled into a spiral, and iodine from iodine tincture squeezes inside it, giving a dark blue colour. This is not an ordinary reaction that makes a new substance: the iodine just sits inside the starch. Thanks to this, even a little starch can be detected. Iodine tincture stains and must never be swallowed, so only with an adult."
+      },
+      "master": {
+        "cs": "Tato karta nemá rovnici: hra ji vede jako detekční pravidlo. Amylóza, nevětvená složka škrobu, tvoří šroubovici a do jejího nitra se vejdou řetízky jodu, hlavně ionty I3⁻ a I5⁻. Tento komplex silně pohlcuje oranžové a červené světlo, a proto vypadá modročerně. Zahřátím se šroubovice rozvine a modrá zmizí, po ochlazení se vrátí.",
+        "en": "This card has no equation: the game treats it as a detection rule. Amylose, the unbranched part of starch, forms a spiral, and chains of iodine, mainly the ions I3⁻ and I5⁻, fit inside it. This complex strongly absorbs orange and red light, so it looks blue-black. Heating unwinds the spiral and the blue disappears; on cooling it comes back."
+      }
+    },
+    "where": {
+      "cs": "Jodem se zkouší, jestli je v potravině škrob, a ovocnáři tak sledují, jak dozrávají jablka: zralá mají škrobu méně. V chemii slouží škrob jako indikátor při titracích s jodem.",
+      "en": "Iodine is used to check foods for starch, and fruit growers use it to follow how apples ripen: ripe ones contain less starch. In chemistry, starch serves as an indicator in titrations with iodine."
+    },
+    "related": [
+      "spell.duha_zeli",
+      "spell.hydrolyza_sacharozy",
+      "spell.kvaseni"
+    ],
     "reviewed": false
   },
   {
@@ -906,6 +1622,33 @@
     },
     "rx": [
       "rx.chlornan_kyselina"
+    ],
+    "hint": {
+      "cs": "Tuhle kartu nechceš získat doma. Ve hře ji odemkne jedna nebezpečná směs.",
+      "en": "This is a card you never want to earn at home. In the game, one dangerous mixture unlocks it."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Některé čisticí prostředky spolu vyrobí jedovatý plyn, když se smíchají. Proto se doma nikdy nemíchají a používá se vždycky jen jeden.",
+        "en": "Some cleaners make a poisonous gas when they are mixed. That is why at home they are never mixed, and only one is used at a time."
+      },
+      "apprentice": {
+        "cs": "Chlorové bělidlo obsahuje chlornan sodný. Když se potká s kyselinou, třeba s kyselým čističem záchodů, uvolní se chlor, žlutozelený jedovatý plyn, který pálí v očích a poškozuje plíce. Ve hře se proto spustí alarm a odsávání. Doma platí jednoduché pravidlo: čisticí prostředky nemíchej a nepřelévej do jiných lahví, a když něco divně páchne, odejdi a zavolej dospělého.",
+        "en": "Chlorine bleach contains sodium hypochlorite. When it meets an acid, such as an acidic toilet cleaner, it releases chlorine, a yellow-green poisonous gas that stings the eyes and damages the lungs. That is why the game sets off an alarm and the extractor. At home there is a simple rule: never mix cleaners or pour them into other bottles, and if something smells strange, leave the room and call an adult."
+      },
+      "master": {
+        "cs": "NaClO + 2 HCl → NaCl + H2O + Cl2. Chlor má v chlornanu oxidační číslo +I a v kyselině −I; při reakci se oba potkají na nule v molekule Cl2. Chlornan je oxidační činidlo a chloridové ionty redukční činidlo; reakci, kde se dva stavy téhož prvku setkají v jednom, se říká synproporcionace. Umožní ji ionty H⁺, a proto je nebezpečná i slabší kyselina, ne jen chlorovodíková.",
+        "en": "NaClO + 2 HCl → NaCl + H2O + Cl2. Chlorine has oxidation number +1 in hypochlorite and −1 in the acid; in the reaction both meet at zero in the Cl2 molecule. Hypochlorite is the oxidising agent and the chloride ions are the reducing agent; a reaction where two states of the same element meet in one is called comproportionation. H⁺ ions make it possible, which is why even weaker acids are dangerous, not only hydrochloric acid."
+      }
+    },
+    "where": {
+      "cs": "Chlorová bělidla a kyselé čističe na vodní kámen nebo záchody najdeš v mnoha domácnostech. Nikdy se nemíchají, ani postupně v jednom záchodě nebo kbelíku.",
+      "en": "Chlorine bleach and acidic limescale or toilet cleaners are found in many homes. They must never be mixed, not even one after the other in the same toilet or bucket."
+    },
+    "related": [
+      "spell.kouzelna_ruzova",
+      "spell.vapenec_kyselina",
+      "spell.horcik_kyselina"
     ],
     "reviewed": false
   },
@@ -1032,6 +1775,1763 @@
     "simplification": {
       "cs": "Řetězec má tisíce jednotek; ve hře 10 balíčků dá 1 granulát.",
       "en": "A chain has thousands of units; in the game 10 packets give 1 pellet."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "proc.krystalizace",
+    "type": "process",
+    "kid_name": {
+      "cs": "Krystaly soli",
+      "en": "Salt crystals"
+    },
+    "name": {
+      "cs": "Krystalizace odpařením",
+      "en": "Crystallisation by evaporation"
+    },
+    "lab_event": "dried",
+    "hint": {
+      "cs": "Co zůstane v misce, když voda odejde?",
+      "en": "What is left in the dish when the water leaves?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Sůl se ve vodě rozpustí a zdánlivě zmizí. Když se voda odpaří, sůl se vrátí jako drobné kostičky, krystaly.",
+        "en": "Salt dissolves in water and seems to vanish. When the water evaporates, the salt comes back as tiny cubes called crystals."
+      },
+      "apprentice": {
+        "cs": "Při rozpouštění se sůl rozpadne na drobné částice, které se rozptýlí mezi molekulami vody. Není to reakce: sůl zůstává pořád solí, jen je rozpuštěná. Když se voda odpařuje, je soli víc, než se ve zbylé vodě udrží, a částice se začnou skládat zpátky do pravidelných krychliček. Čím pomaleji se voda odpařuje, tím větší krystaly vyrostou. Ve hře se miska ohřívá kahanem, aby se nečekalo dlouho.",
+        "en": "When salt dissolves, it breaks into tiny particles that spread out among the water molecules. This is not a reaction: the salt is still salt, just dissolved. As the water evaporates, there is more salt than the remaining water can hold, and the particles start stacking back into neat little cubes. The slower the water evaporates, the bigger the crystals grow. In the game the dish is heated with a burner so you don't have to wait long."
+      },
+      "master": {
+        "cs": "Rozpouštění je fyzikální děj: NaCl(s) → Na⁺(aq) + Cl⁻(aq). Molekuly vody obklopí ionty a vytáhnou je z krystalové mřížky. Při 20 °C se ve 100 g vody rozpustí asi 36 g NaCl, víc už ne: roztok je nasycený. Rozpustnost soli s teplotou skoro neroste, a proto se sůl nezískává ochlazováním, ale odpařením vody; roztok se přesytí a ionty Na⁺ a Cl⁻ se střídavě skládají do krychlové mřížky. Pomalé odpařování dává méně zárodků krystalů, a tedy větší krystaly.",
+        "en": "Dissolving is a physical change: NaCl(s) → Na⁺(aq) + Cl⁻(aq). Water molecules surround the ions and pull them out of the crystal lattice. At 20 °C about 36 g of NaCl dissolve in 100 g of water and no more: the solution is saturated. Salt's solubility hardly rises with temperature, so salt is obtained not by cooling but by evaporating the water; the solution becomes supersaturated and Na⁺ and Cl⁻ ions stack alternately into a cubic lattice. Slow evaporation gives fewer crystal seeds, and so bigger crystals."
+      }
+    },
+    "where": {
+      "cs": "V solných zahradách u moře slunce a vítr odpaří mořskou vodu a zbude sůl. Krystalizací se čistí cukr, léky a mnoho dalších látek.",
+      "en": "In salt pans by the sea, sun and wind evaporate seawater and salt is left behind. Crystallisation is used to purify sugar, medicines and many other substances."
+    },
+    "related": [
+      "spell.modra_bila_modra",
+      "spell.odsireni",
+      "spell.solvay"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.c",
+    "type": "substance",
+    "substance": "c",
+    "kid_name": {
+      "cs": "uhlí",
+      "en": "coal"
+    },
+    "name": {
+      "cs": "uhlík",
+      "en": "carbon"
+    },
+    "hint": {
+      "cs": "Hledej černý jemný prášek ve školní skříňce a zkus, co s ním udělá plamen.",
+      "en": "Look for a fine black solid in the school cabinet and see what a flame does to it."
+    },
+    "about": {
+      "cs": "Uhlík je černá pevná látka, ze které je tuha v tužce i dřevěné uhlí. Diamant je také čistý uhlík, jen má atomy uspořádané jinak. Proto může být stejný prvek měkký a černý, nebo tvrdý a průhledný.",
+      "en": "Carbon is a black solid: pencil lead and charcoal are mostly carbon. A diamond is pure carbon too, only its atoms are arranged differently. That is how one element can be soft and black or hard and clear."
+    },
+    "where": {
+      "cs": "Dřevěné uhlí na grilování, tuha v tužce, diamanty. Uhlík je i v každém živém tvorovi, včetně tebe.",
+      "en": "Barbecue charcoal, pencil lead, diamonds. Carbon is also in every living thing, including you."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.c12h22o11",
+    "type": "substance",
+    "substance": "c12h22o11",
+    "kid_name": {
+      "cs": "cukr",
+      "en": "sugar"
+    },
+    "name": {
+      "cs": "sacharóza",
+      "en": "sucrose"
+    },
+    "hint": {
+      "cs": "Stojí na kuchyňské polici a jeho chuť znáš z čaje.",
+      "en": "It sits on the kitchen shelf, and you know its taste from tea."
+    },
+    "about": {
+      "cs": "Sacharóza je obyčejný cukr: bílé krystalky, které se dobře rozpouštějí ve vodě. Jedna její molekula má 45 atomů uhlíku, vodíku a kyslíku. Když se cukr opatrně zahřívá, zhnědne a vznikne karamel.",
+      "en": "Sucrose is ordinary table sugar: white crystals that dissolve well in water. One molecule has 45 atoms of carbon, hydrogen and oxygen. When sugar is heated gently it turns brown and becomes caramel."
+    },
+    "where": {
+      "cs": "V kuchyni, v sladkostech a v cukrovaru, kde se vyrábí z cukrové řepy nebo cukrové třtiny.",
+      "en": "In the kitchen, in sweets, and in sugar factories that make it from sugar beet or sugar cane."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.c18h35nao2",
+    "type": "substance",
+    "substance": "c18h35nao2",
+    "kid_name": {
+      "cs": "mýdlo",
+      "en": "soap"
+    },
+    "name": {
+      "cs": "stearan sodný",
+      "en": "sodium stearate"
+    },
+    "hint": {
+      "cs": "Schovává se v mýdlové vodě na kuchyňské polici.",
+      "en": "It hides in the soapy water on the kitchen shelf."
+    },
+    "about": {
+      "cs": "Stearan sodný je bílá pevná látka, hlavní součást tuhého mýdla. Jeho dlouhá molekula má jeden konec, který má rád vodu, a druhý, který má rád tuk, a tak umí odnést mastnotu s vodou pryč. Vyrábí se z tuku a hydroxidu sodného.",
+      "en": "Sodium stearate is a white solid and the main part of bar soap. Its long molecule has one end that likes water and another that likes fat, so it can carry grease away with water. It is made from fat and sodium hydroxide."
+    },
+    "where": {
+      "cs": "Tuhé mýdlo v koupelně a mýdlová voda při mytí rukou.",
+      "en": "Bar soap in the bathroom and soapy water when you wash your hands."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.c20h14o4",
+    "type": "substance",
+    "substance": "c20h14o4",
+    "kid_name": {
+      "cs": "fenolftalein",
+      "en": "phenolphthalein"
+    },
+    "name": {
+      "cs": "fenolftalein",
+      "en": "phenolphthalein"
+    },
+    "hint": {
+      "cs": "Je to indikátor ze školní skříňky, který v kyselině mlčí, ale někde jinde se začervená.",
+      "en": "It is an indicator from the school cabinet that stays quiet in acid but blushes somewhere else."
+    },
+    "about": {
+      "cs": "Fenolftalein je bílý prášek, který se v laboratoři používá rozpuštěný v lihu. V kyselé i neutrální vodě je bezbarvý, v zásaditém roztoku zrůžoví až zfialoví. Díky tomu chemici poznají, kdy je roztok zásaditý.",
+      "en": "Phenolphthalein is a white powder that labs use dissolved in alcohol. It is colourless in acidic and neutral water and turns pink to purple in a basic solution. That way chemists can tell when a solution is basic."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích a při titraci. Stavaři jím také zkoušejí beton: kde zůstane bezbarvý, beton už ztratil svou zásaditost.",
+      "en": "In school labs and in titrations. Builders also test concrete with it: where it stays colourless, the concrete has lost its basic nature."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.c2h5oh",
+    "type": "substance",
+    "substance": "c2h5oh",
+    "kid_name": {
+      "cs": "líh",
+      "en": "spirit"
+    },
+    "name": {
+      "cs": "ethanol",
+      "en": "ethanol"
+    },
+    "hint": {
+      "cs": "Najdeš ho ve školní skříňce, ale vzniká i tam, kde droždí mlsá cukr.",
+      "en": "You find it in the school cabinet, but it also appears where yeast nibbles sugar."
+    },
+    "about": {
+      "cs": "Ethanol je bezbarvá kapalina s ostrou vůní, která se snadno vypařuje. Je hořlavý a hoří skoro neviditelným modrým plamenem. Vzniká, když kvasinky rozkládají cukr.",
+      "en": "Ethanol is a colourless liquid with a sharp smell that evaporates easily. It is flammable and burns with an almost invisible blue flame. It is made when yeast breaks down sugar."
+    },
+    "where": {
+      "cs": "V dezinfekci na ruce, v lihových kahanech a v jodové tinktuře.",
+      "en": "In hand sanitiser, in spirit burners and in iodine tincture."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.c6h12o6",
+    "type": "substance",
+    "substance": "c6h12o6",
+    "kid_name": {
+      "cs": "hroznový cukr",
+      "en": "grape sugar"
+    },
+    "name": {
+      "cs": "glukóza",
+      "en": "glucose"
+    },
+    "hint": {
+      "cs": "Na kuchyňské polici stojí vedle obyčejného cukru, ale je trochu jiný.",
+      "en": "On the kitchen shelf it stands next to ordinary sugar, but it is a little different."
+    },
+    "about": {
+      "cs": "Glukóza je bílý sladký prášek, méně sladký než obyčejný cukr. Rostliny ji vyrábějí na slunci z vody a oxidu uhličitého. Tvoje tělo ji nosí v krvi a pálí ji jako palivo pro svaly i mozek.",
+      "en": "Glucose is a sweet white powder, less sweet than table sugar. Plants make it in sunlight from water and carbon dioxide. Your body carries it in your blood and burns it as fuel for your muscles and brain."
+    },
+    "where": {
+      "cs": "V hroznech, v medu a v tabletách hroznového cukru pro sportovce.",
+      "en": "In grapes, in honey and in glucose tablets for athletes."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.c6h8o7",
+    "type": "substance",
+    "substance": "c6h8o7",
+    "kid_name": {
+      "cs": "kyselina citronová",
+      "en": "citric acid"
+    },
+    "name": {
+      "cs": "kyselina citronová",
+      "en": "citric acid"
+    },
+    "hint": {
+      "cs": "Je schovaná v jedné kyselé láhvi z kuchyňské police, která voní po ovoci.",
+      "en": "It hides in a sour bottle on the kitchen shelf that smells of fruit."
+    },
+    "about": {
+      "cs": "Kyselina citronová tvoří bílé krystalky s kyselou chutí. Je to slabá kyselina, a proto je v citronech bezpečná k jídlu. Dostala jméno podle citrusů, ve kterých jí je nejvíc.",
+      "en": "Citric acid forms white crystals with a sour taste. It is a weak acid, which is why it is safe to eat in lemons. It is named after citrus fruit, which contain the most of it."
+    },
+    "where": {
+      "cs": "V citronech a pomerančích, v kyselých bonbonech a v prášcích na odstranění vodního kamene z konvice.",
+      "en": "In lemons and oranges, in sour sweets and in powders that remove limescale from kettles."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.ca_ch3coo_2",
+    "type": "substance",
+    "substance": "ca_ch3coo_2",
+    "kid_name": {
+      "cs": "octan vápenatý",
+      "en": "calcium acetate"
+    },
+    "name": {
+      "cs": "octan vápenatý",
+      "en": "calcium acetate"
+    },
+    "hint": {
+      "cs": "Vznikne potichu v roztoku, když se něco z vajíčka potká s něčím kyselým.",
+      "en": "It forms quietly in solution when something from an egg meets something sour."
+    },
+    "about": {
+      "cs": "Octan vápenatý je bílá sůl, která se dobře rozpouští ve vodě. Vzniká, když ocet rozpouští vápenec nebo vaječnou skořápku. Proto skořápka v octě pomalu mizí, i když ji nevidíš odplouvat.",
+      "en": "Calcium acetate is a white salt that dissolves well in water. It forms when vinegar dissolves limestone or eggshell. That is why an eggshell slowly disappears in vinegar even though you never see it float away."
+    },
+    "where": {
+      "cs": "V potravinářství jako přídatná látka E 263 a v některých lécích.",
+      "en": "In food as the additive E263 and in some medicines."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.ca_oh_2",
+    "type": "substance",
+    "substance": "ca_oh_2",
+    "kid_name": {
+      "cs": "hašené vápno",
+      "en": "slaked lime"
+    },
+    "name": {
+      "cs": "hydroxid vápenatý",
+      "en": "calcium hydroxide"
+    },
+    "hint": {
+      "cs": "Je rozpuštěný ve vápenné vodě a čeká na plyn, který ho zakalí.",
+      "en": "It is dissolved in limewater, waiting for a gas that will make it cloudy."
+    },
+    "about": {
+      "cs": "Hydroxid vápenatý je bílý prášek, který se ve vodě rozpouští jen málo; jeho čirý roztok je vápenná voda. Je žíravý, proto patří jen do školy. Když do vápenné vody přijde oxid uhličitý, zbělá, protože vzniká nerozpustný vápenec.",
+      "en": "Calcium hydroxide is a white powder that dissolves only a little in water; its clear solution is limewater. It is corrosive, so it belongs only at school. When carbon dioxide gets into limewater it turns milky, because insoluble limestone forms."
+    },
+    "where": {
+      "cs": "Ve vápenné maltě a omítkách: na vzduchu pomalu chytají oxid uhličitý a tvrdnou zpátky na vápenec. Dřív se jím bílily stěny.",
+      "en": "In lime mortar and plaster: in air they slowly take up carbon dioxide and harden back into limestone. People also used it to whitewash walls."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cacl2",
+    "type": "substance",
+    "substance": "cacl2",
+    "kid_name": {
+      "cs": "chlorid vápenatý",
+      "en": "calcium chloride"
+    },
+    "name": {
+      "cs": "chlorid vápenatý",
+      "en": "calcium chloride"
+    },
+    "hint": {
+      "cs": "Vznikne, když se vápenec potká se silnou kyselinou ze školní skříňky.",
+      "en": "It forms when limestone meets a strong acid from the school cabinet."
+    },
+    "about": {
+      "cs": "Chlorid vápenatý je bílá sůl, která tak ráda pije vodu ze vzduchu, že se v ní může sama rozpustit na louži. Když se suchý rozpouští ve vodě, roztok se zahřeje. Proto taje led i za velkého mrazu.",
+      "en": "Calcium chloride is a white salt that loves water so much it can pull it from the air and dissolve itself into a puddle. When the dry salt dissolves in water, the solution warms up. That helps it melt ice even in hard frost."
+    },
+    "where": {
+      "cs": "V pohlcovačích vlhkosti do sklepa, v zimním posypu silnic a při výrobě sýra.",
+      "en": "In moisture absorbers for damp rooms, in winter road salt and in cheese making."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.caco3",
+    "type": "substance",
+    "substance": "caco3",
+    "kid_name": {
+      "cs": "vápenec",
+      "en": "limestone"
+    },
+    "name": {
+      "cs": "uhličitan vápenatý",
+      "en": "calcium carbonate"
+    },
+    "hint": {
+      "cs": "Na kuchyňské polici se tváří jako obal od snídaně.",
+      "en": "On the kitchen shelf it looks like what is left over from breakfast."
+    },
+    "about": {
+      "cs": "Uhličitan vápenatý je bílá pevná látka, která se ve vodě nerozpouští. Je z něj vaječná skořápka, mušle, vápenec i mramor. S kyselinou šumí, protože se z něj uvolňuje oxid uhličitý.",
+      "en": "Calcium carbonate is a white solid that does not dissolve in water. Eggshells, seashells, limestone and marble are made of it. It fizzes with acid because carbon dioxide is released."
+    },
+    "where": {
+      "cs": "Vaječné skořápky, mušle, vápencové skály a krápníky v jeskyních, mramor a vodní kámen v konvici.",
+      "en": "Eggshells, seashells, limestone rocks and cave stalactites, marble and limescale in a kettle."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.caso4_2h2o",
+    "type": "substance",
+    "substance": "caso4_2h2o",
+    "kid_name": {
+      "cs": "sádrovec",
+      "en": "gypsum"
+    },
+    "name": {
+      "cs": "dihydrát síranu vápenatého",
+      "en": "calcium sulfate dihydrate"
+    },
+    "hint": {
+      "cs": "Objeví se jako bílý zákal, když se vápník potká se síranem.",
+      "en": "It shows up as a white cloud when calcium meets sulfate."
+    },
+    "about": {
+      "cs": "Sádrovec je bílý nerost, který se ve vodě rozpouští jen velmi málo. V jeho krystalech jsou uvězněné molekuly vody; když se zahřeje, část vody ztratí a vznikne sádra. Ta po smíchání s vodou vodu zase přijme a ztvrdne.",
+      "en": "Gypsum is a white mineral that dissolves only very slightly in water. Its crystals hold trapped water molecules; when heated it loses some of that water and becomes plaster. Mixed with water, plaster takes the water back and hardens."
+    },
+    "where": {
+      "cs": "Sádra na zlomenou ruku, sádrokartonové stěny a omítky. V jedné mexické jeskyni rostou krystaly sádrovce delší než autobus.",
+      "en": "Plaster casts for broken arms, plasterboard walls and wall plaster. In a cave in Mexico, gypsum crystals grow longer than a bus."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.ch3cooh",
+    "type": "substance",
+    "substance": "ch3cooh",
+    "kid_name": {
+      "cs": "kyselina octová",
+      "en": "acetic acid"
+    },
+    "name": {
+      "cs": "kyselina octová",
+      "en": "acetic acid"
+    },
+    "hint": {
+      "cs": "Je v láhvi z kuchyňské police, kterou poznáš po čichu.",
+      "en": "It is in a kitchen-shelf bottle you can recognise by its smell."
+    },
+    "about": {
+      "cs": "Kyselina octová je bezbarvá kapalina s ostrým zápachem. Ocet je její slabý roztok ve vodě, čistá kyselina je ale žíravá. Při teplotě kolem 17 °C čistá kyselina zmrzne na krystalky podobné ledu.",
+      "en": "Acetic acid is a colourless liquid with a sharp smell. Vinegar is a weak solution of it in water, but the pure acid is corrosive. At around 17 °C the pure acid freezes into crystals that look like ice."
+    },
+    "where": {
+      "cs": "Ocet v kuchyni, nakládané okurky a salátové zálivky.",
+      "en": "Vinegar in the kitchen, pickled cucumbers and salad dressings."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.ch3coona",
+    "type": "substance",
+    "substance": "ch3coona",
+    "kid_name": {
+      "cs": "octan sodný",
+      "en": "sodium acetate"
+    },
+    "name": {
+      "cs": "octan sodný",
+      "en": "sodium acetate"
+    },
+    "hint": {
+      "cs": "Zůstane rozpuštěný v kádince, až sopka dobublá.",
+      "en": "It stays dissolved in the beaker after the volcano stops bubbling."
+    },
+    "about": {
+      "cs": "Octan sodný je bílá sůl, která se dobře rozpouští ve vodě. Vzniká z jedlé sody a octa, takže ho vyrábí každá kuchyňská sopka. Jeho přesycený roztok umí najednou vykrystalizovat a přitom hřeje.",
+      "en": "Sodium acetate is a white salt that dissolves well in water. It forms from baking soda and vinegar, so every kitchen volcano makes some. Its supersaturated solution can crystallise all at once and give off warmth."
+    },
+    "where": {
+      "cs": "V opakovaně použitelných ohřívačích rukou s kovovou destičkou a v potravinách jako přídatná látka E 262.",
+      "en": "In reusable hand warmers with a little metal disc, and in food as the additive E262."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.co2",
+    "type": "substance",
+    "substance": "co2",
+    "kid_name": {
+      "cs": "oxid uhličitý",
+      "en": "carbon dioxide"
+    },
+    "name": {
+      "cs": "oxid uhličitý",
+      "en": "carbon dioxide"
+    },
+    "hint": {
+      "cs": "Je v bublinách, které vylétají, když se kyselé potká se šumivým.",
+      "en": "It is in the bubbles that fly up when something sour meets something fizzy."
+    },
+    "about": {
+      "cs": "Oxid uhličitý je bezbarvý plyn bez zápachu, těžší než vzduch. Hořící špejle v něm zhasne a vápenná voda se jím zakalí. Vydechuješ ho při každém nádechu a výdechu a rostliny z něj na slunci vyrábějí cukr.",
+      "en": "Carbon dioxide is a colourless, odourless gas that is heavier than air. A burning splint goes out in it, and it turns limewater cloudy. You breathe it out every time you exhale, and plants turn it into sugar in sunlight."
+    },
+    "where": {
+      "cs": "V sodovce a limonádách, v hasicích přístrojích, v kynoucím těstě a ve tvém dechu. Suchý led je zmrzlý oxid uhličitý.",
+      "en": "In soda water and fizzy drinks, in fire extinguishers, in rising dough and in your breath. Dry ice is frozen carbon dioxide."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cu",
+    "type": "substance",
+    "substance": "cu",
+    "kid_name": {
+      "cs": "měď",
+      "en": "copper"
+    },
+    "name": {
+      "cs": "měď",
+      "en": "copper"
+    },
+    "hint": {
+      "cs": "Načervenalý kov, který se umí objevit i tam, kde ho nikdo nedal.",
+      "en": "A reddish metal that can appear even where nobody put it."
+    },
+    "about": {
+      "cs": "Měď je načervenale hnědý kov, který výborně vede elektřinu i teplo. Na vzduchu a v dešti se pomalu pokryje zelenou měděnkou. Proto jsou staré měděné střechy a Socha svobody zelené.",
+      "en": "Copper is a reddish-brown metal that conducts electricity and heat very well. In air and rain it slowly gets a green coating called patina. That is why old copper roofs and the Statue of Liberty are green."
+    },
+    "where": {
+      "cs": "V elektrických kabelech, vodovodních trubkách, mincích a na střechách kostelů.",
+      "en": "In electric cables, water pipes, coins and church roofs."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cu2co3_oh_2",
+    "type": "substance",
+    "substance": "cu2co3_oh_2",
+    "kid_name": {
+      "cs": "malachit",
+      "en": "malachite"
+    },
+    "name": {
+      "cs": "zásaditý uhličitan měďnatý",
+      "en": "basic copper carbonate"
+    },
+    "hint": {
+      "cs": "Zelený nerost ze školní skříňky, který v žáru změní barvu.",
+      "en": "A green mineral from the school cabinet that changes colour in the heat."
+    },
+    "about": {
+      "cs": "Malachit je zelený nerost, často s krásnými pruhy. Když se silně zahřeje, rozloží se na černý oxid měďnatý, vodu a oxid uhličitý. Je to jedna z rud, ze kterých se odedávna získávala měď.",
+      "en": "Malachite is a green mineral, often with beautiful stripes. When heated strongly it breaks down into black copper oxide, water and carbon dioxide. It is one of the ores people have used to get copper since ancient times."
+    },
+    "where": {
+      "cs": "Ve šperkách a ozdobných kamenech; dřív ho malíři mleli na zelenou barvu.",
+      "en": "In jewellery and ornamental stones; painters once ground it into green paint."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cu_oh_2",
+    "type": "substance",
+    "substance": "cu_oh_2",
+    "kid_name": {
+      "cs": "hydroxid měďnatý",
+      "en": "copper(II) hydroxide"
+    },
+    "name": {
+      "cs": "hydroxid měďnatý",
+      "en": "copper(II) hydroxide"
+    },
+    "hint": {
+      "cs": "Objeví se jako světle modré vločky, když modrý roztok potká zásadu.",
+      "en": "It appears as pale blue flakes when a blue solution meets a base."
+    },
+    "about": {
+      "cs": "Hydroxid měďnatý je světle modrá pevná látka, která se ve vodě nerozpouští. Proto se v roztoku objeví jako sraženina a pomalu klesá ke dnu. Když se zahřeje, zčerná, protože se z něj stane oxid měďnatý.",
+      "en": "Copper(II) hydroxide is a pale blue solid that does not dissolve in water. That is why it appears in solution as a precipitate and slowly sinks. When heated it turns black, because it becomes copper oxide."
+    },
+    "where": {
+      "cs": "Hlavně ve školních laboratořích jako ukázka srážení. Používá se i v postřicích proti plísním na rostlinách.",
+      "en": "Mostly in school labs as a classic precipitate. It is also used in sprays that protect plants from mould."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cuo",
+    "type": "substance",
+    "substance": "cuo",
+    "kid_name": {
+      "cs": "oxid měďnatý",
+      "en": "copper(II) oxide"
+    },
+    "name": {
+      "cs": "oxid měďnatý",
+      "en": "copper(II) oxide"
+    },
+    "hint": {
+      "cs": "Černý jemný prášek, který zůstane, když se měďnatá látka pořádně zahřeje.",
+      "en": "A fine black solid left behind when a copper compound gets properly heated."
+    },
+    "about": {
+      "cs": "Oxid měďnatý je černý jemný prášek, který se ve vodě nerozpouští. Vzniká, když se měď zahřívá na vzduchu; měděný drátek v plameni proto zčerná. Vodík z něj umí vzít kyslík a vrátit zpátky lesklou měď.",
+      "en": "Copper(II) oxide is a fine black solid that does not dissolve in water. It forms when copper is heated in air, which is why a copper wire turns black in a flame. Hydrogen can take its oxygen away and give back shiny copper."
+    },
+    "where": {
+      "cs": "V glazurách na keramiku, kde barví do zelena a modra.",
+      "en": "In pottery glazes, where it gives green and blue colours."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cuso4",
+    "type": "substance",
+    "substance": "cuso4",
+    "kid_name": {
+      "cs": "bezvodá skalice",
+      "en": "dry copper sulfate"
+    },
+    "name": {
+      "cs": "síran měďnatý",
+      "en": "copper(II) sulfate"
+    },
+    "hint": {
+      "cs": "Vznikne z něčeho modrého, když tomu teplo vezme vodu.",
+      "en": "It forms from something blue when heat takes its water away."
+    },
+    "about": {
+      "cs": "Bezvodý síran měďnatý je šedobílý prášek. Když dostane vodu, zmodrá a trochu se zahřeje, protože se z něj zase stane modrá skalice. Chemici ho proto používají jako důkaz, že někde je voda.",
+      "en": "Dry copper(II) sulfate is a greyish-white powder. When it gets water it turns blue and warms up a little, because it becomes blue copper sulfate crystals again. Chemists use it as a test for water."
+    },
+    "where": {
+      "cs": "V laboratořích jako zkouška na vodu a jako sušidlo.",
+      "en": "In labs as a test for water and as a drying agent."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cuso4_5h2o",
+    "type": "substance",
+    "substance": "cuso4_5h2o",
+    "kid_name": {
+      "cs": "modrá skalice",
+      "en": "blue vitriol"
+    },
+    "name": {
+      "cs": "pentahydrát síranu měďnatého",
+      "en": "copper(II) sulfate pentahydrate"
+    },
+    "hint": {
+      "cs": "Nejmodřejší krystaly ze školní skříňky.",
+      "en": "The bluest crystals in the school cabinet."
+    },
+    "about": {
+      "cs": "Modrá skalice tvoří zářivě modré krystaly. Na každou částici síranu měďnatého v nich připadá pět molekul vody a právě voda dělá barvu modrou. Je zdraví škodlivá, nikdy se neochutnává.",
+      "en": "Blue vitriol forms bright blue crystals. Each unit of copper sulfate in them holds five water molecules, and that water is what makes the colour blue. It is harmful, so it is never tasted."
+    },
+    "where": {
+      "cs": "Vinaři s ní stříkají vinice proti plísni, v bazénech brání růstu řas a ve školách se z ní pěstují krystaly.",
+      "en": "Winegrowers spray it on vines against mould, it keeps algae out of pools, and schools grow crystals from it."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.fe",
+    "type": "substance",
+    "substance": "fe",
+    "kid_name": {
+      "cs": "železo",
+      "en": "iron"
+    },
+    "name": {
+      "cs": "železo",
+      "en": "iron"
+    },
+    "hint": {
+      "cs": "Ve školní skříňce leží jako hřebík a jako chlupatá vata.",
+      "en": "In the school cabinet it lies there as a nail and as fluffy wool."
+    },
+    "about": {
+      "cs": "Železo je šedý kov, který přitahuje magnet. Ve vlhku a na vzduchu rezaví. Zemské jádro je z velké části železné a malé množství železa máš i v krvi, kde pomáhá nosit kyslík.",
+      "en": "Iron is a grey metal that is attracted by magnets. In damp air it rusts. The Earth's core is largely iron, and you have a little iron in your blood, where it helps carry oxygen."
+    },
+    "where": {
+      "cs": "Ocel na mosty, auta, hřebíky a nářadí, kuchyňské pánve a tvoje krev.",
+      "en": "Steel for bridges, cars, nails and tools, frying pans and your blood."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.fe3o4",
+    "type": "substance",
+    "substance": "fe3o4",
+    "kid_name": {
+      "cs": "magnetit",
+      "en": "magnetite"
+    },
+    "name": {
+      "cs": "oxid železnato-železitý",
+      "en": "iron(II,III) oxide"
+    },
+    "hint": {
+      "cs": "Černá zrnka, která zbudou, když železo hoří.",
+      "en": "Black grains left behind when iron burns."
+    },
+    "about": {
+      "cs": "Oxid železnato-železitý je černá pevná látka, která se ve vodě nerozpouští. V přírodě je to nerost magnetit, který je sám přirozeně magnetický. Kousky magnetitu prý lidem posloužily jako první kompasy.",
+      "en": "Iron(II,III) oxide is a black solid that does not dissolve in water. In nature it is the mineral magnetite, which is naturally magnetic. Pieces of magnetite are said to have been the first compasses."
+    },
+    "where": {
+      "cs": "Jako železná ruda, v černých pigmentech a v přírodě v černém písku na některých plážích.",
+      "en": "As iron ore, in black pigments, and in nature in the black sand of some beaches."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.feso4",
+    "type": "substance",
+    "substance": "feso4",
+    "kid_name": {
+      "cs": "zelená skalice",
+      "en": "green vitriol"
+    },
+    "name": {
+      "cs": "síran železnatý",
+      "en": "iron(II) sulfate"
+    },
+    "hint": {
+      "cs": "Vznikne v roztoku, ze kterého pomalu mizí modrá barva.",
+      "en": "It forms in a solution where the blue colour slowly fades."
+    },
+    "about": {
+      "cs": "Síran železnatý tvoří světle zelené krystalky a jeho roztok je bledě zelený. Starý název je zelená skalice, jako sestra modré skalice. Vzniká, když železo vytěsní měď z roztoku modré skalice.",
+      "en": "Iron(II) sulfate forms pale green crystals, and its solution is pale green. Its old name is green vitriol, a sister of blue vitriol. It forms when iron pushes copper out of a blue vitriol solution."
+    },
+    "where": {
+      "cs": "V přípravcích proti mechu v trávníku, v tabletách se železem a dřív v inkoustech.",
+      "en": "In lawn moss killers, in iron tablets, and in old-time inks."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.h2",
+    "type": "substance",
+    "substance": "h2",
+    "kid_name": {
+      "cs": "vodík",
+      "en": "hydrogen"
+    },
+    "name": {
+      "cs": "vodík",
+      "en": "hydrogen"
+    },
+    "hint": {
+      "cs": "Je v bublinkách, které stoupají z kovu ponořeného do kyseliny.",
+      "en": "It is in the bubbles rising from a metal dipped in acid."
+    },
+    "about": {
+      "cs": "Vodík je nejlehčí plyn: bezbarvý, bez zápachu a hořlavý. Když se smíchá se vzduchem a přiblíží se k plameni, štěkne. Je to nejrozšířenější prvek ve vesmíru a hvězdy včetně Slunce z něj získávají energii.",
+      "en": "Hydrogen is the lightest gas: colourless, odourless and flammable. Mixed with air and brought near a flame, it goes pop. It is the most common element in the universe, and stars like the Sun get their energy from it."
+    },
+    "where": {
+      "cs": "V raketovém palivu, ve vodíkových autobusech a při výrobě hnojiv. Je v každé molekule vody.",
+      "en": "In rocket fuel, in hydrogen buses and in making fertiliser. It is in every molecule of water."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.h2co3",
+    "type": "substance",
+    "substance": "h2co3",
+    "kid_name": {
+      "cs": "kyselina uhličitá",
+      "en": "carbonic acid"
+    },
+    "name": {
+      "cs": "kyselina uhličitá",
+      "en": "carbonic acid"
+    },
+    "hint": {
+      "cs": "Šimrá na jazyku v jedné bublinkové láhvi z kuchyňské police.",
+      "en": "It tickles your tongue in a bubbly bottle on the kitchen shelf."
+    },
+    "about": {
+      "cs": "Kyselina uhličitá vzniká, když se oxid uhličitý rozpustí ve vodě, a existuje jen v roztoku. Je velmi slabá a snadno se zase rozpadá na vodu a oxid uhličitý, a proto sodovka šumí. Dešťová voda jí obsahuje trochu a za tisíce let s ní vyhloubí vápencové jeskyně.",
+      "en": "Carbonic acid forms when carbon dioxide dissolves in water, and it exists only in solution. It is very weak and easily falls apart again into water and carbon dioxide, which is why soda water fizzes. Rainwater contains a little of it, and over thousands of years it carves caves into limestone."
+    },
+    "where": {
+      "cs": "V sodovce, minerálkách s bublinkami a limonádách.",
+      "en": "In soda water, sparkling mineral water and fizzy drinks."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.h2o",
+    "type": "substance",
+    "substance": "h2o",
+    "kid_name": {
+      "cs": "voda",
+      "en": "water"
+    },
+    "name": {
+      "cs": "voda",
+      "en": "water"
+    },
+    "hint": {
+      "cs": "První láhev na kuchyňské polici; bez ní by se skoro nic nerozpustilo.",
+      "en": "The first bottle on the kitchen shelf; without it hardly anything would dissolve."
+    },
+    "about": {
+      "cs": "Voda je bezbarvá kapalina bez chuti a zápachu. Na Zemi ji běžně potkáš jako led, kapalinu i páru. Led plave, protože je lehčí než stejný objem kapalné vody, a to je u látek vzácné.",
+      "en": "Water is a colourless liquid with no taste or smell. On Earth you meet it as ice, liquid and vapour. Ice floats because it is lighter than the same volume of liquid water, which is rare for a substance."
+    },
+    "where": {
+      "cs": "Všude: v řekách, mořích, oblacích, v rostlinách i ve tvém těle, které je z větší části voda.",
+      "en": "Everywhere: in rivers, seas, clouds, plants and your body, which is mostly water."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.h2o2",
+    "type": "substance",
+    "substance": "h2o2",
+    "kid_name": {
+      "cs": "peroxid vodíku",
+      "en": "hydrogen peroxide"
+    },
+    "name": {
+      "cs": "peroxid vodíku",
+      "en": "hydrogen peroxide"
+    },
+    "hint": {
+      "cs": "Vypadá jako voda, ale stačí mu správný pomocník, aby začal pěnit.",
+      "en": "It looks like water, but the right helper makes it start to foam."
+    },
+    "about": {
+      "cs": "Peroxid vodíku je bezbarvá kapalina, která vypadá jako voda. Pomalu se rozkládá na vodu a kyslík a s katalyzátorem, třeba s droždím nebo burelem, mnohem rychleji. Doma se používá jen slabý 3% roztok z lékárny; silnější je nebezpečný.",
+      "en": "Hydrogen peroxide is a colourless liquid that looks like water. It slowly breaks down into water and oxygen, and much faster with a catalyst such as yeast or manganese dioxide. At home only the weak 3% pharmacy solution is used; stronger ones are dangerous."
+    },
+    "where": {
+      "cs": "Na čištění odřenin, kde zpění, protože krev obsahuje enzym, který ho rozkládá. Také v odbarvovačích vlasů.",
+      "en": "For cleaning scrapes, where it foams because blood contains an enzyme that breaks it down. Also in hair bleach."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.hcl",
+    "type": "substance",
+    "substance": "hcl",
+    "kid_name": {
+      "cs": "kyselina chlorovodíková",
+      "en": "hydrochloric acid"
+    },
+    "name": {
+      "cs": "chlorovodík",
+      "en": "hydrogen chloride"
+    },
+    "hint": {
+      "cs": "Ve školní skříňce čeká rozpuštěný ve vodě jako silná kyselina.",
+      "en": "In the school cabinet it waits dissolved in water as a strong acid."
+    },
+    "about": {
+      "cs": "Chlorovodík je bezbarvý plyn s ostrým, dusivým zápachem. Rozpuštěný ve vodě tvoří kyselinu chlorovodíkovou, jednu ze silných kyselin. Je žíravý, proto patří jen do školy.",
+      "en": "Hydrogen chloride is a colourless gas with a sharp, choking smell. Dissolved in water it makes hydrochloric acid, one of the strong acids. It is corrosive, so it belongs only at school."
+    },
+    "where": {
+      "cs": "Tvůj žaludek vyrábí slabou kyselinu chlorovodíkovou na trávení jídla. V průmyslu se jí čistí kovy od rzi.",
+      "en": "Your stomach makes dilute hydrochloric acid to digest food. Industry uses it to clean rust off metals."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.i2",
+    "type": "substance",
+    "substance": "i2",
+    "kid_name": {
+      "cs": "jod",
+      "en": "iodine"
+    },
+    "name": {
+      "cs": "jod",
+      "en": "iodine"
+    },
+    "hint": {
+      "cs": "Je v hnědé tinktuře z kuchyňské police, která prozradí něco bílého.",
+      "en": "It is in the brown tincture on the kitchen shelf, which gives away something white."
+    },
+    "about": {
+      "cs": "Jod tvoří tmavě šedofialové lesklé krystalky. Když se zahřeje, mění se rovnou na fialové páry, aniž by se roztavil. Rozpuštěný v lihu je hnědý, a se škrobem se zbarví tmavě modře.",
+      "en": "Iodine forms dark grey-violet shiny crystals. When warmed it turns straight into violet vapour without melting. Dissolved in alcohol it is brown, and with starch it turns dark blue."
+    },
+    "where": {
+      "cs": "V jodové tinktuře na rány a v jodidované kuchyňské soli; tělo ho potřebuje pro štítnou žlázu. Hodně ho mají mořské řasy.",
+      "en": "In iodine tincture for cuts and in iodised table salt; your body needs it for the thyroid gland. Seaweed contains a lot of it."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.mg",
+    "type": "substance",
+    "substance": "mg",
+    "kid_name": {
+      "cs": "hořčík",
+      "en": "magnesium"
+    },
+    "name": {
+      "cs": "hořčík",
+      "en": "magnesium"
+    },
+    "hint": {
+      "cs": "Lehká stříbrná páska ze školní skříňky, která v plameni předvede světelnou show.",
+      "en": "A light silvery ribbon from the school cabinet that puts on a light show in a flame."
+    },
+    "about": {
+      "cs": "Hořčík je lehký stříbrolesklý kov. Hoří oslnivě bílým světlem, do kterého se nemá dívat přímo, a zbude z něj bílý popel. Dřívější fotografové ho používali jako blesk.",
+      "en": "Magnesium is a light, shiny silver metal. It burns with a dazzling white light that you should not look at directly, leaving white ash. Early photographers used it as a flash."
+    },
+    "where": {
+      "cs": "V lehkých slitinách na kola, auta a notebooky. Je uprostřed každé molekuly zeleného chlorofylu v listech.",
+      "en": "In light alloys for bikes, cars and laptops. It sits in the middle of every green chlorophyll molecule in leaves."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.mgcl2",
+    "type": "substance",
+    "substance": "mgcl2",
+    "kid_name": {
+      "cs": "chlorid hořečnatý",
+      "en": "magnesium chloride"
+    },
+    "name": {
+      "cs": "chlorid hořečnatý",
+      "en": "magnesium chloride"
+    },
+    "hint": {
+      "cs": "Zůstane rozpuštěný, když lehký stříbrný kov zmizí v kyselině.",
+      "en": "It stays dissolved when a light silvery metal disappears in acid."
+    },
+    "about": {
+      "cs": "Chlorid hořečnatý je bílá sůl, která se velmi dobře rozpouští ve vodě a ráda z vzduchu chytá vlhkost. Je ho hodně v mořské vodě a dává jí trochu hořkou chuť. Z mořské vody se z něj vyrábí kovový hořčík.",
+      "en": "Magnesium chloride is a white salt that dissolves very well in water and readily takes up moisture from the air. Seawater contains a lot of it, which gives it a slightly bitter taste. Metallic magnesium is made from it, taken from seawater."
+    },
+    "where": {
+      "cs": "V mořské vodě, v zimním posypu silnic a při výrobě tofu, kde sráží sójové mléko.",
+      "en": "In seawater, in winter road de-icers and in making tofu, where it curdles soy milk."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.mgo",
+    "type": "substance",
+    "substance": "mgo",
+    "kid_name": {
+      "cs": "oxid hořečnatý",
+      "en": "magnesium oxide"
+    },
+    "name": {
+      "cs": "oxid hořečnatý",
+      "en": "magnesium oxide"
+    },
+    "hint": {
+      "cs": "Bílý popel, který zbude po oslnivém světle.",
+      "en": "The white ash left after a dazzling light."
+    },
+    "about": {
+      "cs": "Oxid hořečnatý je bílý prášek, který se ve vodě skoro nerozpouští. Taje až při teplotě kolem 2 800 °C, což je víc než u železa. Proto se z něj dělají cihly do pecí, které vydrží obrovský žár.",
+      "en": "Magnesium oxide is a white powder that hardly dissolves in water. It melts only at about 2,800 °C, much hotter than iron. That is why it is used for furnace bricks that survive enormous heat."
+    },
+    "where": {
+      "cs": "V žáruvzdorných cihlách do pecí a v doplňcích stravy s hořčíkem.",
+      "en": "In heat-proof furnace bricks and in magnesium supplements."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.mno2",
+    "type": "substance",
+    "substance": "mno2",
+    "kid_name": {
+      "cs": "burel",
+      "en": "pyrolusite"
+    },
+    "name": {
+      "cs": "oxid manganičitý",
+      "en": "manganese dioxide"
+    },
+    "hint": {
+      "cs": "Černý jemný prášek ze školní skříňky, který pomůže, ale sám se nespotřebuje.",
+      "en": "A fine black solid from the school cabinet that helps out without getting used up."
+    },
+    "about": {
+      "cs": "Oxid manganičitý je černohnědý prášek, který se ve vodě nerozpouští; v přírodě je to nerost burel. Je to katalyzátor: zrychlí rozklad peroxidu vodíku a na konci ho zbude stejně jako na začátku.",
+      "en": "Manganese dioxide is a black-brown powder that does not dissolve in water; in nature it is the mineral pyrolusite. It is a catalyst: it speeds up the breakdown of hydrogen peroxide, and at the end there is as much of it as at the start."
+    },
+    "where": {
+      "cs": "V obyčejných bateriích a ve sklářství, kde dřív odbarvoval sklo.",
+      "en": "In ordinary batteries and in glassmaking, where it was once used to remove colour from glass."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.na2co3",
+    "type": "substance",
+    "substance": "na2co3",
+    "kid_name": {
+      "cs": "soda",
+      "en": "washing soda"
+    },
+    "name": {
+      "cs": "uhličitan sodný",
+      "en": "sodium carbonate"
+    },
+    "hint": {
+      "cs": "Je to silnější sestřenice jedlé sody.",
+      "en": "It is baking soda's stronger cousin."
+    },
+    "about": {
+      "cs": "Uhličitan sodný je bílý prášek, jehož roztok je zásaditý a na dotek kluzký. Patří k nejstarším chemikáliím: staří Egypťané používali přírodní sodu při mumifikaci. Dnes je to hlavní surovina pro výrobu skla.",
+      "en": "Sodium carbonate is a white powder whose solution is basic and feels slippery. It is one of the oldest chemicals: ancient Egyptians used natural soda in mummification. Today it is a key ingredient for making glass."
+    },
+    "where": {
+      "cs": "Ve sklárnách, v pracích prášcích a jako prací soda na změkčení vody.",
+      "en": "In glassworks, in washing powders and as washing soda to soften water."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.na2so4",
+    "type": "substance",
+    "substance": "na2so4",
+    "kid_name": {
+      "cs": "Glauberova sůl",
+      "en": "Glauber's salt"
+    },
+    "name": {
+      "cs": "síran sodný",
+      "en": "sodium sulfate"
+    },
+    "hint": {
+      "cs": "Zbude rozpuštěný, když se sodná zásada a sírová kyselina navzájem zkrotí.",
+      "en": "It stays dissolved after a sodium base and a sulfur acid tame each other."
+    },
+    "about": {
+      "cs": "Síran sodný je bílá sůl, která se dobře rozpouští ve vodě. Jeho krystaly s vodou se podle chemika Glaubera jmenují Glauberova sůl. Vzniká při neutralizaci kyseliny sírové hydroxidem sodným.",
+      "en": "Sodium sulfate is a white salt that dissolves well in water. Its water-containing crystals are called Glauber's salt, after the chemist Glauber. It forms when sulfuric acid is neutralised by sodium hydroxide."
+    },
+    "where": {
+      "cs": "V pracích prášcích, při výrobě papíru a skla.",
+      "en": "In washing powders and in making paper and glass."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.nacl",
+    "type": "substance",
+    "substance": "nacl",
+    "kid_name": {
+      "cs": "sůl",
+      "en": "salt"
+    },
+    "name": {
+      "cs": "chlorid sodný",
+      "en": "sodium chloride"
+    },
+    "hint": {
+      "cs": "Stojí na kuchyňské polici a solí se s ní polévka.",
+      "en": "It sits on the kitchen shelf, and you put it in soup."
+    },
+    "about": {
+      "cs": "Chlorid sodný je kuchyňská sůl: bílé krystalky ve tvaru malých kostiček. Skládá se ze sodíku, prudce reagujícího kovu, a chloru, jedovatého plynu, a přesto je společně jedlý. Pod lupou uvidíš, že zrnka soli jsou opravdu krychličky.",
+      "en": "Sodium chloride is table salt: white crystals shaped like tiny cubes. It is made of sodium, a fiercely reactive metal, and chlorine, a poisonous gas, yet together they are good to eat. Under a magnifier you can see that salt grains really are little cubes."
+    },
+    "where": {
+      "cs": "V kuchyni, v moři, v solných dolech a v zimním posypu silnic. Tvoje tělo ji potřebuje.",
+      "en": "In the kitchen, in the sea, in salt mines and on winter roads. Your body needs it."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.nahco3",
+    "type": "substance",
+    "substance": "nahco3",
+    "kid_name": {
+      "cs": "jedlá soda",
+      "en": "baking soda"
+    },
+    "name": {
+      "cs": "hydrogenuhličitan sodný",
+      "en": "sodium bicarbonate"
+    },
+    "hint": {
+      "cs": "Bílý prášek z kuchyňské police, který rád šumí s něčím kyselým.",
+      "en": "A white powder from the kitchen shelf that loves to fizz with something sour."
+    },
+    "about": {
+      "cs": "Jedlá soda je bílý prášek, který se rozpouští ve vodě a její roztok je slabě zásaditý. S kyselinou uvolňuje oxid uhličitý a šumí. Uvolňuje ho i při zahřátí, a proto se jí kypří těsto.",
+      "en": "Baking soda is a white powder that dissolves in water, and its solution is weakly basic. With acid it releases carbon dioxide and fizzes. It also releases the gas when heated, which is why it makes dough rise."
+    },
+    "where": {
+      "cs": "V kypřicím prášku do pečiva, v kuchyni na čištění a v lécích proti pálení žáhy.",
+      "en": "In baking powder, in the kitchen for cleaning and in medicines for heartburn."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.naoh",
+    "type": "substance",
+    "substance": "naoh",
+    "kid_name": {
+      "cs": "louh",
+      "en": "lye"
+    },
+    "name": {
+      "cs": "hydroxid sodný",
+      "en": "sodium hydroxide"
+    },
+    "hint": {
+      "cs": "Silná zásada ze školní skříňky, se kterou se zachází jen v brýlích.",
+      "en": "A strong base from the school cabinet that you only handle with goggles on."
+    },
+    "about": {
+      "cs": "Hydroxid sodný je bílá pevná látka a jedna z nejsilnějších zásad. Je velmi žíravý, poleptá kůži i oči, a když se rozpouští ve vodě, roztok se silně zahřeje. Proto patří jen do školy a do rukou dospělých.",
+      "en": "Sodium hydroxide is a white solid and one of the strongest bases. It is very corrosive, burning skin and eyes, and when it dissolves in water the solution gets very hot. That is why it belongs only at school and in adult hands."
+    },
+    "where": {
+      "cs": "Při výrobě mýdla, papíru a hliníku; je i v čističích odpadů, na které děti nesahají.",
+      "en": "In making soap, paper and aluminium; it is also in drain cleaners, which children should never touch."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.o2",
+    "type": "substance",
+    "substance": "o2",
+    "kid_name": {
+      "cs": "kyslík",
+      "en": "oxygen"
+    },
+    "name": {
+      "cs": "kyslík",
+      "en": "oxygen"
+    },
+    "hint": {
+      "cs": "Doutnající špejle ho pozná tak, že znovu vzplane.",
+      "en": "A glowing splint recognises it by bursting back into flame."
+    },
+    "about": {
+      "cs": "Kyslík je bezbarvý plyn bez zápachu a tvoří asi pětinu vzduchu. Potřebuješ ho k dýchání a bez něj nic nehoří. Když se hodně ochladí, zkapalní na světle modrou kapalinu.",
+      "en": "Oxygen is a colourless, odourless gas that makes up about a fifth of the air. You need it to breathe, and nothing burns without it. When cooled a lot, it turns into a pale blue liquid."
+    },
+    "where": {
+      "cs": "Ve vzduchu, který dýcháš, v nemocnicích, při svařování. Vyrábějí ho zelené rostliny.",
+      "en": "In the air you breathe, in hospitals and in welding. Green plants make it."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.s",
+    "type": "substance",
+    "substance": "s",
+    "kid_name": {
+      "cs": "síra",
+      "en": "sulfur"
+    },
+    "name": {
+      "cs": "síra",
+      "en": "sulfur"
+    },
+    "hint": {
+      "cs": "Žlutý prášek ze školní skříňky, který hoří modře.",
+      "en": "A yellow powder from the school cabinet that burns blue."
+    },
+    "about": {
+      "cs": "Síra je žlutá křehká pevná látka, která se ve vodě nerozpouští. Hoří malým modrým plamenem a vzniká přitom štiplavý plyn. V přírodě se usazuje kolem sopek.",
+      "en": "Sulfur is a yellow, brittle solid that does not dissolve in water. It burns with a small blue flame, giving off a sharp-smelling gas. In nature it collects around volcanoes."
+    },
+    "where": {
+      "cs": "Při výrobě pneumatik, kyseliny sírové a hnojiv. Najdeš ji kolem sopek a horkých pramenů.",
+      "en": "In making tyres, sulfuric acid and fertilisers. You find it around volcanoes and hot springs."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.so2",
+    "type": "substance",
+    "substance": "so2",
+    "kid_name": {
+      "cs": "oxid siřičitý",
+      "en": "sulfur dioxide"
+    },
+    "name": {
+      "cs": "oxid siřičitý",
+      "en": "sulfur dioxide"
+    },
+    "hint": {
+      "cs": "Štiplavý plyn, který vznikne, když hoří žlutý prvek; patří do digestoře.",
+      "en": "A sharp gas made when a yellow element burns; it belongs in the fume hood."
+    },
+    "about": {
+      "cs": "Oxid siřičitý je bezbarvý plyn s dusivým zápachem, jaký ucítíš u právě škrtnuté sirky. Dráždí oči a plíce, proto se s ním pracuje jen v digestoři. Z uhelných elektráren kdysi způsoboval kyselé deště, které poškodily lesy v Krušných horách.",
+      "en": "Sulfur dioxide is a colourless gas with a choking smell, like a freshly struck match. It irritates eyes and lungs, so it is handled only in a fume hood. Coal power plants once released so much of it that acid rain damaged whole forests."
+    },
+    "where": {
+      "cs": "V malém množství chrání víno a sušené meruňky před zkažením (E 220). Při výrobě kyseliny sírové a ze sopek.",
+      "en": "In tiny amounts it keeps wine and dried apricots from spoiling (E220). Also in making sulfuric acid and from volcanoes."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.zn",
+    "type": "substance",
+    "substance": "zn",
+    "kid_name": {
+      "cs": "zinek",
+      "en": "zinc"
+    },
+    "name": {
+      "cs": "zinek",
+      "en": "zinc"
+    },
+    "hint": {
+      "cs": "Šedá zrnka ze školní skříňky, která v kyselině rozbublají.",
+      "en": "Grey grains from the school cabinet that start bubbling in acid."
+    },
+    "about": {
+      "cs": "Zinek je modrošedý kov. S kyselinou reaguje a uvolňuje se přitom vodík. Tenká vrstva zinku chrání železo před rzí, protože koroduje dřív než železo.",
+      "en": "Zinc is a bluish-grey metal. It reacts with acid, releasing hydrogen. A thin coat of zinc protects iron from rust, because the zinc corrodes first."
+    },
+    "where": {
+      "cs": "Na pozinkovaných plotech a kbelících, v bateriích a v opalovacích krémech. Tělo ho potřebuje v malém množství.",
+      "en": "On galvanised fences and buckets, in batteries and in sunscreen. Your body needs a little of it."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.zncl2",
+    "type": "substance",
+    "substance": "zncl2",
+    "kid_name": {
+      "cs": "chlorid zinečnatý",
+      "en": "zinc chloride"
+    },
+    "name": {
+      "cs": "chlorid zinečnatý",
+      "en": "zinc chloride"
+    },
+    "hint": {
+      "cs": "Zůstane rozpuštěný ve zkumavce, až zinek v kyselině přestane bublat.",
+      "en": "It stays dissolved in the test tube once the zinc stops bubbling in acid."
+    },
+    "about": {
+      "cs": "Chlorid zinečnatý je bílá sůl, která se velmi dobře rozpouští ve vodě a ze vzduchu chytá vlhkost. Je žíravý a škodí vodním živočichům. Vzniká, když se zinek rozpustí v kyselině chlorovodíkové.",
+      "en": "Zinc chloride is a white salt that dissolves very well in water and takes up moisture from the air. It is corrosive and harmful to water life. It forms when zinc dissolves in hydrochloric acid."
+    },
+    "where": {
+      "cs": "V pájecích pastách, které čistí kov při pájení, a v některých bateriích.",
+      "en": "In soldering flux, which cleans metal while soldering, and in some batteries."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.drozdi",
+    "type": "substance",
+    "substance": "mat.drozdi",
+    "kid_name": {
+      "cs": "droždí",
+      "en": "yeast"
+    },
+    "name": {
+      "cs": "droždí",
+      "en": "yeast"
+    },
+    "hint": {
+      "cs": "Živý pomocník z kuchyňské police, který má rád cukr.",
+      "en": "A living helper from the kitchen shelf that loves sugar."
+    },
+    "about": {
+      "cs": "Droždí jsou miliardy drobných jednobuněčných hub zvaných kvasinky. Žerou cukr a vyrábějí z něj oxid uhličitý a líh. Obsahují také enzym, který rychle rozkládá peroxid vodíku na vodu a kyslík.",
+      "en": "Yeast is billions of tiny single-celled fungi. They eat sugar and turn it into carbon dioxide and alcohol. They also contain an enzyme that quickly breaks hydrogen peroxide down into water and oxygen."
+    },
+    "where": {
+      "cs": "V pekárně, kde kyne chleba a buchty, a v pivovaru.",
+      "en": "In bakeries, where it makes bread and buns rise, and in breweries."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.lakmus",
+    "type": "substance",
+    "substance": "mat.lakmus",
+    "kid_name": {
+      "cs": "lakmus",
+      "en": "litmus"
+    },
+    "name": {
+      "cs": "lakmus",
+      "en": "litmus"
+    },
+    "hint": {
+      "cs": "Fialový indikátor ze školní skříňky, který umí jen dvě odpovědi.",
+      "en": "A purple indicator from the school cabinet that knows only two answers."
+    },
+    "about": {
+      "cs": "Lakmus je směs barviv získaná z lišejníků. V kyselině zčervená, v zásadě zmodrá a v neutrální vodě je fialový. Neřekne, jak moc je něco kyselé, jen jestli kyselé, nebo zásadité.",
+      "en": "Litmus is a mix of dyes made from lichens. It turns red in acid, blue in a base and stays purple in neutral water. It cannot tell how strong an acid is, only whether something is acidic or basic."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích jako lakmusové papírky.",
+      "en": "In school labs as litmus paper."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.saponat",
+    "type": "substance",
+    "substance": "mat.saponat",
+    "kid_name": {
+      "cs": "saponát",
+      "en": "dish soap"
+    },
+    "name": {
+      "cs": "saponát",
+      "en": "dish soap"
+    },
+    "hint": {
+      "cs": "Sám nic neudělá, ale z každých bublin udělá pěnu.",
+      "en": "It does nothing on its own, but it turns every bubble into foam."
+    },
+    "about": {
+      "cs": "Saponát není jedna látka, ale směs několika mycích látek s vodou. Jejich molekuly chytají mastnotu a pomáhají tvořit pevné bubliny. Když v kapalině vzniká plyn, saponát ho uvězní do pěny.",
+      "en": "Dish soap is not one substance but a mix of several cleaning substances with water. Their molecules grab grease and help make strong bubbles. When a gas forms in a liquid, dish soap traps it as foam."
+    },
+    "where": {
+      "cs": "U dřezu při mytí nádobí a ve vodě na bublifuk.",
+      "en": "By the sink for washing dishes and in bubble-blowing mixtures."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.skrob",
+    "type": "substance",
+    "substance": "mat.skrob",
+    "kid_name": {
+      "cs": "škrob",
+      "en": "starch"
+    },
+    "name": {
+      "cs": "škrob",
+      "en": "starch"
+    },
+    "hint": {
+      "cs": "Bílý prášek z kuchyňské police, který se prozradí, když potká jod.",
+      "en": "A white powder from the kitchen shelf that gives itself away when it meets iodine."
+    },
+    "about": {
+      "cs": "Škrob je bílý prášek z dlouhých řetízků spojených molekul glukózy. Rostliny si do něj ukládají energii na později. S jodem se zbarví tmavě modře až černě, a tak se dá poznat, že ho jídlo obsahuje.",
+      "en": "Starch is a white powder made of long chains of linked glucose molecules. Plants store energy in it for later. With iodine it turns dark blue to black, which shows that a food contains it."
+    },
+    "where": {
+      "cs": "V bramborách, mouce, rýži a těstovinách; dřív se jím škrobily košile.",
+      "en": "In potatoes, flour, rice and pasta; people once used it to stiffen shirts."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.univerzalni",
+    "type": "substance",
+    "substance": "mat.univerzalni",
+    "kid_name": {
+      "cs": "univerzální indikátor",
+      "en": "universal indicator"
+    },
+    "name": {
+      "cs": "univerzální indikátor",
+      "en": "universal indicator"
+    },
+    "hint": {
+      "cs": "Školní indikátor, který místo dvou barev ukáže celou duhu.",
+      "en": "A school indicator that shows a whole rainbow instead of two colours."
+    },
+    "about": {
+      "cs": "Univerzální indikátor je směs několika barviv. Každé mění barvu při jiném pH, a tak dohromady ukážou celou stupnici: od červené v silné kyselině přes zelenou v neutrální vodě až po fialovou v silné zásadě. Podle barvy se dá odhadnout, jak moc je něco kyselé nebo zásadité.",
+      "en": "Universal indicator is a mix of several dyes. Each changes colour at a different pH, so together they show the whole scale: red in strong acid, green in neutral water and purple in a strong base. From the colour you can estimate how acidic or basic something is."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích a na pH papírcích.",
+      "en": "In school labs and on pH paper strips."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.zeli",
+    "type": "substance",
+    "substance": "mat.zeli",
+    "kid_name": {
+      "cs": "zelný výluh",
+      "en": "cabbage juice"
+    },
+    "name": {
+      "cs": "výluh z červeného zelí",
+      "en": "red cabbage juice"
+    },
+    "hint": {
+      "cs": "Fialová láhev z kuchyňské police, která mění barvy jako chameleon.",
+      "en": "A purple bottle from the kitchen shelf that changes colour like a chameleon."
+    },
+    "about": {
+      "cs": "Výluh z červeného zelí je fialová tekutina s barvivy zvanými antokyany. V kyselině zčervená, v neutrální vodě zůstane fialová a v zásadě zmodrá, zezelená a v hodně silné zásadě až zežloutne. Stejná barviva barví borůvky a ostružiny.",
+      "en": "Red cabbage juice is a purple liquid full of dyes called anthocyanins. It turns red in acid, stays purple in neutral water and goes blue, then green, and in a very strong base even yellow. The same dyes colour blueberries and blackberries."
+    },
+    "where": {
+      "cs": "V kuchyni: červené zelí s octem zůstane krásně červené. Doma z něj s dospělým uděláš indikátor.",
+      "en": "In the kitchen: red cabbage cooked with vinegar stays bright red. With an adult you can make an indicator from it at home."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.goggles",
+    "type": "equipment",
+    "equipment": "eq.goggles",
+    "kid_name": {
+      "cs": "brýle",
+      "en": "goggles"
+    },
+    "name": {
+      "cs": "ochranné brýle",
+      "en": "safety goggles"
+    },
+    "hint": {
+      "cs": "Bez nich se v laboratoři nezačíná.",
+      "en": "Nothing in the lab starts without them."
+    },
+    "about": {
+      "cs": "Ochranné brýle chrání oči před kapkami a prachem. Nasazují se na začátku a sundávají až po úklidu. Oči máš jen jedny, a tak je opravdoví chemici nosí pořád.",
+      "en": "Safety goggles protect your eyes from splashes and dust. They go on at the start and come off only after cleaning up. You only get one pair of eyes, so real chemists wear them the whole time."
+    },
+    "where": {
+      "cs": "V každé laboratoři, v dílně u brusky i na stavbě.",
+      "en": "In every lab, in workshops by the grinder and on building sites."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.beaker",
+    "type": "equipment",
+    "equipment": "eq.beaker",
+    "kid_name": {
+      "cs": "kádinka",
+      "en": "beaker"
+    },
+    "name": {
+      "cs": "kádinka",
+      "en": "beaker"
+    },
+    "hint": {
+      "cs": "Široká skleněná nádoba se zobáčkem na nalévání.",
+      "en": "A wide glass container with a little spout for pouring."
+    },
+    "about": {
+      "cs": "Kádinka je skleněný válec s rovným dnem a zobáčkem na nalévání. Je z odolného skla, takže se dá opatrně zahřívat na síťce. Stupnice na boku ukazuje jen přibližný objem.",
+      "en": "A beaker is a glass cylinder with a flat bottom and a spout for pouring. It is made of tough glass, so it can be warmed carefully on a gauze. The scale on its side shows only a rough volume."
+    },
+    "where": {
+      "cs": "V každé chemické laboratoři; doma ji nahradí zavařovací sklenice.",
+      "en": "In every chemistry lab; at home a glass jar does the same job."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.flask",
+    "type": "equipment",
+    "equipment": "eq.flask",
+    "kid_name": {
+      "cs": "baňka",
+      "en": "flask"
+    },
+    "name": {
+      "cs": "Erlenmeyerova baňka",
+      "en": "Erlenmeyer flask"
+    },
+    "hint": {
+      "cs": "Nádoba ve tvaru kužele, která dole je široká a nahoře úzká.",
+      "en": "A cone-shaped container, wide at the bottom and narrow at the top."
+    },
+    "about": {
+      "cs": "Erlenmeyerova baňka má široké dno a úzké hrdlo, takže se obsah při kroužení nevylije. Úzké hrdlo také usměrní pěnu nebo plyn nahoru. Pojmenovaná je po německém chemikovi Emilu Erlenmeyerovi.",
+      "en": "An Erlenmeyer flask has a wide base and a narrow neck, so the contents do not spill when you swirl them. The narrow neck also sends foam or gas upward. It is named after the German chemist Emil Erlenmeyer."
+    },
+    "where": {
+      "cs": "V laboratořích při míchání, titraci i pěstování kvasinek.",
+      "en": "In labs for mixing, titrations and even growing yeast."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.test_tube",
+    "type": "equipment",
+    "equipment": "eq.test_tube",
+    "kid_name": {
+      "cs": "zkumavka",
+      "en": "test tube"
+    },
+    "name": {
+      "cs": "zkumavka",
+      "en": "test tube"
+    },
+    "hint": {
+      "cs": "Malá skleněná trubička na malé pokusy.",
+      "en": "A small glass tube for small experiments."
+    },
+    "about": {
+      "cs": "Zkumavka je úzká skleněná trubička s kulatým dnem. Hodí se na malá množství látek, takže pokus je bezpečnější a nic se neplýtvá. Při zahřívání ani protřepávání nikdy nemíří ústím na nikoho.",
+      "en": "A test tube is a narrow glass tube with a round bottom. It suits small amounts, so experiments are safer and nothing is wasted. When heating or shaking it, never point its mouth at anyone."
+    },
+    "where": {
+      "cs": "Ve školních, nemocničních i výzkumných laboratořích.",
+      "en": "In school, hospital and research labs."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.rack",
+    "type": "equipment",
+    "equipment": "eq.rack",
+    "kid_name": {
+      "cs": "stojan",
+      "en": "rack"
+    },
+    "name": {
+      "cs": "stojan na zkumavky",
+      "en": "test tube rack"
+    },
+    "hint": {
+      "cs": "Drží zkumavky rovně, abys měl volné ruce.",
+      "en": "It holds test tubes upright so your hands are free."
+    },
+    "about": {
+      "cs": "Stojan má řadu otvorů, do kterých se zkumavky postaví. Díky němu se nepřevrhnou ani nekutálejí po stole. Pokusy vedle sebe se v něm také snadno porovnávají.",
+      "en": "A rack has a row of holes where test tubes stand. Thanks to it they do not tip over or roll across the bench. It also makes it easy to compare experiments side by side."
+    },
+    "where": {
+      "cs": "Na každém laboratorním stole.",
+      "en": "On every lab bench."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.spoon",
+    "type": "equipment",
+    "equipment": "eq.spoon",
+    "kid_name": {
+      "cs": "lžička",
+      "en": "spoon"
+    },
+    "name": {
+      "cs": "lžička",
+      "en": "spoon"
+    },
+    "hint": {
+      "cs": "Nabere jednu dávku prášku nebo krystalků.",
+      "en": "It scoops one dose of powder or crystals."
+    },
+    "about": {
+      "cs": "Laboratorní lžička slouží k nabírání pevných látek z lahví. Pro každou látku se používá čistá lžička, aby se látky v lahvích nepromíchaly. Laboratorní lžička nikdy nepatří do pusy.",
+      "en": "A lab spoon is for scooping solids out of bottles. A clean spoon is used for each substance so the bottles do not get mixed up. A lab spoon never goes in your mouth."
+    },
+    "where": {
+      "cs": "V laboratořích a v lékárnách při odvažování.",
+      "en": "In labs and pharmacies when weighing things out."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.dropper",
+    "type": "equipment",
+    "equipment": "eq.dropper",
+    "kid_name": {
+      "cs": "kapátko",
+      "en": "dropper"
+    },
+    "name": {
+      "cs": "kapátko",
+      "en": "dropper"
+    },
+    "hint": {
+      "cs": "Když stačí jen kapka.",
+      "en": "For when a single drop is enough."
+    },
+    "about": {
+      "cs": "Kapátko je trubička s gumovým balonkem, kterým se nasaje a po kapkách vypustí kapalina. Hodí se na indikátory a na látky, kterých stačí málo. Kapátko se mezi látkami vymývá, aby se nic nepomíchalo.",
+      "en": "A dropper is a tube with a rubber bulb that sucks up a liquid and lets it out drop by drop. It is handy for indicators and anything you need only a little of. It is rinsed between substances so nothing gets mixed."
+    },
+    "where": {
+      "cs": "V laboratořích, v lékárně a u kapek do nosu.",
+      "en": "In labs, in pharmacies and on nose-drop bottles."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.rod",
+    "type": "equipment",
+    "equipment": "eq.rod",
+    "kid_name": {
+      "cs": "tyčinka",
+      "en": "stirring rod"
+    },
+    "name": {
+      "cs": "skleněná tyčinka",
+      "en": "glass rod"
+    },
+    "hint": {
+      "cs": "Zamíchá, aby se látka rozpustila rychleji.",
+      "en": "It stirs so things dissolve faster."
+    },
+    "about": {
+      "cs": "Skleněná tyčinka slouží k míchání. Sklo s většinou látek nereaguje, a tak do pokusu nic nepřidá. Míchá se jemně, aby tyčinka nenarazila do dna a nádoba nepraskla.",
+      "en": "A glass rod is for stirring. Glass does not react with most substances, so it adds nothing to the experiment. Stir gently so the rod does not knock the bottom and crack the container."
+    },
+    "where": {
+      "cs": "V laboratořích; doma ji zastane čistá lžička.",
+      "en": "In labs; at home a clean spoon does the job."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.burner",
+    "type": "equipment",
+    "equipment": "eq.burner",
+    "kid_name": {
+      "cs": "kahan",
+      "en": "burner"
+    },
+    "name": {
+      "cs": "kahan",
+      "en": "burner"
+    },
+    "hint": {
+      "cs": "Zdroj plamene, který zahřeje i otestuje.",
+      "en": "A flame source that both heats and tests."
+    },
+    "about": {
+      "cs": "Kahan dává stálý plamen pro ohřívání a plamenové zkoušky. Zapaluje ho a hlídá dospělý, vlasy se svazují a nic hořlavého neleží poblíž. Ve hře si ho zapálíš sám, doma se s ohněm nepokusuje.",
+      "en": "A burner gives a steady flame for heating and flame tests. An adult lights it and watches it, hair is tied back and nothing flammable lies nearby. In the game you can light it yourself, but at home you never experiment with fire."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích; jmenuje se po Robertu Bunsenovi, který ho zdokonalil.",
+      "en": "In school labs; the Bunsen burner is named after Robert Bunsen, who improved it."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.splint",
+    "type": "equipment",
+    "equipment": "eq.splint",
+    "kid_name": {
+      "cs": "špejle",
+      "en": "splint"
+    },
+    "name": {
+      "cs": "špejle",
+      "en": "wooden splint"
+    },
+    "hint": {
+      "cs": "Dřevěná tyčka, která pozná neviditelný plyn.",
+      "en": "A wooden stick that can tell an invisible gas."
+    },
+    "about": {
+      "cs": "Špejle je tenká dřevěná tyčka na zkoušku plynů. Doutnající v kyslíku znovu vzplane, hořící u vodíku štěkne a v oxidu uhličitém zhasne. Po pokusu se zhasíná ve vodě.",
+      "en": "A splint is a thin wooden stick used to test gases. A glowing one bursts into flame in oxygen, a burning one makes hydrogen pop, and it goes out in carbon dioxide. After the test it is put out in water."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích; v kuchyni slouží špejle na zkoušku, jestli je upečená bábovka.",
+      "en": "In school labs; in the kitchen a wooden skewer tests whether a cake is baked."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.tripod",
+    "type": "equipment",
+    "equipment": "eq.tripod",
+    "kid_name": {
+      "cs": "trojnožka",
+      "en": "tripod"
+    },
+    "name": {
+      "cs": "trojnožka se síťkou",
+      "en": "tripod with gauze"
+    },
+    "hint": {
+      "cs": "Postaví se nad plamen, aby nádoba měla kde stát.",
+      "en": "It stands over the flame so a container has somewhere to sit."
+    },
+    "about": {
+      "cs": "Trojnožka je kovový stojánek, který se postaví nad kahan, a síťka na ní rozloží teplo rovnoměrně pod nádobu. Díky tomu sklo nepraskne. Po ohřevu zůstává trojnožka dlouho horká, proto se na ni nesahá.",
+      "en": "A tripod is a metal stand that goes over the burner, and the gauze on top spreads the heat evenly under the container. That keeps glass from cracking. After heating the tripod stays hot for a long time, so do not touch it."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích při ohřívání kádinek a misek.",
+      "en": "In school labs for heating beakers and dishes."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.dish",
+    "type": "equipment",
+    "equipment": "eq.dish",
+    "kid_name": {
+      "cs": "miska",
+      "en": "dish"
+    },
+    "name": {
+      "cs": "odpařovací miska",
+      "en": "evaporating dish"
+    },
+    "hint": {
+      "cs": "Mělká miska, ze které odejde voda a zůstane poklad.",
+      "en": "A shallow dish where the water leaves and the treasure stays."
+    },
+    "about": {
+      "cs": "Odpařovací miska je mělká porcelánová miska, která vydrží žár. Když se z roztoku odpaří voda, zůstane v ní rozpuštěná látka, třeba krystalky soli. Horká miska se bere jen kleštěmi.",
+      "en": "An evaporating dish is a shallow porcelain dish that can take the heat. When the water evaporates from a solution, the dissolved substance stays behind, such as salt crystals. A hot dish is picked up only with tongs."
+    },
+    "where": {
+      "cs": "V laboratořích při krystalizaci; doma stačí talířek a hodně trpělivosti.",
+      "en": "In labs for crystallisation; at home a saucer and plenty of patience will do."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.tongs",
+    "type": "equipment",
+    "equipment": "eq.tongs",
+    "kid_name": {
+      "cs": "kleště",
+      "en": "tongs"
+    },
+    "name": {
+      "cs": "kleště",
+      "en": "crucible tongs"
+    },
+    "hint": {
+      "cs": "Drží, co je moc horké pro prsty.",
+      "en": "They hold what is too hot for fingers."
+    },
+    "about": {
+      "cs": "Laboratorní kleště jsou dlouhé kovové kleště, kterými se drží předmět v plameni nebo horká miska a kelímek. Ruka tak zůstane daleko od žáru. Horký předmět se pokládá na podložku, nikdy na stůl.",
+      "en": "Crucible tongs are long metal tongs for holding something in a flame or picking up a hot dish or crucible. Your hand stays far from the heat. A hot object is put down on a heat mat, never straight on the bench."
+    },
+    "where": {
+      "cs": "V laboratořích; podobné kleště najdeš u krbu nebo u grilu.",
+      "en": "In labs; similar tongs are used by a fireplace or a barbecue."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.crucible",
+    "type": "equipment",
+    "equipment": "eq.crucible",
+    "kid_name": {
+      "cs": "kelímek",
+      "en": "crucible"
+    },
+    "name": {
+      "cs": "kelímek",
+      "en": "crucible"
+    },
+    "hint": {
+      "cs": "Malá nádobka, která se nebojí plamene.",
+      "en": "A little pot that is not afraid of flames."
+    },
+    "about": {
+      "cs": "Kelímek je malá porcelánová nádobka, ve které se pevné látky silně zahřívají přímo v plameni. Vydrží mnohem vyšší teplotu než sklo. Bere se kleštěmi a chladne pomalu na podložce.",
+      "en": "A crucible is a small porcelain pot for heating solids strongly, right in the flame. It can take much higher temperatures than glass. It is handled with tongs and cools slowly on a heat mat."
+    },
+    "where": {
+      "cs": "V laboratořích; velké kelímky používají slévárny a zlatníci při tavení kovů.",
+      "en": "In labs; foundries and goldsmiths use big crucibles to melt metals."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.balloon",
+    "type": "equipment",
+    "equipment": "eq.balloon",
+    "kid_name": {
+      "cs": "balónek",
+      "en": "balloon"
+    },
+    "name": {
+      "cs": "balónek",
+      "en": "balloon"
+    },
+    "hint": {
+      "cs": "Nasaď ho na hrdlo a ukáže ti plyn, který jinak nevidíš.",
+      "en": "Put it over a neck and it shows you a gas you cannot otherwise see."
+    },
+    "about": {
+      "cs": "Balónek nasazený na hrdlo baňky chytá plyn, který v ní vzniká. Čím víc plynu, tím víc se nafoukne. Nádoba s balónkem se nikdy pevně neucpává zátkou a balónek se nedává malým dětem, protože by mohly spolknout jeho kousky.",
+      "en": "A balloon fitted over a flask's neck catches the gas made inside. The more gas, the bigger it gets. A flask with a balloon is never sealed with a stopper as well, and balloons are kept away from small children, who could swallow the pieces."
+    },
+    "where": {
+      "cs": "Na oslavách a ve školních pokusech s plyny.",
+      "en": "At parties and in school experiments with gases."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.hourglass",
+    "type": "equipment",
+    "equipment": "eq.hourglass",
+    "kid_name": {
+      "cs": "hodiny",
+      "en": "hourglass"
+    },
+    "name": {
+      "cs": "přesýpací hodiny",
+      "en": "hourglass"
+    },
+    "hint": {
+      "cs": "Když se ti reakce zdá pomalá, ťukni na ně.",
+      "en": "When a reaction feels slow, give it a tap."
+    },
+    "about": {
+      "cs": "Skutečné přesýpací hodiny čas jen měří: písek se přesype za stále stejnou dobu. Ve hře jsou to kouzelní pomocníci, kteří čas zrychlí desetkrát, abys na pomalou reakci nečekal celou hodinu. Ve skutečné laboratoři musíš počkat.",
+      "en": "A real hourglass only measures time: the sand always runs through in the same time. In the game it is a magic helper that makes time go ten times faster, so you do not wait an hour for a slow reaction. In a real lab you have to wait."
+    },
+    "where": {
+      "cs": "Dřív na lodích a v kuchyních; dnes v deskových hrách a u čištění zubů.",
+      "en": "Once on ships and in kitchens; today in board games and for timing tooth brushing."
     },
     "reviewed": false
   }

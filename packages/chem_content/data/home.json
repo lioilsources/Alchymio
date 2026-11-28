@@ -1,0 +1,410 @@
+[
+  {
+    "id": "home.sopka",
+    "experiment": "exp.sopka",
+    "items": {
+      "cs": [
+        "dospělý pomocník",
+        "ochranné brýle nebo aspoň plavecké brýle",
+        "menší sklenice nebo hrnek",
+        "velký talíř, tác nebo plech",
+        "2 lžičky jedlé sody",
+        "pár kapek saponátu na nádobí",
+        "asi půl hrnku octa"
+      ],
+      "en": [
+        "an adult helper",
+        "safety goggles, or at least swimming goggles",
+        "a small glass or mug",
+        "a large plate, tray or baking sheet",
+        "2 teaspoons of baking soda",
+        "a few drops of dish soap",
+        "about half a cup of vinegar"
+      ]
+    },
+    "steps": {
+      "cs": [
+        "Postav sklenici doprostřed tácu, ať pěna nesteče na stůl.",
+        "Nasaď si brýle.",
+        "Nasyp do sklenice 2 lžičky jedlé sody a přidej pár kapek saponátu.",
+        "Dospělý pomalu přileje ocet. Ustup trochu dozadu a pozoruj.",
+        "Zkus odhadnout: co je v bublinách? (Oxid uhličitý.)",
+        "Pěnu spláchni vodou do dřezu a umyj si ruce."
+      ],
+      "en": [
+        "Put the glass in the middle of the tray so the foam does not run onto the table.",
+        "Put your goggles on.",
+        "Tip 2 teaspoons of baking soda into the glass and add a few drops of dish soap.",
+        "The adult slowly pours in the vinegar. Step back a little and watch.",
+        "Have a guess: what is inside the bubbles? (Carbon dioxide.)",
+        "Rinse the foam down the sink with water and wash your hands."
+      ]
+    },
+    "safety": {
+      "cs": [
+        "Pokus dělej jen s dospělým.",
+        "Nikdy ho nedělej v zavřené láhvi nebo nádobě s víčkem; plyn potřebuje volnou cestu ven.",
+        "Nenakláněj se nad sklenici a nemiř pěnou na nikoho.",
+        "Ocet v oku štípe: když se tam dostane, vyplachuj oko dlouho čistou vodou a řekni to dospělému.",
+        "Nic z pokusu nepij ani neochutnávej."
+      ],
+      "en": [
+        "Only do this with an adult.",
+        "Never do it in a closed bottle or a container with a lid; the gas needs a free way out.",
+        "Do not lean over the glass and do not point the foam at anyone.",
+        "Vinegar stings in the eye: if it gets there, rinse the eye with clean water for a long time and tell the adult.",
+        "Do not drink or taste anything from the experiment."
+      ]
+    }
+  },
+  {
+    "id": "home.sumiva_skorapka",
+    "experiment": "exp.sumiva_skorapka",
+    "items": {
+      "cs": [
+        "dospělý pomocník",
+        "ochranné brýle nebo aspoň plavecké brýle",
+        "skořápka z jednoho vajíčka, kterou dospělý umyje teplou vodou",
+        "průhledná sklenice",
+        "ocet, aby skořápku zakryl",
+        "lupa (když ji máš)"
+      ],
+      "en": [
+        "an adult helper",
+        "safety goggles, or at least swimming goggles",
+        "the shell of one egg, washed by the adult in warm water",
+        "a clear glass",
+        "enough vinegar to cover the shell",
+        "a magnifying glass (if you have one)"
+      ]
+    },
+    "steps": {
+      "cs": [
+        "Rozlam umytou skořápku na pár kousků a dej je do sklenice.",
+        "Nasaď si brýle. Dospělý přileje ocet, aby kousky zakryl.",
+        "Pozoruj, jak se na skořápce tvoří drobné bublinky. Lupou je uvidíš líp.",
+        "Nech sklenici den stát na místě, kde ji nikdo nepřevrhne, a pak se podívej, jak se skořápka změnila.",
+        "Ocet vylij do dřezu, skořápky vyhoď do koše a umyj si ruce."
+      ],
+      "en": [
+        "Break the washed shell into a few pieces and put them in the glass.",
+        "Put your goggles on. The adult pours in vinegar to cover the pieces.",
+        "Watch tiny bubbles form on the shell. A magnifier shows them better.",
+        "Leave the glass for a day where nobody will knock it over, then look at how the shell has changed.",
+        "Pour the vinegar down the sink, put the shells in the bin and wash your hands."
+      ]
+    },
+    "safety": {
+      "cs": [
+        "Pokus dělej jen s dospělým.",
+        "Na syrová vajíčka mohou být bakterie: po sáhnutí na skořápku si vždy umyj ruce mýdlem.",
+        "Ocet v oku štípe: když se tam dostane, vyplachuj oko dlouho čistou vodou a řekni to dospělému.",
+        "Ocet ani skořápky z pokusu nejez a nepij."
+      ],
+      "en": [
+        "Only do this with an adult.",
+        "Raw eggs can carry germs: always wash your hands with soap after touching the shell.",
+        "Vinegar stings in the eye: if it gets there, rinse the eye with clean water for a long time and tell the adult.",
+        "Do not eat or drink the vinegar or the shells from the experiment."
+      ]
+    }
+  },
+  {
+    "id": "home.duha_zeli",
+    "experiment": "exp.duha_zeli",
+    "items": {
+      "cs": [
+        "dospělý pomocník",
+        "ochranné brýle nebo aspoň plavecké brýle",
+        "pár listů červeného zelí",
+        "hrnec a cedník (obsluhuje jen dospělý)",
+        "4 průhledné sklenice nebo kelímky",
+        "lžička octa",
+        "trochu obyčejné vody",
+        "lžička jedlé sody rozmíchaná v troše vody",
+        "trochu mýdlové vody (pár kapek tekutého mýdla ve vodě)",
+        "lžíce na míchání"
+      ],
+      "en": [
+        "an adult helper",
+        "safety goggles, or at least swimming goggles",
+        "a few leaves of red cabbage",
+        "a pot and a sieve (used only by the adult)",
+        "4 clear glasses or cups",
+        "a teaspoon of vinegar",
+        "a little plain water",
+        "a teaspoon of baking soda stirred into a little water",
+        "a little soapy water (a few drops of liquid hand soap in water)",
+        "a spoon for stirring"
+      ]
+    },
+    "steps": {
+      "cs": [
+        "Dospělý nakrájí zelí, chvíli ho povaří ve vodě, nechá vychladnout a přecedí. Vznikne fialový výluh.",
+        "Nasaď si brýle. Do každé sklenice nalij trochu vychladlého výluhu, asi na dva prsty.",
+        "Do první sklenice přidej ocet, do druhé vodu, do třetí roztok jedlé sody a do čtvrté mýdlovou vodu. Každou zamíchej čistou lžící.",
+        "Porovnej barvy: s octem zčervená, s vodou zůstane fialová, s jedlou sodou zmodrá až zmodrozelená a s mýdlovou vodou zezelená. Odstíny se mohou trochu lišit.",
+        "Všechno vylij do dřezu, sklenice umyj a umyj si ruce."
+      ],
+      "en": [
+        "The adult chops the cabbage, simmers it in water for a while, lets it cool and strains it. You get a purple juice.",
+        "Put your goggles on. Pour a little cooled juice into each glass, about two fingers deep.",
+        "Add vinegar to the first glass, water to the second, the baking soda solution to the third and soapy water to the fourth. Stir each with a clean spoon.",
+        "Compare the colours: with vinegar it turns red, with water it stays purple, with baking soda it turns blue to blue-green, and with soapy water it turns green. The shades may vary a little.",
+        "Pour everything down the sink, wash the glasses and wash your hands."
+      ]
+    },
+    "safety": {
+      "cs": [
+        "Pokus dělej jen s dospělým. Vaření zelí a horkou vodu obstará jen dospělý.",
+        "Používej jen věci ze seznamu. Nikdy nezkoušej bělidla, čističe odpadů ani jiné čisticí prostředky; některé jsou žíravé a některé spolu vytvářejí jedovatý plyn.",
+        "Výluh barví ubrus i oblečení, proto pracuj na tácu.",
+        "Nic z pokusu nepij; když se něco dostane do oka, vyplachuj ho dlouho čistou vodou a řekni to dospělému."
+      ],
+      "en": [
+        "Only do this with an adult. Only the adult cooks the cabbage and handles hot water.",
+        "Use only the things on the list. Never try bleach, drain cleaner or other cleaning products; some are corrosive and some make poisonous gas together.",
+        "The juice stains tablecloths and clothes, so work on a tray.",
+        "Do not drink anything from the experiment; if something gets in your eye, rinse it with clean water for a long time and tell the adult."
+      ]
+    }
+  },
+  {
+    "id": "home.slon_pasta",
+    "experiment": "exp.slon_pasta",
+    "items": {
+      "cs": [
+        "dospělý pomocník",
+        "ochranné brýle nebo aspoň plavecké brýle pro všechny u stolu",
+        "prázdná plastová láhev (půllitrová) s otevřeným hrdlem",
+        "velký tác, plech nebo umyvadlo",
+        "asi půl hrnku peroxidu vodíku 3 % z lékárny (nic silnějšího)",
+        "lžíce saponátu na nádobí",
+        "1 lžička sušeného droždí",
+        "3 lžíce teplé vody",
+        "malý hrníček na rozmíchání droždí",
+        "trychtýř (když ho máte)"
+      ],
+      "en": [
+        "an adult helper",
+        "safety goggles, or at least swimming goggles, for everyone at the table",
+        "an empty plastic bottle (about half a litre) with an open neck",
+        "a big tray, baking sheet or sink",
+        "about half a cup of 3% hydrogen peroxide from a pharmacy (nothing stronger)",
+        "a tablespoon of dish soap",
+        "1 teaspoon of dry yeast",
+        "3 tablespoons of warm water",
+        "a small cup for mixing the yeast",
+        "a funnel (if you have one)"
+      ]
+    },
+    "steps": {
+      "cs": [
+        "Postav láhev doprostřed tácu. Všichni si nasadí brýle.",
+        "Dospělý nalije do láhve peroxid vodíku 3 % a přidá saponát. Opatrně zakruž, ať se promíchají.",
+        "V hrníčku rozmíchej droždí s teplou vodou a nech ho minutku odpočinout.",
+        "Vylij droždí do láhve (dospělý ti může podržet trychtýř) a hned ustup.",
+        "Pozoruj, jak z hrdla leze pěna. Sáhni zvenku na láhev: je trochu teplá, protože se při rozkladu uvolňuje teplo.",
+        "Po pokusu všechno spláchni hodně vodou do dřezu a umyj si ruce."
+      ],
+      "en": [
+        "Stand the bottle in the middle of the tray. Everyone puts on goggles.",
+        "The adult pours the 3% hydrogen peroxide into the bottle and adds the dish soap. Swirl gently to mix.",
+        "In the cup, stir the yeast into the warm water and let it rest for a minute.",
+        "Pour the yeast into the bottle (the adult can hold the funnel for you) and step back straight away.",
+        "Watch the foam climb out of the neck. Touch the outside of the bottle: it feels a little warm, because breaking down the peroxide gives off heat.",
+        "Afterwards rinse everything down the sink with plenty of water and wash your hands."
+      ]
+    },
+    "safety": {
+      "cs": [
+        "Pokus dělej jen s dospělým; peroxid nalévá on.",
+        "Používej jen peroxid vodíku 3 % z lékárny. Silnější peroxid ani jiné chemikálie nikdy nepoužívej.",
+        "Peroxid dráždí oči a kůži. Když se dostane do oka, vyplachuj ho dlouho čistou vodou a řekni to dospělému; z kůže ho opláchni vodou.",
+        "Láhev neucpávej a nenakláněj se nad hrdlo.",
+        "Pěnu nejez a nehraj si s ní; po pokusu si umyj ruce.",
+        "Zbylý peroxid ulož mimo dosah malých dětí."
+      ],
+      "en": [
+        "Only do this with an adult; the adult pours the peroxide.",
+        "Use only 3% hydrogen peroxide from a pharmacy. Never use stronger peroxide or any other chemicals.",
+        "Peroxide irritates eyes and skin. If it gets in your eye, rinse it with clean water for a long time and tell the adult; rinse it off skin with water.",
+        "Do not close the bottle and do not lean over its neck.",
+        "Do not eat or play with the foam; wash your hands afterwards.",
+        "Store leftover peroxide out of reach of small children."
+      ]
+    }
+  },
+  {
+    "id": "home.modry_skrob",
+    "experiment": "exp.modry_skrob",
+    "items": {
+      "cs": [
+        "dospělý pomocník",
+        "ochranné brýle nebo aspoň plavecké brýle",
+        "lžička bramborového škrobu",
+        "trochu studené vody",
+        "malá sklenička nebo bílý talířek",
+        "jodová tinktura s kapátkem (pár kapek; drží ji dospělý)",
+        "plátek syrové brambory nebo kousek chleba na vyzkoušení",
+        "starý tác nebo noviny, protože jod barví"
+      ],
+      "en": [
+        "an adult helper",
+        "safety goggles, or at least swimming goggles",
+        "a teaspoon of potato starch",
+        "a little cold water",
+        "a small glass or a white saucer",
+        "iodine tincture with a dropper (a few drops; the adult holds it)",
+        "a slice of raw potato or a piece of bread to test",
+        "an old tray or newspaper, because iodine stains"
+      ]
+    },
+    "steps": {
+      "cs": [
+        "Rozlož noviny nebo tác a nasaď si brýle.",
+        "Ve skleničce rozmíchej lžičku škrobu v troše studené vody.",
+        "Dospělý kápne do skleničky 2 až 3 kapky jodové tinktury. Hnědá kapka se změní na tmavě modrou až černou.",
+        "Dospělý kápne jednu kapku i na plátek brambory nebo na chleba. Zmodrá? Pak obsahuje škrob.",
+        "Vyzkoušené jídlo vyhoď, zbytek spláchni do dřezu, utři stůl a umyj si ruce."
+      ],
+      "en": [
+        "Spread out the newspaper or tray and put your goggles on.",
+        "In the small glass, stir a teaspoon of starch into a little cold water.",
+        "The adult adds 2 or 3 drops of iodine tincture. The brown drop turns dark blue or almost black.",
+        "The adult also puts one drop on the potato slice or the bread. Does it turn blue? Then it contains starch.",
+        "Throw away the tested food, rinse the rest down the sink, wipe the table and wash your hands."
+      ]
+    },
+    "safety": {
+      "cs": [
+        "Pokus dělej jen s dospělým; jodovou tinkturu drží a kape on.",
+        "Stačí pár kapek. Jodovou tinkturu nikdy nepij a nic z pokusu nejez ani neochutnávej, ani vyzkoušené jídlo.",
+        "Jod barví kůži, oblečení i stůl: pracuj na novinách a hned všechno utři.",
+        "Tinktura obsahuje líh, proto ji drž dál od ohně a z očí. Když se dostane do oka, vyplachuj ho dlouho čistou vodou a řekni to dospělému.",
+        "Po pokusu si umyj ruce mýdlem a tinkturu ulož mimo dosah malých dětí."
+      ],
+      "en": [
+        "Only do this with an adult; the adult holds the iodine tincture and adds the drops.",
+        "A few drops are enough. Never drink iodine tincture and do not eat or taste anything from the experiment, including the tested food.",
+        "Iodine stains skin, clothes and tables: work on newspaper and wipe everything up straight away.",
+        "The tincture contains alcohol, so keep it away from flames and from your eyes. If it gets in your eye, rinse it with clean water for a long time and tell the adult.",
+        "Wash your hands with soap afterwards and store the tincture out of reach of small children."
+      ]
+    }
+  },
+  {
+    "id": "home.balonek",
+    "experiment": "exp.balonek",
+    "items": {
+      "cs": [
+        "dospělý pomocník",
+        "prázdná plastová láhev (půllitrová)",
+        "balónek",
+        "asi hrnek vlažné vody, teplé jako na koupání, ne horké",
+        "2 lžičky cukru",
+        "1 sáček nebo asi 2 lžičky sušeného droždí",
+        "trychtýř (když ho máte)"
+      ],
+      "en": [
+        "an adult helper",
+        "an empty plastic bottle (about half a litre)",
+        "a balloon",
+        "about a cup of lukewarm water, as warm as a bath, not hot",
+        "2 teaspoons of sugar",
+        "1 sachet or about 2 teaspoons of dry yeast",
+        "a funnel (if you have one)"
+      ]
+    },
+    "steps": {
+      "cs": [
+        "Balónek párkrát nafoukni a vyfoukni, aby byl poddajnější.",
+        "Nalij do láhve vlažnou vodu, přisyp cukr a droždí a opatrně zakruž, ať se promíchají.",
+        "Natáhni balónek přes hrdlo láhve.",
+        "Postav láhev na teplé místo, ne na topení ani ke sporáku, a čekej 30 až 60 minut.",
+        "Balónek se pomalu nafukuje. Droždí jí cukr a vyrábí oxid uhličitý.",
+        "Na konci sundej balónek, obsah láhve vylij do dřezu a umyj si ruce."
+      ],
+      "en": [
+        "Blow the balloon up and let it down a few times to make it stretchier.",
+        "Pour the lukewarm water into the bottle, add the sugar and yeast and swirl gently to mix.",
+        "Stretch the balloon over the neck of the bottle.",
+        "Put the bottle somewhere warm, not on a radiator or near the stove, and wait 30 to 60 minutes.",
+        "The balloon slowly inflates. The yeast eats the sugar and makes carbon dioxide.",
+        "At the end, take off the balloon, pour the bottle's contents down the sink and wash your hands."
+      ]
+    },
+    "safety": {
+      "cs": [
+        "Pokus dělej jen s dospělým.",
+        "Voda má být jen vlažná. Horká voda by tě mohla opařit a kvasinky by zahubila.",
+        "Láhev neucpávej ničím jiným než balónkem.",
+        "Směs v láhvi nepij.",
+        "Balónky a jejich kousky nedávej malým dětem, mohly by je spolknout. Kdo má alergii na latex, balónek nebere do ruky."
+      ],
+      "en": [
+        "Only do this with an adult.",
+        "The water should be lukewarm only. Hot water could scald you and would kill the yeast.",
+        "Do not close the bottle with anything except the balloon.",
+        "Do not drink the mixture in the bottle.",
+        "Keep balloons and balloon pieces away from small children, who could swallow them. Anyone with a latex allergy should not handle the balloon."
+      ]
+    }
+  },
+  {
+    "id": "home.krystaly_soli",
+    "experiment": "exp.krystaly_soli",
+    "items": {
+      "cs": [
+        "dospělý pomocník",
+        "hrnek teplé vody z kohoutku (ne vařící)",
+        "kuchyňská sůl, pár lžiček",
+        "lžička na míchání",
+        "talířek nebo podšálek, nejlépe tmavý",
+        "lupa (když ji máš)"
+      ],
+      "en": [
+        "an adult helper",
+        "a mug of warm tap water (not boiling)",
+        "table salt, a few teaspoons",
+        "a teaspoon for stirring",
+        "a saucer or small plate, ideally a dark one",
+        "a magnifying glass (if you have one)"
+      ]
+    },
+    "steps": {
+      "cs": [
+        "Do hrnku s teplou vodou z kohoutku sypej po lžičkách sůl a míchej, dokud se rozpouští.",
+        "Když už se další sůl nerozpustí a zůstává na dně, přestaň.",
+        "Opatrně nalij trochu roztoku na talířek, jen tenkou vrstvu. Sůl ze dna nech v hrnku.",
+        "Postav talířek na klidné místo, kde ho nikdo nepřevrhne, a nech vodu pomalu odpařit. Trvá to několik dní.",
+        "Každý den se podívej lupou. Všimni si, že krystalky mají tvar malých kostiček.",
+        "Na konci talířek umyj a umyj si ruce."
+      ],
+      "en": [
+        "Add salt to the mug of warm tap water one teaspoon at a time and stir while it keeps dissolving.",
+        "Stop when no more salt dissolves and some stays on the bottom.",
+        "Carefully pour a little of the solution onto the saucer, only a thin layer. Leave the salt from the bottom in the mug.",
+        "Put the saucer somewhere quiet where nobody will knock it over and let the water evaporate slowly. It takes a few days.",
+        "Look with the magnifier every day. Notice that the crystals are shaped like tiny cubes.",
+        "At the end, wash the saucer and wash your hands."
+      ]
+    },
+    "safety": {
+      "cs": [
+        "Pokus dělej s dospělým.",
+        "Nic nezahřívej: žádný sporák, žádný plamen, žádná mikrovlnka. Doma pracuje jen čas a vzduch.",
+        "Teplou vodu z kohoutku pouští dospělý, aby ses neopařil.",
+        "Krystalky z pokusu neochutnávej; v laboratoři se nic neochutnává.",
+        "Talířek dej mimo dosah malých dětí a zvířat."
+      ],
+      "en": [
+        "Do this with an adult.",
+        "Do not heat anything: no stove, no flame, no microwave. At home only time and air do the work.",
+        "The adult runs the warm tap water so you do not scald yourself.",
+        "Do not taste the crystals from the experiment; in a lab you never taste anything.",
+        "Keep the saucer out of reach of small children and pets."
+      ]
+    }
+  }
+]

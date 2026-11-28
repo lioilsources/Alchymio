@@ -157,4 +157,192 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get close => 'Close';
+
+  @override
+  String get fx_balloon => 'Balloon inflates';
+
+  @override
+  String get fx_crystals => 'Crystals';
+
+  @override
+  String get fx_light => 'Dazzling light';
+
+  @override
+  String get fx_precipitate => 'Precipitate';
+
+  @override
+  String get lineSolidsOnly => 'Tongs can only hold a small piece of a solid.';
+
+  @override
+  String get lineBalloonNo => 'A balloon only fits a narrow neck: a flask or a test tube.';
+
+  @override
+  String get lineCoolFirst => 'Turn off the burner first and let the dish cool down.';
+
+  @override
+  String get lineHourglassOn => 'Hourglass: time runs ten times faster.';
+
+  @override
+  String get lineHourglassOff => 'Time runs normally again.';
+
+  @override
+  String get lexikon => 'Book of spells';
+
+  @override
+  String get journal => 'Journal';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get typeSpell => 'Spells';
+
+  @override
+  String get typeSubstance => 'Substances';
+
+  @override
+  String get typeEquipment => 'Equipment';
+
+  @override
+  String get typeProcess => 'Methods';
+
+  @override
+  String get typeElement => 'Elements';
+
+  @override
+  String get locked => 'This card is still locked.';
+
+  @override
+  String get tryIt => 'Try it';
+
+  @override
+  String get tryHome => 'Try at home with an adult';
+
+  @override
+  String get reportMistake => 'Found a mistake?';
+
+  @override
+  String get sectionEquation => 'Equation';
+
+  @override
+  String get sectionSee => 'What you will see';
+
+  @override
+  String get sectionWhy => 'Why it happens';
+
+  @override
+  String get sectionAbout => 'What it is';
+
+  @override
+  String get sectionSimplification => 'What the game simplifies';
+
+  @override
+  String get sectionWhere => 'Where you meet it';
+
+  @override
+  String get sectionSafety => 'Safety';
+
+  @override
+  String get sectionNeeds => 'You will need';
+
+  @override
+  String get sectionRelated => 'Related';
+
+  @override
+  String get sectionFormula => 'Formula';
+
+  @override
+  String get depthWizard => 'Wizard';
+
+  @override
+  String get depthApprentice => 'Apprentice';
+
+  @override
+  String get depthMaster => 'Master';
+
+  @override
+  String get safetyHome => 'Fine at home with an adult';
+
+  @override
+  String get safetySchool => 'Only at school with a teacher';
+
+  @override
+  String get safetyGame => 'Only in the game';
+
+  @override
+  String get homeItems => 'What you need';
+
+  @override
+  String get homeSteps => 'Steps';
+
+  @override
+  String get homeSafety => 'Before you start';
+
+  @override
+  String get elementPure => 'You have it pure.';
+
+  @override
+  String get elementCompound => 'You met it in a compound.';
+
+  @override
+  String get elementNone => 'You have not met it yet.';
+
+  @override
+  String get elementMet => 'Where you met it';
+
+  @override
+  String get journalEmpty => 'The journal is still empty. Do an experiment!';
+
+  @override
+  String get journalMixed => 'You mixed';
+
+  @override
+  String get journalSeen => 'What you saw';
+
+  @override
+  String get journalPredicted => 'Your guess';
+
+  @override
+  String get journalDraw => 'Draw';
+
+  @override
+  String get journalClear => 'Clear';
+
+  @override
+  String get journalDone => 'Done';
+
+  @override
+  String get journalDiscovery => 'Discovery at the free table';
+
+  @override
+  String get notationTitle => 'How equations are written';
+
+  @override
+  String get notation0 => 'Pictures';
+
+  @override
+  String get notation1 => 'Words';
+
+  @override
+  String get notation2 => 'Formulas';
+
+  @override
+  String get notation3 => 'Equations';
+
+  @override
+  String get gateTitle => 'For grown-ups';
+
+  @override
+  String get gateOk => 'Continue';
+
+  @override
+  String get gateWrong => 'That is not it.';
+
+  @override
+  String get feedbackSubject => 'Alchymio: content mistake';
+
+  @override
+  String gateQuestion(int a, int b) {
+    return 'What is $a × $b?';
+  }
 }

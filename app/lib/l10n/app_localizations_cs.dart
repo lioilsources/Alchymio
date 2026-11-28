@@ -157,4 +157,192 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get close => 'Zavřít';
+
+  @override
+  String get fx_balloon => 'Balónek se nafoukne';
+
+  @override
+  String get fx_crystals => 'Krystalky';
+
+  @override
+  String get fx_light => 'Oslnivé světlo';
+
+  @override
+  String get fx_precipitate => 'Sraženina';
+
+  @override
+  String get lineSolidsOnly => 'Kleště udrží jen kousek pevné látky.';
+
+  @override
+  String get lineBalloonNo => 'Balónek jde navléknout jen na úzké hrdlo: na baňku nebo zkumavku.';
+
+  @override
+  String get lineCoolFirst => 'Nejdřív zhasni kahan a nech misku vychladnout.';
+
+  @override
+  String get lineHourglassOn => 'Přesýpací hodiny: čas běží desetkrát rychleji.';
+
+  @override
+  String get lineHourglassOff => 'Čas zase běží normálně.';
+
+  @override
+  String get lexikon => 'Lexikon kouzel';
+
+  @override
+  String get journal => 'Deník';
+
+  @override
+  String get settings => 'Nastavení';
+
+  @override
+  String get typeSpell => 'Kouzla';
+
+  @override
+  String get typeSubstance => 'Látky';
+
+  @override
+  String get typeEquipment => 'Pomůcky';
+
+  @override
+  String get typeProcess => 'Postupy';
+
+  @override
+  String get typeElement => 'Prvky';
+
+  @override
+  String get locked => 'Tahle karta je zatím zamčená.';
+
+  @override
+  String get tryIt => 'Vyzkoušej';
+
+  @override
+  String get tryHome => 'Zkus doma s dospělým';
+
+  @override
+  String get reportMistake => 'Našel jsi chybu?';
+
+  @override
+  String get sectionEquation => 'Rovnice';
+
+  @override
+  String get sectionSee => 'Co uvidíš';
+
+  @override
+  String get sectionWhy => 'Proč se to děje';
+
+  @override
+  String get sectionAbout => 'Co to je';
+
+  @override
+  String get sectionSimplification => 'Co hra zjednodušuje';
+
+  @override
+  String get sectionWhere => 'Kde to potkáš';
+
+  @override
+  String get sectionSafety => 'Bezpečnost';
+
+  @override
+  String get sectionNeeds => 'Budeš potřebovat';
+
+  @override
+  String get sectionRelated => 'Souvisí';
+
+  @override
+  String get sectionFormula => 'Vzorec';
+
+  @override
+  String get depthWizard => 'Kouzelník';
+
+  @override
+  String get depthApprentice => 'Učeň';
+
+  @override
+  String get depthMaster => 'Mistr';
+
+  @override
+  String get safetyHome => 'Jde i doma s dospělým';
+
+  @override
+  String get safetySchool => 'Jen ve škole s učitelem';
+
+  @override
+  String get safetyGame => 'Jen ve hře';
+
+  @override
+  String get homeItems => 'Co budeš potřebovat';
+
+  @override
+  String get homeSteps => 'Postup';
+
+  @override
+  String get homeSafety => 'Než začneš';
+
+  @override
+  String get elementPure => 'Máš ho čistý.';
+
+  @override
+  String get elementCompound => 'Potkal jsi ho ve sloučenině.';
+
+  @override
+  String get elementNone => 'Ještě jsi ho nepotkal.';
+
+  @override
+  String get elementMet => 'Kde jsi ho potkal';
+
+  @override
+  String get journalEmpty => 'Deník je zatím prázdný. Udělej pokus!';
+
+  @override
+  String get journalMixed => 'Smíchal jsi';
+
+  @override
+  String get journalSeen => 'Co bylo vidět';
+
+  @override
+  String get journalPredicted => 'Tvůj tip';
+
+  @override
+  String get journalDraw => 'Nakresli';
+
+  @override
+  String get journalClear => 'Smazat';
+
+  @override
+  String get journalDone => 'Hotovo';
+
+  @override
+  String get journalDiscovery => 'Objev u volného stolu';
+
+  @override
+  String get notationTitle => 'Úroveň zápisu rovnic';
+
+  @override
+  String get notation0 => 'Obrázky';
+
+  @override
+  String get notation1 => 'Slova';
+
+  @override
+  String get notation2 => 'Vzorce';
+
+  @override
+  String get notation3 => 'Rovnice';
+
+  @override
+  String get gateTitle => 'Pro dospělé';
+
+  @override
+  String get gateOk => 'Pokračovat';
+
+  @override
+  String get gateWrong => 'To není ono.';
+
+  @override
+  String get feedbackSubject => 'ChemoMat: chyba v obsahu';
+
+  @override
+  String gateQuestion(int a, int b) {
+    return 'Kolik je $a × $b?';
+  }
 }

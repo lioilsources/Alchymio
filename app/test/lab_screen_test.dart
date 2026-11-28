@@ -1,5 +1,6 @@
 import 'package:chem_content/io.dart';
 import 'package:chemomat/l10n/app_localizations.dart';
+import 'package:chemomat/main.dart' show chemoTheme;
 import 'package:chemomat/lab/lab_controller.dart';
 import 'package:chemomat/lab/lab_screen.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +21,7 @@ Future<void> shot(String name) async {
 
 Widget app(LabController c, {Locale locale = const Locale('cs')}) => MaterialApp(
   locale: locale,
+  theme: chemoTheme(),
   localizationsDelegates: const [
     AppLocalizations.delegate,
     GlobalMaterialLocalizations.delegate,
