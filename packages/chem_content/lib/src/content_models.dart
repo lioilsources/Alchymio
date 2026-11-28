@@ -11,7 +11,8 @@ String _str(Map<String, Object?> j, String key) {
   return v;
 }
 
-/// A Lexikon card (§7). Texts for the "why" depths arrive in M2.
+/// A Lexikon card (§7). Element cards are not stored; they come from
+/// `elements.json` and the substances that contain the element.
 class Card {
   Card({
     required this.id,
@@ -20,7 +21,14 @@ class Card {
     required this.name,
     this.rx = const [],
     this.process,
+    this.subject,
     this.simplification,
+    this.hint,
+    this.why = const {},
+    this.about,
+    this.where,
+    this.related = const [],
+    this.labEvent,
     this.reviewed = false,
   });
   final String id;
@@ -30,24 +38,99 @@ class Card {
   final List<String> rx;
   final String? process;
 
+  /// The substance (`substance` cards) or equipment (`equipment` cards).
+  final String? subject;
+
   /// What the game simplifies, stated openly (U1).
   final L10n? simplification;
+
+  /// Shown on the silhouette before unlocking; nudges, never solves (§7.3).
+  final L10n? hint;
+
+  /// "Why it happens" in three depths: wizard, apprentice, master (§7.2).
+  final Map<String, L10n> why;
+
+  /// Short description for substance and equipment cards.
+  final L10n? about;
+
+  /// "Where you meet it" (§7.2).
+  final L10n? where;
+  final List<String> related;
+
+  /// A LAB event that unlocks the card at the free table (`dried`).
+  final String? labEvent;
   final bool reviewed;
 
-  static const types = {'spell', 'warning', 'process'};
+  static const types = {'spell', 'warning', 'process', 'substance', 'equipment'};
+  static const depths = ['wizard', 'apprentice', 'master'];
 
-  factory Card.fromJson(Map<String, Object?> j) => Card(
-    id: _str(j, 'id'),
-    type: _str(j, 'type'),
-    kidName: _l10n(j['kid_name'], 'kid_name'),
-    name: _l10n(j['name'], 'name'),
-    rx: ((j['rx'] as List<Object?>?) ?? const []).cast<String>().toList(),
-    process: j['process'] as String?,
-    simplification: j['simplification'] == null
-        ? null
-        : _l10n(j['simplification'], 'simplification'),
-    reviewed: j['reviewed'] as bool? ?? false,
-  );
+  factory Card.fromJson(Map<String, Object?> j) {
+    L10n? opt(String k) => j[k] == null ? null : _l10n(j[k], k);
+    final why = (j['why'] as Map?)?.cast<String, Object?>() ?? const {};
+    return Card(
+      id: _str(j, 'id'),
+      type: _str(j, 'type'),
+      kidName: _l10n(j['kid_name'], 'kid_name'),
+      name: _l10n(j['name'], 'name'),
+      rx: ((j['rx'] as List<Object?>?) ?? const []).cast<String>().toList(),
+      process: j['process'] as String?,
+      subject: (j['substance'] ?? j['equipment']) as String?,
+      simplification: opt('simplification'),
+      hint: opt('hint'),
+      why: {for (final e in why.entries) e.key: _l10n(e.value, 'why.${e.key}')},
+      about: opt('about'),
+      where: opt('where'),
+      related: ((j['related'] as List<Object?>?) ?? const []).cast<String>().toList(),
+      labEvent: j['lab_event'] as String?,
+      reviewed: j['reviewed'] as bool? ?? false,
+    );
+  }
+}
+
+/// One element of the periodic table (names only; masses live in chem_core).
+class ElementInfo {
+  ElementInfo(this.z, this.symbol, this.names);
+  final int z;
+  final String symbol;
+  final L10n names;
+
+  factory ElementInfo.fromJson(Map<String, Object?> j) =>
+      ElementInfo(j['z'] as int, _str(j, 'symbol'), _l10n(j['names'], 'names'));
+}
+
+/// "Try at home with an adult": a separate text, not the game steps
+/// (DECISIONS §2.3). Shown only when the experiment has `home_reviewed`.
+class HomeGuide {
+  HomeGuide({
+    required this.id,
+    required this.experiment,
+    required this.items,
+    required this.steps,
+    required this.safety,
+  });
+  final String id;
+  final String experiment;
+
+  /// Language → list of lines.
+  final Map<String, List<String>> items;
+  final Map<String, List<String>> steps;
+  final Map<String, List<String>> safety;
+
+  factory HomeGuide.fromJson(Map<String, Object?> j) {
+    Map<String, List<String>> lines(String k) {
+      final v = j[k];
+      if (v is! Map) throw RecordException('field "$k" must be {cs: [..], en: [..]}');
+      return v.map((l, x) => MapEntry(l as String, (x as List<Object?>).cast<String>().toList()));
+    }
+
+    return HomeGuide(
+      id: _str(j, 'id'),
+      experiment: _str(j, 'experiment'),
+      items: lines('items'),
+      steps: lines('steps'),
+      safety: lines('safety'),
+    );
+  }
 }
 
 /// A Factory recipe: a reaction (optionally in reverse) or a process.
@@ -126,6 +209,8 @@ class Equipment {
     required this.names,
     required this.kind,
     this.capacityMl,
+    this.heat = 'burner',
+    this.solidsOnly = false,
     required this.milestone,
   });
   final String id;
@@ -134,6 +219,13 @@ class Equipment {
   /// `vessel` or `tool`.
   final String kind;
   final double? capacityMl;
+
+  /// How a vessel takes heat: `burner` (stands over it), `stand` (only on
+  /// the tripod), `flame` (held right in the flame: tongs, crucible).
+  final String heat;
+
+  /// Holds solids only (tongs).
+  final bool solidsOnly;
   final String milestone;
 
   bool get isVessel => kind == 'vessel';
@@ -143,6 +235,8 @@ class Equipment {
     names: _l10n(j['names'], 'names'),
     kind: _str(j, 'kind'),
     capacityMl: (j['capacity_ml'] as num?)?.toDouble(),
+    heat: j['heat'] as String? ?? 'burner',
+    solidsOnly: j['solids_only'] as bool? ?? false,
     milestone: _str(j, 'milestone'),
   );
 }
@@ -163,6 +257,12 @@ sealed class ExperimentStep {
       'add' => AddStep(_str(j, 'what'), _str(j, 'to'), (j['min'] as num).toDouble()),
       'stir' => StirStep(_str(j, 'in')),
       'ignite' => IgniteStep(_str(j, 'at')),
+      'pour' => PourStep(_str(j, 'from'), _str(j, 'to')),
+      'heat' => HeatStep(_str(j, 'in')),
+      'dry' => DryStep(_str(j, 'in')),
+      'flame' => FlameStep(_str(j, 'in')),
+      'balloon' => BalloonStep(_str(j, 'on')),
+      'hourglass' => const HourglassStep(),
       _ => throw RecordException('unknown step ${j['do']}'),
     };
   }
@@ -186,6 +286,42 @@ class IgniteStep extends ExperimentStep {
   final String vessel;
 }
 
+/// Pour a vessel of kind [from] into one of kind [to].
+class PourStep extends ExperimentStep {
+  const PourStep(this.from, this.to);
+  final String from;
+  final String to;
+}
+
+/// Heat a vessel of this kind until it is hot (§6.3 `hot`).
+class HeatStep extends ExperimentStep {
+  const HeatStep(this.vessel);
+  final String vessel;
+}
+
+/// Boil a vessel of this kind dry (the last water evaporated).
+class DryStep extends ExperimentStep {
+  const DryStep(this.vessel);
+  final String vessel;
+}
+
+/// Hold a vessel (tongs, crucible) right in the lit flame.
+class FlameStep extends ExperimentStep {
+  const FlameStep(this.vessel);
+  final String vessel;
+}
+
+/// Put a balloon on a vessel of this kind.
+class BalloonStep extends ExperimentStep {
+  const BalloonStep(this.vessel);
+  final String vessel;
+}
+
+/// Turn the hourglass (time ×10).
+class HourglassStep extends ExperimentStep {
+  const HourglassStep();
+}
+
 /// "What do you think will happen?" — three picture options (§6.7).
 class PredictStep extends ExperimentStep {
   const PredictStep(this.options, this.answer);
@@ -195,21 +331,45 @@ class PredictStep extends ExperimentStep {
 
 /// How an experiment is won.
 class Success {
-  Success({required this.event, this.rx, this.detection, this.count, this.phMax});
+  Success({
+    required this.event,
+    this.rx,
+    this.reverse = false,
+    this.detection,
+    this.count,
+    this.phMax,
+    this.substance,
+    this.vessel,
+    this.min,
+  });
 
-  /// `reaction`, `detection` or `colors` (that many vessels with distinct colours).
+  /// `reaction`, `detection`, `colors` (that many vessels with distinct
+  /// colours), `dried` ([substance] left as crystals in [vessel]) or
+  /// `balloon` (at least [min] doses of gas [substance] in a balloon).
   final String event;
   final String? rx;
+
+  /// The reaction must run backwards (blue vitriol re-forming).
+  final bool reverse;
   final String? detection;
   final int? count;
   final int? phMax;
+  final String? substance;
+  final String? vessel;
+  final double? min;
+
+  static const events = {'reaction', 'detection', 'colors', 'dried', 'balloon'};
 
   factory Success.fromJson(Map<String, Object?> j) => Success(
     event: _str(j, 'event'),
     rx: j['rx'] as String?,
+    reverse: j['reverse'] as bool? ?? false,
     detection: j['id'] as String?,
     count: j['count'] as int?,
     phMax: j['ph_max'] as int?,
+    substance: (j['substance'] ?? j['gas']) as String?,
+    vessel: j['in'] as String?,
+    min: (j['min'] as num?)?.toDouble(),
   );
 }
 
@@ -227,6 +387,7 @@ class Experiment {
     required this.rewardStars,
     required this.safety,
     required this.homeReviewed,
+    this.home,
   });
   final String id;
   final int stars;
@@ -242,6 +403,9 @@ class Experiment {
   /// "Try at home" is offered only when an adult checked the home guide
   /// (DECISIONS §2.3).
   final bool homeReviewed;
+
+  /// Id of the separate home guide (`home.json`), for `home_ok` experiments.
+  final String? home;
 
   factory Experiment.fromJson(Map<String, Object?> j) {
     final needs = (j['needs'] as Map).cast<String, Object?>();
@@ -263,6 +427,7 @@ class Experiment {
         orElse: () => throw RecordException('bad safety ${j['safety']}'),
       ),
       homeReviewed: j['home_reviewed'] as bool? ?? false,
+      home: j['home'] as String?,
     );
   }
 }
@@ -271,4 +436,5 @@ class Experiment {
 const predictOptions = {
   'fx.nothing', 'fx.foam', 'fx.bubbles', 'fx.color', 'fx.colors', 'fx.flame', //
   'fx.blue', 'fx.red', 'fx.pink', 'fx.clear', 'fx.bang', 'fx.copper', 'fx.boil',
+  'fx.balloon', 'fx.crystals', 'fx.light',
 };

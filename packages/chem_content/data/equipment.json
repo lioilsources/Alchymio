@@ -16,7 +16,8 @@
     },
     "kind": "vessel",
     "capacity_ml": 250,
-    "milestone": "M1"
+    "milestone": "M1",
+    "heat": "burner"
   },
   {
     "id": "eq.flask",
@@ -26,7 +27,8 @@
     },
     "kind": "vessel",
     "capacity_ml": 250,
-    "milestone": "M1"
+    "milestone": "M1",
+    "heat": "burner"
   },
   {
     "id": "eq.test_tube",
@@ -36,7 +38,8 @@
     },
     "kind": "vessel",
     "capacity_ml": 30,
-    "milestone": "M1"
+    "milestone": "M1",
+    "heat": "burner"
   },
   {
     "id": "eq.rack",
@@ -91,5 +94,66 @@
     },
     "kind": "tool",
     "milestone": "M1"
+  },
+  {
+    "id": "eq.tripod",
+    "names": {
+      "cs": "trojnožka se síťkou",
+      "en": "tripod with gauze"
+    },
+    "kind": "tool",
+    "milestone": "M2"
+  },
+  {
+    "id": "eq.dish",
+    "names": {
+      "cs": "odpařovací miska",
+      "en": "evaporating dish"
+    },
+    "kind": "vessel",
+    "capacity_ml": 60,
+    "heat": "stand",
+    "milestone": "M2"
+  },
+  {
+    "id": "eq.tongs",
+    "names": {
+      "cs": "kleště",
+      "en": "crucible tongs"
+    },
+    "kind": "vessel",
+    "capacity_ml": 0,
+    "solids_only": true,
+    "heat": "flame",
+    "milestone": "M2"
+  },
+  {
+    "id": "eq.crucible",
+    "names": {
+      "cs": "kelímek",
+      "en": "crucible"
+    },
+    "kind": "vessel",
+    "capacity_ml": 20,
+    "heat": "flame",
+    "milestone": "M2"
+  },
+  {
+    "id": "eq.balloon",
+    "names": {
+      "cs": "balónek",
+      "en": "balloon"
+    },
+    "kind": "tool",
+    "milestone": "M2"
+  },
+  {
+    "id": "eq.hourglass",
+    "names": {
+      "cs": "přesýpací hodiny",
+      "en": "hourglass"
+    },
+    "kind": "tool",
+    "milestone": "M2"
   }
 ]

@@ -16,6 +16,12 @@ abstract final class Tuning {
   /// Time constant of cooling back to ambient, seconds.
   static const double coolingTauS = 30;
 
+  /// Cooling time constant of small porcelain and tongs (dish, crucible).
+  static const double smallCoolingTauS = 8;
+
+  /// How much faster time runs with the hourglass (§6.2).
+  static const double hourglassSpeed = 10;
+
   /// Water doses per second leaving an open vessel at boiling.
   static const double evaporationPerS = 0.2;
 

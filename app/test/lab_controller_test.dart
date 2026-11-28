@@ -26,6 +26,13 @@ LabController play(String id, {bool predictRight = true}) {
         final list = isLast && x.success.event == 'colors'
             ? targets
             : [targets[(perKind[to] = (perKind[to] ?? -1) + 1) % targets.length]];
+        if (x.success.reverse && i > c.tracker!.predictIndex) {
+          // Blue vitriol re-forms once the dish has cooled (the mascot says so).
+          while (c.burnerLevel != 0) {
+            c.tapBurner();
+          }
+          tickFor(c, 25);
+        }
         if (min < 1 && c.tool != LabTool.dropper) c.selectTool(LabTool.dropper);
         if (min >= 1 && c.tool == LabTool.dropper) c.selectTool(LabTool.dropper);
         if (c.heldBottle != what) c.tapBottle(what);
@@ -53,6 +60,34 @@ LabController play(String id, {bool predictRight = true}) {
         expect(c.splintLit, isTrue);
         c.tapVessel(c.vessels.firstWhere((v) => v.equipment.id == vessel).id);
         tickFor(c, 0.5);
+      case PourStep(:final from, :final to):
+        final a = c.vessels.firstWhere((v) => v.equipment.id == from);
+        final b = c.vessels.firstWhere((v) => v.equipment.id == to);
+        final home = a.x;
+        c.moveVessel(a.id, b.x + 40);
+        c.dropVessel(a.id);
+        c.moveVessel(a.id, home);
+        c.dropVessel(a.id);
+        expect(b.vessel.contents, isNotEmpty, reason: '$id: poured');
+      case HeatStep(:final vessel) || DryStep(:final vessel) || FlameStep(:final vessel):
+        final v = c.vessels.firstWhere((v) => v.equipment.id == vessel);
+        c.moveVessel(v.id, c.burnerX!);
+        c.dropVessel(v.id);
+        while (c.burnerLevel < 3) {
+          c.tapBurner();
+        }
+        for (var t = 0; t < 120 * 30 && !c.tracker!.isDone(i); t++) {
+          c.tick(1 / 30);
+        }
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: step $i');
+      case BalloonStep(:final vessel):
+        c.selectTool(LabTool.balloon);
+        c.tapVessel(c.vessels.firstWhere((v) => v.equipment.id == vessel).id);
+        c.selectTool(LabTool.balloon);
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: balloon');
+      case HourglassStep():
+        c.toggleHourglass();
+        expect(c.fastTime, isTrue);
     }
   }
   tickFor(c, 90);
@@ -60,7 +95,7 @@ LabController play(String id, {bool predictRight = true}) {
 }
 
 void main() {
-  group('experiments 1–8 can be finished by tapping', () {
+  group('all catalogue experiments can be finished by tapping', () {
     for (final id in content.experiments.keys) {
       test(id, () {
         final c = play(id);

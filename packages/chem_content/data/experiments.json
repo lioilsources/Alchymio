@@ -58,7 +58,8 @@
       "stars": 1
     },
     "safety": "home_ok",
-    "home_reviewed": false
+    "home_reviewed": false,
+    "home": "home.sopka"
   },
   {
     "id": "exp.sumiva_skorapka",
@@ -111,7 +112,8 @@
       "stars": 1
     },
     "safety": "home_ok",
-    "home_reviewed": false
+    "home_reviewed": false,
+    "home": "home.sumiva_skorapka"
   },
   {
     "id": "exp.duha_zeli",
@@ -186,7 +188,8 @@
       "stars": 1
     },
     "safety": "home_ok",
-    "home_reviewed": false
+    "home_reviewed": false,
+    "home": "home.duha_zeli"
   },
   {
     "id": "exp.slon_pasta",
@@ -247,7 +250,8 @@
       "stars": 1
     },
     "safety": "home_ok",
-    "home_reviewed": false
+    "home_reviewed": false,
+    "home": "home.slon_pasta"
   },
   {
     "id": "exp.modry_skrob",
@@ -308,7 +312,8 @@
       "stars": 1
     },
     "safety": "home_ok",
-    "home_reviewed": false
+    "home_reviewed": false,
+    "home": "home.modry_skrob"
   },
   {
     "id": "exp.kouzelna_ruzova",
@@ -491,6 +496,261 @@
     "rewards": {
       "cards": [
         "spell.pomedeny_hrebik"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.balonek",
+    "stars": 1,
+    "title": {
+      "cs": "Balónek z droždí",
+      "en": "Yeast balloon"
+    },
+    "needs": {
+      "equipment": [
+        "eq.flask",
+        "eq.balloon",
+        "eq.hourglass"
+      ],
+      "bottles": [
+        "bottle.hroznovy_cukr",
+        "bottle.voda",
+        "bottle.drozdi"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.hroznovy_cukr",
+        "to": "eq.flask",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.flask",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.drozdi",
+        "to": "eq.flask",
+        "min": 1
+      },
+      {
+        "do": "balloon",
+        "on": "eq.flask"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.balloon",
+            "fx.bang"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "hourglass"
+      }
+    ],
+    "success": {
+      "event": "balloon",
+      "gas": "co2",
+      "min": 0.5
+    },
+    "rewards": {
+      "cards": [
+        "spell.kvaseni"
+      ],
+      "stars": 1
+    },
+    "safety": "home_ok",
+    "home_reviewed": false,
+    "home": "home.balonek"
+  },
+  {
+    "id": "exp.krystaly_soli",
+    "stars": 1,
+    "title": {
+      "cs": "Krystaly soli",
+      "en": "Salt crystals"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.rod",
+        "eq.dish",
+        "eq.tripod",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.sul",
+        "bottle.voda"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.sul",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.beaker",
+        "min": 2
+      },
+      {
+        "do": "stir",
+        "in": "eq.beaker"
+      },
+      {
+        "do": "pour",
+        "from": "eq.beaker",
+        "to": "eq.dish"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.crystals",
+            "fx.bang"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "heat",
+        "in": "eq.dish"
+      }
+    ],
+    "success": {
+      "event": "dried",
+      "substance": "nacl",
+      "in": "eq.dish"
+    },
+    "rewards": {
+      "cards": [
+        "proc.krystalizace"
+      ],
+      "stars": 1
+    },
+    "safety": "home_ok",
+    "home_reviewed": false,
+    "home": "home.krystaly_soli"
+  },
+  {
+    "id": "exp.modra_bila_modra",
+    "stars": 2,
+    "title": {
+      "cs": "Modrá, bílá, modrá",
+      "en": "Blue, white, blue"
+    },
+    "needs": {
+      "equipment": [
+        "eq.dish",
+        "eq.tripod",
+        "eq.burner",
+        "eq.dropper"
+      ],
+      "bottles": [
+        "bottle.skalice",
+        "bottle.voda"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.skalice",
+        "to": "eq.dish",
+        "min": 1
+      },
+      {
+        "do": "dry",
+        "in": "eq.dish"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.blue",
+            "fx.bang"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.dish",
+        "min": 0.2
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.skalice_dehydratace",
+      "reverse": true
+    },
+    "rewards": {
+      "cards": [
+        "spell.modra_bila_modra"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.oslnivy_horcik",
+    "stars": 2,
+    "title": {
+      "cs": "Oslnivý hořčík",
+      "en": "Dazzling magnesium"
+    },
+    "needs": {
+      "equipment": [
+        "eq.tongs",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.mg"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.mg",
+        "to": "eq.tongs",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.light",
+            "fx.bubbles"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "flame",
+        "in": "eq.tongs"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.mg_horeni"
+    },
+    "rewards": {
+      "cards": [
+        "spell.oslnivy_horcik"
       ],
       "stars": 1
     },

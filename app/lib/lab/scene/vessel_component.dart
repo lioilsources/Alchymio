@@ -54,7 +54,7 @@ class VesselComponent extends PositionComponent
   void update(double dt) {
     _time += dt;
     if (!_dragging) {
-      position = Vector2(tv.x - size.x / 2, LabLayout.tableY - size.y);
+      position = Vector2(tv.x - size.x / 2, LabLayout.tableY - size.y - tv.lift);
     }
     _colorTimer -= dt;
     if (_colorTimer <= 0) {
@@ -92,7 +92,7 @@ class VesselComponent extends PositionComponent
     }
   }
 
-  Offset get _mouth => Offset(position.x + shape.mouthX, position.y);
+  Offset get _mouth => Offset(position.x + shape.mouthX, position.y + shape.mouthY);
   Offset _inLiquid() => Offset(
     position.x + shape.mouthX + particles.r(-shape.mouthWidth / 2.6, shape.mouthWidth / 2.6),
     position.y + particles.r(math.max(surfaceY + 6, shape.innerBottom - 30), shape.innerBottom - 4),
@@ -131,6 +131,24 @@ class VesselComponent extends PositionComponent
         case 'splintOut':
           _splint = 0;
           _puff(const Color(0x88777777), 4);
+        case 'balloon':
+          game.sound('clink');
+        case 'crystals':
+          game.sound('ding');
+          for (var i = 0; i < 14; i++) {
+            particles.add_(
+              Particle(
+                ParticleKind.splash,
+                _mouth.dx + particles.r(-shape.mouthWidth / 2, shape.mouthWidth / 2),
+                position.y + shape.innerBottom - 6,
+                particles.r(-30, 30),
+                particles.r(-120, -40),
+                0.7,
+                2,
+                const Color(0xFFFFFFFF),
+              ),
+            );
+          }
       }
       return;
     }
@@ -350,6 +368,16 @@ class VesselComponent extends PositionComponent
       ..strokeWidth = 3.5
       ..strokeJoin = StrokeJoin.round
       ..color = t > 300 ? const Color(0xFFFF5A3C) : const Color(0xCCE8F4FF);
+    if (shape.porcelain) {
+      glass
+        ..strokeWidth = 6
+        ..color = t > 300 ? const Color(0xFFFFB199) : const Color(0xFFF5F5F0);
+    }
+    if (tv.equipment.id == 'eq.tongs') {
+      glass
+        ..strokeWidth = 5
+        ..color = const Color(0xFF9EA7AD);
+    }
     canvas.drawPath(shape.outline, glass);
     canvas.drawPath(
       shape.outline,
@@ -393,7 +421,17 @@ class VesselComponent extends PositionComponent
         'medium' => 1.2,
         _ => 0.8,
       };
-      _flame(canvas, Offset(shape.mouthX, -4), 26 * big, 60 * big, col, m.left);
+      _flame(canvas, Offset(shape.mouthX, shape.mouthY - 4), 26 * big, 60 * big, col, m.left);
+      if (col.computeLuminance() > 0.9) {
+        // Burning magnesium: a dazzling glow around the flame.
+        canvas.drawCircle(
+          Offset(shape.mouthX, shape.mouthY - 20),
+          70 * big,
+          Paint()
+            ..color = const Color(0x88FFFFFF)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 30),
+        );
+      }
     }
     for (final m in _manual.where((m) => m.fx.type == 'scent')) {
       final y = -30 - (1.4 - m.left) * 40;
@@ -402,6 +440,25 @@ class VesselComponent extends PositionComponent
         Offset(shape.mouthX + 26, y - 10),
         5,
         Paint()..color = const Color(0xFFFFC75F),
+      );
+    }
+    // Balloon over the neck, inflating with the gas inside.
+    if (v.closure == Closure.balloon) {
+      final gas = c.gasIn(tv);
+      final r = 12 + 34 * math.sqrt(gas.clamp(0, 4));
+      final paint = Paint()..color = const Color(0xE6FF6F91);
+      canvas.drawRRect(
+        RRect.fromLTRBR(shape.mouthX - 14, -18, shape.mouthX + 14, 6, const Radius.circular(6)),
+        paint,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(shape.mouthX, -14 - r), width: r * 1.8, height: r * 2.1),
+        paint,
+      );
+      canvas.drawCircle(
+        Offset(shape.mouthX - r * 0.35, -14 - r * 1.35),
+        r * 0.18,
+        Paint()..color = const Color(0x66FFFFFF),
       );
     }
     // Splint at the mouth.

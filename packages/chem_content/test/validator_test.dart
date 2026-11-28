@@ -122,4 +122,56 @@ void main() {
       isTrue,
     );
   });
+
+  group('point 7: texts for everything the LAB can unlock', () {
+    test('a reachable spell without a hint fails', () {
+      final r = broken('cards.json', (l) => rec(l, 'spell.sopka').remove('hint'));
+      expect(r, hasError('spell.sopka', 'missing "hint"'));
+    });
+
+    test('a missing English depth fails', () {
+      final r = broken('cards.json', (l) {
+        ((rec(l, 'spell.oslnivy_horcik')['why'] as Map)['master'] as Map).remove('en');
+      });
+      expect(r, hasError('spell.oslnivy_horcik', 'why.master'));
+    });
+
+    test('Factory-only cards do not need texts yet', () {
+      final reach = LabReach.of(loadReal());
+      expect(reach.cards, isNot(contains('spell.haber')));
+      expect(reach.cards, contains('spell.modra_bila_modra'));
+      expect(reach.reactions, contains('rx.skalice_dehydratace:reverse'));
+    });
+  });
+
+  group('point 8: home guides', () {
+    test('home_ok without a guide fails', () {
+      final r = broken('experiments.json', (l) => rec(l, 'exp.sopka').remove('home'));
+      expect(r, hasError('exp.sopka', 'point 8'));
+    });
+
+    test('a school experiment cannot offer a home guide', () {
+      final r = broken(
+        'experiments.json',
+        (l) => rec(l, 'exp.oslnivy_horcik')['home'] = 'home.sopka',
+      );
+      expect(r, hasError('exp.oslnivy_horcik', 'only home_ok'));
+    });
+
+    test('salt crystals at home never use a flame (DECISIONS §2.3)', () {
+      final g = loadReal().homeGuides['home.krystaly_soli']!;
+      final text = [...g.steps['cs']!, ...g.items['cs']!].join(' ').toLowerCase();
+      expect(text, isNot(contains('kahan')));
+      expect(text, isNot(contains('zapal')));
+    });
+  });
+
+  test('flame step needs equipment held in the flame', () {
+    final r = broken('experiments.json', (l) {
+      final x = rec(l, 'exp.oslnivy_horcik');
+      (x['steps'] as List).last = {'do': 'flame', 'in': 'eq.burner'};
+      ((x['needs'] as Map)['equipment'] as List).add('eq.burner');
+    });
+    expect(r, hasError('exp.oslnivy_horcik', 'cannot be held in the flame'));
+  });
 }

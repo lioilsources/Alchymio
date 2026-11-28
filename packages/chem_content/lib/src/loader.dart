@@ -25,6 +25,8 @@ const contentFiles = [
   'cards.json',
   'equipment.json',
   'experiments.json',
+  'home.json',
+  'elements.json',
   'machines.json',
   'indicators.json',
   'detections.json',
@@ -51,6 +53,10 @@ class ChemContent {
   final Map<String, Machine> machines = {};
   final Map<String, Equipment> equipment = {};
   final Map<String, Experiment> experiments = {};
+  final Map<String, HomeGuide> homeGuides = {};
+
+  /// Element symbol → names, in Z order.
+  final Map<String, ElementInfo> elements = {};
   final List<Indicator> indicators = [];
   final List<Detection> detections = [];
   final List<NonReaction> nonReactions = [];
@@ -123,6 +129,14 @@ class ChemContent {
     each('machines.json', Machine.fromJson, (id, v) => machines[id] = v);
     each('equipment.json', Equipment.fromJson, (id, v) => equipment[id] = v);
     each('experiments.json', Experiment.fromJson, (id, v) => experiments[id] = v);
+    each('home.json', HomeGuide.fromJson, (id, v) => homeGuides[id] = v);
+    final el = raw['elements.json'];
+    if (el is Map) {
+      for (final e in (el['elements'] as List? ?? const [])) {
+        final info = ElementInfo.fromJson((e as Map).cast<String, Object?>());
+        elements[info.symbol] = info;
+      }
+    }
     each('indicators.json', Indicator.fromJson, (_, v) => indicators.add(v));
     each('detections.json', Detection.fromJson, (_, v) => detections.add(v));
     each('non_reactions.json', NonReaction.fromJson, (_, v) => nonReactions.add(v));

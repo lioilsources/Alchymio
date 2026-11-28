@@ -4,6 +4,8 @@ import 'package:flame/game.dart';
 import 'package:flutter/material.dart' hide Card;
 
 import '../l10n/app_localizations.dart';
+import '../lexikon/equation_view.dart';
+import '../lexikon/lexikon_screen.dart' show equipmentIcon;
 import 'lab_controller.dart';
 import 'scene/lab_game.dart';
 import 'widgets/bits.dart';
@@ -11,8 +13,19 @@ import 'widgets/painters.dart';
 
 /// The LAB: shelf on top, the table (Flame) in the middle, the drawer below.
 class LabScreen extends StatefulWidget {
-  const LabScreen({super.key, required this.controller, this.onProgress, this.audio = true});
+  const LabScreen({
+    super.key,
+    required this.controller,
+    this.onProgress,
+    this.audio = true,
+    this.onLexikon,
+    this.onJournal,
+    this.onSettings,
+  });
   final LabController controller;
+  final VoidCallback? onLexikon;
+  final VoidCallback? onJournal;
+  final VoidCallback? onSettings;
 
   /// Called when progress changed and should be saved.
   final VoidCallback? onProgress;
@@ -82,6 +95,9 @@ class _LabScreenState extends State<LabScreen> with SingleTickerProviderStateMix
                   ),
                   _DrawerBar(
                     controller: c,
+                    onLexikon: widget.onLexikon,
+                    onJournal: widget.onJournal,
+                    onSettings: widget.onSettings,
                     onCatalog: () => setState(() => _catalog = true),
                     onFree: () {
                       c.freeTable();
@@ -209,11 +225,15 @@ class _BottleTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final content = controller.content;
     final selected = controller.heldBottle == bottle.id;
+    final hinted = controller.suggested.contains(bottle.id);
     final hazards = bottleHazards(content, bottle);
     return GestureDetector(
       onTap: () => controller.tapBottle(bottle.id),
-      child: SizedBox(
+      child: Container(
         width: 76,
+        decoration: hinted
+            ? BoxDecoration(color: const Color(0x55FFE066), borderRadius: BorderRadius.circular(14))
+            : null,
         child: Column(
           children: [
             const SizedBox(height: 4),
@@ -259,18 +279,40 @@ class _BottleTile extends StatelessWidget {
 // ------------------------------------------------------------------ drawer
 
 class _DrawerBar extends StatelessWidget {
-  const _DrawerBar({required this.controller, required this.onCatalog, required this.onFree});
+  const _DrawerBar({
+    required this.controller,
+    required this.onCatalog,
+    required this.onFree,
+    this.onLexikon,
+    this.onJournal,
+    this.onSettings,
+  });
   final LabController controller;
   final VoidCallback onCatalog;
   final VoidCallback onFree;
+  final VoidCallback? onLexikon;
+  final VoidCallback? onJournal;
+  final VoidCallback? onSettings;
+
+  /// Things dragged from the drawer onto the table.
+  static const placeable = [
+    'eq.beaker',
+    'eq.flask',
+    'eq.test_tube',
+    'eq.dish',
+    'eq.crucible',
+    'eq.tongs',
+    'eq.burner',
+    'eq.tripod',
+  ];
 
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final c = controller;
-    Widget draggable(String id, IconData icon) {
+    Widget draggable(String id) {
       final name = tr(context, c.content.equipment[id]!.names);
-      final tile = _ToolTile(icon: icon, label: name);
+      final tile = _ToolTile(icon: equipmentIcon(id), label: name);
       return Draggable<String>(
         data: id,
         feedback: Material(
@@ -282,14 +324,19 @@ class _DrawerBar extends StatelessWidget {
       );
     }
 
-    Widget toggle(LabTool t, IconData icon, String label) => GestureDetector(
+    Widget toggle(LabTool t, String eq) => GestureDetector(
       onTap: () => c.selectTool(t),
       child: _ToolTile(
-        icon: icon,
-        label: label,
+        icon: equipmentIcon(eq),
+        label: tr(context, c.content.equipment[eq]!.names),
         on: c.tool == t,
         lit: t == LabTool.splint && c.splintLit,
       ),
+    );
+
+    Widget nav(IconData icon, String label, VoidCallback? onTap) => GestureDetector(
+      onTap: onTap,
+      child: _ToolTile(icon: icon, label: label),
     );
 
     return Container(
@@ -308,23 +355,33 @@ class _DrawerBar extends StatelessWidget {
             ),
           ),
           const VerticalDivider(color: Colors.white24),
-          draggable('eq.beaker', Icons.local_drink),
-          draggable('eq.flask', Icons.change_history),
-          draggable('eq.test_tube', Icons.science_outlined),
-          draggable('eq.burner', Icons.local_fire_department),
+          Expanded(
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              children: [
+                for (final id in placeable) draggable(id),
+                const VerticalDivider(color: Colors.white24),
+                toggle(LabTool.dropper, 'eq.dropper'),
+                toggle(LabTool.rod, 'eq.rod'),
+                toggle(LabTool.splint, 'eq.splint'),
+                toggle(LabTool.balloon, 'eq.balloon'),
+                GestureDetector(
+                  onTap: c.toggleHourglass,
+                  child: _ToolTile(
+                    icon: equipmentIcon('eq.hourglass'),
+                    label: tr(context, c.content.equipment['eq.hourglass']!.names),
+                    on: c.fastTime,
+                  ),
+                ),
+              ],
+            ),
+          ),
           const VerticalDivider(color: Colors.white24),
-          toggle(LabTool.dropper, Icons.water_drop, l.toolDropper),
-          toggle(LabTool.rod, Icons.edit, l.toolRod),
-          toggle(LabTool.splint, Icons.whatshot, l.toolSplint),
-          const Spacer(),
-          GestureDetector(
-            onTap: onCatalog,
-            child: _ToolTile(icon: Icons.menu_book, label: l.catalog),
-          ),
-          GestureDetector(
-            onTap: onFree,
-            child: _ToolTile(icon: Icons.table_restaurant, label: l.freeTable),
-          ),
+          nav(Icons.menu_book, l.catalog, onCatalog),
+          nav(Icons.table_restaurant, l.freeTable, onFree),
+          nav(Icons.auto_awesome, l.lexikon, onLexikon),
+          nav(Icons.edit_note, l.journal, onJournal),
+          nav(Icons.settings, l.settings, onSettings),
         ],
       ),
     );
@@ -469,11 +526,7 @@ class _StepsPanel extends StatelessWidget {
   }
 
   List<Widget> _stepIcons(BuildContext context, ChemContent content, ExperimentStep s) {
-    Widget vesselIcon(String id) => Icon(switch (id) {
-      'eq.flask' => Icons.change_history,
-      'eq.test_tube' => Icons.science_outlined,
-      _ => Icons.local_drink,
-    }, color: Colors.white);
+    Widget vesselIcon(String id) => Icon(equipmentIcon(id), color: Colors.white);
     return switch (s) {
       AddStep(:final what, :final to) => [
         SizedBox(
@@ -503,6 +556,26 @@ class _StepsPanel extends StatelessWidget {
         vesselIcon(vessel),
       ],
       PredictStep() => [const Icon(Icons.help, color: Color(0xFFFFE066))],
+      PourStep(:final from, :final to) => [
+        vesselIcon(from),
+        const Icon(Icons.arrow_forward, color: Colors.white70, size: 18),
+        vesselIcon(to),
+      ],
+      HeatStep(:final vessel) || DryStep(:final vessel) => [
+        const Icon(Icons.local_fire_department, color: Colors.orangeAccent),
+        vesselIcon(vessel),
+        if (s is DryStep) const Icon(Icons.wb_sunny, color: Colors.white70, size: 18),
+      ],
+      FlameStep(:final vessel) => [
+        vesselIcon(vessel),
+        const Icon(Icons.arrow_forward, color: Colors.white70, size: 18),
+        const Icon(Icons.local_fire_department, color: Colors.orangeAccent),
+      ],
+      BalloonStep(:final vessel) => [
+        Icon(equipmentIcon('eq.balloon'), color: const Color(0xFFFF6F91)),
+        vesselIcon(vessel),
+      ],
+      HourglassStep() => [Icon(equipmentIcon('eq.hourglass'), color: Colors.white)],
     };
   }
 }
@@ -688,6 +761,8 @@ class _Result extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final r = controller.result!;
     final cards = [for (final id in r.cards) controller.content.cards[id]].whereType<Card>();
+    final x = r.experiment == null ? null : controller.content.experiments[r.experiment];
+    final rx = x?.success.rx == null ? null : controller.content.reactions[x!.success.rx];
     return Positioned.fill(
       child: ColoredBox(
         color: Colors.black54,
@@ -726,6 +801,16 @@ class _Result extends StatelessWidget {
                       for (var i = 0; i < r.stars; i++)
                         const Icon(Icons.star, color: Color(0xFFFFE066), size: 54),
                     ],
+                  ),
+                if (rx != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 10),
+                    child: EquationView(
+                      content: controller.content,
+                      reaction: rx,
+                      reverse: x!.success.reverse,
+                      level: controller.progress.notation,
+                    ),
                   ),
                 const SizedBox(height: 12),
                 for (final k in cards)

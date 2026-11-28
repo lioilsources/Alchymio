@@ -50,7 +50,7 @@
     "eq": "c6h12o6 -> 2 c2h5oh + 2 co2",
     "conditions": {
       "medium": "aq",
-      "temp": "warm",
+      "temp": "room",
       "catalyst": [
         "mat.drozdi"
       ]

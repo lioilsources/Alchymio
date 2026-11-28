@@ -1,0 +1,111 @@
+import 'package:chemomat/journal/journal_screen.dart';
+import 'package:chemomat/l10n/app_localizations.dart';
+import 'package:chemomat/main.dart' show chemoTheme;
+import 'package:chemomat/lab/lab_controller.dart';
+import 'package:chemomat/lab/lab_screen.dart';
+import 'package:chemomat/lexikon/lexikon_screen.dart';
+import 'package:chemomat/settings_screen.dart';
+import 'package:flutter/material.dart' hide Card;
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'lab_controller_test.dart' show content, play;
+import 'lab_screen_test.dart' show frames, shots;
+
+final _shotKey = GlobalKey();
+
+/// Same switch as lab_screen_test: pictures only with `--dart-define=SHOTS=true`.
+Future<void> shot(String name) async {
+  if (!shots) return;
+  await expectLater(find.byKey(_shotKey), matchesGoldenFile('goldens/$name.png'));
+}
+
+Widget wrap(Widget home, {Locale locale = const Locale('cs')}) => RepaintBoundary(
+  key: _shotKey,
+  child: MaterialApp(
+    locale: locale,
+    theme: chemoTheme(),
+    localizationsDelegates: const [
+      AppLocalizations.delegate,
+      GlobalMaterialLocalizations.delegate,
+      GlobalWidgetsLocalizations.delegate,
+      GlobalCupertinoLocalizations.delegate,
+    ],
+    supportedLocales: AppLocalizations.supportedLocales,
+    home: home,
+  ),
+);
+
+void setSize(WidgetTester t) {
+  t.view.physicalSize = const Size(1600, 900);
+  t.view.devicePixelRatio = 1;
+}
+
+void main() {
+  testWidgets('Lexikon: grid, card, periodic table', (t) async {
+    setSize(t);
+    final c = play('exp.oslnivy_horcik');
+    c.result = null;
+    await t.pumpWidget(wrap(LexikonScreen(controller: c, onTry: (_) {})));
+    await t.pump();
+    await shot('lexikon_spells');
+    await t.tap(find.text('Oslnivý hořčík'));
+    await t.pumpAndSettle();
+    expect(find.text('Proč se to děje'), findsOneWidget);
+    await shot('lexikon_card');
+    await t.tap(find.text('Mistr'));
+    await t.pumpAndSettle();
+    await shot('lexikon_card_master');
+    await t.tap(find.byIcon(Icons.arrow_back));
+    await t.pumpAndSettle();
+    await t.tap(find.textContaining('Prvky'));
+    await t.pumpAndSettle();
+    await shot('lexikon_elements');
+    await t.tap(find.text('Mg'));
+    await t.pumpAndSettle();
+    expect(find.text('Máš ho čistý.'), findsOneWidget);
+    await shot('lexikon_element_mg');
+  });
+
+  testWidgets('English Lexikon and equipment tab', (t) async {
+    setSize(t);
+    final c = LabController(content);
+    await t.pumpWidget(
+      wrap(
+        LexikonScreen(controller: c, onTry: (_) {}),
+        locale: const Locale('en'),
+      ),
+    );
+    await t.pump();
+    await t.tap(find.textContaining('Equipment'));
+    await t.pumpAndSettle();
+    await shot('lexikon_equipment_en');
+  });
+
+  testWidgets('journal and settings', (t) async {
+    setSize(t);
+    final c = play('exp.balonek');
+    play('exp.krystaly_soli');
+    await t.pumpWidget(wrap(JournalScreen(controller: c, onSave: () {})));
+    await t.pump();
+    expect(find.text('Balónek z droždí'), findsOneWidget);
+    await shot('journal');
+    await t.pumpWidget(wrap(SettingsScreen(controller: c, onSave: () {})));
+    for (final level in [0, 2, 3]) {
+      c.setNotation(level);
+      await t.pump();
+      await shot('settings_notation_$level');
+    }
+  });
+
+  testWidgets('M2 equipment on the table', (t) async {
+    setSize(t);
+    for (final id in ['exp.balonek', 'exp.modra_bila_modra', 'exp.oslnivy_horcik']) {
+      final c = LabController(content)..wearGoggles();
+      await t.pumpWidget(wrap(LabScreen(key: ValueKey(id), controller: c, audio: false)));
+      c.startExperiment(id);
+      await frames(t, 0.3);
+      await shot('lab_${id.substring(4)}_start');
+    }
+  });
+}

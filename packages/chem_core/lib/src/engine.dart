@@ -143,7 +143,7 @@ class ReactionEngine {
   }
 
   void _heat(Vessel v, double dt, LabEnv env) {
-    v.temperature += (Tuning.ambientC - v.temperature) * (1 - math.exp(-dt / Tuning.coolingTauS));
+    v.temperature += (Tuning.ambientC - v.temperature) * (1 - math.exp(-dt / v.coolingTauS));
     final rate = Tuning.burnerRate[env.burnerLevel.clamp(0, 3)];
     if (rate > 0) {
       final cap = v.hasWater() ? Tuning.waterBoilC : Tuning.labMaxC;

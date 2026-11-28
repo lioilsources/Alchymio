@@ -1,6 +1,7 @@
 import 'package:chem_core/chem_core.dart';
 
 import 'content_models.dart';
+import 'lab_reach.dart';
 import 'loader.dart';
 
 /// Result of [validate]: hard errors plus informational counts.
@@ -11,6 +12,7 @@ class ValidationReport {
   /// Record type → (reviewed, not reviewed). Informational only (DECISIONS §2.3).
   final Map<String, (int, int)> reviewed = {};
   int reactionCount = 0;
+  int reachableCards = 0;
   int processCount = 0;
 
   bool get ok => errors.isEmpty;
@@ -19,8 +21,8 @@ class ValidationReport {
 final _hex = RegExp(r'^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$');
 final _ghs = RegExp(r'^GHS0[1-9]$');
 
-/// Checks content against §11 points 1–5 and 10. Points 6–9 arrive with
-/// their milestones (M4, M2, M5).
+/// Checks content against §11 points 1–5, 7, 8 (as changed by DECISIONS
+/// §2.3) and 10. Points 6 and 9 arrive with their milestones (M4, M5).
 ValidationReport validate(ChemContent c) {
   final r = ValidationReport()
     ..errors.addAll(c.loadIssues)
@@ -154,7 +156,47 @@ ValidationReport validate(ChemContent c) {
     if (k.process != null && !c.processes.containsKey(k.process)) {
       err(k.id, 'unknown process "${k.process}"');
     }
+    if (k.type == 'substance' && !isMatter(k.subject ?? '')) {
+      err(k.id, 'substance card needs a known "substance"');
+    }
+    if (k.type == 'equipment' && !c.equipment.containsKey(k.subject)) {
+      err(k.id, 'equipment card needs a known "equipment"');
+    }
+    for (final d in k.why.keys) {
+      if (!Card.depths.contains(d)) err(k.id, 'unknown why depth "$d"');
+    }
+    for (final id in k.related) {
+      if (!c.cards.containsKey(id)) err(k.id, 'related card "$id" missing');
+    }
   }
+
+  // 7: cs and en texts for everything the released build can unlock (LAB + Lexikon).
+  final reach = LabReach.of(c);
+  for (final id in reach.cards) {
+    final k = c.cards[id];
+    if (k == null) {
+      err(id, 'reachable card missing');
+      continue;
+    }
+    void need(String field, L10n? t) {
+      if (t == null) {
+        err(id, 'point 7: missing "$field"');
+      } else {
+        _names(id, t, (i, m) => err(i, 'point 7: $field: $m'));
+      }
+    }
+
+    need('hint', k.hint);
+    need('where', k.where);
+    if (k.type == 'substance' || k.type == 'equipment') {
+      need('about', k.about);
+    } else {
+      for (final d in Card.depths) {
+        need('why.$d', k.why[d]);
+      }
+    }
+  }
+  r.reachableCards = reach.cards.length;
   for (final i in c.indicators) {
     if (!isMatter(i.carrier)) err(i.id, 'unknown carrier "${i.carrier}"');
     if (!phSteps.every(i.colors.containsKey)) err(i.id, 'needs a colour for every pH step');
@@ -177,6 +219,9 @@ ValidationReport validate(ChemContent c) {
     _names(q.id, q.names, err);
     if (!{'vessel', 'tool'}.contains(q.kind)) err(q.id, 'kind must be vessel or tool');
     if (q.isVessel && q.capacityMl == null) err(q.id, 'vessel needs capacity_ml');
+    if (!{'burner', 'stand', 'flame'}.contains(q.heat)) {
+      err(q.id, 'heat must be burner, stand or flame');
+    }
   }
   for (final x in c.experiments.values) {
     _names(x.id, x.title, err);
@@ -194,8 +239,28 @@ ValidationReport validate(ChemContent c) {
           if (!x.bottles.contains(what)) err(x.id, 'step adds "$what" not in needs.bottles');
           if (!x.equipment.contains(to)) err(x.id, 'step uses "$to" not in needs.equipment');
           if (c.equipment[to]?.isVessel == false) err(x.id, '"$to" is not a vessel');
-        case StirStep(:final vessel) || IgniteStep(:final vessel):
+        case StirStep(:final vessel) ||
+            IgniteStep(:final vessel) ||
+            HeatStep(:final vessel) ||
+            DryStep(:final vessel) ||
+            FlameStep(:final vessel) ||
+            BalloonStep(:final vessel):
           if (!x.equipment.contains(vessel)) err(x.id, 'step uses "$vessel" not in needs');
+          if (s is BalloonStep && !x.equipment.contains('eq.balloon')) {
+            err(x.id, 'needs eq.balloon');
+          }
+          if (s is FlameStep && c.equipment[vessel]?.heat != 'flame') {
+            err(x.id, '"$vessel" cannot be held in the flame');
+          }
+          if ((s is HeatStep || s is DryStep) && !x.equipment.contains('eq.burner')) {
+            err(x.id, 'heating needs eq.burner');
+          }
+        case PourStep(:final from, :final to):
+          for (final v in [from, to]) {
+            if (!x.equipment.contains(v)) err(x.id, 'step uses "$v" not in needs');
+          }
+        case HourglassStep():
+          if (!x.equipment.contains('eq.hourglass')) err(x.id, 'needs eq.hourglass');
         case PredictStep(:final options, :final answer):
           predicts++;
           if (i != x.steps.length - 2) err(x.id, 'prediction must come before the last step');
@@ -210,13 +275,21 @@ ValidationReport validate(ChemContent c) {
     final su = x.success;
     switch (su.event) {
       case 'reaction':
-        if (!c.reactions.containsKey(su.rx)) err(x.id, 'success: unknown reaction "${su.rx}"');
+        final rx = c.reactions[su.rx];
+        if (rx == null) err(x.id, 'success: unknown reaction "${su.rx}"');
+        if (su.reverse && rx?.reverse == null) err(x.id, 'success: ${su.rx} has no reverse');
       case 'detection':
         if (!c.detections.any((d) => d.id == su.detection)) {
           err(x.id, 'success: unknown detection "${su.detection}"');
         }
       case 'colors':
         if ((su.count ?? 0) < 2) err(x.id, 'success: colors needs count >= 2');
+      case 'dried':
+        if (!isMatter(su.substance ?? '')) err(x.id, 'success: unknown "${su.substance}"');
+        if (!x.equipment.contains(su.vessel)) err(x.id, 'success: "${su.vessel}" not in needs');
+      case 'balloon':
+        if (!isMatter(su.substance ?? '')) err(x.id, 'success: unknown gas "${su.substance}"');
+        if ((su.min ?? 0) <= 0) err(x.id, 'success: balloon needs min > 0');
       default:
         err(x.id, 'success: unknown event "${su.event}"');
     }
@@ -224,6 +297,34 @@ ValidationReport validate(ChemContent c) {
       if (!c.cards.containsKey(k)) err(x.id, 'reward card "$k" missing');
     }
     if (x.safety == Safety.alarm) err(x.id, 'an experiment cannot be an alarm');
+
+    // 8 (DECISIONS §2.3): home_ok needs a separate home guide in cs and en;
+    // `home_reviewed` only decides whether the app shows it.
+    final home = x.home;
+    if (x.safety == Safety.home_ok) {
+      final g = home == null ? null : c.homeGuides[home];
+      if (g == null) {
+        err(x.id, 'point 8: home_ok needs a home guide (home.json)');
+      } else {
+        if (g.experiment != x.id) err(g.id, 'home guide points to "${g.experiment}"');
+        for (final part in [g.items, g.steps, g.safety]) {
+          for (final lang in const ['cs', 'en']) {
+            if ((part[lang] ?? const []).isEmpty) err(g.id, 'point 8: missing $lang lines');
+          }
+        }
+      }
+    } else if (home != null || x.homeReviewed) {
+      err(x.id, 'point 8: only home_ok experiments may have a home guide');
+    }
+  }
+  for (final g in c.homeGuides.values) {
+    if (!c.experiments.containsKey(g.experiment)) err(g.id, 'unknown experiment "${g.experiment}"');
+  }
+  if (c.elements.length != 118) {
+    r.errors.add(Issue('elements.json', '-', 'expected 118 elements, got ${c.elements.length}'));
+  }
+  for (final e in c.elements.values) {
+    _names(e.symbol, e.names, (i, m) => r.errors.add(Issue('elements.json', i, m)));
   }
 
   // 5: every Factory recipe runs in a machine that can meet its conditions.
@@ -290,6 +391,10 @@ ValidationReport validate(ChemContent c) {
   count('reagents', c.reagents.values.map((s) => s.reviewed));
   count('reactions', c.reactions.values.map((s) => s.reviewed));
   count('cards', c.cards.values.map((s) => s.reviewed));
+  count(
+    'home guides',
+    c.experiments.values.where((x) => x.home != null).map((x) => x.homeReviewed),
+  );
   return r;
 }
 

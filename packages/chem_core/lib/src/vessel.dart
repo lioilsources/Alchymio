@@ -6,10 +6,17 @@ enum Closure { open, closed, balloon }
 /// A container on the LAB table (§6.3). Amounts are in doses (1 dose =
 /// 1 mol-like "packet"; the word mol appears only at notation level 3).
 class Vessel {
-  Vessel({required this.capacityMl, this.closure = Closure.open, double? temperature})
-    : temperature = temperature ?? Tuning.ambientC;
+  Vessel({
+    required this.capacityMl,
+    this.closure = Closure.open,
+    double? temperature,
+    this.coolingTauS = Tuning.coolingTauS,
+  }) : temperature = temperature ?? Tuning.ambientC;
 
   final double capacityMl;
+
+  /// Time constant of cooling back to ambient; small porcelain cools faster.
+  final double coolingTauS;
   Closure closure;
   double temperature;
 
