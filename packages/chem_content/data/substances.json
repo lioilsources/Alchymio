@@ -1,0 +1,2072 @@
+[
+  {
+    "id": "h2",
+    "formula": "H2",
+    "names": {
+      "cs": "vodík",
+      "en": "hydrogen"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02"
+    ],
+    "safety": "school",
+    "pubchem": "hydrogen",
+    "source": "PubChem CID 783 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 783
+  },
+  {
+    "id": "o2",
+    "formula": "O2",
+    "names": {
+      "cs": "kyslík",
+      "en": "oxygen"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS03"
+    ],
+    "safety": "school",
+    "pubchem": "oxygen",
+    "source": "PubChem CID 977 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 977
+  },
+  {
+    "id": "n2",
+    "formula": "N2",
+    "names": {
+      "cs": "dusík",
+      "en": "nitrogen"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS04"
+    ],
+    "safety": "school",
+    "pubchem": "nitrogen",
+    "source": "PubChem CID 947 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 947
+  },
+  {
+    "id": "cl2",
+    "formula": "Cl2",
+    "names": {
+      "cs": "chlor",
+      "en": "chlorine"
+    },
+    "state": "g",
+    "color": "#C8D96F",
+    "soluble": "reacts",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS03",
+      "GHS06",
+      "GHS09"
+    ],
+    "safety": "game_only",
+    "pubchem": "chlorine",
+    "source": "PubChem CID 24526 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24526
+  },
+  {
+    "id": "co2",
+    "formula": "CO2",
+    "names": {
+      "cs": "oxid uhličitý",
+      "en": "carbon dioxide"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "reacts",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS04"
+    ],
+    "safety": "home_ok",
+    "pubchem": "carbon dioxide",
+    "source": "PubChem CID 280 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 280
+  },
+  {
+    "id": "co",
+    "formula": "CO",
+    "names": {
+      "cs": "oxid uhelnatý",
+      "en": "carbon monoxide"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02",
+      "GHS06",
+      "GHS08"
+    ],
+    "safety": "game_only",
+    "pubchem": "carbon monoxide",
+    "source": "PubChem CID 281 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 281
+  },
+  {
+    "id": "so2",
+    "formula": "SO2",
+    "names": {
+      "cs": "oxid siřičitý",
+      "en": "sulfur dioxide"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "reacts",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS06",
+      "GHS08"
+    ],
+    "safety": "school",
+    "pubchem": "sulfur dioxide",
+    "source": "PubChem CID 1119 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 1119
+  },
+  {
+    "id": "so3",
+    "formula": "SO3",
+    "names": {
+      "cs": "oxid sírový",
+      "en": "sulfur trioxide"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "reacts",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07"
+    ],
+    "safety": "game_only",
+    "pubchem": "sulfur trioxide",
+    "source": "PubChem CID 24682 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24682
+  },
+  {
+    "id": "nh3",
+    "formula": "NH3",
+    "names": {
+      "cs": "amoniak",
+      "en": "ammonia"
+    },
+    "kid_name": {
+      "cs": "čpavek",
+      "en": ""
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": -1,
+    "strength": "weak",
+    "ph_step": 11,
+    "hazards": [
+      "GHS02",
+      "GHS05",
+      "GHS06",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "ammonia",
+    "source": "PubChem CID 222 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 222
+  },
+  {
+    "id": "ch4",
+    "formula": "CH4",
+    "names": {
+      "cs": "methan",
+      "en": "methane"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "no",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02"
+    ],
+    "safety": "game_only",
+    "pubchem": "methane",
+    "source": "PubChem CID 297 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 297
+  },
+  {
+    "id": "c2h4",
+    "formula": "C2H4",
+    "names": {
+      "cs": "ethen",
+      "en": "ethene"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "no",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02",
+      "GHS07"
+    ],
+    "safety": "game_only",
+    "pubchem": "ethylene",
+    "source": "PubChem CID 6325 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 6325
+  },
+  {
+    "id": "h2o",
+    "formula": "H2O",
+    "names": {
+      "cs": "voda",
+      "en": "water"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "water",
+    "source": "PubChem CID 962 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 962
+  },
+  {
+    "id": "h2o2",
+    "formula": "H2O2",
+    "names": {
+      "cs": "peroxid vodíku",
+      "en": "hydrogen peroxide"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS03",
+      "GHS05",
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "hydrogen peroxide",
+    "source": "PubChem CID 784 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 784
+  },
+  {
+    "id": "h2co3",
+    "formula": "H2CO3",
+    "names": {
+      "cs": "kyselina uhličitá",
+      "en": "carbonic acid"
+    },
+    "state": "aq",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "acid",
+    "aq": {
+      "cation": "H+",
+      "anion": "HCO3-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 1,
+    "strength": "weak",
+    "ph_step": 5,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "home_ok",
+    "pubchem": "carbonic acid",
+    "source": "PubChem CID 767 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 767
+  },
+  {
+    "id": "hcl",
+    "formula": "HCl",
+    "names": {
+      "cs": "chlorovodík",
+      "en": "hydrogen chloride"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "acid",
+    "aq": {
+      "cation": "H+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 1,
+    "strength": "strong",
+    "hazards": [
+      "GHS05",
+      "GHS06"
+    ],
+    "safety": "school",
+    "pubchem": "hydrogen chloride",
+    "source": "PubChem CID 313 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 313
+  },
+  {
+    "id": "h2so4",
+    "formula": "H2SO4",
+    "names": {
+      "cs": "kyselina sírová",
+      "en": "sulfuric acid"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "acid",
+    "aq": {
+      "cation": "H+",
+      "anion": "SO4^2-",
+      "n": [
+        2,
+        1
+      ]
+    },
+    "acid_eq": 2,
+    "strength": "strong",
+    "hazards": [
+      "GHS05"
+    ],
+    "safety": "school",
+    "pubchem": "sulfuric acid",
+    "source": "PubChem CID 1118 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 1118
+  },
+  {
+    "id": "hno3",
+    "formula": "HNO3",
+    "names": {
+      "cs": "kyselina dusičná",
+      "en": "nitric acid"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "acid",
+    "aq": {
+      "cation": "H+",
+      "anion": "NO3-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 1,
+    "strength": "strong",
+    "hazards": [
+      "GHS03",
+      "GHS05",
+      "GHS06"
+    ],
+    "safety": "game_only",
+    "pubchem": "nitric acid",
+    "source": "PubChem CID 944 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 944
+  },
+  {
+    "id": "ch3cooh",
+    "formula": "CH3COOH",
+    "names": {
+      "cs": "kyselina octová",
+      "en": "acetic acid"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "acid",
+    "aq": {
+      "cation": "H+",
+      "anion": "CH3COO-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 1,
+    "strength": "weak",
+    "ph_step": 3,
+    "hazards": [
+      "GHS02",
+      "GHS05"
+    ],
+    "safety": "school",
+    "pubchem": "acetic acid",
+    "source": "PubChem CID 176 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 176
+  },
+  {
+    "id": "c6h8o7",
+    "formula": "C6H8O7",
+    "names": {
+      "cs": "kyselina citronová",
+      "en": "citric acid"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "acid",
+    "aq": {
+      "cation": "H+",
+      "anion": "C6H7O7-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 3,
+    "strength": "weak",
+    "ph_step": 3,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "home_ok",
+    "pubchem": "citric acid",
+    "source": "PubChem CID 311 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 311
+  },
+  {
+    "id": "naoh",
+    "formula": "NaOH",
+    "names": {
+      "cs": "hydroxid sodný",
+      "en": "sodium hydroxide"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "base",
+    "aq": {
+      "cation": "Na+",
+      "anion": "OH-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": -1,
+    "strength": "strong",
+    "hazards": [
+      "GHS05"
+    ],
+    "safety": "school",
+    "pubchem": "sodium hydroxide",
+    "source": "PubChem CID 14798 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 14798
+  },
+  {
+    "id": "ca_oh_2",
+    "formula": "Ca(OH)2",
+    "names": {
+      "cs": "hydroxid vápenatý",
+      "en": "calcium hydroxide"
+    },
+    "kid_name": {
+      "cs": "hašené vápno",
+      "en": "slaked lime"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "base",
+    "aq": {
+      "cation": "Ca^2+",
+      "anion": "OH-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": -2,
+    "strength": "strong",
+    "hazards": [
+      "GHS05"
+    ],
+    "safety": "school",
+    "pubchem": "calcium hydroxide",
+    "source": "PubChem CID 6093208 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 6093208
+  },
+  {
+    "id": "cu_oh_2",
+    "formula": "Cu(OH)2",
+    "names": {
+      "cs": "hydroxid měďnatý",
+      "en": "copper(II) hydroxide"
+    },
+    "state": "s",
+    "color": "#5DADE2",
+    "soluble": "no",
+    "class": "base",
+    "aq": {
+      "cation": "Cu^2+",
+      "anion": "OH-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS06",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "copper(II) hydroxide",
+    "source": "PubChem CID 164826 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 164826
+  },
+  {
+    "id": "cao",
+    "formula": "CaO",
+    "names": {
+      "cs": "oxid vápenatý",
+      "en": "calcium oxide"
+    },
+    "kid_name": {
+      "cs": "pálené vápno",
+      "en": "quicklime"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "reacts",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07"
+    ],
+    "safety": "game_only",
+    "pubchem": "calcium oxide",
+    "source": "PubChem CID 14778 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 14778
+  },
+  {
+    "id": "mgo",
+    "formula": "MgO",
+    "names": {
+      "cs": "oxid hořečnatý",
+      "en": "magnesium oxide"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "magnesium oxide",
+    "source": "PubChem CID 14792 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 14792
+  },
+  {
+    "id": "cuo",
+    "formula": "CuO",
+    "names": {
+      "cs": "oxid měďnatý",
+      "en": "copper(II) oxide"
+    },
+    "state": "s",
+    "color": "#1C1C1C",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "copper(II) oxide",
+    "source": "PubChem CID 164827 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 164827
+  },
+  {
+    "id": "fe2o3",
+    "formula": "Fe2O3",
+    "names": {
+      "cs": "oxid železitý",
+      "en": "iron(III) oxide"
+    },
+    "kid_name": {
+      "cs": "rez",
+      "en": "rust"
+    },
+    "state": "s",
+    "color": "#8B3A1A",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "ferric oxide",
+    "source": "PubChem CID 518696 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 518696
+  },
+  {
+    "id": "fe3o4",
+    "formula": "Fe3O4",
+    "names": {
+      "cs": "oxid železnato-železitý",
+      "en": "iron(II,III) oxide"
+    },
+    "state": "s",
+    "color": "#2B2B2B",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "Ferrosoferric oxide",
+    "source": "PubChem CID 16211978 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 16211978
+  },
+  {
+    "id": "al2o3",
+    "formula": "Al2O3",
+    "names": {
+      "cs": "oxid hlinitý",
+      "en": "aluminium oxide"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "aluminum oxide",
+    "source": "PubChem CID 9989226 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 9989226
+  },
+  {
+    "id": "sio2",
+    "formula": "SiO2",
+    "names": {
+      "cs": "oxid křemičitý",
+      "en": "silicon dioxide"
+    },
+    "kid_name": {
+      "cs": "písek",
+      "en": "sand"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "silicon dioxide",
+    "source": "PubChem CID 24261 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24261
+  },
+  {
+    "id": "nacl",
+    "formula": "NaCl",
+    "names": {
+      "cs": "chlorid sodný",
+      "en": "sodium chloride"
+    },
+    "kid_name": {
+      "cs": "sůl",
+      "en": "salt"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "sodium chloride",
+    "source": "PubChem CID 5234 (vzorec, 2026-11-28); GHS ručně, viz hazards_note",
+    "reviewed": false,
+    "pubchem_cid": 5234,
+    "hazards_manual": true,
+    "hazards_note": "PubChem přiřazuje H318 z bloku „Regulation 1272/2008“, ale NaCl nemá harmonizovanou klasifikaci a 89 % hlášení ECHA ji neklasifikuje. Ověřit při odborné kontrole."
+  },
+  {
+    "id": "cacl2",
+    "formula": "CaCl2",
+    "names": {
+      "cs": "chlorid vápenatý",
+      "en": "calcium chloride"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Ca^2+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "calcium chloride",
+    "source": "PubChem CID 5284359 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5284359
+  },
+  {
+    "id": "zncl2",
+    "formula": "ZnCl2",
+    "names": {
+      "cs": "chlorid zinečnatý",
+      "en": "zinc chloride"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Zn^2+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "zinc chloride",
+    "source": "PubChem CID 5727 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5727
+  },
+  {
+    "id": "mgcl2",
+    "formula": "MgCl2",
+    "names": {
+      "cs": "chlorid hořečnatý",
+      "en": "magnesium chloride"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Mg^2+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "magnesium chloride",
+    "source": "PubChem CID 5360315 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5360315
+  },
+  {
+    "id": "nh4cl",
+    "formula": "NH4Cl",
+    "names": {
+      "cs": "chlorid amonný",
+      "en": "ammonium chloride"
+    },
+    "kid_name": {
+      "cs": "salmiak",
+      "en": "sal ammoniac"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "NH4+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 1,
+    "strength": "weak",
+    "ph_step": 5,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "ammonium chloride",
+    "source": "PubChem CID 25517 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 25517
+  },
+  {
+    "id": "agcl",
+    "formula": "AgCl",
+    "names": {
+      "cs": "chlorid stříbrný",
+      "en": "silver chloride"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "salt",
+    "aq": {
+      "cation": "Ag+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "silver chloride",
+    "source": "PubChem CID 24561 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24561
+  },
+  {
+    "id": "cuso4",
+    "formula": "CuSO4",
+    "names": {
+      "cs": "síran měďnatý",
+      "en": "copper(II) sulfate"
+    },
+    "state": "s",
+    "color": "#E8E8E0",
+    "aq_color": "#2E86DE",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Cu^2+",
+      "anion": "SO4^2-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "copper(II) sulfate",
+    "source": "PubChem CID 24462 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24462
+  },
+  {
+    "id": "cuso4_5h2o",
+    "formula": "CuSO4.5H2O",
+    "names": {
+      "cs": "pentahydrát síranu měďnatého",
+      "en": "copper(II) sulfate pentahydrate"
+    },
+    "kid_name": {
+      "cs": "modrá skalice",
+      "en": "blue vitriol"
+    },
+    "state": "s",
+    "color": "#1E6FD9",
+    "aq_color": "#2E86DE",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Cu^2+",
+      "anion": "SO4^2-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "copper(II) sulfate pentahydrate",
+    "source": "PubChem CID 24463 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24463
+  },
+  {
+    "id": "feso4",
+    "formula": "FeSO4",
+    "names": {
+      "cs": "síran železnatý",
+      "en": "iron(II) sulfate"
+    },
+    "state": "s",
+    "color": "#C9E3B5",
+    "aq_color": "#B9D9A0",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Fe^2+",
+      "anion": "SO4^2-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "ferrous sulfate",
+    "source": "PubChem CID 24393 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24393
+  },
+  {
+    "id": "na2so4",
+    "formula": "Na2SO4",
+    "names": {
+      "cs": "síran sodný",
+      "en": "sodium sulfate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "SO4^2-",
+      "n": [
+        2,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "sodium sulfate",
+    "source": "PubChem CID 24436 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24436
+  },
+  {
+    "id": "caso4_2h2o",
+    "formula": "CaSO4.2H2O",
+    "names": {
+      "cs": "dihydrát síranu vápenatého",
+      "en": "calcium sulfate dihydrate"
+    },
+    "kid_name": {
+      "cs": "sádrovec",
+      "en": "gypsum"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "salt",
+    "aq": {
+      "cation": "Ca^2+",
+      "anion": "SO4^2-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "calcium sulfate dihydrate",
+    "source": "PubChem CID 24928 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24928
+  },
+  {
+    "id": "nh4_2so4",
+    "formula": "(NH4)2SO4",
+    "names": {
+      "cs": "síran amonný",
+      "en": "ammonium sulfate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "NH4+",
+      "anion": "SO4^2-",
+      "n": [
+        2,
+        1
+      ]
+    },
+    "acid_eq": 1,
+    "strength": "weak",
+    "ph_step": 5,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "ammonium sulfate",
+    "source": "PubChem CID 6097028 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 6097028
+  },
+  {
+    "id": "na2co3",
+    "formula": "Na2CO3",
+    "names": {
+      "cs": "uhličitan sodný",
+      "en": "sodium carbonate"
+    },
+    "kid_name": {
+      "cs": "soda",
+      "en": "washing soda"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "CO3^2-",
+      "n": [
+        2,
+        1
+      ]
+    },
+    "acid_eq": -2,
+    "strength": "weak",
+    "ph_step": 11,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "sodium carbonate",
+    "source": "PubChem CID 10340 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 10340
+  },
+  {
+    "id": "nahco3",
+    "formula": "NaHCO3",
+    "names": {
+      "cs": "hydrogenuhličitan sodný",
+      "en": "sodium bicarbonate"
+    },
+    "kid_name": {
+      "cs": "jedlá soda",
+      "en": "baking soda"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "HCO3-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": -1,
+    "strength": "weak",
+    "ph_step": 9,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "sodium bicarbonate",
+    "source": "PubChem CID 516892 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 516892
+  },
+  {
+    "id": "caco3",
+    "formula": "CaCO3",
+    "names": {
+      "cs": "uhličitan vápenatý",
+      "en": "calcium carbonate"
+    },
+    "kid_name": {
+      "cs": "vápenec",
+      "en": "limestone"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "salt",
+    "aq": {
+      "cation": "Ca^2+",
+      "anion": "CO3^2-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "calcium carbonate",
+    "source": "PubChem CID 10112 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 10112
+  },
+  {
+    "id": "cu2co3_oh_2",
+    "formula": "Cu2CO3(OH)2",
+    "names": {
+      "cs": "zásaditý uhličitan měďnatý",
+      "en": "basic copper carbonate"
+    },
+    "kid_name": {
+      "cs": "malachit",
+      "en": "malachite"
+    },
+    "state": "s",
+    "color": "#2E8B57",
+    "soluble": "no",
+    "class": "salt",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "malachite",
+    "source": "PubChem CID 25503 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 25503
+  },
+  {
+    "id": "nano3",
+    "formula": "NaNO3",
+    "names": {
+      "cs": "dusičnan sodný",
+      "en": "sodium nitrate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "NO3-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS03",
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "sodium nitrate",
+    "source": "PubChem CID 24268 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24268
+  },
+  {
+    "id": "kno3",
+    "formula": "KNO3",
+    "names": {
+      "cs": "dusičnan draselný",
+      "en": "potassium nitrate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "K+",
+      "anion": "NO3-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS03",
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "potassium nitrate",
+    "source": "PubChem CID 24434 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24434
+  },
+  {
+    "id": "pbi2",
+    "formula": "PbI2",
+    "names": {
+      "cs": "jodid olovnatý",
+      "en": "lead(II) iodide"
+    },
+    "state": "s",
+    "color": "#F5C800",
+    "soluble": "no",
+    "class": "salt",
+    "aq": {
+      "cation": "Pb^2+",
+      "anion": "I-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07",
+      "GHS08",
+      "GHS09"
+    ],
+    "safety": "game_only",
+    "pubchem": "lead(II) iodide",
+    "source": "PubChem CID 24931 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24931
+  },
+  {
+    "id": "naclo",
+    "formula": "NaClO",
+    "names": {
+      "cs": "chlornan sodný",
+      "en": "sodium hypochlorite"
+    },
+    "kid_name": {
+      "cs": "bělidlo",
+      "en": "bleach"
+    },
+    "state": "aq",
+    "color": "#F4F7D8",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "ClO-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": -1,
+    "strength": "weak",
+    "ph_step": 11,
+    "hazards": [
+      "GHS05",
+      "GHS09"
+    ],
+    "safety": "game_only",
+    "pubchem": "sodium hypochlorite",
+    "source": "PubChem CID 23665760 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 23665760
+  },
+  {
+    "id": "ch3coona",
+    "formula": "CH3COONa",
+    "names": {
+      "cs": "octan sodný",
+      "en": "sodium acetate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "CH3COO-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": -1,
+    "strength": "weak",
+    "ph_step": 9,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "sodium acetate",
+    "source": "PubChem CID 31372 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 31372
+  },
+  {
+    "id": "ca_ch3coo_2",
+    "formula": "Ca(CH3COO)2",
+    "names": {
+      "cs": "octan vápenatý",
+      "en": "calcium acetate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Ca^2+",
+      "anion": "CH3COO-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "calcium acetate",
+    "source": "PubChem CID 6116 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 6116
+  },
+  {
+    "id": "agno3",
+    "formula": "AgNO3",
+    "names": {
+      "cs": "dusičnan stříbrný",
+      "en": "silver nitrate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Ag+",
+      "anion": "NO3-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS03",
+      "GHS05",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "silver nitrate",
+    "source": "PubChem CID 24470 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24470
+  },
+  {
+    "id": "ki",
+    "formula": "KI",
+    "names": {
+      "cs": "jodid draselný",
+      "en": "potassium iodide"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "K+",
+      "anion": "I-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "potassium iodide",
+    "source": "PubChem CID 4875 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 4875
+  },
+  {
+    "id": "pb_no3_2",
+    "formula": "Pb(NO3)2",
+    "names": {
+      "cs": "dusičnan olovnatý",
+      "en": "lead(II) nitrate"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Pb^2+",
+      "anion": "NO3-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07",
+      "GHS08",
+      "GHS09"
+    ],
+    "safety": "game_only",
+    "pubchem": "lead(II) nitrate",
+    "source": "PubChem CID 24924 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 24924
+  },
+  {
+    "id": "fe",
+    "formula": "Fe",
+    "names": {
+      "cs": "železo",
+      "en": "iron"
+    },
+    "state": "s",
+    "color": "#8A8D91",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "iron",
+    "source": "PubChem CID 23925 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 23925
+  },
+  {
+    "id": "cu",
+    "formula": "Cu",
+    "names": {
+      "cs": "měď",
+      "en": "copper"
+    },
+    "state": "s",
+    "color": "#B87333",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "copper",
+    "source": "PubChem CID 23978 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 23978
+  },
+  {
+    "id": "al",
+    "formula": "Al",
+    "names": {
+      "cs": "hliník",
+      "en": "aluminium"
+    },
+    "state": "s",
+    "color": "#C9CCCF",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02"
+    ],
+    "safety": "school",
+    "pubchem": "aluminum",
+    "source": "PubChem CID 5359268 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5359268
+  },
+  {
+    "id": "zn",
+    "formula": "Zn",
+    "names": {
+      "cs": "zinek",
+      "en": "zinc"
+    },
+    "state": "s",
+    "color": "#A7AAAD",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "zinc",
+    "source": "PubChem CID 23994 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 23994
+  },
+  {
+    "id": "mg",
+    "formula": "Mg",
+    "names": {
+      "cs": "hořčík",
+      "en": "magnesium"
+    },
+    "state": "s",
+    "color": "#D3D5D7",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02"
+    ],
+    "safety": "school",
+    "pubchem": "magnesium",
+    "source": "PubChem CID 5462224 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5462224
+  },
+  {
+    "id": "na",
+    "formula": "Na",
+    "names": {
+      "cs": "sodík",
+      "en": "sodium"
+    },
+    "state": "s",
+    "color": "#D9DADB",
+    "soluble": "reacts",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02",
+      "GHS05"
+    ],
+    "safety": "game_only",
+    "pubchem": "sodium",
+    "source": "PubChem CID 5360545 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5360545
+  },
+  {
+    "id": "s",
+    "formula": "S",
+    "names": {
+      "cs": "síra",
+      "en": "sulfur"
+    },
+    "state": "s",
+    "color": "#F2DC3A",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "sulfur",
+    "source": "PubChem CID 5362487 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5362487
+  },
+  {
+    "id": "c",
+    "formula": "C",
+    "names": {
+      "cs": "uhlík",
+      "en": "carbon"
+    },
+    "kid_name": {
+      "cs": "uhlí",
+      "en": "coal"
+    },
+    "state": "s",
+    "color": "#1A1A1A",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "carbon",
+    "source": "PubChem CID 5462310 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5462310
+  },
+  {
+    "id": "pt",
+    "formula": "Pt",
+    "names": {
+      "cs": "platina",
+      "en": "platinum"
+    },
+    "state": "s",
+    "color": "#D6D6D2",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "game_only",
+    "pubchem": "platinum",
+    "source": "PubChem CID 23939 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 23939
+  },
+  {
+    "id": "ni",
+    "formula": "Ni",
+    "names": {
+      "cs": "nikl",
+      "en": "nickel"
+    },
+    "state": "s",
+    "color": "#B8B4A8",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07",
+      "GHS08"
+    ],
+    "safety": "game_only",
+    "pubchem": "nickel",
+    "source": "PubChem CID 935 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 935
+  },
+  {
+    "id": "i2",
+    "formula": "I2",
+    "names": {
+      "cs": "jod",
+      "en": "iodine"
+    },
+    "state": "s",
+    "color": "#3B1F4A",
+    "aq_color": "#8B4513",
+    "soluble": "no",
+    "class": "element",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "iodine",
+    "source": "PubChem CID 807 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 807
+  },
+  {
+    "id": "v2o5",
+    "formula": "V2O5",
+    "names": {
+      "cs": "oxid vanadičný",
+      "en": "vanadium pentoxide"
+    },
+    "state": "s",
+    "color": "#E0A000",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS06",
+      "GHS08",
+      "GHS09"
+    ],
+    "safety": "game_only",
+    "pubchem": "vanadium pentoxide",
+    "source": "PubChem CID 14814 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 14814
+  },
+  {
+    "id": "mno2",
+    "formula": "MnO2",
+    "names": {
+      "cs": "oxid manganičitý",
+      "en": "manganese dioxide"
+    },
+    "kid_name": {
+      "cs": "burel",
+      "en": "pyrolusite"
+    },
+    "state": "s",
+    "color": "#2A2522",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "manganese dioxide",
+    "source": "PubChem CID 14801 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 14801
+  },
+  {
+    "id": "c2h5oh",
+    "formula": "C2H5OH",
+    "names": {
+      "cs": "ethanol",
+      "en": "ethanol"
+    },
+    "kid_name": {
+      "cs": "líh",
+      "en": "spirit"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02"
+    ],
+    "safety": "school",
+    "pubchem": "ethanol",
+    "source": "PubChem CID 702 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 702
+  },
+  {
+    "id": "ch3cooc2h5",
+    "formula": "CH3COOC2H5",
+    "names": {
+      "cs": "ethylacetát",
+      "en": "ethyl acetate"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "no",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02",
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "ethyl acetate",
+    "source": "PubChem CID 8857 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 8857
+  },
+  {
+    "id": "c3h8o3",
+    "formula": "C3H8O3",
+    "names": {
+      "cs": "glycerol",
+      "en": "glycerol"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "glycerol",
+    "source": "PubChem CID 753 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 753
+  },
+  {
+    "id": "c18h35nao2",
+    "formula": "C18H35NaO2",
+    "names": {
+      "cs": "stearan sodný",
+      "en": "sodium stearate"
+    },
+    "kid_name": {
+      "cs": "mýdlo",
+      "en": "soap"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Na+",
+      "anion": "C17H35COO-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": -1,
+    "strength": "weak",
+    "ph_step": 11,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "sodium stearate",
+    "source": "PubChem CID 2724691 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 2724691
+  },
+  {
+    "id": "co_nh2_2",
+    "formula": "CO(NH2)2",
+    "names": {
+      "cs": "močovina",
+      "en": "urea"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "urea",
+    "source": "PubChem CID 1176 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 1176
+  },
+  {
+    "id": "c6h12o6",
+    "formula": "C6H12O6",
+    "names": {
+      "cs": "glukóza",
+      "en": "glucose"
+    },
+    "kid_name": {
+      "cs": "hroznový cukr",
+      "en": "grape sugar"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "glucose",
+    "source": "PubChem CID 5793 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5793
+  },
+  {
+    "id": "c12h22o11",
+    "formula": "C12H22O11",
+    "names": {
+      "cs": "sacharóza",
+      "en": "sucrose"
+    },
+    "kid_name": {
+      "cs": "cukr",
+      "en": "sugar"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "yes",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "sucrose",
+    "source": "PubChem CID 5988 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 5988
+  },
+  {
+    "id": "c57h110o6",
+    "formula": "C57H110O6",
+    "names": {
+      "cs": "tristearan glycerolu",
+      "en": "glyceryl tristearate"
+    },
+    "kid_name": {
+      "cs": "tuk",
+      "en": "fat"
+    },
+    "state": "s",
+    "color": "#F5EFD6",
+    "soluble": "no",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "home_ok",
+    "pubchem": "tristearin",
+    "source": "PubChem CID 11146 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 11146
+  },
+  {
+    "id": "c20h14o4",
+    "formula": "C20H14O4",
+    "names": {
+      "cs": "fenolftalein",
+      "en": "phenolphthalein"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS08"
+    ],
+    "safety": "school",
+    "pubchem": "phenolphthalein",
+    "source": "PubChem CID 4764 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 4764
+  },
+  {
+    "id": "c7h6o3",
+    "formula": "C7H6O3",
+    "names": {
+      "cs": "kyselina salicylová",
+      "en": "salicylic acid"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "acid",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07",
+      "GHS08"
+    ],
+    "safety": "game_only",
+    "pubchem": "salicylic acid",
+    "source": "PubChem CID 338 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 338
+  },
+  {
+    "id": "c4h6o3",
+    "formula": "C4H6O3",
+    "names": {
+      "cs": "acetanhydrid",
+      "en": "acetic anhydride"
+    },
+    "state": "l",
+    "color": "#FFFFFF00",
+    "soluble": "reacts",
+    "class": "molecular",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS02",
+      "GHS05",
+      "GHS07"
+    ],
+    "safety": "game_only",
+    "pubchem": "acetic anhydride",
+    "source": "PubChem CID 7918 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 7918
+  },
+  {
+    "id": "c9h8o4",
+    "formula": "C9H8O4",
+    "names": {
+      "cs": "kyselina acetylsalicylová",
+      "en": "acetylsalicylic acid"
+    },
+    "kid_name": {
+      "cs": "aspirin",
+      "en": "aspirin"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "soluble": "no",
+    "class": "acid",
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "game_only",
+    "pubchem": "aspirin",
+    "source": "PubChem CID 2244 (vzorec a GHS, 2026-11-28)",
+    "reviewed": false,
+    "pubchem_cid": 2244
+  },
+  {
+    "id": "na2o_cao_6sio2",
+    "formula": "Na2O.CaO.6SiO2",
+    "names": {
+      "cs": "sodnovápenaté sklo",
+      "en": "soda-lime glass"
+    },
+    "kid_name": {
+      "cs": "sklo",
+      "en": "glass"
+    },
+    "state": "s",
+    "color": "#DDEFEA",
+    "soluble": "no",
+    "class": "oxide",
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": null,
+    "source": "Bez záznamu v PubChem; učebnicový poměr sodnovápenatého skla, bez GHS klasifikace. Ověřit při odborné kontrole.",
+    "reviewed": false
+  }
+]

@@ -1,0 +1,216 @@
+[
+  {
+    "id": "mat.vzduch",
+    "names": {
+      "cs": "vzduch",
+      "en": "air"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "safety": "home_ok",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.morska_voda",
+    "names": {
+      "cs": "mořská voda",
+      "en": "seawater"
+    },
+    "state": "l",
+    "color": "#D6ECF0",
+    "safety": "home_ok",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.drozdi",
+    "names": {
+      "cs": "droždí",
+      "en": "yeast"
+    },
+    "state": "s",
+    "color": "#E8D3A8",
+    "safety": "home_ok",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.saponat",
+    "names": {
+      "cs": "saponát",
+      "en": "dish soap"
+    },
+    "state": "l",
+    "color": "#9BE15D",
+    "aq_color": "#C8F0A0",
+    "safety": "home_ok",
+    "hazards": [
+      "GHS07"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mat.skrob",
+    "names": {
+      "cs": "škrob",
+      "en": "starch"
+    },
+    "state": "s",
+    "color": "#FFFFFF",
+    "safety": "home_ok",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.zeli",
+    "names": {
+      "cs": "výluh z červeného zelí",
+      "en": "red cabbage juice"
+    },
+    "state": "l",
+    "color": "#6A3D9A",
+    "aq_color": "#6A3D9A",
+    "safety": "home_ok",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.lakmus",
+    "names": {
+      "cs": "lakmus",
+      "en": "litmus"
+    },
+    "state": "l",
+    "color": "#7B4FA0",
+    "aq_color": "#7B4FA0",
+    "safety": "school",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.univerzalni",
+    "names": {
+      "cs": "univerzální indikátor",
+      "en": "universal indicator"
+    },
+    "state": "l",
+    "color": "#3FA34D",
+    "aq_color": "#3FA34D",
+    "safety": "school",
+    "hazards": [
+      "GHS02"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mat.octove_bakterie",
+    "names": {
+      "cs": "octové bakterie",
+      "en": "acetic acid bacteria"
+    },
+    "state": "l",
+    "color": "#E9DDB6",
+    "safety": "game_only",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.ropa",
+    "names": {
+      "cs": "ropa",
+      "en": "crude oil"
+    },
+    "state": "l",
+    "color": "#2A1E12",
+    "safety": "game_only",
+    "hazards": [
+      "GHS02",
+      "GHS07",
+      "GHS08"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mat.rafinerni_plyn",
+    "names": {
+      "cs": "rafinérský plyn",
+      "en": "refinery gas"
+    },
+    "state": "g",
+    "color": "#FFFFFF00",
+    "safety": "game_only",
+    "hazards": [
+      "GHS02"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mat.benzin",
+    "names": {
+      "cs": "benzín",
+      "en": "petrol"
+    },
+    "state": "l",
+    "color": "#F2E6B0",
+    "safety": "game_only",
+    "hazards": [
+      "GHS02",
+      "GHS07",
+      "GHS08"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mat.nafta",
+    "names": {
+      "cs": "nafta",
+      "en": "diesel"
+    },
+    "state": "l",
+    "color": "#E8D27A",
+    "safety": "game_only",
+    "hazards": [
+      "GHS02",
+      "GHS07",
+      "GHS08"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mat.asfalt",
+    "names": {
+      "cs": "asfalt",
+      "en": "bitumen"
+    },
+    "state": "s",
+    "color": "#141414",
+    "safety": "game_only",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.polyethylen",
+    "names": {
+      "cs": "polyethylen (granulát)",
+      "en": "polyethylene pellets"
+    },
+    "state": "s",
+    "color": "#F4F4F4",
+    "safety": "school",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.lab_sklo",
+    "names": {
+      "cs": "sada laboratorního skla",
+      "en": "lab glassware set"
+    },
+    "state": "s",
+    "color": "#DDEFEA",
+    "safety": "school",
+    "hazards": [],
+    "reviewed": false
+  }
+]

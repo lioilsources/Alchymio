@@ -1,0 +1,70 @@
+[
+  {
+    "id": "ind.zeli",
+    "carrier": "mat.zeli",
+    "names": {
+      "cs": "červené zelí",
+      "en": "red cabbage"
+    },
+    "colors": {
+      "1": "#D7263D",
+      "3": "#F06292",
+      "5": "#8E44AD",
+      "7": "#5B4FCF",
+      "9": "#1FA187",
+      "11": "#3DBB4C",
+      "13": "#F2D21B"
+    }
+  },
+  {
+    "id": "ind.lakmus",
+    "carrier": "mat.lakmus",
+    "names": {
+      "cs": "lakmus",
+      "en": "litmus"
+    },
+    "colors": {
+      "1": "#D7263D",
+      "3": "#D7263D",
+      "5": "#D7263D",
+      "7": "#8E44AD",
+      "9": "#2E6FD9",
+      "11": "#2E6FD9",
+      "13": "#2E6FD9"
+    }
+  },
+  {
+    "id": "ind.fenolftalein",
+    "carrier": "c20h14o4",
+    "names": {
+      "cs": "fenolftalein",
+      "en": "phenolphthalein"
+    },
+    "colors": {
+      "1": "#FFFFFF00",
+      "3": "#FFFFFF00",
+      "5": "#FFFFFF00",
+      "7": "#FFFFFF00",
+      "9": "#F8B4D9",
+      "11": "#D6338A",
+      "13": "#D6338A"
+    }
+  },
+  {
+    "id": "ind.univerzalni",
+    "carrier": "mat.univerzalni",
+    "names": {
+      "cs": "univerzální indikátor",
+      "en": "universal indicator"
+    },
+    "colors": {
+      "1": "#D7263D",
+      "3": "#F28C28",
+      "5": "#F2D21B",
+      "7": "#3DBB4C",
+      "9": "#1FA187",
+      "11": "#2E6FD9",
+      "13": "#6A3D9A"
+    }
+  }
+]

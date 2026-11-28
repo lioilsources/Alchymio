@@ -1,0 +1,587 @@
+[
+  {
+    "id": "m.drill",
+    "names": {
+      "cs": "Vrták",
+      "en": "Drill"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "mine"
+    ],
+    "chapter": 1,
+    "recipes": []
+  },
+  {
+    "id": "m.pump",
+    "names": {
+      "cs": "Pumpa",
+      "en": "Pump"
+    },
+    "size": [
+      1,
+      1
+    ],
+    "caps": [
+      "pump"
+    ],
+    "chapter": 1,
+    "recipes": []
+  },
+  {
+    "id": "m.air_collector",
+    "names": {
+      "cs": "Sběrač vzduchu",
+      "en": "Air collector"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "collect_air"
+    ],
+    "chapter": 1,
+    "recipes": []
+  },
+  {
+    "id": "m.evaporator",
+    "names": {
+      "cs": "Odparka",
+      "en": "Evaporator"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "liquid",
+      "heat"
+    ],
+    "chapter": 1,
+    "recipes": [
+      {
+        "process": "pr.odparka",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.air_separator",
+    "names": {
+      "cs": "Dělička vzduchu",
+      "en": "Air separator"
+    },
+    "size": [
+      2,
+      3
+    ],
+    "caps": [
+      "gas",
+      "cryo"
+    ],
+    "chapter": 1,
+    "recipes": [
+      {
+        "process": "pr.deleni_vzduchu",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.electrolyzer",
+    "names": {
+      "cs": "Elektrolyzér",
+      "en": "Electrolyser"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "current",
+      "liquid",
+      "melt"
+    ],
+    "chapter": 1,
+    "recipes": [
+      {
+        "rx": "rx.elektrolyza_vody",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.elektrolyza_solanky",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.hlinik",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.furnace",
+    "names": {
+      "cs": "Pec",
+      "en": "Furnace"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "flame",
+      "ignite",
+      "heat",
+      "furnace",
+      "gas"
+    ],
+    "chapter": 2,
+    "recipes": [
+      {
+        "rx": "rx.malachit_rozklad",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.c_horeni",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.s_horeni",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.paleni_vapna",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.synteza_hcl",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.med_redukce",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.stirred_reactor",
+    "names": {
+      "cs": "Míchaný reaktor",
+      "en": "Stirred reactor"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "liquid",
+      "heat",
+      "catalyst_slot"
+    ],
+    "chapter": 2,
+    "recipes": [
+      {
+        "rx": "rx.haseni_vapna",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.esterifikace",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.zmydelneni",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.chlornan",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.skalice_vyroba",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.siran_amonny",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.hydrolyza_sacharozy",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.aspirin",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.boiler",
+    "names": {
+      "cs": "Kotel",
+      "en": "Boiler"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "flame",
+      "ignite",
+      "gas"
+    ],
+    "chapter": 2,
+    "recipes": [
+      {
+        "rx": "rx.c_horeni",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.ch4_horeni",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.catalytic_reactor",
+    "names": {
+      "cs": "Katalytický reaktor",
+      "en": "Catalytic reactor"
+    },
+    "size": [
+      3,
+      3
+    ],
+    "caps": [
+      "gas",
+      "heat",
+      "furnace",
+      "pressure",
+      "catalyst_slot"
+    ],
+    "chapter": 3,
+    "recipes": [
+      {
+        "rx": "rx.kontakt",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.haber",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.ostwald",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.mocovina",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.reforming",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.shift",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.sabatier",
+        "cycle": 20
+      },
+      {
+        "process": "pr.krakovani",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.absorber",
+    "names": {
+      "cs": "Absorbér",
+      "en": "Absorber"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "gas",
+      "liquid",
+      "pressure"
+    ],
+    "chapter": 3,
+    "recipes": [
+      {
+        "rx": "rx.co2_voda",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.absorpce_so3",
+        "cycle": 20
+      },
+      {
+        "process": "pr.rozpousteni_hcl",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.crystallizer",
+    "names": {
+      "cs": "Krystalizátor",
+      "en": "Crystalliser"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "liquid"
+    ],
+    "chapter": 3,
+    "recipes": [
+      {
+        "rx": "rx.skalice_dehydratace",
+        "dir": "reverse",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.scrubber",
+    "names": {
+      "cs": "Pračka plynů",
+      "en": "Gas scrubber"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "gas",
+      "liquid"
+    ],
+    "chapter": 3,
+    "recipes": [
+      {
+        "rx": "rx.odsireni",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.blast_furnace",
+    "names": {
+      "cs": "Vysoká pec",
+      "en": "Blast furnace"
+    },
+    "size": [
+      3,
+      3
+    ],
+    "caps": [
+      "furnace",
+      "gas"
+    ],
+    "chapter": 4,
+    "recipes": [
+      {
+        "rx": "rx.vysoka_pec_souhrn",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.glassworks",
+    "names": {
+      "cs": "Sklárna",
+      "en": "Glassworks"
+    },
+    "size": [
+      3,
+      3
+    ],
+    "caps": [
+      "furnace"
+    ],
+    "chapter": 5,
+    "recipes": [
+      {
+        "rx": "rx.sklo",
+        "cycle": 20
+      },
+      {
+        "process": "pr.laboratorni_sklo",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.solvay_tower",
+    "names": {
+      "cs": "Solvayova věž",
+      "en": "Solvay tower"
+    },
+    "size": [
+      3,
+      3
+    ],
+    "caps": [
+      "liquid",
+      "gas"
+    ],
+    "chapter": 5,
+    "recipes": [
+      {
+        "rx": "rx.solvay_souhrn",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.farm",
+    "names": {
+      "cs": "Farma",
+      "en": "Farm"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "grow"
+    ],
+    "chapter": 7,
+    "recipes": []
+  },
+  {
+    "id": "m.fermentor",
+    "names": {
+      "cs": "Fermentor",
+      "en": "Fermenter"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "liquid",
+      "heat",
+      "catalyst_slot"
+    ],
+    "chapter": 7,
+    "recipes": [
+      {
+        "rx": "rx.kvaseni",
+        "cycle": 20
+      },
+      {
+        "rx": "rx.ocet_vyroba",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.distillation_column",
+    "names": {
+      "cs": "Destilační kolona",
+      "en": "Distillation column"
+    },
+    "size": [
+      2,
+      3
+    ],
+    "caps": [
+      "heat",
+      "liquid"
+    ],
+    "chapter": 7,
+    "recipes": [
+      {
+        "process": "pr.destilace_ropy",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.polymerization_reactor",
+    "names": {
+      "cs": "Polymerační reaktor",
+      "en": "Polymerisation reactor"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "heat",
+      "pressure",
+      "catalyst_slot"
+    ],
+    "chapter": 8,
+    "recipes": [
+      {
+        "process": "pr.polymerace",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.solar_panel",
+    "names": {
+      "cs": "Solární panel",
+      "en": "Solar panel"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "power"
+    ],
+    "chapter": 1,
+    "recipes": []
+  },
+  {
+    "id": "m.fuel_cell",
+    "names": {
+      "cs": "Palivový článek",
+      "en": "Fuel cell"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "gas",
+      "catalyst_slot"
+    ],
+    "chapter": 10,
+    "recipes": [
+      {
+        "rx": "rx.h2_o2",
+        "cycle": 20
+      }
+    ]
+  },
+  {
+    "id": "m.chimney",
+    "names": {
+      "cs": "Komín",
+      "en": "Chimney"
+    },
+    "size": [
+      1,
+      1
+    ],
+    "caps": [
+      "vent"
+    ],
+    "chapter": 1,
+    "recipes": []
+  }
+]

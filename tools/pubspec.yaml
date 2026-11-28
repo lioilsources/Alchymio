@@ -1,0 +1,11 @@
+name: chemomat_tools
+description: Content tools for ChemoMat.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment:
+  sdk: ^3.10.0
+dependencies:
+  chem_core: any
+dev_dependencies:
+  lints: ^6.0.0

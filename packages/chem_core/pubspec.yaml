@@ -1,0 +1,10 @@
+name: chem_core
+description: Pure Dart chemistry core for ChemoMat (formulas, balance, vessel, reaction engine, pH).
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment:
+  sdk: ^3.10.0
+dev_dependencies:
+  test: ^1.26.0
+  lints: ^6.0.0

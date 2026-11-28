@@ -1,0 +1,140 @@
+import 'dart:convert';
+
+import 'package:chem_core/chem_core.dart';
+
+import 'content_models.dart';
+
+/// One problem found while loading or validating content.
+class Issue {
+  Issue(this.file, this.id, this.message);
+  final String file;
+  final String id;
+  final String message;
+  @override
+  String toString() => '$file: $id: $message';
+}
+
+/// The data files the loader reads, in order.
+const contentFiles = [
+  'meta.json',
+  'substances.json',
+  'materials.json',
+  'reagents.json',
+  'reactions.json',
+  'processes.json',
+  'cards.json',
+  'machines.json',
+  'indicators.json',
+  'detections.json',
+  'non_reactions.json',
+  'forbidden.json',
+];
+
+/// All content, parsed. Malformed records are skipped and reported in
+/// [loadIssues] so the validator can list every problem at once.
+class ChemContent {
+  ChemContent._(this.raw);
+
+  /// Decoded JSON per file, kept for whole-text checks (forbidden words).
+  final Map<String, Object?> raw;
+  final List<Issue> loadIssues = [];
+
+  int contentVersion = 0;
+  final Map<String, Substance> substances = {};
+  final Map<String, Material> materials = {};
+  final Map<String, Reagent> reagents = {};
+  final Map<String, Reaction> reactions = {};
+  final Map<String, Process> processes = {};
+  final Map<String, Card> cards = {};
+  final Map<String, Machine> machines = {};
+  final List<Indicator> indicators = [];
+  final List<Detection> detections = [];
+  final List<NonReaction> nonReactions = [];
+  List<String> forbiddenFormulas = [];
+  List<String> forbiddenNames = [];
+
+  /// Record id → file, for error messages.
+  final Map<String, String> fileOf = {};
+
+  /// Ids that appear more than once anywhere.
+  final List<Issue> duplicates = [];
+
+  /// Parses content from file name → JSON text.
+  factory ChemContent.fromStrings(Map<String, String> files) {
+    final raw = <String, Object?>{};
+    final c = ChemContent._(raw);
+    for (final name in contentFiles) {
+      final text = files[name];
+      if (text == null) {
+        c.loadIssues.add(Issue(name, '-', 'file missing'));
+        continue;
+      }
+      try {
+        raw[name] = jsonDecode(text);
+      } on FormatException catch (e) {
+        c.loadIssues.add(Issue(name, '-', 'invalid JSON: ${e.message}'));
+      }
+    }
+    c._parse();
+    return c;
+  }
+
+  void _parse() {
+    final meta = raw['meta.json'];
+    if (meta is Map) contentVersion = meta['content_version'] as int? ?? 0;
+
+    void each<T>(
+      String file,
+      T Function(Map<String, Object?>) parse,
+      void Function(String id, T v) put,
+    ) {
+      final list = raw[file];
+      if (list == null) return;
+      if (list is! List) {
+        loadIssues.add(Issue(file, '-', 'top level must be a list'));
+        return;
+      }
+      for (final item in list) {
+        final j = (item as Map).cast<String, Object?>();
+        final id = j['id'] as String? ?? '?';
+        try {
+          final v = parse(j);
+          if (fileOf.containsKey(id)) {
+            duplicates.add(Issue(file, id, 'duplicate id (also in ${fileOf[id]})'));
+          }
+          fileOf[id] = file;
+          put(id, v);
+        } catch (e) {
+          loadIssues.add(Issue(file, id, e.toString()));
+        }
+      }
+    }
+
+    each('substances.json', Substance.fromJson, (id, v) => substances[id] = v);
+    each('materials.json', Material.fromJson, (id, v) => materials[id] = v);
+    each('reagents.json', Reagent.fromJson, (id, v) => reagents[id] = v);
+    each('reactions.json', Reaction.fromJson, (id, v) => reactions[id] = v);
+    each('processes.json', Process.fromJson, (id, v) => processes[id] = v);
+    each('cards.json', Card.fromJson, (id, v) => cards[id] = v);
+    each('machines.json', Machine.fromJson, (id, v) => machines[id] = v);
+    each('indicators.json', Indicator.fromJson, (_, v) => indicators.add(v));
+    each('detections.json', Detection.fromJson, (_, v) => detections.add(v));
+    each('non_reactions.json', NonReaction.fromJson, (_, v) => nonReactions.add(v));
+
+    final f = raw['forbidden.json'];
+    if (f is Map) {
+      forbiddenFormulas = ((f['formulas'] as List?) ?? const []).cast<String>();
+      forbiddenNames = ((f['names'] as List?) ?? const []).cast<String>();
+    }
+  }
+
+  /// The chemistry view used by the engine.
+  ChemData get chemData => ChemData(
+    substances: substances,
+    materials: materials,
+    reactions: reactions.values.toList(),
+    indicators: indicators,
+    detections: detections,
+    nonReactions: nonReactions,
+  );
+}

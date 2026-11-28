@@ -1,0 +1,99 @@
+[
+  {
+    "id": "pr.odparka",
+    "type": "process",
+    "in": {
+      "mat.morska_voda": 10
+    },
+    "out": {
+      "nacl": 1,
+      "h2o": 9
+    },
+    "nominal": true,
+    "card": "proc.odparka",
+    "safety": "home_ok"
+  },
+  {
+    "id": "pr.deleni_vzduchu",
+    "type": "process",
+    "in": {
+      "mat.vzduch": 5
+    },
+    "out": {
+      "n2": 4,
+      "o2": 1
+    },
+    "nominal": true,
+    "card": "proc.deleni_vzduchu",
+    "safety": "game_only"
+  },
+  {
+    "id": "pr.rozpousteni_hcl",
+    "type": "process",
+    "in": {
+      "hcl": 1,
+      "h2o": 1
+    },
+    "out": {
+      "bottle.hcl": 1
+    },
+    "nominal": true,
+    "card": "proc.rozpousteni_hcl",
+    "safety": "game_only"
+  },
+  {
+    "id": "pr.laboratorni_sklo",
+    "type": "process",
+    "in": {
+      "na2o_cao_6sio2": 20
+    },
+    "out": {
+      "mat.lab_sklo": 1
+    },
+    "nominal": true,
+    "card": "proc.laboratorni_sklo",
+    "safety": "game_only"
+  },
+  {
+    "id": "pr.destilace_ropy",
+    "type": "process",
+    "in": {
+      "mat.ropa": 10
+    },
+    "out": {
+      "mat.rafinerni_plyn": 2,
+      "mat.benzin": 3,
+      "mat.nafta": 3,
+      "mat.asfalt": 2
+    },
+    "nominal": true,
+    "card": "proc.destilace_ropy",
+    "safety": "game_only"
+  },
+  {
+    "id": "pr.krakovani",
+    "type": "process",
+    "in": {
+      "mat.benzin": 2
+    },
+    "out": {
+      "c2h4": 3
+    },
+    "nominal": true,
+    "card": "proc.krakovani",
+    "safety": "game_only"
+  },
+  {
+    "id": "pr.polymerace",
+    "type": "process",
+    "in": {
+      "c2h4": 10
+    },
+    "out": {
+      "mat.polyethylen": 1
+    },
+    "nominal": true,
+    "card": "proc.polymerace",
+    "safety": "game_only"
+  }
+]

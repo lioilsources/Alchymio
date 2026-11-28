@@ -1,0 +1,10 @@
+name: chemomat_workspace
+publish_to: none
+environment:
+  sdk: ^3.10.0
+workspace:
+  - packages/chem_core
+  - packages/chem_content
+  - tools
+dev_dependencies:
+  lints: ^6.0.0

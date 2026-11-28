@@ -1,0 +1,968 @@
+[
+  {
+    "id": "rx.soda_ocet",
+    "type": "reaction",
+    "eq": "nahco3 + ch3cooh -> ch3coona + h2o + co2",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "fast",
+    "heat": -3,
+    "fx": [],
+    "safety": "home_ok",
+    "card": "spell.sopka",
+    "reviewed": false
+  },
+  {
+    "id": "rx.skorapka_ocet",
+    "type": "reaction",
+    "eq": "caco3 + 2 ch3cooh -> ca_ch3coo_2 + h2o + co2",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "slow",
+    "heat": 0,
+    "fx": [],
+    "safety": "home_ok",
+    "card": "spell.sumiva_skorapka",
+    "reviewed": false
+  },
+  {
+    "id": "rx.peroxid_rozklad",
+    "type": "reaction",
+    "eq": "2 h2o2 -> 2 h2o + o2",
+    "conditions": {
+      "catalyst": [
+        "mat.drozdi",
+        "mno2"
+      ]
+    },
+    "rate": "medium",
+    "heat": 10,
+    "fx": [],
+    "safety": "home_ok",
+    "card": "spell.slon_pasta",
+    "reviewed": false
+  },
+  {
+    "id": "rx.kvaseni",
+    "type": "reaction",
+    "eq": "c6h12o6 -> 2 c2h5oh + 2 co2",
+    "conditions": {
+      "medium": "aq",
+      "temp": "warm",
+      "catalyst": [
+        "mat.drozdi"
+      ]
+    },
+    "rate": "slow",
+    "heat": 1,
+    "simplified": true,
+    "fx": [],
+    "safety": "home_ok",
+    "card": "spell.kvaseni",
+    "reviewed": false
+  },
+  {
+    "id": "rx.neutralizace_hcl_naoh",
+    "type": "reaction",
+    "eq": "hcl + naoh -> nacl + h2o",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "instant",
+    "heat": 10,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.kouzelna_ruzova",
+    "reviewed": false
+  },
+  {
+    "id": "rx.zn_hcl",
+    "type": "reaction",
+    "eq": "zn + 2 hcl -> zncl2 + h2",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "medium",
+    "heat": 8,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.stekajici_vodik",
+    "reviewed": false
+  },
+  {
+    "id": "rx.mg_hcl",
+    "type": "reaction",
+    "eq": "mg + 2 hcl -> mgcl2 + h2",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "fast",
+    "heat": 15,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.horcik_kyselina",
+    "reviewed": false
+  },
+  {
+    "id": "rx.h2_o2",
+    "type": "reaction",
+    "eq": "2 h2 + o2 -> 2 h2o",
+    "conditions": {
+      "ignite": true
+    },
+    "rate": "instant",
+    "heat": 30,
+    "alt_conditions": [
+      {
+        "catalyst": [
+          "pt"
+        ]
+      }
+    ],
+    "fx": [
+      {
+        "type": "bang",
+        "size": "small"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.stekajici_vodik",
+    "reviewed": false
+  },
+  {
+    "id": "rx.caco3_hcl",
+    "type": "reaction",
+    "eq": "caco3 + 2 hcl -> cacl2 + h2o + co2",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "fast",
+    "heat": 1,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.vapenec_kyselina",
+    "reviewed": false
+  },
+  {
+    "id": "rx.fe_cuso4",
+    "type": "reaction",
+    "eq": "fe + cuso4 -> feso4 + cu",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "slow",
+    "heat": 3,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.pomedeny_hrebik",
+    "reviewed": false
+  },
+  {
+    "id": "rx.cuso4_naoh",
+    "type": "reaction",
+    "eq": "cuso4 + 2 naoh -> cu_oh_2 + na2so4",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "instant",
+    "heat": 2,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.modra_sracenina",
+    "reviewed": false
+  },
+  {
+    "id": "rx.cuoh2_rozklad",
+    "type": "reaction",
+    "eq": "cu_oh_2 -> cuo + h2o",
+    "conditions": {
+      "temp": "hot"
+    },
+    "rate": "medium",
+    "heat": -5,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.cerna_sracenina",
+    "reviewed": false
+  },
+  {
+    "id": "rx.skalice_dehydratace",
+    "type": "reaction",
+    "eq": "cuso4_5h2o -> cuso4 + 5 h2o",
+    "conditions": {
+      "temp": "hot"
+    },
+    "rate": "medium",
+    "heat": -8,
+    "reversible": true,
+    "reverse": {
+      "conditions": {},
+      "rate": "fast",
+      "heat": 8
+    },
+    "fx": [],
+    "safety": "school",
+    "card": "spell.modra_bila_modra",
+    "reviewed": false
+  },
+  {
+    "id": "rx.malachit_rozklad",
+    "type": "reaction",
+    "eq": "cu2co3_oh_2 -> 2 cuo + co2 + h2o",
+    "conditions": {
+      "temp": "hot"
+    },
+    "rate": "medium",
+    "heat": -5,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.malachit",
+    "reviewed": false
+  },
+  {
+    "id": "rx.mg_horeni",
+    "type": "reaction",
+    "eq": "2 mg + o2 -> 2 mgo",
+    "conditions": {
+      "temp": "flame"
+    },
+    "rate": "fast",
+    "heat": 50,
+    "fx": [
+      {
+        "type": "flame",
+        "color": "#FFFFFF",
+        "size": "large"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.oslnivy_horcik",
+    "reviewed": false
+  },
+  {
+    "id": "rx.c_horeni",
+    "type": "reaction",
+    "eq": "c + o2 -> co2",
+    "conditions": {
+      "temp": "flame"
+    },
+    "rate": "slow",
+    "heat": 30,
+    "fx": [
+      {
+        "type": "glow",
+        "color": "#FF6A00"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.horeni_uhliku",
+    "reviewed": false
+  },
+  {
+    "id": "rx.s_horeni",
+    "type": "reaction",
+    "eq": "s + o2 -> so2",
+    "conditions": {
+      "temp": "flame",
+      "hood": true
+    },
+    "rate": "medium",
+    "heat": 25,
+    "fx": [
+      {
+        "type": "flame",
+        "color": "#3D6BFF",
+        "size": "small"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.horeni_siry",
+    "reviewed": false
+  },
+  {
+    "id": "rx.fe_horeni",
+    "type": "reaction",
+    "eq": "3 fe + 2 o2 -> fe3o4",
+    "conditions": {
+      "temp": "flame",
+      "fine": true
+    },
+    "rate": "fast",
+    "heat": 40,
+    "fx": [
+      {
+        "type": "sparks",
+        "color": "#FFB000"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.horeni_zeleza",
+    "reviewed": false
+  },
+  {
+    "id": "rx.haseni_vapna",
+    "type": "reaction",
+    "eq": "cao + h2o -> ca_oh_2",
+    "conditions": {},
+    "rate": "fast",
+    "heat": 25,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.haseni_vapna",
+    "reviewed": false
+  },
+  {
+    "id": "rx.vapenna_voda_co2",
+    "type": "reaction",
+    "eq": "ca_oh_2 + co2 -> caco3 + h2o",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "medium",
+    "heat": 1,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.vapenna_voda",
+    "reviewed": false
+  },
+  {
+    "id": "rx.co2_voda",
+    "type": "reaction",
+    "eq": "co2 + h2o -> h2co3",
+    "conditions": {
+      "pressure": true
+    },
+    "rate": "medium",
+    "heat": 0,
+    "reversible": true,
+    "reverse": {
+      "conditions": {},
+      "rate": "slow",
+      "heat": 0
+    },
+    "simplified": true,
+    "fx": [],
+    "safety": "home_ok",
+    "card": "spell.sodovka",
+    "reviewed": false
+  },
+  {
+    "id": "rx.na_voda",
+    "type": "reaction",
+    "eq": "2 na + 2 h2o -> 2 naoh + h2",
+    "conditions": {},
+    "rate": "fast",
+    "heat": 30,
+    "fx": [
+      {
+        "type": "skitter"
+      },
+      {
+        "type": "flame",
+        "color": "#FFC400",
+        "size": "small"
+      }
+    ],
+    "safety": "game_only",
+    "card": "spell.sodik_voda",
+    "reviewed": false
+  },
+  {
+    "id": "rx.nh3_hcl",
+    "type": "reaction",
+    "eq": "nh3 + hcl -> nh4cl",
+    "conditions": {
+      "medium": "dry",
+      "hood": true
+    },
+    "rate": "instant",
+    "heat": 10,
+    "fx": [
+      {
+        "type": "smoke",
+        "color": "#FFFFFF"
+      }
+    ],
+    "safety": "game_only",
+    "card": "spell.bily_dym",
+    "reviewed": false
+  },
+  {
+    "id": "rx.agno3_nacl",
+    "type": "reaction",
+    "eq": "agno3 + nacl -> agcl + nano3",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "instant",
+    "heat": 0,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.bila_sracenina",
+    "reviewed": false
+  },
+  {
+    "id": "rx.pbi2",
+    "type": "reaction",
+    "eq": "pb_no3_2 + 2 ki -> pbi2 + 2 kno3",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "instant",
+    "heat": 0,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.zlaty_dest",
+    "reviewed": false
+  },
+  {
+    "id": "rx.cukr_dehydratace",
+    "type": "reaction",
+    "eq": "c12h22o11 -> 12 c + 11 h2o",
+    "conditions": {
+      "medium": "dry",
+      "catalyst": [
+        "h2so4"
+      ],
+      "hood": true
+    },
+    "rate": "slow",
+    "heat": 40,
+    "simplified": true,
+    "fx": [
+      {
+        "type": "grow",
+        "color": "#151515"
+      }
+    ],
+    "safety": "game_only",
+    "card": "spell.cerny_had",
+    "reviewed": false
+  },
+  {
+    "id": "rx.esterifikace",
+    "type": "reaction",
+    "eq": "ch3cooh + c2h5oh -> ch3cooc2h5 + h2o",
+    "conditions": {
+      "temp": "warm",
+      "catalyst": [
+        "h2so4"
+      ]
+    },
+    "rate": "slow",
+    "heat": 0,
+    "reversible": true,
+    "fx": [
+      {
+        "type": "scent",
+        "icon": "fruit"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.ovocna_vune",
+    "reviewed": false
+  },
+  {
+    "id": "rx.zmydelneni",
+    "type": "reaction",
+    "eq": "c57h110o6 + 3 naoh -> c3h8o3 + 3 c18h35nao2",
+    "conditions": {
+      "medium": "aq",
+      "temp": "hot"
+    },
+    "rate": "slow",
+    "heat": 2,
+    "simplified": true,
+    "fx": [
+      {
+        "type": "thicken"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.mydlo",
+    "reviewed": false
+  },
+  {
+    "id": "rx.ch4_horeni",
+    "type": "reaction",
+    "eq": "ch4 + 2 o2 -> co2 + 2 h2o",
+    "conditions": {
+      "ignite": true
+    },
+    "rate": "instant",
+    "heat": 40,
+    "fx": [
+      {
+        "type": "flame",
+        "color": "#4A7BFF",
+        "size": "medium"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.horeni_methanu",
+    "reviewed": false
+  },
+  {
+    "id": "rx.lih_horeni",
+    "type": "reaction",
+    "eq": "c2h5oh + 3 o2 -> 2 co2 + 3 h2o",
+    "conditions": {
+      "ignite": true
+    },
+    "rate": "fast",
+    "heat": 40,
+    "fx": [
+      {
+        "type": "flame",
+        "color": "#9FC4FF",
+        "size": "medium"
+      }
+    ],
+    "safety": "school",
+    "card": "spell.horeni_lihu",
+    "reviewed": false
+  },
+  {
+    "id": "rx.chlornan_kyselina",
+    "type": "reaction",
+    "eq": "naclo + 2 hcl -> nacl + h2o + cl2",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "fast",
+    "heat": 2,
+    "priority": 100,
+    "fx": [],
+    "safety": "alarm",
+    "card": "warn.necisti_cistice",
+    "reviewed": false
+  },
+  {
+    "id": "rx.elektrolyza_vody",
+    "type": "reaction",
+    "eq": "2 h2o -> 2 h2 + o2",
+    "conditions": {
+      "current": true
+    },
+    "rate": "medium",
+    "heat": -5,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.elektrolyza_vody",
+    "reviewed": false
+  },
+  {
+    "id": "rx.elektrolyza_solanky",
+    "type": "reaction",
+    "eq": "2 nacl + 2 h2o -> 2 naoh + cl2 + h2",
+    "conditions": {
+      "medium": "aq",
+      "current": true
+    },
+    "rate": "medium",
+    "heat": -5,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.elektrolyza_solanky",
+    "reviewed": false
+  },
+  {
+    "id": "rx.paleni_vapna",
+    "type": "reaction",
+    "eq": "caco3 -> cao + co2",
+    "conditions": {
+      "temp": "furnace"
+    },
+    "rate": "medium",
+    "heat": -20,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.paleni_vapna",
+    "reviewed": false
+  },
+  {
+    "id": "rx.kontakt",
+    "type": "reaction",
+    "eq": "2 so2 + o2 -> 2 so3",
+    "conditions": {
+      "temp": "hot",
+      "catalyst": [
+        "v2o5"
+      ]
+    },
+    "rate": "medium",
+    "heat": 15,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.kontaktni_zpusob",
+    "reviewed": false
+  },
+  {
+    "id": "rx.absorpce_so3",
+    "type": "reaction",
+    "eq": "so3 + h2o -> h2so4",
+    "conditions": {},
+    "rate": "fast",
+    "heat": 20,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.kontaktni_zpusob",
+    "reviewed": false
+  },
+  {
+    "id": "rx.synteza_hcl",
+    "type": "reaction",
+    "eq": "h2 + cl2 -> 2 hcl",
+    "conditions": {
+      "ignite": true
+    },
+    "rate": "fast",
+    "heat": 30,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.synteza_hcl",
+    "reviewed": false
+  },
+  {
+    "id": "rx.haber",
+    "type": "reaction",
+    "eq": "n2 + 3 h2 -> 2 nh3",
+    "conditions": {
+      "temp": "hot",
+      "pressure": true,
+      "catalyst": [
+        "fe"
+      ]
+    },
+    "rate": "medium",
+    "heat": 10,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.haber",
+    "reviewed": false
+  },
+  {
+    "id": "rx.ostwald",
+    "type": "reaction",
+    "eq": "nh3 + 2 o2 -> hno3 + h2o",
+    "conditions": {
+      "temp": "hot",
+      "catalyst": [
+        "pt"
+      ]
+    },
+    "rate": "medium",
+    "heat": 20,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.ostwald",
+    "reviewed": false
+  },
+  {
+    "id": "rx.co_vyroba",
+    "type": "reaction",
+    "eq": "co2 + c -> 2 co",
+    "conditions": {
+      "temp": "furnace"
+    },
+    "rate": "medium",
+    "heat": -15,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.vysoka_pec",
+    "reviewed": false
+  },
+  {
+    "id": "rx.vysoka_pec",
+    "type": "reaction",
+    "eq": "fe2o3 + 3 co -> 2 fe + 3 co2",
+    "conditions": {
+      "temp": "furnace"
+    },
+    "rate": "medium",
+    "heat": 2,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.vysoka_pec",
+    "reviewed": false
+  },
+  {
+    "id": "rx.vysoka_pec_souhrn",
+    "type": "reaction",
+    "eq": "2 fe2o3 + 3 c -> 4 fe + 3 co2",
+    "conditions": {
+      "temp": "furnace"
+    },
+    "rate": "medium",
+    "heat": -20,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.vysoka_pec",
+    "reviewed": false
+  },
+  {
+    "id": "rx.sklo",
+    "type": "reaction",
+    "eq": "na2co3 + caco3 + 6 sio2 -> na2o_cao_6sio2 + 2 co2",
+    "conditions": {
+      "temp": "furnace"
+    },
+    "rate": "medium",
+    "heat": -10,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.sklo",
+    "reviewed": false
+  },
+  {
+    "id": "rx.solvay_souhrn",
+    "type": "reaction",
+    "eq": "2 nacl + caco3 -> na2co3 + cacl2",
+    "conditions": {},
+    "rate": "medium",
+    "heat": -5,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.solvay",
+    "reviewed": false
+  },
+  {
+    "id": "rx.solvay_1",
+    "type": "reaction",
+    "eq": "nacl + nh3 + co2 + h2o -> nahco3 + nh4cl",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "medium",
+    "heat": 5,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.solvay",
+    "reviewed": false
+  },
+  {
+    "id": "rx.solvay_2",
+    "type": "reaction",
+    "eq": "2 nahco3 -> na2co3 + h2o + co2",
+    "conditions": {
+      "temp": "hot"
+    },
+    "rate": "medium",
+    "heat": -5,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.solvay",
+    "reviewed": false
+  },
+  {
+    "id": "rx.chlornan",
+    "type": "reaction",
+    "eq": "cl2 + 2 naoh -> nacl + naclo + h2o",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "medium",
+    "heat": 5,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.chlornan",
+    "reviewed": false
+  },
+  {
+    "id": "rx.odsireni",
+    "type": "reaction",
+    "eq": "2 caco3 + 2 so2 + o2 + 4 h2o -> 2 caso4_2h2o + 2 co2",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "medium",
+    "heat": 10,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.odsireni",
+    "reviewed": false
+  },
+  {
+    "id": "rx.hlinik",
+    "type": "reaction",
+    "eq": "2 al2o3 + 3 c -> 4 al + 3 co2",
+    "conditions": {
+      "current": true,
+      "melt": true
+    },
+    "rate": "medium",
+    "heat": -30,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.hlinik",
+    "reviewed": false
+  },
+  {
+    "id": "rx.med_redukce",
+    "type": "reaction",
+    "eq": "2 cuo + c -> 2 cu + co2",
+    "conditions": {
+      "temp": "furnace"
+    },
+    "rate": "medium",
+    "heat": -5,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.med_redukce",
+    "reviewed": false
+  },
+  {
+    "id": "rx.skalice_vyroba",
+    "type": "reaction",
+    "eq": "cuo + h2so4 -> cuso4 + h2o",
+    "conditions": {
+      "medium": "aq",
+      "temp": "warm"
+    },
+    "rate": "medium",
+    "heat": 5,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.skalice_vyroba",
+    "reviewed": false
+  },
+  {
+    "id": "rx.siran_amonny",
+    "type": "reaction",
+    "eq": "2 nh3 + h2so4 -> nh4_2so4",
+    "conditions": {
+      "medium": "aq"
+    },
+    "rate": "fast",
+    "heat": 15,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.hnojiva",
+    "reviewed": false
+  },
+  {
+    "id": "rx.mocovina",
+    "type": "reaction",
+    "eq": "co2 + 2 nh3 -> co_nh2_2 + h2o",
+    "conditions": {
+      "temp": "hot",
+      "pressure": true
+    },
+    "rate": "medium",
+    "heat": 5,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.hnojiva",
+    "reviewed": false
+  },
+  {
+    "id": "rx.ocet_vyroba",
+    "type": "reaction",
+    "eq": "c2h5oh + o2 -> ch3cooh + h2o",
+    "conditions": {
+      "medium": "aq",
+      "catalyst": [
+        "mat.octove_bakterie"
+      ]
+    },
+    "rate": "slow",
+    "heat": 10,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.ocet_vyroba",
+    "reviewed": false
+  },
+  {
+    "id": "rx.hydrolyza_sacharozy",
+    "type": "reaction",
+    "eq": "c12h22o11 + h2o -> 2 c6h12o6",
+    "conditions": {
+      "medium": "aq",
+      "temp": "warm"
+    },
+    "rate": "slow",
+    "heat": 0,
+    "simplified": true,
+    "fx": [],
+    "safety": "school",
+    "card": "spell.hydrolyza_sacharozy",
+    "reviewed": false
+  },
+  {
+    "id": "rx.reforming",
+    "type": "reaction",
+    "eq": "ch4 + h2o -> co + 3 h2",
+    "conditions": {
+      "temp": "furnace",
+      "catalyst": [
+        "ni"
+      ]
+    },
+    "rate": "medium",
+    "heat": -20,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.vodik_z_plynu",
+    "reviewed": false
+  },
+  {
+    "id": "rx.shift",
+    "type": "reaction",
+    "eq": "co + h2o -> co2 + h2",
+    "conditions": {
+      "temp": "hot",
+      "catalyst": [
+        "fe"
+      ]
+    },
+    "rate": "medium",
+    "heat": 3,
+    "simplified": true,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.vodik_z_plynu",
+    "reviewed": false
+  },
+  {
+    "id": "rx.sabatier",
+    "type": "reaction",
+    "eq": "co2 + 4 h2 -> ch4 + 2 h2o",
+    "conditions": {
+      "temp": "hot",
+      "catalyst": [
+        "ni"
+      ]
+    },
+    "rate": "medium",
+    "heat": 10,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.sabatier",
+    "reviewed": false
+  },
+  {
+    "id": "rx.aspirin",
+    "type": "reaction",
+    "eq": "c7h6o3 + c4h6o3 -> c9h8o4 + ch3cooh",
+    "conditions": {
+      "temp": "warm"
+    },
+    "rate": "medium",
+    "heat": 2,
+    "fx": [],
+    "safety": "game_only",
+    "card": "spell.aspirin",
+    "reviewed": false
+  }
+]

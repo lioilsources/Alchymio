@@ -1,0 +1,14 @@
+name: chem_content
+description: ChemoMat content data (JSON), loader and validator.
+publish_to: none
+version: 0.1.0
+resolution: workspace
+environment:
+  sdk: ^3.10.0
+dependencies:
+  chem_core: any
+dev_dependencies:
+  test: ^1.26.0
+  lints: ^6.0.0
+executables:
+  validate: validate

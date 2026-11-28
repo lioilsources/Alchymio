@@ -1,0 +1,1025 @@
+[
+  {
+    "id": "spell.sopka",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Sopka",
+      "en": "Volcano"
+    },
+    "name": {
+      "cs": "Reakce jedlé sody s octem",
+      "en": "Baking soda and vinegar"
+    },
+    "rx": [
+      "rx.soda_ocet"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.sumiva_skorapka",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Šumivá skořápka",
+      "en": "Fizzy eggshell"
+    },
+    "name": {
+      "cs": "Uhličitan vápenatý v octě",
+      "en": "Calcium carbonate in vinegar"
+    },
+    "rx": [
+      "rx.skorapka_ocet"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.slon_pasta",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Sloní pasta",
+      "en": "Elephant toothpaste"
+    },
+    "name": {
+      "cs": "Katalytický rozklad peroxidu vodíku",
+      "en": "Catalytic decomposition of hydrogen peroxide"
+    },
+    "rx": [
+      "rx.peroxid_rozklad"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.kvaseni",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Bublinky z droždí",
+      "en": "Yeast bubbles"
+    },
+    "name": {
+      "cs": "Alkoholové kvašení",
+      "en": "Alcoholic fermentation"
+    },
+    "rx": [
+      "rx.kvaseni"
+    ],
+    "simplification": {
+      "cs": "Souhrnná rovnice; v kvasinkách to je řada kroků řízených enzymy.",
+      "en": "Summary equation; in yeast it is a chain of enzyme steps."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.kouzelna_ruzova",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Kouzelná růžová",
+      "en": "Magic pink"
+    },
+    "name": {
+      "cs": "Neutralizace",
+      "en": "Neutralisation"
+    },
+    "rx": [
+      "rx.neutralizace_hcl_naoh"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.stekajici_vodik",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Štěkající vodík",
+      "en": "Barking hydrogen"
+    },
+    "name": {
+      "cs": "Zinek s kyselinou a hoření vodíku",
+      "en": "Zinc with acid and burning hydrogen"
+    },
+    "rx": [
+      "rx.zn_hcl",
+      "rx.h2_o2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.horcik_kyselina",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Horký hořčík",
+      "en": "Hot magnesium"
+    },
+    "name": {
+      "cs": "Hořčík s kyselinou chlorovodíkovou",
+      "en": "Magnesium and hydrochloric acid"
+    },
+    "rx": [
+      "rx.mg_hcl"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.vapenec_kyselina",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Šumící vápenec",
+      "en": "Fizzing limestone"
+    },
+    "name": {
+      "cs": "Uhličitan vápenatý s kyselinou chlorovodíkovou",
+      "en": "Calcium carbonate and hydrochloric acid"
+    },
+    "rx": [
+      "rx.caco3_hcl"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.pomedeny_hrebik",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Poměděný hřebík",
+      "en": "Copper-plated nail"
+    },
+    "name": {
+      "cs": "Vytěsnění mědi železem",
+      "en": "Iron displaces copper"
+    },
+    "rx": [
+      "rx.fe_cuso4"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.modra_sracenina",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Modrý sníh",
+      "en": "Blue snow"
+    },
+    "name": {
+      "cs": "Srážení hydroxidu měďnatého",
+      "en": "Precipitation of copper(II) hydroxide"
+    },
+    "rx": [
+      "rx.cuso4_naoh"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.cerna_sracenina",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Zčernání",
+      "en": "Turning black"
+    },
+    "name": {
+      "cs": "Rozklad hydroxidu měďnatého",
+      "en": "Decomposition of copper(II) hydroxide"
+    },
+    "rx": [
+      "rx.cuoh2_rozklad"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.modra_bila_modra",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Modrá, bílá, modrá",
+      "en": "Blue, white, blue"
+    },
+    "name": {
+      "cs": "Dehydratace modré skalice",
+      "en": "Dehydration of blue vitriol"
+    },
+    "rx": [
+      "rx.skalice_dehydratace"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.malachit",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Zelený kámen zčerná",
+      "en": "Green stone turns black"
+    },
+    "name": {
+      "cs": "Rozklad malachitu",
+      "en": "Decomposition of malachite"
+    },
+    "rx": [
+      "rx.malachit_rozklad"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.oslnivy_horcik",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Oslnivý hořčík",
+      "en": "Dazzling magnesium"
+    },
+    "name": {
+      "cs": "Hoření hořčíku",
+      "en": "Burning magnesium"
+    },
+    "rx": [
+      "rx.mg_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.horeni_uhliku",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Žhnoucí uhlík",
+      "en": "Glowing carbon"
+    },
+    "name": {
+      "cs": "Hoření uhlíku",
+      "en": "Burning carbon"
+    },
+    "rx": [
+      "rx.c_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.horeni_siry",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Modrý plamen síry",
+      "en": "Sulfur's blue flame"
+    },
+    "name": {
+      "cs": "Hoření síry",
+      "en": "Burning sulfur"
+    },
+    "rx": [
+      "rx.s_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.horeni_zeleza",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Jiskřící vata",
+      "en": "Sparkling wool"
+    },
+    "name": {
+      "cs": "Hoření železa",
+      "en": "Burning iron"
+    },
+    "rx": [
+      "rx.fe_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.haseni_vapna",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Horké vápno",
+      "en": "Hot lime"
+    },
+    "name": {
+      "cs": "Hašení vápna",
+      "en": "Slaking lime"
+    },
+    "rx": [
+      "rx.haseni_vapna"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.vapenna_voda",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Zakalená vápenná voda",
+      "en": "Cloudy limewater"
+    },
+    "name": {
+      "cs": "Důkaz oxidu uhličitého",
+      "en": "Test for carbon dioxide"
+    },
+    "rx": [
+      "rx.vapenna_voda_co2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.sodovka",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Bublinky v sodovce",
+      "en": "Fizz in soda water"
+    },
+    "name": {
+      "cs": "Oxid uhličitý ve vodě",
+      "en": "Carbon dioxide in water"
+    },
+    "rx": [
+      "rx.co2_voda"
+    ],
+    "simplification": {
+      "cs": "Většina oxidu uhličitého je ve vodě jen rozpuštěná; kyselina uhličitá z něj vzniká jen z malé části.",
+      "en": "Most carbon dioxide just dissolves in water; only a small part becomes carbonic acid."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.sodik_voda",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Běhající sodík",
+      "en": "Running sodium"
+    },
+    "name": {
+      "cs": "Reakce sodíku s vodou",
+      "en": "Sodium and water"
+    },
+    "rx": [
+      "rx.na_voda"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.bily_dym",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Bílý dým",
+      "en": "White smoke"
+    },
+    "name": {
+      "cs": "Reakce amoniaku s chlorovodíkem",
+      "en": "Ammonia and hydrogen chloride"
+    },
+    "rx": [
+      "rx.nh3_hcl"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.bila_sracenina",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Bílý mrak",
+      "en": "White cloud"
+    },
+    "name": {
+      "cs": "Důkaz chloridů dusičnanem stříbrným",
+      "en": "Test for chloride with silver nitrate"
+    },
+    "rx": [
+      "rx.agno3_nacl"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.zlaty_dest",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Zlatý déšť",
+      "en": "Golden rain"
+    },
+    "name": {
+      "cs": "Srážení jodidu olovnatého",
+      "en": "Precipitation of lead(II) iodide"
+    },
+    "rx": [
+      "rx.pbi2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.cerny_had",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Černý had",
+      "en": "Black snake"
+    },
+    "name": {
+      "cs": "Dehydratace cukru kyselinou sírovou",
+      "en": "Dehydration of sugar by sulfuric acid"
+    },
+    "rx": [
+      "rx.cukr_dehydratace"
+    ],
+    "simplification": {
+      "cs": "Kyselina sírová vodu jen odebírá; ve skutečnosti vzniká i trochu oxidu siřičitého a uhličitého.",
+      "en": "Sulfuric acid only takes the water away; in reality some sulfur dioxide and carbon dioxide form too."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.ovocna_vune",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Ovocná vůně",
+      "en": "Fruity smell"
+    },
+    "name": {
+      "cs": "Esterifikace",
+      "en": "Esterification"
+    },
+    "rx": [
+      "rx.esterifikace"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.mydlo",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Mýdlo z tuku",
+      "en": "Soap from fat"
+    },
+    "name": {
+      "cs": "Zmýdelnění",
+      "en": "Saponification"
+    },
+    "rx": [
+      "rx.zmydelneni"
+    ],
+    "simplification": {
+      "cs": "Tuk je tu zjednodušeně tristearan glycerolu; skutečné tuky a oleje jsou směsí.",
+      "en": "Fat is simplified to glyceryl tristearate; real fats and oils are mixtures."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.horeni_methanu",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Modrý plamen plynu",
+      "en": "Blue gas flame"
+    },
+    "name": {
+      "cs": "Hoření methanu",
+      "en": "Burning methane"
+    },
+    "rx": [
+      "rx.ch4_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.horeni_lihu",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Plamen lihu",
+      "en": "Spirit flame"
+    },
+    "name": {
+      "cs": "Hoření ethanolu",
+      "en": "Burning ethanol"
+    },
+    "rx": [
+      "rx.lih_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.elektrolyza_vody",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Voda na dva plyny",
+      "en": "Water into two gases"
+    },
+    "name": {
+      "cs": "Elektrolýza vody",
+      "en": "Electrolysis of water"
+    },
+    "rx": [
+      "rx.elektrolyza_vody"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.elektrolyza_solanky",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Proud v solance",
+      "en": "Current through brine"
+    },
+    "name": {
+      "cs": "Elektrolýza solanky",
+      "en": "Electrolysis of brine"
+    },
+    "rx": [
+      "rx.elektrolyza_solanky"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.paleni_vapna",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Pálení vápna",
+      "en": "Burning lime"
+    },
+    "name": {
+      "cs": "Tepelný rozklad vápence",
+      "en": "Thermal decomposition of limestone"
+    },
+    "rx": [
+      "rx.paleni_vapna"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.kontaktni_zpusob",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Kyselina sírová z fabriky",
+      "en": "Sulfuric acid factory"
+    },
+    "name": {
+      "cs": "Kontaktní způsob výroby kyseliny sírové",
+      "en": "Contact process"
+    },
+    "rx": [
+      "rx.kontakt",
+      "rx.absorpce_so3"
+    ],
+    "simplification": {
+      "cs": "Oxid sírový se v praxi pohlcuje do koncentrované kyseliny sírové, ne přímo do vody.",
+      "en": "In practice sulfur trioxide is absorbed into concentrated sulfuric acid, not straight into water."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.synteza_hcl",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Chlorovodík ze dvou plynů",
+      "en": "Hydrogen chloride from two gases"
+    },
+    "name": {
+      "cs": "Syntéza chlorovodíku",
+      "en": "Synthesis of hydrogen chloride"
+    },
+    "rx": [
+      "rx.synteza_hcl"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.haber",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Vzduch na hnojivo",
+      "en": "Air into fertiliser"
+    },
+    "name": {
+      "cs": "Haberova–Boschova syntéza amoniaku",
+      "en": "Haber–Bosch process"
+    },
+    "rx": [
+      "rx.haber"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.ostwald",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Kyselina ze čpavku",
+      "en": "Acid from ammonia"
+    },
+    "name": {
+      "cs": "Ostwaldův způsob",
+      "en": "Ostwald process"
+    },
+    "rx": [
+      "rx.ostwald"
+    ],
+    "simplification": {
+      "cs": "Souhrn tří kroků přes oxid dusnatý a oxid dusičitý.",
+      "en": "Summary of three steps via nitric oxide and nitrogen dioxide."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.vysoka_pec",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Železo z rudy",
+      "en": "Iron from ore"
+    },
+    "name": {
+      "cs": "Vysoká pec",
+      "en": "Blast furnace"
+    },
+    "rx": [
+      "rx.co_vyroba",
+      "rx.vysoka_pec",
+      "rx.vysoka_pec_souhrn"
+    ],
+    "simplification": {
+      "cs": "Souhrnná rovnice; uvnitř pece rudu redukuje hlavně oxid uhelnatý.",
+      "en": "Summary equation; inside the furnace mostly carbon monoxide reduces the ore."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.sklo",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Sklo z písku",
+      "en": "Glass from sand"
+    },
+    "name": {
+      "cs": "Výroba sodnovápenatého skla",
+      "en": "Making soda-lime glass"
+    },
+    "rx": [
+      "rx.sklo"
+    ],
+    "simplification": {
+      "cs": "Sklo nemá stálé složení; vzorec je typický poměr.",
+      "en": "Glass has no fixed composition; the formula is a typical ratio."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.solvay",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Soda ze soli",
+      "en": "Soda from salt"
+    },
+    "name": {
+      "cs": "Solvayův způsob",
+      "en": "Solvay process"
+    },
+    "rx": [
+      "rx.solvay_souhrn",
+      "rx.solvay_1",
+      "rx.solvay_2"
+    ],
+    "simplification": {
+      "cs": "Souhrnná rovnice; čpavek ve věži obíhá a nespotřebovává se.",
+      "en": "Summary equation; ammonia circulates inside the tower and is not used up."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.chlornan",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Bělidlo z chloru",
+      "en": "Bleach from chlorine"
+    },
+    "name": {
+      "cs": "Výroba chlornanu sodného",
+      "en": "Making sodium hypochlorite"
+    },
+    "rx": [
+      "rx.chlornan"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.odsireni",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Sádra z kouře",
+      "en": "Plaster from smoke"
+    },
+    "name": {
+      "cs": "Odsiřování spalin",
+      "en": "Flue gas desulfurisation"
+    },
+    "rx": [
+      "rx.odsireni"
+    ],
+    "simplification": {
+      "cs": "Souhrnná rovnice několika kroků v pračce plynů.",
+      "en": "Summary of several steps in the scrubber."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.hlinik",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Hliník z bauxitu",
+      "en": "Aluminium from bauxite"
+    },
+    "name": {
+      "cs": "Elektrolýza taveniny oxidu hlinitého",
+      "en": "Electrolysis of molten alumina"
+    },
+    "rx": [
+      "rx.hlinik"
+    ],
+    "simplification": {
+      "cs": "Probíhá v roztaveném kryolitu; uhlík pochází z anod, které se spotřebovávají.",
+      "en": "It runs in molten cryolite; the carbon comes from anodes that burn away."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.med_redukce",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Měď z oxidu",
+      "en": "Copper from its oxide"
+    },
+    "name": {
+      "cs": "Redukce oxidu měďnatého uhlíkem",
+      "en": "Reducing copper(II) oxide with carbon"
+    },
+    "rx": [
+      "rx.med_redukce"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.skalice_vyroba",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Modré krystaly",
+      "en": "Blue crystals"
+    },
+    "name": {
+      "cs": "Příprava síranu měďnatého",
+      "en": "Making copper(II) sulfate"
+    },
+    "rx": [
+      "rx.skalice_vyroba"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.hnojiva",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Hnojiva",
+      "en": "Fertilisers"
+    },
+    "name": {
+      "cs": "Výroba síranu amonného a močoviny",
+      "en": "Making ammonium sulfate and urea"
+    },
+    "rx": [
+      "rx.siran_amonny",
+      "rx.mocovina"
+    ],
+    "simplification": {
+      "cs": "Močovina vzniká ve skutečnosti ve dvou krocích přes karbamát amonný.",
+      "en": "Urea really forms in two steps via ammonium carbamate."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.ocet_vyroba",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Ocet z vína",
+      "en": "Vinegar from wine"
+    },
+    "name": {
+      "cs": "Octové kvašení",
+      "en": "Acetic fermentation"
+    },
+    "rx": [
+      "rx.ocet_vyroba"
+    ],
+    "simplification": {
+      "cs": "Souhrnná rovnice; oxidaci řídí enzymy octových bakterií.",
+      "en": "Summary equation; enzymes of acetic acid bacteria drive the oxidation."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.hydrolyza_sacharozy",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Cukr na dva cukry",
+      "en": "Sugar into two sugars"
+    },
+    "name": {
+      "cs": "Hydrolýza sacharózy",
+      "en": "Hydrolysis of sucrose"
+    },
+    "rx": [
+      "rx.hydrolyza_sacharozy"
+    ],
+    "simplification": {
+      "cs": "Vzniká glukóza a fruktóza; v datech jsou jedna látka. V praxi reakci urychluje kyselina nebo enzym.",
+      "en": "It gives glucose and fructose, one substance in the data. In practice an acid or enzyme speeds it up."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.vodik_z_plynu",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Vodík ze zemního plynu",
+      "en": "Hydrogen from natural gas"
+    },
+    "name": {
+      "cs": "Parní reforming a konverze oxidu uhelnatého",
+      "en": "Steam reforming and water–gas shift"
+    },
+    "rx": [
+      "rx.reforming",
+      "rx.shift"
+    ],
+    "simplification": {
+      "cs": "Konverze oxidu uhelnatého se ve skutečnosti katalyzuje oxidy železa a chromu.",
+      "en": "The shift reaction really runs on iron and chromium oxide catalysts."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spell.sabatier",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Palivo na Marsu",
+      "en": "Fuel on Mars"
+    },
+    "name": {
+      "cs": "Sabatierova reakce",
+      "en": "Sabatier reaction"
+    },
+    "rx": [
+      "rx.sabatier"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.aspirin",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Lék z vrbové kůry",
+      "en": "Medicine from willow bark"
+    },
+    "name": {
+      "cs": "Syntéza kyseliny acetylsalicylové",
+      "en": "Synthesis of acetylsalicylic acid"
+    },
+    "rx": [
+      "rx.aspirin"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.modry_skrob",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Modrý škrob",
+      "en": "Blue starch"
+    },
+    "name": {
+      "cs": "Důkaz škrobu jodem",
+      "en": "Starch test with iodine"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "warn.necisti_cistice",
+    "type": "warning",
+    "kid_name": {
+      "cs": "Nemíchej čisticí prostředky",
+      "en": "Never mix cleaners"
+    },
+    "name": {
+      "cs": "Vznik chloru z bělidla a kyseliny",
+      "en": "Chlorine from bleach and acid"
+    },
+    "rx": [
+      "rx.chlornan_kyselina"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "proc.odparka",
+    "type": "process",
+    "kid_name": {
+      "cs": "Sůl z moře",
+      "en": "Salt from the sea"
+    },
+    "name": {
+      "cs": "Odpařování mořské vody",
+      "en": "Evaporating seawater"
+    },
+    "process": "pr.odparka",
+    "simplification": {
+      "cs": "Ve hře 10 dílů mořské vody dá 1 díl soli; ve skutečnosti je v litru asi 35 g soli.",
+      "en": "In the game 10 parts of seawater give 1 part salt; really there are about 35 g of salt per litre."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "proc.deleni_vzduchu",
+    "type": "process",
+    "kid_name": {
+      "cs": "Vzduch na dva plyny",
+      "en": "Air into two gases"
+    },
+    "name": {
+      "cs": "Dělení vzduchu",
+      "en": "Air separation"
+    },
+    "process": "pr.deleni_vzduchu",
+    "simplification": {
+      "cs": "Ve hře 4 : 1; vzduch má 78 % dusíku a 21 % kyslíku, zbytek je hlavně argon.",
+      "en": "In the game 4 : 1; air is 78% nitrogen and 21% oxygen, the rest mostly argon."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "proc.rozpousteni_hcl",
+    "type": "process",
+    "kid_name": {
+      "cs": "Kyselina z plynu",
+      "en": "Acid from a gas"
+    },
+    "name": {
+      "cs": "Rozpouštění chlorovodíku ve vodě",
+      "en": "Dissolving hydrogen chloride in water"
+    },
+    "process": "pr.rozpousteni_hcl",
+    "simplification": {
+      "cs": "Je to rozpouštění, ne reakce: vznikne roztok, ne nová látka.",
+      "en": "This is dissolving, not a reaction: you get a solution, not a new substance."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "proc.laboratorni_sklo",
+    "type": "process",
+    "kid_name": {
+      "cs": "Laboratorní sklo",
+      "en": "Lab glassware"
+    },
+    "name": {
+      "cs": "Tvarování skla",
+      "en": "Shaping glass"
+    },
+    "process": "pr.laboratorni_sklo",
+    "simplification": {
+      "cs": "Tvarování skla nemění látku; poměr 20 : 1 je herní.",
+      "en": "Shaping glass does not change the substance; the 20 : 1 ratio is a game value."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "proc.destilace_ropy",
+    "type": "process",
+    "kid_name": {
+      "cs": "Ropa na frakce",
+      "en": "Oil into fractions"
+    },
+    "name": {
+      "cs": "Destilace ropy",
+      "en": "Crude oil distillation"
+    },
+    "process": "pr.destilace_ropy",
+    "simplification": {
+      "cs": "Frakce se dělí podle teploty varu; poměr ve hře je zjednodušený.",
+      "en": "Fractions separate by boiling point; the game ratio is simplified."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "proc.krakovani",
+    "type": "process",
+    "kid_name": {
+      "cs": "Krátké řetězce",
+      "en": "Shorter chains"
+    },
+    "name": {
+      "cs": "Krakování",
+      "en": "Cracking"
+    },
+    "process": "pr.krakovani",
+    "simplification": {
+      "cs": "Benzín je směs; dlouhé řetězce se štěpí na kratší. Poměr je herní.",
+      "en": "Petrol is a mixture; long chains split into shorter ones. The ratio is a game value."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "proc.polymerace",
+    "type": "process",
+    "kid_name": {
+      "cs": "Řetěz z molekul",
+      "en": "A chain of molecules"
+    },
+    "name": {
+      "cs": "Polymerace ethenu",
+      "en": "Polymerisation of ethene"
+    },
+    "process": "pr.polymerace",
+    "simplification": {
+      "cs": "Řetězec má tisíce jednotek; ve hře 10 balíčků dá 1 granulát.",
+      "en": "A chain has thousands of units; in the game 10 packets give 1 pellet."
+    },
+    "reviewed": false
+  }
+]

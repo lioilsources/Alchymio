@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - run: dart format --set-exit-if-changed packages tools
+      - run: dart analyze --fatal-infos packages tools
+      - run: dart test
+        working-directory: packages/chem_core
+      - run: dart test
+        working-directory: packages/chem_content
+      - run: dart run chem_content:validate packages/chem_content/data

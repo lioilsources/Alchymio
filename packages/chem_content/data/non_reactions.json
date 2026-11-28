@@ -1,0 +1,25 @@
+[
+  {
+    "id": "nr.cu_hcl",
+    "needs": [
+      "cu",
+      "hcl"
+    ],
+    "why": {
+      "cs": "Měď je ušlechtilý kov, vodík z kyseliny nevytlačí.",
+      "en": "Copper is a noble metal; it cannot push hydrogen out of the acid."
+    }
+  },
+  {
+    "id": "nr.cu_h2so4",
+    "needs": [
+      "cu",
+      "h2so4",
+      "h2o"
+    ],
+    "why": {
+      "cs": "Měď je ušlechtilý kov, ze zředěné kyseliny sírové vodík nevytlačí.",
+      "en": "Copper is a noble metal; it cannot push hydrogen out of dilute sulfuric acid."
+    }
+  }
+]

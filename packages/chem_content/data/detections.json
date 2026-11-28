@@ -1,0 +1,11 @@
+[
+  {
+    "id": "det.skrob_jod",
+    "needs": [
+      "mat.skrob",
+      "i2"
+    ],
+    "color": "#1B1F4A",
+    "card": "spell.modry_skrob"
+  }
+]

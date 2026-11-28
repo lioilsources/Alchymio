@@ -1,0 +1,36 @@
+import 'models.dart';
+
+/// Single source of tunable LAB constants. Change numbers here only.
+abstract final class Tuning {
+  static const double ambientC = 20;
+  static const double warmC = 40;
+  static const double hotC = 80;
+  static const double waterBoilC = 100;
+
+  /// A dry vessel on the burner never gets hotter than this.
+  static const double labMaxC = 400;
+
+  /// °C per second for burner levels 0–3 (§6.3).
+  static const List<double> burnerRate = [0, 5, 10, 20];
+
+  /// Time constant of cooling back to ambient, seconds.
+  static const double coolingTauS = 30;
+
+  /// Water doses per second leaving an open vessel at boiling.
+  static const double evaporationPerS = 0.2;
+
+  /// Millilitres per unit of liquid. A liquid bottle dose holds 1 part of
+  /// the active substance + 1 part water = 10 ml (§6.3).
+  static const double mlPerLiquidUnit = 5;
+
+  /// Seconds for one unit of extent at each rate (§6.4). `instant` = 0.
+  static double secondsPerUnit(Rate r) => switch (r) {
+    Rate.instant => 0,
+    Rate.fast => 2,
+    Rate.medium => 6,
+    Rate.slow => 20,
+  };
+
+  /// Amounts below this are treated as zero and removed.
+  static const double epsilon = 1e-9;
+}

@@ -1,0 +1,592 @@
+[
+  {
+    "id": "bottle.voda",
+    "names": {
+      "cs": "voda",
+      "en": "water"
+    },
+    "per_dose": {
+      "h2o": 2
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.ocet",
+    "names": {
+      "cs": "ocet",
+      "en": "vinegar"
+    },
+    "per_dose": {
+      "ch3cooh": 1,
+      "h2o": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "label": {
+      "cs": "8 %",
+      "en": "8%"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bottle.soda",
+    "names": {
+      "cs": "jedlá soda",
+      "en": "baking soda"
+    },
+    "per_dose": {
+      "nahco3": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.sul",
+    "names": {
+      "cs": "sůl",
+      "en": "salt"
+    },
+    "per_dose": {
+      "nacl": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.cukr",
+    "names": {
+      "cs": "cukr",
+      "en": "sugar"
+    },
+    "per_dose": {
+      "c12h22o11": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.hroznovy_cukr",
+    "names": {
+      "cs": "hroznový cukr",
+      "en": "grape sugar"
+    },
+    "per_dose": {
+      "c6h12o6": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.citron",
+    "names": {
+      "cs": "citronová šťáva",
+      "en": "lemon juice"
+    },
+    "per_dose": {
+      "c6h8o7": 1,
+      "h2o": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.zeli",
+    "names": {
+      "cs": "výluh z červeného zelí",
+      "en": "red cabbage juice"
+    },
+    "per_dose": {
+      "mat.zeli": 1,
+      "h2o": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.drozdi",
+    "names": {
+      "cs": "droždí",
+      "en": "yeast"
+    },
+    "per_dose": {
+      "mat.drozdi": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.peroxid",
+    "names": {
+      "cs": "peroxid vodíku",
+      "en": "hydrogen peroxide"
+    },
+    "per_dose": {
+      "h2o2": 1,
+      "h2o": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "label": {
+      "cs": "3 %",
+      "en": "3%"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bottle.saponat",
+    "names": {
+      "cs": "saponát",
+      "en": "dish soap"
+    },
+    "per_dose": {
+      "mat.saponat": 1,
+      "h2o": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.skorapka",
+    "names": {
+      "cs": "vaječná skořápka",
+      "en": "eggshell"
+    },
+    "per_dose": {
+      "caco3": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.skrob",
+    "names": {
+      "cs": "škrob",
+      "en": "starch"
+    },
+    "per_dose": {
+      "mat.skrob": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "fine": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.jod",
+    "names": {
+      "cs": "jodová tinktura",
+      "en": "iodine tincture"
+    },
+    "per_dose": {
+      "i2": 1,
+      "c2h5oh": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.mydlova_voda",
+    "names": {
+      "cs": "mýdlová voda",
+      "en": "soapy water"
+    },
+    "per_dose": {
+      "c18h35nao2": 1,
+      "h2o": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.sodovka",
+    "names": {
+      "cs": "sodovka",
+      "en": "soda water"
+    },
+    "per_dose": {
+      "h2co3": 1,
+      "h2o": 1
+    },
+    "shelf": "kitchen",
+    "safety": "home_ok",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.hcl",
+    "names": {
+      "cs": "kyselina chlorovodíková zředěná",
+      "en": "dilute hydrochloric acid"
+    },
+    "per_dose": {
+      "hcl": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.naoh",
+    "names": {
+      "cs": "roztok hydroxidu sodného",
+      "en": "sodium hydroxide solution"
+    },
+    "per_dose": {
+      "naoh": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.zn",
+    "names": {
+      "cs": "zinek",
+      "en": "zinc"
+    },
+    "per_dose": {
+      "zn": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "fine": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.mg",
+    "names": {
+      "cs": "hořčík (páska)",
+      "en": "magnesium ribbon"
+    },
+    "per_dose": {
+      "mg": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.hrebik",
+    "names": {
+      "cs": "železný hřebík",
+      "en": "iron nail"
+    },
+    "per_dose": {
+      "fe": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.ocelova_vata",
+    "names": {
+      "cs": "ocelová vata",
+      "en": "steel wool"
+    },
+    "per_dose": {
+      "fe": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "fine": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.cu",
+    "names": {
+      "cs": "měď",
+      "en": "copper"
+    },
+    "per_dose": {
+      "cu": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.skalice",
+    "names": {
+      "cs": "modrá skalice",
+      "en": "blue vitriol"
+    },
+    "per_dose": {
+      "cuso4_5h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.fenolftalein",
+    "names": {
+      "cs": "fenolftalein",
+      "en": "phenolphthalein"
+    },
+    "per_dose": {
+      "c20h14o4": 1,
+      "c2h5oh": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.lakmus",
+    "names": {
+      "cs": "lakmus",
+      "en": "litmus"
+    },
+    "per_dose": {
+      "mat.lakmus": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.univerzalni",
+    "names": {
+      "cs": "univerzální indikátor",
+      "en": "universal indicator"
+    },
+    "per_dose": {
+      "mat.univerzalni": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.vapenna_voda",
+    "names": {
+      "cs": "vápenná voda",
+      "en": "limewater"
+    },
+    "per_dose": {
+      "ca_oh_2": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.s",
+    "names": {
+      "cs": "síra",
+      "en": "sulfur"
+    },
+    "per_dose": {
+      "s": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "fine": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.c",
+    "names": {
+      "cs": "uhlík",
+      "en": "carbon"
+    },
+    "per_dose": {
+      "c": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "fine": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.malachit",
+    "names": {
+      "cs": "malachit",
+      "en": "malachite"
+    },
+    "per_dose": {
+      "cu2co3_oh_2": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "fine": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.lih",
+    "names": {
+      "cs": "líh",
+      "en": "spirit"
+    },
+    "per_dose": {
+      "c2h5oh": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.burel",
+    "names": {
+      "cs": "burel",
+      "en": "manganese dioxide"
+    },
+    "per_dose": {
+      "mno2": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "fine": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.na",
+    "names": {
+      "cs": "sodík",
+      "en": "sodium"
+    },
+    "per_dose": {
+      "na": 1
+    },
+    "shelf": "school",
+    "safety": "game_only",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.cpavkova_voda",
+    "names": {
+      "cs": "čpavková voda",
+      "en": "ammonia solution"
+    },
+    "per_dose": {
+      "nh3": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.agno3",
+    "names": {
+      "cs": "dusičnan stříbrný",
+      "en": "silver nitrate"
+    },
+    "per_dose": {
+      "agno3": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.ki",
+    "names": {
+      "cs": "jodid draselný",
+      "en": "potassium iodide"
+    },
+    "per_dose": {
+      "ki": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.pb_no3_2",
+    "names": {
+      "cs": "dusičnan olovnatý",
+      "en": "lead(II) nitrate"
+    },
+    "per_dose": {
+      "pb_no3_2": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "game_only",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.h2so4_zr",
+    "names": {
+      "cs": "kyselina sírová zředěná",
+      "en": "dilute sulfuric acid"
+    },
+    "per_dose": {
+      "h2so4": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.h2so4_konc",
+    "names": {
+      "cs": "kyselina sírová koncentrovaná",
+      "en": "concentrated sulfuric acid"
+    },
+    "per_dose": {
+      "h2so4": 1
+    },
+    "shelf": "school",
+    "safety": "game_only",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.chlornan",
+    "names": {
+      "cs": "chlornanové bělidlo",
+      "en": "bleach"
+    },
+    "per_dose": {
+      "naclo": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "game_only",
+    "later": true,
+    "reviewed": false
+  },
+  {
+    "id": "bottle.olej",
+    "names": {
+      "cs": "tuk",
+      "en": "fat"
+    },
+    "per_dose": {
+      "c57h110o6": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "reviewed": false
+  }
+]
