@@ -2,7 +2,7 @@
 
 ## Stav: M0 hotový (2026-11-28) → STOP na kontrolu
 
-**M0 — Jádro chemie a obsah (bez UI)**, commit `M0_HASH`.
+**M0 — Jádro chemie a obsah (bez UI)**, commit `d2a9b65`.
 
 Hotové:
 - Vlna 1: kostra (Dart pub workspace), CI `.github/workflows/ci.yml`, `CLAUDE.md`; `chem_core`:
