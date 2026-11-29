@@ -426,4 +426,81 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get awayTitle => 'Zatímco jsi byl pryč, fabrika vyrobila:';
+
+  @override
+  String get fx_warm => 'Zahřeje se';
+
+  @override
+  String get linePaperDry => 'Papírek potřebuje kapalinu. Namoč ho do roztoku.';
+
+  @override
+  String get lineBlueprint => 'Objev! Fabrika dostala nový plánek.';
+
+  @override
+  String get bigShow => 'Velká show';
+
+  @override
+  String get bigShowLocked => 'Velkou show odemkneš správnou předpovědí.';
+
+  @override
+  String get portfolio => 'Portfolio';
+
+  @override
+  String get portfolioEmpty => 'Zatím nic. Odvez první balíčky do Skladu.';
+
+  @override
+  String portfolioMade(int n) {
+    return 'vyrobeno $n';
+  }
+
+  @override
+  String get medalBronze => 'bronz';
+
+  @override
+  String get medalSilver => 'stříbro';
+
+  @override
+  String get medalGold => 'zlato';
+
+  @override
+  String get medalClean => 'čistá linka';
+
+  @override
+  String get medalNoWaste => 'bez plýtvání';
+
+  @override
+  String get catalyst => 'Katalyzátor';
+
+  @override
+  String get catalystMissing => 'Tenhle katalyzátor ještě nemáš. Získáš ho za zakázku.';
+
+  @override
+  String get recipeLocked => 'Nejdřív tuhle reakci objev v LABu.';
+
+  @override
+  String ecoBonus(int n) {
+    return '+$n mincí za čistou výrobu';
+  }
+
+  @override
+  String get newBlueprint => 'Nový plánek z LABu';
+
+  @override
+  String newBottle(String name) {
+    return 'Nová láhev v LABu: $name';
+  }
+
+  @override
+  String get makeBig => 'Vyrob ve velkém';
+
+  @override
+  String get typeMachine => 'Stroje';
+
+  @override
+  String thermometerC(int t) {
+    return '$t °C';
+  }
+
+  @override
+  String get catalogNeedsFactory => 'Láhev pro tenhle pokus vyrobí Fabrika.';
 }

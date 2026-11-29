@@ -782,7 +782,35 @@
     "rx": [
       "rx.haseni_vapna"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Rozpálený kámen z pece dostane napít. Pozor, poděkuje teplem.",
+      "en": "Hot stone from the furnace gets a drink. Careful, it says thank you with heat."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Pálené vápno se s vodou spojí a hrozně se zahřeje, až voda syčí. Vznikne hašené vápno, ze kterého se dělá malta.",
+        "en": "Quicklime combines with water and gets terribly hot, until the water hisses. It becomes slaked lime, which is used to make mortar."
+      },
+      "apprentice": {
+        "cs": "Pálené vápno je oxid vápenatý. Když na něj přijde voda, chemicky se s ní sloučí na hydroxid vápenatý, hašené vápno. Uvolní se při tom tolik tepla, že voda může vřít a směs prská. Obě látky jsou žíravé, proto je to pokus jen pro hru. Hašené vápno se smíchá s pískem na maltu a ta na vzduchu zase ztvrdne.",
+        "en": "Quicklime is calcium oxide. When water reaches it, it chemically combines with it to form calcium hydroxide, slaked lime. So much heat is released that the water can boil and the mixture spits. Both substances are corrosive, so this experiment is for the game only. Slaked lime is mixed with sand to make mortar, which hardens again in the air."
+      },
+      "master": {
+        "cs": "CaO + H2O → Ca(OH)2. Oxid vápenatý je zásaditý oxid: s vodou dává hydroxid, ne kyselinu. Reakce je silně exotermní a oxidační čísla se nemění. Roztok hydroxidu vápenatého je vápenná voda. Malta tvrdne tím, že Ca(OH)2 pohlcuje ze vzduchu CO2 a mění se zpět na CaCO3; vápenec se tak po pálení a hašení vrátí do kamene. Tomu se říká vápenný cyklus.",
+        "en": "CaO + H2O → Ca(OH)2. Calcium oxide is a basic oxide: with water it gives a hydroxide, not an acid. The reaction is strongly exothermic and no oxidation numbers change. A solution of calcium hydroxide is limewater. Mortar hardens because Ca(OH)2 takes in CO2 from the air and turns back into CaCO3; so after burning and slaking, limestone returns to stone. This is called the lime cycle."
+      }
+    },
+    "where": {
+      "cs": "Hašené vápno je v maltách a vápenných omítkách starých domů i kostelů. Používá se i k bílení stěn ve chlévech a k úpravě kyselé půdy.",
+      "en": "Slaked lime is in the mortar and lime plaster of old houses and churches. It is also used to whitewash barn walls and to fix acidic soil."
+    },
+    "related": [
+      "spell.paleni_vapna",
+      "spell.vapenna_voda",
+      "sub.cao",
+      "sub.ca_oh_2"
+    ]
   },
   {
     "id": "spell.vapenna_voda",
@@ -959,7 +987,36 @@
       "cs": "Kyselina sírová vodu jen odebírá; ve skutečnosti vzniká i trochu oxidu siřičitého a uhličitého.",
       "en": "Sulfuric acid only takes the water away; in reality some sulfur dioxide and carbon dioxide form too."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Sladký bílý prášek a velmi silná kyselina, která krade vodu. Tohle kouzlo patří jen do hry.",
+      "en": "A sweet white powder and a very strong acid that steals water. This spell belongs in the game only."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Koncentrovaná kyselina sírová vytáhne z cukru vodu. Zbude černý uhlík a pára ho nafoukne do vysokého černého sloupu, jako had, který leze z kádinky.",
+        "en": "Concentrated sulfuric acid pulls the water out of sugar. Black carbon is left, and steam puffs it up into a tall black column, like a snake crawling out of the beaker."
+      },
+      "apprentice": {
+        "cs": "Cukr se skládá z uhlíku, vodíku a kyslíku, a vodík s kyslíkem jsou v něm ve stejném poměru jako ve vodě. Koncentrovaná kyselina sírová vodu silně přitahuje, a tak ji z cukru doslova vytrhne. Zbude černý porézní uhlík. Směs se hodně zahřeje, voda se mění v páru a ta uhlík nafukuje. Uniká i štiplavý plyn, proto se to předvádí jen v digestoři a ve hře. Koncentrovaná kyselina sírová stejně ničí i kůži.",
+        "en": "Sugar is made of carbon, hydrogen and oxygen, with hydrogen and oxygen in the same ratio as in water. Concentrated sulfuric acid strongly attracts water, so it literally tears it out of the sugar. Black, porous carbon is left. The mixture gets very hot, the water turns into steam, and the steam puffs up the carbon. A sharp gas escapes too, so it is shown only in a fume hood and in the game. Concentrated sulfuric acid does the same damage to skin."
+      },
+      "master": {
+        "cs": "C12H22O11 → 12 C + 11 H2O (koncentrovaná H2SO4). Kyselina sírová je tu dehydratační činidlo: odebírá z molekuly sacharózy atomy H a O v poměru 2 : 1. Hydratace kyseliny je silně exotermní, voda se odpařuje a pára dělá z uhlíku pěnu. Horká koncentrovaná kyselina část uhlíku oxiduje, a proto vzniká i SO2 a CO2. Na stejném principu leptá kůži: bere vodu i z bílkovin.",
+        "en": "C12H22O11 → 12 C + 11 H2O (concentrated H2SO4). Here sulfuric acid is a dehydrating agent: it removes H and O atoms from the sucrose molecule in a 2 : 1 ratio. Hydrating the acid is strongly exothermic, the water evaporates and the steam foams up the carbon. Hot concentrated acid oxidises some of the carbon, so SO2 and CO2 form too. It burns skin on the same principle: it takes water from proteins as well."
+      }
+    },
+    "where": {
+      "cs": "Učitelé chemie ho předvádějí v digestoři jako ukázku síly koncentrované kyseliny. V průmyslu se kyselina sírová díky stejné vlastnosti používá k sušení plynů.",
+      "en": "Chemistry teachers demonstrate it in a fume hood to show the power of concentrated acid. Industry uses the same property of sulfuric acid to dry gases."
+    },
+    "related": [
+      "spell.kontaktni_zpusob",
+      "spell.hydrolyza_sacharozy",
+      "sub.h2so4",
+      "sub.c12h22o11",
+      "sub.c"
+    ]
   },
   {
     "id": "spell.ovocna_vune",
@@ -975,7 +1032,29 @@
     "rx": [
       "rx.esterifikace"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Něco kyselého z kuchyně a něco z lihového kahanu. Teplo a kapka silné kyseliny jim pomůžou se spojit.",
+      "en": "Something sour from the kitchen and something from a spirit burner. Warmth and a drop of strong acid help them join."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Kyselina octová a líh se spojí v nové látce, která voní po ovoci. Kyselina sírová jim přitom jen pomáhá a sama se nespotřebuje.",
+        "en": "Acetic acid and alcohol join into a new substance that smells of fruit. Sulfuric acid only helps and is not used up."
+      },
+      "apprentice": {
+        "cs": "Když se zahřeje kyselina octová s ethanolem, vzniká ester octan ethylnatý a voda. Estery jsou látky, které dávají vůni ovoci a květinám. Kyselina sírová tu je katalyzátor: reakci urychlí, ale na konci jí je pořád stejně. Reakce jde i zpátky, takže se nikdy nepromění všechno.",
+        "en": "When acetic acid is warmed with ethanol, the ester ethyl acetate and water form. Esters give fruits and flowers their smell. Sulfuric acid is the catalyst here: it speeds the reaction up but is all still there at the end. The reaction also runs backwards, so not everything ever turns into ester."
+      },
+      "master": {
+        "cs": "Esterifikace: CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O. Je to vratná reakce, ustaví se rovnováha. Katalyzátorem jsou ionty H⁺ z kyseliny sírové; koncentrovaná kyselina navíc váže vodu, a tím posouvá rovnováhu ke vzniku esteru.",
+        "en": "Esterification: CH3COOH + C2H5OH ⇌ CH3COOC2H5 + H2O. It is reversible and reaches an equilibrium. H⁺ ions from sulfuric acid catalyse it; concentrated acid also binds water, which shifts the equilibrium towards the ester."
+      }
+    },
+    "where": {
+      "cs": "Octan ethylnatý je v odlakovači na nehty a v lepidlech. Jiné estery voní v ovoci, bonbonech a parfémech.",
+      "en": "Ethyl acetate is in nail polish remover and glues. Other esters give the smell to fruit, sweets and perfumes."
+    }
   },
   {
     "id": "spell.mydlo",
@@ -1071,7 +1150,36 @@
     "rx": [
       "rx.elektrolyza_vody"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Voda vypadá jako jedna látka. Elektrický proud prozradí, že je v ní schované něco víc.",
+      "en": "Water looks like one substance. Electric current reveals that something more is hidden inside."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Elektrický proud umí vodu rozebrat na dva plyny, vodík a kyslík. Vodíku vznikne dvakrát víc.",
+        "en": "Electric current can take water apart into two gases, hydrogen and oxygen. Twice as much hydrogen forms."
+      },
+      "apprentice": {
+        "cs": "Voda se skládá z vodíku a kyslíku. Když do ní ponoříš dvě elektrody a pustíš proud, na záporné elektrodě bublá vodík a na kladné kyslík. Vodíku je vždycky dvakrát víc, protože molekula vody má dva atomy vodíku a jen jeden kyslíku. Čistá voda vede proud špatně, proto se do ní ve škole přidá trochu látky, která vedení pomůže. Spálíš-li vodík s kyslíkem, dostaneš zase vodu.",
+        "en": "Water is made of hydrogen and oxygen. When you dip two electrodes into it and switch on the current, hydrogen bubbles at the negative electrode and oxygen at the positive one. There is always twice as much hydrogen, because a water molecule has two hydrogen atoms and only one oxygen. Pure water conducts current poorly, so at school a little of a substance that helps it conduct is added. Burn hydrogen with oxygen and you get water again."
+      },
+      "master": {
+        "cs": "2 H2O → 2 H2 + O2. Na katodě se vodík redukuje z +I na 0, na anodě se kyslík oxiduje z −II na 0. Objemy plynů jsou 2 : 1, jak napovídá rovnice; v Hofmannově přístroji to vidíš přímo na stupnici. Reakce je endotermní a sama neběží: energii dodá proud. Opačný děj probíhá v palivovém článku, kde vodík s kyslíkem dávají vodu a proud zpět.",
+        "en": "2 H2O → 2 H2 + O2. At the cathode hydrogen is reduced from +1 to 0; at the anode oxygen is oxidised from −2 to 0. The gas volumes are 2 : 1, as the equation suggests; in a Hofmann apparatus you can read this straight off the scale. The reaction is endothermic and does not run by itself: the current supplies the energy. The reverse happens in a fuel cell, where hydrogen and oxygen give back water and current."
+      }
+    },
+    "where": {
+      "cs": "Vesmírné stanice takhle vyrábějí kyslík k dýchání. Na Zemi se tak vyrábí čistý vodík pomocí proudu ze slunce a větru.",
+      "en": "Space stations make breathing oxygen this way. On Earth it produces clean hydrogen using electricity from sun and wind."
+    },
+    "related": [
+      "spell.stekajici_vodik",
+      "spell.elektrolyza_solanky",
+      "mach.electrolyzer",
+      "sub.h2",
+      "sub.o2"
+    ]
   },
   {
     "id": "spell.elektrolyza_solanky",
@@ -1087,7 +1195,37 @@
     "rx": [
       "rx.elektrolyza_solanky"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Slaná voda a hodně proudu. Vzniknou tři látky najednou a jedna z nich je žlutozelená.",
+      "en": "Salty water and a lot of current. Three substances form at once, and one is yellow-green."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když proud projde slanou vodou, rozdělí ji na tři užitečné látky: chlor, vodík a louh. Ve hře to udělá elektrolyzér, ve skutečnosti obří továrna.",
+        "en": "When current passes through salty water, it splits it into three useful substances: chlorine, hydrogen and lye. In the game the electrolyser does it, in reality a giant factory."
+      },
+      "apprentice": {
+        "cs": "Solanka je kuchyňská sůl rozpuštěná ve vodě. Proud v ní na kladné elektrodě vyrábí chlor, jedovatý žlutozelený plyn, a na záporné vodík. V roztoku přitom zůstane hydroxid sodný, louh. Chlor a louh se musí držet od sebe, proto je mezi elektrodami membrána. Je to jen pro hru a pro továrnu: chlor je jedovatý a louh žíravý.",
+        "en": "Brine is table salt dissolved in water. The current makes chlorine, a poisonous yellow-green gas, at the positive electrode and hydrogen at the negative one. Sodium hydroxide, lye, stays behind in the solution. Chlorine and lye must be kept apart, so there is a membrane between the electrodes. This is for the game and for factories only: chlorine is poisonous and lye corrosive."
+      },
+      "master": {
+        "cs": "2 NaCl + 2 H2O → 2 NaOH + Cl2 + H2. Na anodě se chloridové ionty oxidují: 2 Cl⁻ → Cl2 + 2 e⁻. Na katodě se redukuje voda: 2 H2O + 2 e⁻ → H2 + 2 OH⁻. Ionty Na⁺ projdou membránou ke katodě a s ionty OH⁻ tvoří roztok NaOH. Kdyby se chlor s louhem potkal, vzniklo by bělidlo, chlornan sodný. Tomuto průmyslu se říká chlor-alkalická elektrolýza.",
+        "en": "2 NaCl + 2 H2O → 2 NaOH + Cl2 + H2. At the anode chloride ions are oxidised: 2 Cl⁻ → Cl2 + 2 e⁻. At the cathode water is reduced: 2 H2O + 2 e⁻ → H2 + 2 OH⁻. Na⁺ ions pass through the membrane to the cathode and form NaOH solution with the OH⁻ ions. If the chlorine met the lye, bleach, sodium hypochlorite, would form. This industry is called chlor-alkali electrolysis."
+      }
+    },
+    "where": {
+      "cs": "Chlor z ní se mění na plast PVC, bělidla a dezinfekci vody. Louh jde do mýdla, papíru a výroby hliníku.",
+      "en": "Its chlorine becomes PVC plastic, bleach and water disinfectant. The lye goes into soap, paper and making aluminium."
+    },
+    "related": [
+      "spell.elektrolyza_vody",
+      "spell.chlornan",
+      "spell.synteza_hcl",
+      "mach.electrolyzer",
+      "sub.cl2",
+      "sub.naoh"
+    ]
   },
   {
     "id": "spell.paleni_vapna",
@@ -1103,7 +1241,37 @@
     "rx": [
       "rx.paleni_vapna"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Kámen z lomu vydrží skoro všechno. Jen v pořádném žáru se vzdá a vypustí plyn.",
+      "en": "Stone from the quarry can take almost anything. Only in fierce heat does it give in and let out a gas."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když se vápenec rozpálí v peci, rozpadne se na pálené vápno a neviditelný plyn. Lidé to dělají už tisíce let.",
+        "en": "When limestone is heated red-hot in a furnace, it breaks down into quicklime and an invisible gas. People have done this for thousands of years."
+      },
+      "apprentice": {
+        "cs": "Vápenec je uhličitan vápenatý. V peci rozpálené na mnoho set stupňů se rozloží na oxid vápenatý, pálené vápno, a oxid uhličitý, který odejde. Teplo se při tom spotřebovává, a proto pec potřebuje hodně energie. Pálené vápno je žíravé a s vodou prudce reaguje. Je to stejný kámen, ze kterého je vaječná skořápka i mramor.",
+        "en": "Limestone is calcium carbonate. In a furnace at many hundreds of degrees it breaks down into calcium oxide, quicklime, and carbon dioxide, which escapes. The process uses up heat, so the furnace needs a lot of energy. Quicklime is corrosive and reacts violently with water. It is the same stone that eggshell and marble are made of."
+      },
+      "master": {
+        "cs": "CaCO3 → CaO + CO2. Je to tepelný rozklad; reakce je silně endotermní a běží až za vysoké teploty, kolem 900 °C. Oxidační čísla se nemění. Uhličitanový aniont se rozpadne na oxidový aniont O²⁻ a molekulu CO2, která uniká, a tím táhne rozklad dopředu. Při výrobě vápna a cementu tak uniká CO2 přímo z kamene, nejen ze spáleného paliva.",
+        "en": "CaCO3 → CaO + CO2. This is thermal decomposition; the reaction is strongly endothermic and runs only at high temperature, around 900 °C. No oxidation numbers change. The carbonate anion falls apart into an oxide anion O²⁻ and a CO2 molecule, which escapes and so pulls the breakdown forward. So when lime and cement are made, CO2 escapes straight from the stone, not only from the burnt fuel."
+      }
+    },
+    "where": {
+      "cs": "Ve vápenkách a cementárnách; pálené vápno potřebují stavaři, ocelárny i cukrovary. Výroba cementu patří k velkým zdrojům oxidu uhličitého na světě.",
+      "en": "In lime works and cement plants; builders, steelworks and sugar factories need quicklime. Cement making is one of the world's big sources of carbon dioxide."
+    },
+    "related": [
+      "spell.haseni_vapna",
+      "spell.vapenec_kyselina",
+      "spell.malachit",
+      "mach.furnace",
+      "sub.cao",
+      "sub.caco3"
+    ]
   },
   {
     "id": "spell.kontaktni_zpusob",
@@ -1124,7 +1292,39 @@
       "cs": "Oxid sírový se v praxi pohlcuje do koncentrované kyseliny sírové, ne přímo do vody.",
       "en": "In practice sulfur trioxide is absorbed into concentrated sulfuric acid, not straight into water."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Kouř ze síry potřebuje ještě jeden kyslík a pak napít. Bez pomocníka ve slotu to nepůjde.",
+      "en": "Smoke from sulfur needs one more oxygen and then a drink. It won't work without a helper in the slot."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Z oxidu siřičitého a kyslíku vznikne na katalyzátoru oxid sírový. Ten se pohltí a je z toho kyselina sírová, nejvyráběnější chemikálie světa.",
+        "en": "Sulfur dioxide and oxygen form sulfur trioxide on a catalyst. That is absorbed, and the result is sulfuric acid, the most produced chemical in the world."
+      },
+      "apprentice": {
+        "cs": "Kontaktní způsob má dva kroky. Nejdřív se horký oxid siřičitý s kyslíkem prohání přes oxid vanadičný, katalyzátor, a spojí se na oxid sírový. Katalyzátor reakci urychlí, ale sám se nespotřebuje. Pak se oxid sírový pohltí v absorbéru a vznikne kyselina sírová. Obě reakce hřejí, takže továrna energii spíš vyrábí, než spotřebuje. Všechny látky jsou žíravé nebo dráždivé, proto je to jen pro hru.",
+        "en": "The contact process has two steps. First hot sulfur dioxide and oxygen are passed over vanadium pentoxide, a catalyst, and combine into sulfur trioxide. The catalyst speeds the reaction up but is not used up. Then the sulfur trioxide is absorbed in the absorber and sulfuric acid forms. Both reactions give off heat, so the plant makes more energy than it uses. All the substances are corrosive or irritating, so this is for the game only."
+      },
+      "master": {
+        "cs": "2 SO2 + O2 → 2 SO3 (V2O5, asi 400–450 °C), pak SO3 + H2O → H2SO4. Síra se oxiduje z +IV na +VI, kyslík se redukuje na −II. První krok je vratný a exotermní: nižší teplota by dala víc SO3, ale reakce by byla pomalá, a proto se volí kompromis s katalyzátorem. Katalyzátor rovnováhu neposune, jen ji rychleji ustaví. Ve skutečnosti se SO3 pohlcuje do koncentrované kyseliny, protože s vodou by vytvořil kyselou mlhu.",
+        "en": "2 SO2 + O2 → 2 SO3 (V2O5, about 400–450 °C), then SO3 + H2O → H2SO4. Sulfur is oxidised from +4 to +6, and oxygen is reduced to −2. The first step is reversible and exothermic: a lower temperature would give more SO3, but the reaction would be slow, so a compromise is chosen with a catalyst. The catalyst doesn't shift the equilibrium, it just reaches it faster. In reality SO3 is absorbed into concentrated acid, because with water it would form an acid mist."
+      }
+    },
+    "where": {
+      "cs": "Ve výrobnách kyseliny sírové po celém světě. Kyselina z nich jde hlavně na hnojiva a do chemického průmyslu.",
+      "en": "In sulfuric acid plants all over the world. Their acid goes mainly into fertilisers and the chemical industry."
+    },
+    "related": [
+      "spell.horeni_siry",
+      "spell.odsireni",
+      "spell.skalice_vyroba",
+      "mach.catalytic_reactor",
+      "mach.absorber",
+      "sub.v2o5",
+      "sub.so3",
+      "sub.h2so4"
+    ]
   },
   {
     "id": "spell.synteza_hcl",
@@ -1140,7 +1340,37 @@
     "rx": [
       "rx.synteza_hcl"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Dva plyny z elektrolyzéru se k sobě hodí. Zapal je v peci a uvidíš.",
+      "en": "Two gases from the electrolyser belong together. Light them in the furnace and see."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Vodík hoří v chloru a vznikne chlorovodík. Když ho pak rozpustíš ve vodě, máš kyselinu chlorovodíkovou.",
+        "en": "Hydrogen burns in chlorine and hydrogen chloride forms. When you then dissolve it in water, you have hydrochloric acid."
+      },
+      "apprentice": {
+        "cs": "Vodík a chlor jsou oba plyny, které vznikají při elektrolýze solanky. Když se v továrně vodík spaluje v proudu chloru ve speciálním hořáku, spojí se na chlorovodík, bezbarvý plyn s ostrým zápachem. Ten se hned vede do absorbéru, kde se rozpustí ve vodě. Chlor je jedovatý a chlorovodík žíravý, proto je to jen pro hru.",
+        "en": "Hydrogen and chlorine are both gases made by electrolysing brine. When a factory burns hydrogen in a stream of chlorine in a special burner, they combine into hydrogen chloride, a colourless gas with a sharp smell. It goes straight on to an absorber, where it dissolves in water. Chlorine is poisonous and hydrogen chloride corrosive, so this is for the game only."
+      },
+      "master": {
+        "cs": "H2 + Cl2 → 2 HCl. Vodík se oxiduje z 0 na +I, chlor se redukuje z 0 na −I. Reakce je silně exotermní a běží řetězovým mechanismem přes radikály, které nastartuje plamen nebo světlo. Proto se v provozu plyny nesměšují předem, ale potkají se až v hořáku. Spojení s elektrolýzou solanky dává koloběh: ze soli vzniká chlor i vodík a z nich kyselina.",
+        "en": "H2 + Cl2 → 2 HCl. Hydrogen is oxidised from 0 to +1, chlorine is reduced from 0 to −1. The reaction is strongly exothermic and runs by a chain mechanism through radicals, started by a flame or by light. That is why in plants the gases are not mixed beforehand but meet only in the burner. Linked with brine electrolysis it forms a loop: salt gives both chlorine and hydrogen, and they give the acid."
+      }
+    },
+    "where": {
+      "cs": "V chemických závodech vedle elektrolýzy solanky. Kyselina chlorovodíková se používá k čištění oceli od rzi a při výrobě mnoha dalších látek.",
+      "en": "In chemical plants next to brine electrolysis. Hydrochloric acid is used to clean rust from steel and to make many other substances."
+    },
+    "related": [
+      "spell.elektrolyza_solanky",
+      "proc.rozpousteni_hcl",
+      "mach.furnace",
+      "sub.hcl",
+      "sub.cl2",
+      "sub.h2"
+    ]
   },
   {
     "id": "spell.haber",
@@ -1284,7 +1514,37 @@
     "rx": [
       "rx.chlornan"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Chlor a louh, oba z elektrolyzéru. Když se za studena potkají, vznikne něco, co odbarví skvrny.",
+      "en": "Chlorine and lye, both from the electrolyser. When they meet in the cold, they make something that removes stains."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když chlor probublá studeným louhem, vznikne bělidlo. To umí vybělit prádlo a zabít bakterie.",
+        "en": "When chlorine bubbles through cold lye, bleach forms. It can whiten laundry and kill bacteria."
+      },
+      "apprentice": {
+        "cs": "Chlor je jedovatý plyn a hydroxid sodný žíravý louh, oba vznikají při elektrolýze solanky. V míchaném reaktoru se chlor zavádí do studeného roztoku louhu. Vznikne chlornan sodný, látka chlorových bělidel, a k tomu kuchyňská sůl a voda. Bělidlo rozbíjí barviva i bakterie. Nesmí se nikdy smíchat s kyselinou, jinak se chlor zase uvolní.",
+        "en": "Chlorine is a poisonous gas and sodium hydroxide a corrosive lye; both come from brine electrolysis. In the stirred reactor chlorine is fed into cold lye solution. Sodium hypochlorite forms, the substance in chlorine bleach, together with table salt and water. Bleach breaks down dyes and bacteria. It must never be mixed with an acid, or the chlorine is released again."
+      },
+      "master": {
+        "cs": "Cl2 + 2 NaOH → NaCl + NaClO + H2O. Chlor se tu současně oxiduje i redukuje: z 0 na +I v chlornanu a na −I v chloridu. Takové reakci se říká disproporcionace. Za tepla by chlornan dál disproporcionoval na chlorečnan, proto se reakce vede za studena. Smícháním bělidla s kyselinou proběhne opačný děj, synproporcionace, a chlor se uvolní.",
+        "en": "Cl2 + 2 NaOH → NaCl + NaClO + H2O. Chlorine is oxidised and reduced at the same time: from 0 to +1 in hypochlorite and to −1 in chloride. Such a reaction is called disproportionation. When warm, hypochlorite would disproportionate further into chlorate, so the reaction is run cold. Mixing bleach with acid runs the opposite change, comproportionation, and chlorine is released."
+      }
+    },
+    "where": {
+      "cs": "Chlorová bělidla a dezinfekce v domácnostech, nemocnicích, bazénech a úpravnách vody.",
+      "en": "Chlorine bleach and disinfectants in homes, hospitals, swimming pools and water treatment plants."
+    },
+    "related": [
+      "spell.elektrolyza_solanky",
+      "warn.necisti_cistice",
+      "mach.stirred_reactor",
+      "sub.naclo",
+      "sub.cl2",
+      "sub.naoh"
+    ]
   },
   {
     "id": "spell.odsireni",
@@ -1369,7 +1629,29 @@
     "rx": [
       "rx.med_redukce"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Černý oxid mědi a černé uhlí. Když je pořádně rozpálíš spolu, objeví se něco načervenalého.",
+      "en": "Black copper oxide and black charcoal. Heat them strongly together and something reddish appears."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Uhlík vezme mědi kyslík, který k sobě měla připoutaný. Zbude čistá červená měď a uletí oxid uhličitý.",
+        "en": "Carbon takes away the oxygen that was tied to the copper. Pure red copper is left and carbon dioxide flies off."
+      },
+      "apprentice": {
+        "cs": "Oxid měďnatý je černá látka, ve které je měď spojená s kyslíkem. Uhlík má ke kyslíku větší chuť než měď. Při vysoké teplotě si ho vezme a vznikne oxid uhličitý, zatímco měď zůstane jako kov. Tak se kdysi z rud získávaly první kovy.",
+        "en": "Copper(II) oxide is a black substance in which copper is joined to oxygen. Carbon likes oxygen more than copper does. At a high temperature it takes it, making carbon dioxide, while the copper is left as metal. This is how the first metals were won from ores long ago."
+      },
+      "master": {
+        "cs": "Redukce: 2 CuO + C → 2 Cu + CO2. Uhlík je redukční činidlo, sám se oxiduje z oxidačního čísla 0 na IV, měď se redukuje z II na 0. Na stejném principu pracuje vysoká pec, jen tam železnou rudu redukuje hlavně oxid uhelnatý.",
+        "en": "Reduction: 2 CuO + C → 2 Cu + CO2. Carbon is the reducing agent and is oxidised from 0 to +4, copper is reduced from +2 to 0. A blast furnace works the same way, though there iron ore is reduced mainly by carbon monoxide."
+      }
+    },
+    "where": {
+      "cs": "V hutích, kde se z rud vyrábějí kovy. Lidé tak získávali měď už před tisíci lety.",
+      "en": "In smelters, where metals are made from ores. People won copper this way thousands of years ago."
+    }
   },
   {
     "id": "spell.skalice_vyroba",
@@ -1385,7 +1667,38 @@
     "rx": [
       "rx.skalice_vyroba"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Černý prášek z mědi zmizí v kyselině a voda zmodrá. Odkud se ta barva vzala?",
+      "en": "A black solid from copper vanishes in acid and the water turns blue. Where did the colour come from?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Černý oxid měďnatý se v teplé kyselině sírové rozpustí a roztok zmodrá. Z modrého roztoku pak vyrostou modré krystaly.",
+        "en": "Black copper(II) oxide dissolves in warm sulfuric acid and the solution turns blue. Blue crystals then grow from the blue solution."
+      },
+      "apprentice": {
+        "cs": "Oxid měďnatý je černý prášek, který vznikne třeba zahřátím mědi nebo malachitu. Ve zředěné kyselině sírové se za tepla rozpustí a vznikne síran měďnatý a voda. Modrou barvu dávají rozpuštěné ionty mědi. Když se roztok nechá krystalizovat, vyrostou modré krystaly modré skalice. Kyselina sírová je žíravá, proto se to dělá jen ve škole.",
+        "en": "Copper(II) oxide is a black solid, made for example by heating copper or malachite. In warm dilute sulfuric acid it dissolves, forming copper(II) sulfate and water. The blue colour comes from the dissolved copper ions. When the solution is left to crystallise, blue crystals of blue vitriol grow. Sulfuric acid is corrosive, so this is done only at school."
+      },
+      "master": {
+        "cs": "CuO + H2SO4 → CuSO4 + H2O. Oxid měďnatý je zásaditý oxid a s kyselinou reaguje jako zásada: ionty H⁺ se spojí s oxidovým aniontem na vodu. Oxidační čísla se nemění, měď zůstává +II. Modrá barva patří iontu [Cu(H2O)6]²⁺, mědi obklopené molekulami vody. Krystalizací vznikne pentahydrát CuSO4·5H2O; zahřátím ztratí vodu a zbělá.",
+        "en": "CuO + H2SO4 → CuSO4 + H2O. Copper(II) oxide is a basic oxide and reacts with acid like a base: H⁺ ions join the oxide anion to make water. No oxidation numbers change; copper stays +2. The blue colour belongs to the [Cu(H2O)6]²⁺ ion, copper surrounded by water molecules. Crystallisation gives the pentahydrate CuSO4·5H2O; heating drives off the water and it turns white."
+      }
+    },
+    "where": {
+      "cs": "Modrá skalice chrání vinnou révu a ovocné stromy před plísněmi. Používá se i při pokovování mědí a ve školách k pěstování krystalů.",
+      "en": "Blue vitriol protects grapevines and fruit trees from mould. It is also used for copper plating and in schools for growing crystals."
+    },
+    "related": [
+      "spell.modra_bila_modra",
+      "spell.cerna_sracenina",
+      "spell.malachit",
+      "spell.kontaktni_zpusob",
+      "mach.stirred_reactor",
+      "sub.cuo",
+      "sub.cuso4_5h2o"
+    ]
   },
   {
     "id": "spell.hnojiva",
@@ -1668,7 +1981,35 @@
       "cs": "Ve hře 10 dílů mořské vody dá 1 díl soli; ve skutečnosti je v litru asi 35 g soli.",
       "en": "In the game 10 parts of seawater give 1 part salt; really there are about 35 g of salt per litre."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Moře je slané. Co se stane, když z mořské vody odejde všechna voda?",
+      "en": "The sea is salty. What happens when all the water leaves seawater?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Mořská voda je voda s rozpuštěnou solí. Když se voda odpaří, sůl zůstane.",
+        "en": "Seawater is water with salt dissolved in it. When the water evaporates, the salt is left behind."
+      },
+      "apprentice": {
+        "cs": "Odpařování není reakce: voda jen mění skupenství na páru a sůl zůstává pořád solí. Teplo pomáhá vodě odcházet rychleji. Jak vody ubývá, roztok je stále slanější, až se sůl začne vylučovat jako krystalky. Mořská sůl ale není úplně čistá, je v ní trochu dalších solí, třeba hořčíku a vápníku.",
+        "en": "Evaporation is not a reaction: the water only changes state into vapour and the salt stays salt. Heat helps the water leave faster. As the water goes, the solution gets saltier and saltier, until salt starts to come out as small crystals. Sea salt is not completely pure, though; it contains a little of other salts, such as magnesium and calcium ones."
+      },
+      "master": {
+        "cs": "Je to fyzikální dělení směsi: H2O(l) → H2O(g), ionty Na⁺ a Cl⁻ zůstávají a po nasycení krystalizují jako NaCl. Mořská voda má asi 3,5 % rozpuštěných solí, z toho většinu tvoří chlorid sodný. Při odpařování se soli vylučují postupně podle rozpustnosti: nejdřív sádrovec, pak chlorid sodný; hořečnaté soli zůstanou v hořkém zbytku. Proto solivary sůl sbírají včas a zbytek vypustí.",
+        "en": "This is a physical separation of a mixture: H2O(l) → H2O(g); the Na⁺ and Cl⁻ ions stay and, once saturated, crystallise as NaCl. Seawater holds about 3.5% dissolved salts, most of it sodium chloride. As it evaporates, the salts come out one after another by solubility: first gypsum, then sodium chloride; magnesium salts stay in the bitter leftover. That is why saltworks collect the salt in time and let the rest go."
+      }
+    },
+    "where": {
+      "cs": "V solných zahradách u teplých moří odpařuje vodu slunce a vítr. Solivary vaří slanou vodu v kotlích a stejně se odsoluje voda na pití.",
+      "en": "In salt pans by warm seas the sun and wind evaporate the water. Saltworks boil brine in vessels, and drinking water is desalted in a similar way."
+    },
+    "related": [
+      "proc.krystalizace",
+      "mach.evaporator",
+      "mach.pump",
+      "sub.nacl"
+    ]
   },
   {
     "id": "proc.deleni_vzduchu",
@@ -1686,7 +2027,35 @@
       "cs": "Ve hře 4 : 1; vzduch má 78 % dusíku a 21 % kyslíku, zbytek je hlavně argon.",
       "en": "In the game 4 : 1; air is 78% nitrogen and 21% oxygen, the rest mostly argon."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Vzduch je směs plynů. Zkus ho rozdělit.",
+      "en": "Air is a mixture of gases. Try to split it."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Vzduch není jeden plyn, ale hlavně směs dusíku a kyslíku. Když se hodně ochladí, zkapalní a plyny se dají oddělit.",
+        "en": "Air is not one gas but mainly a mixture of nitrogen and oxygen. When it gets very cold, it turns liquid, and the gases can be separated."
+      },
+      "apprentice": {
+        "cs": "Vzduch je směs: skoro čtyři pětiny tvoří dusík, asi pětinu kyslík a trochu argon a oxid uhličitý. Každá z těch látek se vaří při jiné teplotě. V továrně se vzduch stlačí a ochladí, až zkapalní. Když se pak pomalu ohřívá, dusík se vypaří dřív a kyslík zůstane kapalný déle. Není to reakce, žádná nová látka nevzniká.",
+        "en": "Air is a mixture: nearly four fifths nitrogen, about one fifth oxygen, and a little argon and carbon dioxide. Each of them boils at a different temperature. In a factory the air is compressed and cooled until it becomes liquid. When it is then slowly warmed, nitrogen boils off first and oxygen stays liquid longer. It is not a reaction; no new substance forms."
+      },
+      "master": {
+        "cs": "Kryogenní destilace: dusík vře při −196 °C, argon při −186 °C a kyslík při −183 °C. Těkavější dusík stoupá v koloně nahoru, kyslík se hromadí dole. Vzduch se před zkapalněním zbaví vody a CO2, které by zmrzly a ucpaly potrubí. Ochlazení obstará stlačení a následné rozepnutí plynu. Postup zavedl Carl von Linde na počátku 20. století.",
+        "en": "Cryogenic distillation: nitrogen boils at −196 °C, argon at −186 °C and oxygen at −183 °C. The more volatile nitrogen rises up the column, oxygen collects at the bottom. Before liquefying, water and CO2 are removed from the air, since they would freeze and block the pipes. The cooling comes from compressing the gas and then letting it expand. Carl von Linde introduced the method at the start of the 20th century."
+      }
+    },
+    "where": {
+      "cs": "Kyslík z dělíren dýchají pacienti v nemocnicích a spotřebují ho ocelárny. Dusík chrání potraviny v obalech a kapalný dusík chladí vzorky v laboratořích.",
+      "en": "Patients in hospitals breathe oxygen from air separation plants, and steelworks use it up. Nitrogen protects packaged food, and liquid nitrogen cools samples in labs."
+    },
+    "related": [
+      "mach.air_separator",
+      "mach.air_collector",
+      "sub.n2",
+      "sub.o2"
+    ]
   },
   {
     "id": "proc.rozpousteni_hcl",
@@ -1704,7 +2073,34 @@
       "cs": "Je to rozpouštění, ne reakce: vznikne roztok, ne nová látka.",
       "en": "This is dissolving, not a reaction: you get a solution, not a new substance."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Ostrý plyn z pece se schová do vody. Co pak bude stát na polici?",
+      "en": "A sharp gas from the furnace hides in water. What will stand on the shelf then?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Chlorovodík je plyn, který se ve vodě velmi rád rozpouští. Vznikne kyselina chlorovodíková, kterou znáš ze školní skříňky.",
+        "en": "Hydrogen chloride is a gas that loves dissolving in water. It makes hydrochloric acid, which you know from the school cabinet."
+      },
+      "apprentice": {
+        "cs": "Chlorovodík je bezbarvý plyn s ostrým zápachem. Ve vodě se rozpouští ochotněji než skoro jakýkoli jiný plyn a roztok se přitom ohřeje. Roztoku se říká kyselina chlorovodíková a je to silná kyselina. V absorbéru teče voda proti proudu plynu, aby se chlorovodík pohltil celý. Obojí je žíravé, proto je to jen pro hru.",
+        "en": "Hydrogen chloride is a colourless gas with a sharp smell. It dissolves in water more eagerly than almost any other gas, and the solution warms up. The solution is called hydrochloric acid, and it is a strong acid. In the absorber the water flows against the gas so that all the hydrogen chloride is taken up. Both are corrosive, so this is for the game only."
+      },
+      "master": {
+        "cs": "HCl(g) → H⁺(aq) + Cl⁻(aq). Chemik by řekl, že molekuly HCl se ve vodě úplně rozštěpí na ionty; ion H⁺ se přitom naváže na molekulu vody jako H3O⁺. Hra to vede jako rozpouštění, protože z plynu a vody vznikne roztok, ne nová čistá látka. Za 20 °C se v jednom litru vody rozpustí stovky litrů plynného HCl. Rozpouštění je exotermní, proto se absorbéry chladí.",
+        "en": "HCl(g) → H⁺(aq) + Cl⁻(aq). A chemist would say that HCl molecules split completely into ions in water; the H⁺ ion attaches to a water molecule as H3O⁺. The game treats it as dissolving, because gas and water give a solution, not a new pure substance. At 20 °C hundreds of litres of HCl gas dissolve in one litre of water. Dissolving is exothermic, so absorbers are cooled."
+      }
+    },
+    "where": {
+      "cs": "V chemických závodech, kde se vyrábí kyselina chlorovodíková. Tu pak potřebují ocelárny, výroba plastů a úprava vody.",
+      "en": "In chemical plants that make hydrochloric acid. Steelworks, plastics production and water treatment then need it."
+    },
+    "related": [
+      "spell.synteza_hcl",
+      "mach.absorber",
+      "sub.hcl"
+    ]
   },
   {
     "id": "proc.laboratorni_sklo",
@@ -3533,6 +3929,847 @@
       "cs": "Dřív na lodích a v kuchyních; dnes v deskových hrách a u čištění zubů.",
       "en": "Once on ships and in kitchens; today in board games and for timing tooth brushing."
     },
+    "reviewed": false
+  },
+  {
+    "id": "spell.rodina_neutralizace",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Kyselina potká louh",
+      "en": "Acid meets lye"
+    },
+    "name": {
+      "cs": "Neutralizace",
+      "en": "Neutralisation"
+    },
+    "rx": [
+      "fam.neutralization.ch3cooh.ca_oh_2",
+      "fam.neutralization.ch3cooh.naoh",
+      "fam.neutralization.h2so4.cu_oh_2",
+      "fam.neutralization.h2so4.naoh",
+      "fam.neutralization.hcl.ca_oh_2",
+      "fam.neutralization.hno3.naoh"
+    ],
+    "hint": {
+      "cs": "Dva protivníci se potkají a zbude po nich něco úplně obyčejného. Jeden je kyselý, druhý ten opačný.",
+      "en": "Two opposites meet and leave behind something completely ordinary. One is sour, the other is its opposite."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Kyselina a hydroxid jsou jako dva soupeři, kteří se navzájem zruší. Zbude po nich sůl a voda, a proto se tomu říká neutralizace.",
+        "en": "An acid and a hydroxide are like two rivals that cancel each other out. Salt and water are left, which is why this is called neutralisation."
+      },
+      "apprentice": {
+        "cs": "Kyseliny jsou kyselé a barví indikátor do červena, hydroxidy jsou zásady a barví ho do modra nebo fialova. Když se potkají ve správném poměru, jejich síla zmizí a roztok je neutrální. Vždycky přitom vznikne voda a k ní sůl; jaká sůl, záleží na tom, která kyselina a který hydroxid se potkaly. Z kyseliny chlorovodíkové vznikají chloridy, z kyseliny sírové sírany. Roztok se při tom ohřeje. Silné kyseliny i hydroxidy jsou žíravé, proto patří do školy a do hry.",
+        "en": "Acids are sour and turn indicator red; hydroxides are bases and turn it blue or violet. When they meet in the right ratio, their strength disappears and the solution is neutral. Water always forms, together with a salt; which salt depends on which acid met which hydroxide. Hydrochloric acid gives chlorides, sulfuric acid gives sulfates. The solution warms up as it happens. Strong acids and hydroxides are corrosive, so they belong at school and in the game."
+      },
+      "master": {
+        "cs": "Obecně: kyselina + hydroxid → sůl + voda, například HCl + NaOH → NaCl + H2O. Kyselina dodá ionty H⁺, hydroxid ionty OH⁻ a skutečná změna je vždy stejná: H⁺ + OH⁻ → H2O. Kationt kovu z hydroxidu a aniont z kyseliny jen přihlížejí a po odpaření vody z nich zůstane sůl. Počet H⁺ a OH⁻ musí sedět: dvojsytná kyselina sírová potřebuje dvakrát víc OH⁻ než jednosytná chlorovodíková. Reakce je acidobazická a exotermní, oxidační čísla se nemění.",
+        "en": "In general: acid + hydroxide → salt + water, for example HCl + NaOH → NaCl + H2O. The acid supplies H⁺ ions, the hydroxide OH⁻ ions, and the real change is always the same: H⁺ + OH⁻ → H2O. The metal cation from the hydroxide and the anion from the acid just watch, and when the water evaporates they are left as a salt. The numbers of H⁺ and OH⁻ have to match: diprotic sulfuric acid needs twice as much OH⁻ as monoprotic hydrochloric acid. The reaction is acid–base and exothermic; no oxidation numbers change."
+      }
+    },
+    "where": {
+      "cs": "Léky proti pálení žáhy neutralizují část žaludeční kyseliny a zemědělci vápnem neutralizují kyselou půdu. Továrny neutralizují kyselé i zásadité odpadní vody, než je pustí dál.",
+      "en": "Heartburn remedies neutralise some stomach acid, and farmers use lime to neutralise acidic soil. Factories neutralise acidic and basic waste water before letting it go."
+    },
+    "related": [
+      "spell.kouzelna_ruzova",
+      "concept.ph",
+      "spell.duha_zeli",
+      "spell.rodina_uhlicitany"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.rodina_uhlicitany",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Kámen, který šumí",
+      "en": "Stone that fizzes"
+    },
+    "name": {
+      "cs": "Reakce uhličitanů s kyselinami",
+      "en": "Carbonates and acids"
+    },
+    "rx": [
+      "fam.carbonate_acid.na2co3.ch3cooh",
+      "fam.carbonate_acid.na2co3.h2so4",
+      "fam.carbonate_acid.na2co3.hcl",
+      "fam.carbonate_acid.na2co3.hno3",
+      "fam.carbonate_acid.nahco3.h2so4",
+      "fam.carbonate_acid.nahco3.hcl",
+      "fam.carbonate_acid.nahco3.hno3"
+    ],
+    "hint": {
+      "cs": "Skořápka, vápenec i jedlá soda mají stejné tajemství. Prozradí ho, když potkají něco kyselého.",
+      "en": "Eggshell, limestone and baking soda share a secret. They give it away when they meet something sour."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Uhličitany v sobě schovávají neviditelný plyn. Kyselina ho z nich vypustí, a proto to šumí a bublá.",
+        "en": "Carbonates hide an invisible gas inside them. An acid lets it out, which is why they fizz and bubble."
+      },
+      "apprentice": {
+        "cs": "Vápenec, vaječná skořápka, mramor i jedlá soda patří do jedné rodiny: jsou to uhličitany nebo hydrogenuhličitany. Když na ně působí kyselina, vznikne sůl, voda a oxid uhličitý, který uteče v bublinkách. Silná kyselina to udělá rychle, slabý ocet pomaleji. Oxid uhličitý poznáš tak, že zakalí vápennou vodu a uhasí hořící špejli. Je to vždycky stejné kouzlo, jen s jinými látkami.",
+        "en": "Limestone, eggshell, marble and baking soda belong to one family: they are carbonates or hydrogen carbonates. When an acid acts on them, a salt, water and carbon dioxide form, and the gas escapes as bubbles. A strong acid does it quickly, weak vinegar more slowly. You can recognise carbon dioxide because it turns limewater cloudy and puts out a burning splint. It is always the same spell, just with different substances."
+      },
+      "master": {
+        "cs": "Obecně: uhličitan + kyselina → sůl + voda + CO2, například CaCO3 + 2 HCl → CaCl2 + H2O + CO2 nebo NaHCO3 + CH3COOH → CH3COONa + H2O + CO2. Aniont CO3²⁻ přijme dva ionty H⁺, HCO3⁻ jen jeden; vznikne nestálá kyselina uhličitá H2CO3, která se hned rozpadne na H2O a CO2. Proto uhličitan potřebuje dvakrát víc kyseliny než hydrogenuhličitan. Je to acidobazická reakce, oxidační čísla se nemění. Únik plynu táhne reakci dopředu, dokud kyselina nebo uhličitan nedojdou.",
+        "en": "In general: carbonate + acid → salt + water + CO2, for example CaCO3 + 2 HCl → CaCl2 + H2O + CO2 or NaHCO3 + CH3COOH → CH3COONa + H2O + CO2. The CO3²⁻ anion takes two H⁺ ions, HCO3⁻ only one; this gives unstable carbonic acid H2CO3, which at once falls apart into H2O and CO2. So a carbonate needs twice as much acid as a hydrogen carbonate. It is an acid–base reaction; no oxidation numbers change. The escaping gas pulls the reaction forward until the acid or the carbonate runs out."
+      }
+    },
+    "where": {
+      "cs": "Kypřicí prášek nafukuje těsto oxidem uhličitým. Kyselé deště pomalu rozpouštějí vápencové sochy a geologové poznají vápenec podle toho, že na kapku kyseliny zašumí.",
+      "en": "Baking powder puffs up dough with carbon dioxide. Acid rain slowly dissolves limestone statues, and geologists recognise limestone because it fizzes under a drop of acid."
+    },
+    "related": [
+      "spell.sopka",
+      "spell.sumiva_skorapka",
+      "spell.vapenec_kyselina",
+      "spell.vapenna_voda",
+      "spell.rodina_neutralizace"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "concept.ph",
+    "type": "concept",
+    "kid_name": {
+      "cs": "Kyselometr",
+      "en": "Sour-o-meter"
+    },
+    "name": {
+      "cs": "pH",
+      "en": "pH"
+    },
+    "hint": {
+      "cs": "Jedno číslo prozradí, jestli je roztok kyselý, nebo zásaditý. Zkus namočit papírek.",
+      "en": "One number tells you whether a solution is acidic or basic. Try dipping a paper strip."
+    },
+    "about": {
+      "cs": "pH je číslo, které říká, jak moc je roztok kyselý nebo zásaditý. Pod 7 je kyselý, kolem 7 neutrální jako čistá voda a nad 7 zásaditý. Čím dál od sedmičky, tím silnější a nebezpečnější roztok je. Každý stupeň znamená desetkrát víc nebo míň iontů H⁺, které dělají kyselost. pH se neochutnává: měří se indikátorem, papírkem nebo přístrojem.",
+      "en": "pH is a number that says how acidic or basic a solution is. Below 7 it is acidic, around 7 neutral like pure water, and above 7 basic. The further from 7, the stronger and more dangerous the solution. Each step means ten times more or fewer of the H⁺ ions that make things acidic. You never taste pH: you measure it with an indicator, a paper strip or a meter."
+    },
+    "where": {
+      "cs": "Citronová šťáva a ocet jsou kyselé, mýdlová voda a jedlá soda zásadité. Zahradníci měří pH půdy, bazény hlídají pH vody a tvůj žaludek je hodně kyselý, aby strávil jídlo.",
+      "en": "Lemon juice and vinegar are acidic, soapy water and baking soda are basic. Gardeners measure soil pH, swimming pools keep an eye on water pH, and your stomach is very acidic so it can digest food."
+    },
+    "simplification": {
+      "cs": "Hra ukazuje jen sedm stupňů (1, 3, 5, 7, 9, 11, 13). Skutečná stupnice je plynulá, běžně od 0 do 14, a umí i desetinná čísla.",
+      "en": "The game shows only seven steps (1, 3, 5, 7, 9, 11, 13). The real scale is continuous, usually from 0 to 14, and has decimals too."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.n2",
+    "type": "substance",
+    "substance": "n2",
+    "kid_name": {
+      "cs": "dusík",
+      "en": "nitrogen"
+    },
+    "name": {
+      "cs": "dusík",
+      "en": "nitrogen"
+    },
+    "hint": {
+      "cs": "Tvoří většinu každého nádechu, a přece ho nevidíš ani necítíš. Rozděl vzduch.",
+      "en": "It makes up most of every breath, yet you can't see or smell it. Split the air."
+    },
+    "about": {
+      "cs": "Dusík je bezbarvý plyn bez zápachu a tvoří skoro čtyři pětiny vzduchu. Je velmi líný: s ostatními látkami reaguje jen nerad, a proto v něm nic nehoří. Rostliny ho potřebují, ale ze vzduchu si ho samy vzít neumějí. Kapalný dusík je tak studený, že všechno, čeho se dotkne, okamžitě zmrzne.",
+      "en": "Nitrogen is a colourless, odourless gas that makes up almost four fifths of the air. It is very lazy: it hardly reacts with other substances, which is why nothing burns in it. Plants need it but cannot take it from the air themselves. Liquid nitrogen is so cold that anything it touches freezes instantly."
+    },
+    "where": {
+      "cs": "Sáčky s chipsy se plní dusíkem, aby chipsy nezvlhly a nezvětraly. Z dusíku a vodíku se vyrábí čpavek a z něj hnojiva.",
+      "en": "Crisp bags are filled with nitrogen so the crisps stay crunchy and fresh. Nitrogen and hydrogen are made into ammonia, and ammonia into fertilisers."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cao",
+    "type": "substance",
+    "substance": "cao",
+    "kid_name": {
+      "cs": "pálené vápno",
+      "en": "quicklime"
+    },
+    "name": {
+      "cs": "oxid vápenatý",
+      "en": "calcium oxide"
+    },
+    "hint": {
+      "cs": "Vznikne, když kámen z lomu pořádně rozpálíš. Pozor, s vodou se zlobí.",
+      "en": "It forms when stone from the quarry gets really hot. Careful, it gets angry with water."
+    },
+    "about": {
+      "cs": "Pálené vápno je bílá pevná látka, která vznikne pálením vápence. S vodou prudce reaguje a tolik se zahřeje, že voda může vřít a prskat. Je žíravé: poleptá kůži a hlavně oči, a nebezpečný je i jeho prach. Proto se s ním pracuje jen ve hře a v opravdovém provozu v ochranných pomůckách.",
+      "en": "Quicklime is a white solid made by burning limestone. It reacts violently with water and gets so hot that the water can boil and spit. It is corrosive: it burns skin and especially eyes, and its dust is dangerous too. So it is handled only in the game, and in real plants only with protective gear."
+    },
+    "where": {
+      "cs": "Ve stavebnictví na maltu a omítky, v ocelárnách a při čištění vody. Zemědělci vápnem upravují kyselou půdu.",
+      "en": "In building, for mortar and plaster, in steelworks and in water treatment. Farmers use lime to fix acidic soil."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.so3",
+    "type": "substance",
+    "substance": "so3",
+    "kid_name": {
+      "cs": "oxid sírový",
+      "en": "sulfur trioxide"
+    },
+    "name": {
+      "cs": "oxid sírový",
+      "en": "sulfur trioxide"
+    },
+    "hint": {
+      "cs": "Kouř ze síry dostane ještě jeden kyslík, když mu někdo pomůže. Ten pomocník sedí ve stroji.",
+      "en": "Smoke from sulfur gets one more oxygen if someone helps. That helper sits inside a machine."
+    },
+    "about": {
+      "cs": "Oxid sírový je bezbarvá těkavá látka, ve vlhkém vzduchu hned dýmí. S vodou reaguje velmi prudce na kyselinu sírovou a je silně žíravý. V laboratoři ani doma ho nepotkáš, existuje jen jako mezikrok v chemické továrně.",
+      "en": "Sulfur trioxide is a colourless, volatile substance that fumes straight away in moist air. It reacts very violently with water to form sulfuric acid and is highly corrosive. You won't meet it in a lab or at home; it exists only as a step in between inside a chemical plant."
+    },
+    "where": {
+      "cs": "Ve výrobnách kyseliny sírové. V malém množství vzniká i v ovzduší z oxidu siřičitého a přispívá ke kyselým dešťům.",
+      "en": "In sulfuric acid plants. In small amounts it also forms in the air from sulfur dioxide and adds to acid rain."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.h2so4",
+    "type": "substance",
+    "substance": "h2so4",
+    "kid_name": {
+      "cs": "kyselina sírová",
+      "en": "sulfuric acid"
+    },
+    "name": {
+      "cs": "kyselina sírová",
+      "en": "sulfuric acid"
+    },
+    "hint": {
+      "cs": "Na konci dlouhé cesty od žluté síry čeká nejdůležitější kyselina světa.",
+      "en": "At the end of a long road from yellow sulfur waits the most important acid in the world."
+    },
+    "about": {
+      "cs": "Kyselina sírová je bezbarvá olejovitá kapalina a silná kyselina. Koncentrovaná je velmi nebezpečná: leptá kůži, oči i oblečení a bere jiným látkám vodu, takže zuhelnatí i cukr nebo papír. Při míchání s vodou se uvolní hodně tepla. S ní pracují jen dospělí v laboratoři a v ochranných pomůckách.",
+      "en": "Sulfuric acid is a colourless, oily liquid and a strong acid. Concentrated, it is very dangerous: it burns skin, eyes and clothes and pulls water out of other substances, so it chars even sugar or paper. Mixing it with water releases a lot of heat. Only adults work with it, in a lab and with protective gear."
+    },
+    "where": {
+      "cs": "Vyrábí se jí ze všech chemikálií nejvíc: na hnojiva, barvy, plasty a čištění kovů. Zředěná je i v olověných autobateriích.",
+      "en": "More of it is made than of any other chemical: for fertilisers, paints, plastics and cleaning metals. Dilute, it is also inside lead car batteries."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.cl2",
+    "type": "substance",
+    "substance": "cl2",
+    "kid_name": {
+      "cs": "chlor",
+      "en": "chlorine"
+    },
+    "name": {
+      "cs": "chlor",
+      "en": "chlorine"
+    },
+    "hint": {
+      "cs": "Když proud projde slanou vodou, vznikne žlutozelený plyn. Hledej ho u elektrolyzéru.",
+      "en": "When current passes through salty water, a yellow-green gas forms. Look for it at the electrolyser."
+    },
+    "about": {
+      "cs": "Chlor je žlutozelený jedovatý plyn s ostrým zápachem a je těžší než vzduch. Už v malém množství pálí v očích, v krku a poškozuje plíce. Proto se s ním pracuje jen v uzavřených továrních zařízeních a ve hře. Je velmi reaktivní a v přírodě čistý nevydrží; je skrytý hlavně v soli.",
+      "en": "Chlorine is a yellow-green poisonous gas with a sharp smell, and it is heavier than air. Even a little stings the eyes and throat and damages the lungs. That is why it is handled only inside closed factory equipment, and in the game. It is very reactive and never stays pure in nature; it is mostly hidden in salt."
+    },
+    "where": {
+      "cs": "Z chloru se vyrábí bělidla, plast PVC a léky. Sloučeninami chloru se dezinfikuje pitná voda a voda v bazénech.",
+      "en": "Chlorine is used to make bleach, PVC plastic and medicines. Chlorine compounds disinfect drinking water and swimming pool water."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.naclo",
+    "type": "substance",
+    "substance": "naclo",
+    "kid_name": {
+      "cs": "bělidlo",
+      "en": "bleach"
+    },
+    "name": {
+      "cs": "chlornan sodný",
+      "en": "sodium hypochlorite"
+    },
+    "hint": {
+      "cs": "Chlor a louh se za studena domluví na něčem, co odbarví skvrny.",
+      "en": "Chlorine and lye agree, in the cold, on something that removes stains."
+    },
+    "about": {
+      "cs": "Chlornan sodný je látka v chlorových bělidlech, prodává se rozpuštěný ve vodě jako nažloutlý roztok s typickým zápachem. Ničí barviva i bakterie, a proto bělí a dezinfikuje. Je žíravý a roztok je silně zásaditý. Nesmí se nikdy smíchat s kyselinou, ani s kyselým čističem: uvolní se jedovatý chlor.",
+      "en": "Sodium hypochlorite is the substance in chlorine bleach; it is sold dissolved in water as a pale yellow solution with a typical smell. It destroys dyes and bacteria, so it bleaches and disinfects. It is corrosive and the solution is strongly basic. It must never be mixed with an acid, not even an acidic cleaner: poisonous chlorine is released."
+    },
+    "where": {
+      "cs": "Chlorová bělidla a dezinfekce v domácnostech, nemocnicích a úpravnách vody. Doma s nimi zachází jen dospělý a nic se k nim nepřilévá.",
+      "en": "Chlorine bleach and disinfectants in homes, hospitals and water treatment plants. At home only adults use them, and nothing is ever added to them."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sub.v2o5",
+    "type": "substance",
+    "substance": "v2o5",
+    "kid_name": {
+      "cs": "oranžový pomocník",
+      "en": "orange helper"
+    },
+    "name": {
+      "cs": "oxid vanadičný",
+      "en": "vanadium pentoxide"
+    },
+    "hint": {
+      "cs": "Do jednoho stroje patří kamínek, který se nikdy nespotřebuje. Bez něj síra nedojde až na konec.",
+      "en": "One machine needs a pellet that is never used up. Without it, sulfur never reaches the end of its road."
+    },
+    "about": {
+      "cs": "Oxid vanadičný je oranžová pevná látka a katalyzátor: urychlí reakci, ale sám se při ní nespotřebuje. V katalytickém reaktoru pomáhá oxidu siřičitému spojit se s kyslíkem na oxid sírový. Ve hře ho vložíš do slotu stroje a zůstane tam. Jeho prach je jedovatý, proto ho drží jen továrna.",
+      "en": "Vanadium pentoxide is an orange solid and a catalyst: it speeds up a reaction but is not used up itself. In the catalytic reactor it helps sulfur dioxide combine with oxygen to make sulfur trioxide. In the game you put it in the machine's slot and it stays there. Its dust is poisonous, so only factories keep it."
+    },
+    "where": {
+      "cs": "V kontaktních věžích výroben kyseliny sírové, kde vydrží roky. Používá se i v katalyzátorech, které čistí spaliny.",
+      "en": "In the contact towers of sulfuric acid plants, where it lasts for years. It is also used in catalysts that clean exhaust gases."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.thermometer",
+    "type": "equipment",
+    "equipment": "eq.thermometer",
+    "kid_name": {
+      "cs": "teploměr",
+      "en": "thermometer"
+    },
+    "name": {
+      "cs": "teploměr",
+      "en": "thermometer"
+    },
+    "hint": {
+      "cs": "Některé reakce hřejí a jiné studí. Co ti to prozradí?",
+      "en": "Some reactions warm up and others cool down. What will tell you?"
+    },
+    "about": {
+      "cs": "Teploměr ukáže, jestli se směs při reakci ohřála, nebo ochladila. Neutralizace hřeje, sopka z jedlé sody a octa trochu studí. Laboratorní teploměry jsou skleněné s barevným lihem uvnitř nebo digitální; rtuťové se do škol už nedávají. Horké sklo vypadá stejně jako studené, proto se na ně nesahá.",
+      "en": "A thermometer shows whether a mixture got warmer or cooler during a reaction. Neutralisation warms up, the baking soda and vinegar volcano cools down a little. Lab thermometers are glass with coloured alcohol inside, or digital; mercury ones are no longer used in schools. Hot glass looks just like cold glass, so you don't touch it."
+    },
+    "where": {
+      "cs": "V laboratořích, v kuchyni u pečení masa, na okně i u lékaře.",
+      "en": "In labs, in the kitchen for roasting meat, outside the window and at the doctor's."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tool.ph_paper",
+    "type": "equipment",
+    "equipment": "eq.ph_paper",
+    "kid_name": {
+      "cs": "pH papírek",
+      "en": "pH paper"
+    },
+    "name": {
+      "cs": "indikátorový papírek",
+      "en": "indicator paper"
+    },
+    "hint": {
+      "cs": "Kousek papíru, který změní barvu podle toho, do čeho ho namočíš.",
+      "en": "A strip of paper that changes colour depending on what you dip it in."
+    },
+    "about": {
+      "cs": "Indikátorový papírek je napuštěný směsí barviv, univerzálním indikátorem. Namočíš ho do roztoku a barvu porovnáš se stupnicí: červená a oranžová znamenají kyselý, zelená neutrální, modrá a fialová zásaditý. Tak zjistíš pH bez ochutnávání. Každý papírek se použije jen jednou.",
+      "en": "Indicator paper is soaked in a mix of dyes called universal indicator. You dip it into a solution and compare the colour with a scale: red and orange mean acidic, green neutral, blue and violet basic. That way you find the pH without tasting. Each strip is used only once."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích, v akvaristice a u bazénů; zahradníci jím zkoušejí půdu.",
+      "en": "In school labs, for aquariums and swimming pools; gardeners use it to test soil."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "mach.drill",
+    "type": "machine",
+    "machine": "m.drill",
+    "kid_name": {
+      "cs": "Vrták",
+      "en": "Drill"
+    },
+    "name": {
+      "cs": "Vrták",
+      "en": "Drill"
+    },
+    "hint": {
+      "cs": "Hledej na mapě dlaždice, které schovávají kámen nebo rudu. Vrták na nich musí stát celý.",
+      "en": "Look for tiles on the map that hide stone or ore. The whole drill has to stand on them."
+    },
+    "about": {
+      "cs": "Vrták těží pevnou surovinu z ložiska, na kterém stojí, a posílá ji na pás: vápenec, uhlí, síru nebo malachit. Opravdový lom nebo důl ale vypadá jinak než jeden vrták. V lomech kámen nabírají obří rypadla a vozí ho nákladní auta velká jako dům, pak se drtí v drtičích. V povrchových uhelných dolech pracují kolesová rýpadla s kolem plným lžic, vysoká jako mrakodrap položený na bok.",
+      "en": "The drill mines a solid raw material from the deposit it stands on and sends it onto a belt: limestone, coal, sulfur or malachite. A real quarry or mine looks different from one drill, though. In quarries giant excavators scoop up the stone and trucks as big as a house haul it away to crushers. Open-pit coal mines use bucket-wheel excavators, with a wheel full of scoops, as long as a skyscraper lying on its side."
+    },
+    "where": {
+      "cs": "Vápencové lomy jsou například v Českém krasu, uhelné doly v severních Čechách. Síra se dnes většinou nekope, ale získává se při čištění zemního plynu a ropy.",
+      "en": "There are limestone quarries in the Bohemian Karst, for example, and coal mines in northern Bohemia. Today sulfur is mostly not dug up but recovered when natural gas and oil are cleaned."
+    },
+    "related": [
+      "sub.caco3",
+      "sub.c",
+      "sub.s",
+      "sub.cu2co3_oh_2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.pump",
+    "type": "machine",
+    "machine": "m.pump",
+    "kid_name": {
+      "cs": "Pumpa",
+      "en": "Pump"
+    },
+    "name": {
+      "cs": "Pumpa",
+      "en": "Pump"
+    },
+    "hint": {
+      "cs": "Moře je plné suroviny. Pumpa ale chce stát nohama ve vodě.",
+      "en": "The sea is full of raw material. But the pump wants its feet in the water."
+    },
+    "about": {
+      "cs": "Pumpa čerpá mořskou vodu a posílá ji potrubím dál, nejčastěji do odparky. Opravdová čerpací stanice má uvnitř rychle se točící oběžné kolo s lopatkami, které vodu roztočí a vytlačí do potrubí. Na vstupu jsou mříže a síta, aby se dovnitř nedostaly ryby, řasy ani odpadky.",
+      "en": "The pump draws seawater and sends it on through a pipe, most often to the evaporator. A real pumping station has a fast-spinning impeller with blades inside that whirls the water round and pushes it into the pipe. At the intake there are grids and screens so that fish, seaweed and rubbish can't get in."
+    },
+    "where": {
+      "cs": "Čerpací stanice zásobují města pitnou vodou, chladí elektrárny a u moře přivádějí vodu do solivarů a odsolovacích stanic.",
+      "en": "Pumping stations supply towns with drinking water, cool power plants, and by the sea bring water to saltworks and desalination plants."
+    },
+    "related": [
+      "proc.odparka",
+      "mach.evaporator"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.air_collector",
+    "type": "machine",
+    "machine": "m.air_collector",
+    "kid_name": {
+      "cs": "Vysavač vzduchu",
+      "en": "Air sucker"
+    },
+    "name": {
+      "cs": "Sběrač vzduchu",
+      "en": "Air collector"
+    },
+    "hint": {
+      "cs": "Tahle surovina je úplně všude kolem tebe. Stačí ji nasát.",
+      "en": "This raw material is all around you. You only need to suck it in."
+    },
+    "about": {
+      "cs": "Sběrač vzduchu nasává okolní vzduch a posílá ho potrubím dál, hlavně do děličky vzduchu. Postavit ho můžeš kdekoli. Opravdový protějšek je kompresor: vzduch nejdřív projde filtry, které zachytí prach, a pak ho točící se lopatky stlačí do potrubí. Stlačený vzduch se zahřeje, a proto se hned chladí.",
+      "en": "The air collector sucks in the surrounding air and sends it on through a pipe, mostly to the air separator. You can build it anywhere. Its real counterpart is a compressor: the air first passes through filters that catch dust, and then spinning blades squeeze it into the pipe. Squeezed air gets hot, so it is cooled straight away."
+    },
+    "where": {
+      "cs": "Kompresory stojí u každé výrobny kyslíku a dusíku. Menší pohánějí sbíječky, nafukují pneumatiky a dodávají vzduch potápěčům.",
+      "en": "Compressors stand at every oxygen and nitrogen plant. Smaller ones drive pneumatic drills, pump up tyres and supply air for divers."
+    },
+    "related": [
+      "proc.deleni_vzduchu",
+      "mach.air_separator",
+      "sub.n2",
+      "sub.o2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.evaporator",
+    "type": "machine",
+    "machine": "m.evaporator",
+    "kid_name": {
+      "cs": "Solná pánev",
+      "en": "Salt pan"
+    },
+    "name": {
+      "cs": "Odparka",
+      "en": "Evaporator"
+    },
+    "hint": {
+      "cs": "Mořská voda má v sobě poklad, který zůstane, když voda odejde.",
+      "en": "Seawater holds a treasure that stays behind when the water leaves."
+    },
+    "about": {
+      "cs": "Odparka zahřívá mořskou vodu, voda odchází jako pára a zůstane sůl; vodu stroj vydá zvlášť. Ve skutečnosti se sůl získává dvojím způsobem. U teplého moře jsou mělké solné zahrady, kde vodu odpaří slunce a vítr. V solivarech se slaná voda vaří ve velkých uzavřených kotlích, často za sníženého tlaku, aby vřela při nižší teplotě a ušetřila se energie.",
+      "en": "The evaporator heats seawater; the water leaves as steam and salt is left behind, and the machine outputs the water separately. In reality salt is made in two ways. By warm seas there are shallow salt pans where the sun and wind evaporate the water. In saltworks, brine is boiled in big closed vessels, often at reduced pressure so it boils at a lower temperature and saves energy."
+    },
+    "where": {
+      "cs": "Solné zahrady jsou u Středozemního moře i na pobřeží oceánů. Solivary stojí tam, kde je pod zemí solanka nebo ložisko kamenné soli.",
+      "en": "Salt pans line the Mediterranean and ocean coasts. Saltworks stand where there is brine or rock salt underground."
+    },
+    "related": [
+      "proc.odparka",
+      "proc.krystalizace",
+      "sub.nacl"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.air_separator",
+    "type": "machine",
+    "machine": "m.air_separator",
+    "kid_name": {
+      "cs": "Mrazicí věž",
+      "en": "Freezing tower"
+    },
+    "name": {
+      "cs": "Dělička vzduchu",
+      "en": "Air separator"
+    },
+    "hint": {
+      "cs": "Vzduch není jeden plyn. Postav stroj, který ho rozdělí na dva.",
+      "en": "Air is not one gas. Build a machine that splits it in two."
+    },
+    "about": {
+      "cs": "Dělička vzduchu dělí vzduch na dusík a kyslík. Opravdová dělírna vzduchu je vysoká věž zabalená do silné izolace, které se říká studený box. Vzduch se v ní ochladí tak, až zkapalní, kolem minus 190 °C. Pak se pomalu ohřívá: dusík se vypaří dřív, kyslík zůstane kapalný déle, a tak se od sebe oddělí. Tomu se říká kryogenní destilace.",
+      "en": "The air separator splits air into nitrogen and oxygen. A real air separation plant is a tall tower wrapped in thick insulation called a cold box. Inside, the air is cooled until it turns liquid, at about minus 190 °C. Then it is slowly warmed: nitrogen boils off first and oxygen stays liquid longer, so they come apart. This is called cryogenic distillation."
+    },
+    "where": {
+      "cs": "U oceláren, nemocnic a chemických závodů. Z dělíren pochází kapalný dusík, kyslík pro nemocnice a argon do žárovek a ke svařování.",
+      "en": "Next to steelworks, hospitals and chemical plants. Air separation plants supply liquid nitrogen, hospital oxygen, and argon for light bulbs and welding."
+    },
+    "related": [
+      "proc.deleni_vzduchu",
+      "sub.n2",
+      "sub.o2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.electrolyzer",
+    "type": "machine",
+    "machine": "m.electrolyzer",
+    "kid_name": {
+      "cs": "Proudový rozkladač",
+      "en": "Current splitter"
+    },
+    "name": {
+      "cs": "Elektrolyzér",
+      "en": "Electrolyser"
+    },
+    "hint": {
+      "cs": "Proud umí rozebrat i to, co drží pevně pohromadě. Dej mu vodu nebo solanku a dost energie.",
+      "en": "Current can take apart even things that hold together tightly. Give it water or brine and plenty of power."
+    },
+    "about": {
+      "cs": "Elektrolyzér rozkládá látky elektrickým proudem: z vody udělá vodík a kyslík, ze solanky louh, chlor a vodík. Spotřebuje ze všech strojů nejvíc energie. Opravdový elektrolyzér je řada článků, ve kterých jsou kovové desky, elektrody, ponořené v roztoku. Na jedné elektrodě vzniká jeden plyn, na druhé druhý, a mezi nimi bývá tenká membrána, aby se plyny nesmíchaly.",
+      "en": "The electrolyser splits substances with electric current: it turns water into hydrogen and oxygen, and brine into lye, chlorine and hydrogen. It uses more energy than any other machine. A real electrolyser is a row of cells containing metal plates, the electrodes, dipped in a solution. One gas forms at one electrode and another at the other, with a thin membrane between them so the gases don't mix."
+    },
+    "where": {
+      "cs": "V chemických závodech, které ze soli vyrábějí chlor a louh, a v hliníkárnách. Nové elektrolyzéry vyrábějí vodík z vody pomocí proudu ze slunce a větru.",
+      "en": "In chemical plants that make chlorine and lye from salt, and in aluminium smelters. New electrolysers make hydrogen from water using electricity from sun and wind."
+    },
+    "related": [
+      "spell.elektrolyza_vody",
+      "spell.elektrolyza_solanky",
+      "spell.hlinik"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.furnace",
+    "type": "machine",
+    "machine": "m.furnace",
+    "kid_name": {
+      "cs": "Pec",
+      "en": "Furnace"
+    },
+    "name": {
+      "cs": "Pec",
+      "en": "Furnace"
+    },
+    "hint": {
+      "cs": "V kapitole o ohni přijde stroj, kde je pořád horko. Co v něm rozpálíš?",
+      "en": "In the chapter about fire comes a machine that is always hot. What will you heat in it?"
+    },
+    "about": {
+      "cs": "V peci se pálí a žíhá: hoří v ní uhlí a síra, rozkládá se vápenec a malachit a vzniká chlorovodík. Opravdová rotační pec je dlouhá ocelová roura vyložená žáruvzdornými cihlami, mírně skloněná a pomalu se otáčí. Surovina sjíždí z vyššího konce k plameni na druhém konci a cestou se rozpálí. Na vápno se používají i vysoké šachtové pece, do kterých se kámen sype shora.",
+      "en": "The furnace burns and roasts: coal and sulfur burn in it, limestone and malachite break down, and hydrogen chloride forms. A real rotary kiln is a long steel tube lined with heat-proof bricks, slightly tilted and slowly turning. The raw material slides from the upper end towards a flame at the other end and gets red-hot on the way. Tall shaft kilns, filled with stone from the top, are also used for lime."
+    },
+    "where": {
+      "cs": "Ve vápenkách a cementárnách, v metalurgii a ve spalovnách odpadu.",
+      "en": "In lime works and cement plants, in metal works and in waste incinerators."
+    },
+    "related": [
+      "spell.horeni_uhliku",
+      "spell.horeni_siry",
+      "spell.paleni_vapna",
+      "spell.malachit",
+      "spell.synteza_hcl",
+      "spell.med_redukce"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.stirred_reactor",
+    "type": "machine",
+    "machine": "m.stirred_reactor",
+    "kid_name": {
+      "cs": "Velký hrnec s míchadlem",
+      "en": "Big pot with a stirrer"
+    },
+    "name": {
+      "cs": "Míchaný reaktor",
+      "en": "Stirred reactor"
+    },
+    "hint": {
+      "cs": "Kádinka s tyčinkou je malý pomocník. Fabrika potřebuje jeho obřího bratra.",
+      "en": "A beaker and a glass rod are a small helper. The factory needs their giant brother."
+    },
+    "about": {
+      "cs": "V míchaném reaktoru reagují látky v kapalině: hasí se vápno, vzniká bělidlo, modrá skalice nebo mýdlo. Opravdový reaktor je velký uzavřený kotel z nerezové oceli nebo smaltovaný uvnitř, aby ho kyseliny nerozežraly. Uprostřed se točí míchadlo jako v obřím mixéru. Kolem kotle je dvojitá stěna, plášť, kterým teče horká pára nebo studená voda, takže se dá ohřívat i chladit.",
+      "en": "In the stirred reactor substances react in a liquid: lime is slaked, bleach, blue vitriol or soap is made. A real reactor is a big closed vessel of stainless steel, or enamelled inside so acids can't eat it. A stirrer turns in the middle like in a giant mixer. The vessel has a double wall, a jacket, through which hot steam or cold water flows, so it can be heated or cooled."
+    },
+    "where": {
+      "cs": "V chemických a farmaceutických závodech, v potravinářství a při výrobě barev a kosmetiky.",
+      "en": "In chemical and pharmaceutical plants, in food production and in making paints and cosmetics."
+    },
+    "related": [
+      "spell.haseni_vapna",
+      "spell.chlornan",
+      "spell.skalice_vyroba",
+      "spell.ovocna_vune",
+      "spell.mydlo",
+      "spell.hydrolyza_sacharozy",
+      "spell.hnojiva",
+      "spell.aspirin"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.boiler",
+    "type": "machine",
+    "machine": "m.boiler",
+    "kid_name": {
+      "cs": "Kotel",
+      "en": "Boiler"
+    },
+    "name": {
+      "cs": "Kotel",
+      "en": "Boiler"
+    },
+    "hint": {
+      "cs": "Stroje hladovějí po energii. Co kdybys něco spálil?",
+      "en": "Machines are hungry for energy. What if you burned something?"
+    },
+    "about": {
+      "cs": "Kotel spaluje uhlí nebo zemní plyn s kyslíkem a dává energii celé mapě; spaliny ale musí někam odejít. V opravdové elektrárně plamen v kotli ohřívá vodu v tisících trubek a mění ji na horkou páru. Pára roztočí turbínu a turbína generátor, který vyrábí elektřinu. Spaliny pak projdou pračkou a filtry a teprve potom komínem ven.",
+      "en": "The boiler burns coal or natural gas with oxygen and powers the whole map; but the flue gases have to go somewhere. In a real power station, the flame in the boiler heats water in thousands of tubes and turns it into hot steam. The steam spins a turbine, and the turbine spins a generator that makes electricity. The flue gases then pass through a scrubber and filters, and only then out of the chimney."
+    },
+    "where": {
+      "cs": "V tepelných elektrárnách a teplárnách. Menší plynový kotel možná topí i u vás doma.",
+      "en": "In thermal power stations and heating plants. A smaller gas boiler may even heat your home."
+    },
+    "related": [
+      "spell.horeni_uhliku",
+      "spell.horeni_methanu",
+      "mach.scrubber",
+      "mach.chimney"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.catalytic_reactor",
+    "type": "machine",
+    "machine": "m.catalytic_reactor",
+    "kid_name": {
+      "cs": "Věž s pomocníkem",
+      "en": "Tower with a helper"
+    },
+    "name": {
+      "cs": "Katalytický reaktor",
+      "en": "Catalytic reactor"
+    },
+    "hint": {
+      "cs": "Některé plyny se samy nepotkají, ani když je rozpálíš. Tenhle stroj má kapsu na pomocníka.",
+      "en": "Some gases won't get together even when hot. This machine has a pocket for a helper."
+    },
+    "about": {
+      "cs": "V katalytickém reaktoru reagují plyny na katalyzátoru, který vložíš do slotu: vzniká v něm oxid sírový, čpavek nebo kyselina dusičná. Bez katalyzátoru stojí. Opravdová kontaktní věž je vysoký ocelový válec s několika patry. V každém patře leží vrstva katalyzátoru ve tvaru kroužků nebo zrnek a horký plyn jimi prochází shora dolů. Mezi patry se plyn chladí, protože reakce hřeje. Reaktory na čpavek mají navíc silné stěny, protože pracují pod obrovským tlakem.",
+      "en": "In the catalytic reactor gases react on a catalyst that you put into the slot: it makes sulfur trioxide, ammonia or nitric acid. Without a catalyst it stands still. A real contact tower is a tall steel cylinder with several levels. Each level holds a layer of catalyst shaped as rings or pellets, and the hot gas passes through them from top to bottom. Between levels the gas is cooled, because the reaction gives off heat. Ammonia reactors also have very thick walls, because they work under huge pressure."
+    },
+    "where": {
+      "cs": "Ve výrobnách kyseliny sírové, čpavku a hnojiv. Malý katalyzátor má i každé auto ve výfuku.",
+      "en": "In plants making sulfuric acid, ammonia and fertilisers. Every car has a small catalyst in its exhaust too."
+    },
+    "related": [
+      "spell.kontaktni_zpusob",
+      "spell.haber",
+      "spell.ostwald",
+      "spell.hnojiva",
+      "spell.vodik_z_plynu",
+      "spell.sabatier",
+      "proc.krakovani",
+      "sub.v2o5"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.absorber",
+    "type": "machine",
+    "machine": "m.absorber",
+    "kid_name": {
+      "cs": "Polykač plynu",
+      "en": "Gas swallower"
+    },
+    "name": {
+      "cs": "Absorbér",
+      "en": "Absorber"
+    },
+    "hint": {
+      "cs": "Plyn se dá schovat do kapaliny. Postav stroj, kde se potkají.",
+      "en": "A gas can be hidden inside a liquid. Build a machine where they meet."
+    },
+    "about": {
+      "cs": "Absorbér pohlcuje plyn do kapaliny: z oxidu sírového dělá kyselinu sírovou, z chlorovodíku kyselinu chlorovodíkovou a z oxidu uhličitého sodovku. Opravdová absorpční věž je vysoký válec naplněný tisíci malými keramickými nebo plastovými kroužky. Kapalina stéká shora po kroužcích a plyn proudí zespodu proti ní. Kroužky mají obrovský povrch, takže se plyn s kapalinou potká všude.",
+      "en": "The absorber takes a gas into a liquid: it turns sulfur trioxide into sulfuric acid, hydrogen chloride into hydrochloric acid and carbon dioxide into soda water. A real absorption tower is a tall cylinder filled with thousands of small ceramic or plastic rings. The liquid trickles down over the rings and the gas flows up against it from below. The rings have a huge surface, so the gas meets the liquid everywhere."
+    },
+    "where": {
+      "cs": "Ve výrobnách kyselin, v nápojovém průmyslu a v zařízeních, která chytají plyny z továrních komínů.",
+      "en": "In acid plants, in the drinks industry and in equipment that catches gases from factory chimneys."
+    },
+    "related": [
+      "spell.kontaktni_zpusob",
+      "proc.rozpousteni_hcl",
+      "spell.sodovka"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.crystallizer",
+    "type": "machine",
+    "machine": "m.crystallizer",
+    "kid_name": {
+      "cs": "Líheň krystalů",
+      "en": "Crystal hatchery"
+    },
+    "name": {
+      "cs": "Krystalizátor",
+      "en": "Crystalliser"
+    },
+    "hint": {
+      "cs": "Ve sklenici jsi krystaly pěstoval pomalu. Fabrika na to má vlastní stroj.",
+      "en": "In a jar you grew crystals slowly. The factory has its own machine for that."
+    },
+    "about": {
+      "cs": "Krystalizátor mění roztok na krystaly: z bílého bezvodého síranu měďnatého a vody udělá modrou skalici. Opravdový krystalizátor je velká nádrž, kde se horký nasycený roztok pomalu chladí nebo odpařuje a krystaly v něm rostou. Míchadlo je drží ve vznosu, aby rostly stejnoměrně. Pak se krystaly oddělí od zbylého roztoku v odstředivce, která funguje jako ždímání v pračce.",
+      "en": "The crystalliser turns a solution into crystals: from white anhydrous copper(II) sulfate and water it makes blue vitriol. A real crystalliser is a big tank where a hot saturated solution slowly cools or evaporates and crystals grow in it. A stirrer keeps them floating so they grow evenly. Then a centrifuge, which works like the spin cycle of a washing machine, separates the crystals from the leftover solution."
+    },
+    "where": {
+      "cs": "V cukrovarech, solivarech, ve výrobě léků a hnojiv.",
+      "en": "In sugar refineries, saltworks, and in making medicines and fertilisers."
+    },
+    "related": [
+      "spell.modra_bila_modra",
+      "proc.krystalizace",
+      "sub.cuso4_5h2o"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.scrubber",
+    "type": "machine",
+    "machine": "m.scrubber",
+    "kid_name": {
+      "cs": "Pračka kouře",
+      "en": "Smoke washer"
+    },
+    "name": {
+      "cs": "Pračka plynů",
+      "en": "Gas scrubber"
+    },
+    "hint": {
+      "cs": "Když komín kouří žlutě, stromy kolem smutní. Kouř se dá vyprat.",
+      "en": "When the chimney puffs yellow smoke, the trees around get sad. Smoke can be washed."
+    },
+    "about": {
+      "cs": "Pračka plynů čistí odplyn dřív, než odejde komínem: oxid siřičitý chytí vápencem a vznikne sádrovec. Eko-skóre mapy pak neklesá. Opravdová pračka spalin je obří věž vedle elektrárny. Dovnitř se zespodu žene kouř a shora se do něj z mnoha trysek stříká voda s rozemletým vápencem, jako hustý déšť. Na dně se sbírá kaše sádrovce a čistší plyn odchází nahoru.",
+      "en": "The gas scrubber cleans waste gas before it leaves through the chimney: it catches sulfur dioxide with limestone and gypsum forms. The map's eco score then does not drop. A real flue gas scrubber is a giant tower next to a power station. Smoke is driven in at the bottom, and from many nozzles at the top water with ground limestone is sprayed into it like heavy rain. Gypsum slurry collects at the bottom and cleaner gas goes out at the top."
+    },
+    "where": {
+      "cs": "U uhelných elektráren a tepláren. Díky nim je v Česku od devadesátých let mnohem méně kyselých dešťů.",
+      "en": "At coal-fired power and heating plants. Thanks to them, Czechia has had far less acid rain since the 1990s."
+    },
+    "related": [
+      "spell.odsireni",
+      "spell.horeni_siry",
+      "mach.chimney"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.solar_panel",
+    "type": "machine",
+    "machine": "m.solar_panel",
+    "kid_name": {
+      "cs": "Sluneční deska",
+      "en": "Sun plate"
+    },
+    "name": {
+      "cs": "Solární panel",
+      "en": "Solar panel"
+    },
+    "hint": {
+      "cs": "Energie se dá získat i bez ohně a kouře. Stačí se podívat nahoru.",
+      "en": "You can get energy without fire or smoke. Just look up."
+    },
+    "about": {
+      "cs": "Solární panel dává energii bez paliva a bez spalin, takže eko-skóre nekazí. Opravdový panel je složený z tenkých destiček křemíku pod sklem. Když na ně dopadne světlo, uvolní v křemíku elektrony a ty tečou jako elektrický proud. Nic se v něm nehýbe, nic nehoří a nic se nespotřebuje. Svítí-li slunce méně, dává i méně proudu.",
+      "en": "The solar panel gives energy with no fuel and no flue gas, so it doesn't spoil the eco score. A real panel is made of thin wafers of silicon under glass. When light falls on them, it frees electrons in the silicon, and they flow as electric current. Nothing moves, nothing burns and nothing is used up. When the sun shines less, it also gives less current."
+    },
+    "where": {
+      "cs": "Na střechách domů, na polích ve slunečních elektrárnách, na kalkulačkách i na vesmírných stanicích.",
+      "en": "On house roofs, in solar farms in fields, on calculators and on space stations."
+    },
+    "related": [
+      "mach.electrolyzer",
+      "mach.boiler"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.chimney",
+    "type": "machine",
+    "machine": "m.chimney",
+    "kid_name": {
+      "cs": "Komín",
+      "en": "Chimney"
+    },
+    "name": {
+      "cs": "Komín",
+      "en": "Chimney"
+    },
+    "hint": {
+      "cs": "Když už není kam s nějakým plynem, existuje nouzové řešení. Stromy z něj radost mít nebudou.",
+      "en": "When a gas has nowhere else to go, there is an emergency way out. The trees won't be happy about it."
+    },
+    "about": {
+      "cs": "Komín pustí ven cokoli, co mu pošleš, a stroj před ním se nezastaví. Za každý vypuštěný balíček ale klesne eko-skóre: oxid siřičitý přinese kyselý déšť, oxid uhličitý opar. Lepší je výstup využít v jiné výrobě. Opravdové komíny jsou vysoké, aby plyny odnesl vítr daleko, ale dnes se spaliny před komínem nejdřív čistí v pračkách a filtrech.",
+      "en": "The chimney lets out anything you send it, so the machine before it doesn't stop. But every package released lowers the eco score: sulfur dioxide brings acid rain, carbon dioxide haze. It is better to use the output in another product. Real chimneys are tall so that wind carries the gases far away, but today flue gases are cleaned in scrubbers and filters before they reach the chimney."
+    },
+    "where": {
+      "cs": "U elektráren, tepláren, továren i na střeše domu. Nejvyšší tovární komíny měří přes 300 metrů.",
+      "en": "At power stations, heating plants, factories and on house roofs. The tallest factory chimneys are over 300 metres high."
+    },
+    "related": [
+      "mach.scrubber",
+      "spell.odsireni"
+    ],
     "reviewed": false
   }
 ]

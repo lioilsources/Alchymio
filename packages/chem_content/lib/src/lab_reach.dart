@@ -2,7 +2,8 @@ import 'package:chem_core/chem_core.dart';
 
 import 'loader.dart';
 
-/// What a player can reach in the LAB alone, starting from the shelf bottles
+/// What a player can reach in the LAB, starting from the shelf bottles
+/// (by default the fixed ones; [GameReach] adds bottles from the warehouse)
 /// and air: reactions (reverse directions as `id:reverse`), substances and
 /// the cards they unlock. Used by validator point 7 and the Lexikon.
 class LabReach {
@@ -12,10 +13,10 @@ class LabReach {
   final Set<String> substances;
   final Set<String> cards;
 
-  factory LabReach.of(ChemContent c) {
+  factory LabReach.of(ChemContent c, {Set<String>? bottles}) {
     final have = <String>{'o2'};
     for (final r in c.reagents.values) {
-      if (!r.later) have.addAll(r.perDose.keys);
+      if (bottles == null ? !r.later : bottles.contains(r.id)) have.addAll(r.perDose.keys);
     }
     bool labCan(Conditions k) =>
         !k.current &&
@@ -51,13 +52,16 @@ class LabReach {
       for (final id in rx) c.reactions[id.split(':').first]!.card,
       for (final d in c.detections)
         if (d.needs.every(have.contains)) d.card,
-      for (final x in c.experiments.values) ...x.rewardCards,
+      for (final x in c.experiments.values)
+        if (x.bottles.every((b) => bottles == null ? !c.reagents[b]!.later : bottles.contains(b)))
+          ...x.rewardCards,
       for (final k in c.cards.values)
         if (k.type == 'warning') k.id,
       for (final k in c.cards.values)
         if (k.type == 'substance' && have.contains(k.subject)) k.id,
       for (final k in c.cards.values)
-        if (k.type == 'equipment' && {'M1', 'M2'}.contains(c.equipment[k.subject]?.milestone)) k.id,
+        if (k.type == 'equipment' && {'M1', 'M2', 'M4'}.contains(c.equipment[k.subject]?.milestone))
+          k.id,
     };
     return LabReach._(rx, have, cards);
   }

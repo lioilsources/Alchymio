@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:chem_core/chem_core.dart';
 
 import 'content_models.dart';
+import 'families.dart';
 
 /// One problem found while loading or validating content.
 class Issue {
@@ -45,11 +46,20 @@ class ChemContent {
   final List<Issue> loadIssues = [];
 
   int contentVersion = 0;
+
+  /// Chapters in the released game (validator §11.6, §11.7).
+  int releasedChapters = 3;
   final Map<String, Substance> substances = {};
   final Map<String, Material> materials = {};
   final Map<String, Reagent> reagents = {};
   final Map<String, Reaction> reactions = {};
   final Map<String, Process> processes = {};
+
+  /// Reactions derived by rule families (§6.4 B), also in [reactions].
+  final Map<String, String> familyOf = {};
+
+  /// Family pairs left out because a product is missing (validator §11.9).
+  final List<String> familySkipped = [];
   final Map<String, Card> cards = {};
   final Map<String, Machine> machines = {};
   final Map<String, Equipment> equipment = {};
@@ -93,7 +103,10 @@ class ChemContent {
 
   void _parse() {
     final meta = raw['meta.json'];
-    if (meta is Map) contentVersion = meta['content_version'] as int? ?? 0;
+    if (meta is Map) {
+      contentVersion = meta['content_version'] as int? ?? 0;
+      releasedChapters = meta['released_chapters'] as int? ?? 3;
+    }
 
     void each<T>(
       String file,
@@ -126,6 +139,13 @@ class ChemContent {
     each('materials.json', Material.fromJson, (id, v) => materials[id] = v);
     each('reagents.json', Reagent.fromJson, (id, v) => reagents[id] = v);
     each('reactions.json', Reaction.fromJson, (id, v) => reactions[id] = v);
+    final fam = deriveFamilies(substances, reactions.values);
+    for (final r in fam.reactions) {
+      reactions[r.id] = r;
+      fileOf[r.id] = 'families';
+    }
+    familyOf.addAll(fam.familyOf);
+    familySkipped.addAll(fam.skipped);
     each('processes.json', Process.fromJson, (id, v) => processes[id] = v);
     each('cards.json', Card.fromJson, (id, v) => cards[id] = v);
     each('machines.json', Machine.fromJson, (id, v) => machines[id] = v);

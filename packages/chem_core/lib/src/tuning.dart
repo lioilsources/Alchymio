@@ -41,6 +41,15 @@ abstract final class Tuning {
   /// free water per dose of salt; below it, water re-forms the crystals.
   static const double hydrateDissolveRatio = 2;
 
+  /// Big Show (XXL): vessels drawn this many times larger…
+  static const double showScale = 2.4;
+
+  /// …holding and getting this many times more per dose.
+  static const double showDoses = 6;
+
+  /// Seconds the indicator paper stays visible after dipping.
+  static const double paperSeconds = 6;
+
   /// Amounts below this are treated as zero and removed.
   static const double epsilon = 1e-9;
 }

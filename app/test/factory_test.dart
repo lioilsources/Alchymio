@@ -1,6 +1,8 @@
 import 'dart:convert';
 
+import 'package:chemomat/app_state.dart';
 import 'package:chemomat/factory/factory_controller.dart';
+import 'package:chemomat/lab/lab_controller.dart';
 import 'package:chemomat/lab/progress.dart';
 import 'package:factory_core/factory_core.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -97,5 +99,33 @@ void main() {
     c.pick('m.furnace');
     expect(c.selected, isNull);
     expect(c.palette, containsAll(['p.belt', 'm.pump', 'm.furnace']));
+  });
+
+  test('LAB and Factory feed each other: samples, blueprints, cards', () {
+    final lab = LabController(content)..wearGoggles();
+    final f = FactoryController(content);
+    linkLabAndFactory(lab, f);
+
+    // A warehouse sample of 10 packets puts the bottle on the shelf.
+    expect(lab.shelfIds, isNot(contains('bottle.h2so4_zr')));
+    f.state.storage['h2so4'] = 9;
+    f.state.warehouse.dispense = null;
+    f.state.samples.add('h2so4');
+    f.advance(0.1);
+    expect(lab.shelfIds, contains('bottle.h2so4_zr'));
+    expect(f.drainNews().map((n) => n.id), contains('bottle.h2so4_zr'));
+
+    // A discovery in the LAB unlocks the furnace recipe for sulphur.
+    final furnace = f.catalog.machines['m.furnace']!;
+    final burn = furnace.recipes.indexWhere((r) => r.key == 'rx.s_horeni');
+    expect(f.state.recipeLocked(furnace, furnace.recipes[burn]), isTrue);
+    lab.onBlueprint!('rx.s_horeni');
+    expect(f.state.recipeLocked(furnace, furnace.recipes[burn]), isFalse);
+
+    // Building a machine opens its Lexikon card.
+    f.state.coins = 1000;
+    f.state.build('m.evaporator', 6, 6);
+    f.advance(0.1);
+    expect(lab.progress.cards, contains('mach.evaporator'));
   });
 }

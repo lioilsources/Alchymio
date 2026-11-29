@@ -58,7 +58,7 @@ void main() {
     expect(first.id, 'c.k1.sul');
     final coins = f.coins;
     expect(f.deliver(first.id), isTrue);
-    expect(f.coins, coins + 100);
+    expect(f.coins, coins + 120); // with the clean-production bonus
     expect(f.unlocks, contains('m.air_collector'));
     expect(f.openContracts().first.id, 'c.k1.voda');
   });

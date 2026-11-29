@@ -104,9 +104,9 @@
     "~~~.............................",
     "~~~.............................",
     "~~~.............................",
-    "~~~~......##....................",
-    "~~~~.......#....................",
-    "~~~~................ccc.........",
+    "~~~~......##..............sss...",
+    "~~~~.......#..............sss...",
+    "~~~~................ccc...sss...",
     "~~~~................ccc.........",
     "~~~~................ccc.........",
     "~~~~~...........................",
@@ -126,9 +126,9 @@
     "~~~~.............lll............",
     "~~~~.............lll............",
     "~~~~.....##......lll............",
-    "~~~~......#.....................",
-    "~~~~.................#..........",
-    "~~~~............................",
+    "~~~~......#...............mmm...",
+    "~~~~.................#....mmm...",
+    "~~~~......................mmm...",
     "~~~~............................",
     "~~~............##...............",
     "~~~.............................",
@@ -136,11 +136,15 @@
    ],
    "deposits": {
     "c": "c",
-    "l": "caco3"
+    "l": "caco3",
+    "s": "s",
+    "m": "cu2co3_oh_2"
    },
    "deposit_unlocks": {
     "c": "dep.uhli",
-    "l": "dep.vapenec"
+    "l": "dep.vapenec",
+    "s": "dep.sira",
+    "m": "dep.malachit"
    },
    "build_width": 24,
    "storage_at": [
@@ -229,6 +233,62 @@
     "en": "firefighters"
    },
    "color": "#EF5350"
+  },
+  {
+   "id": "npc.vinar",
+   "names": {
+    "cs": "vinař",
+    "en": "winemaker"
+   },
+   "color": "#8E24AA"
+  },
+  {
+   "id": "npc.autoservis",
+   "names": {
+    "cs": "automechanička",
+    "en": "car mechanic"
+   },
+   "color": "#546E7A"
+  },
+  {
+   "id": "npc.stukater",
+   "names": {
+    "cs": "štukatér",
+    "en": "plasterer"
+   },
+   "color": "#BCAAA4"
+  },
+  {
+   "id": "npc.mydlar",
+   "names": {
+    "cs": "mydlářka",
+    "en": "soap maker"
+   },
+   "color": "#AED581"
+  },
+  {
+   "id": "npc.plavcik",
+   "names": {
+    "cs": "plavčík",
+    "en": "lifeguard"
+   },
+   "color": "#29B6F6"
+  },
+  {
+   "id": "npc.zamecnice",
+   "names": {
+    "cs": "zámečnice",
+    "en": "metalworker"
+   },
+   "color": "#FF8A65"
+  },
+  {
+   "id": "npc.zahradnik",
+   "names": {
+    "cs": "zahradník",
+    "en": "gardener"
+   },
+   "color": "#66BB6A"
   }
  ],
  "contracts": [
@@ -402,7 +462,124 @@
    "reward": {
     "coins": 600,
     "unlock": [
-     "chapter.3"
+     "chapter.3",
+     "dep.sira"
+    ]
+   }
+  },
+  {
+   "id": "c.k3.vinar",
+   "giver": "npc.vinar",
+   "chapter": 3,
+   "wants": [
+    {
+     "s": "so2",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 500,
+    "unlock": [
+     "m.catalytic_reactor",
+     "cat.v2o5",
+     "m.absorber"
+    ]
+   }
+  },
+  {
+   "id": "c.k3.akumulatory",
+   "giver": "npc.autoservis",
+   "chapter": 3,
+   "wants": [
+    {
+     "s": "h2so4",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 700,
+    "unlock": [
+     "m.scrubber"
+    ]
+   }
+  },
+  {
+   "id": "c.k3.sadra",
+   "giver": "npc.stukater",
+   "chapter": 3,
+   "wants": [
+    {
+     "s": "caso4_2h2o",
+     "n": 30
+    }
+   ],
+   "reward": {
+    "coins": 600,
+    "unlock": [
+     "m.crystallizer",
+     "dep.malachit"
+    ]
+   }
+  },
+  {
+   "id": "c.k3.mydlo",
+   "giver": "npc.mydlar",
+   "chapter": 3,
+   "wants": [
+    {
+     "s": "naoh",
+     "n": 50
+    }
+   ],
+   "reward": {
+    "coins": 600,
+    "unlock": []
+   }
+  },
+  {
+   "id": "c.k3.bazen",
+   "giver": "npc.plavcik",
+   "chapter": 3,
+   "wants": [
+    {
+     "s": "cl2",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 600,
+    "unlock": []
+   }
+  },
+  {
+   "id": "c.k3.rez",
+   "giver": "npc.zamecnice",
+   "chapter": 3,
+   "wants": [
+    {
+     "s": "hcl",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 700,
+    "unlock": []
+   }
+  },
+  {
+   "id": "c.k3.skalice",
+   "giver": "npc.zahradnik",
+   "chapter": 3,
+   "wants": [
+    {
+     "s": "cuso4_5h2o",
+     "n": 30
+    }
+   ],
+   "reward": {
+    "coins": 900,
+    "unlock": [
+     "chapter.4"
     ]
    }
   }

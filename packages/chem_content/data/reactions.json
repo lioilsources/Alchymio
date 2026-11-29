@@ -281,7 +281,8 @@
     ],
     "safety": "school",
     "card": "spell.horeni_siry",
-    "reviewed": false
+    "reviewed": false,
+    "blueprint": "m.furnace"
   },
   {
     "id": "rx.fe_horeni",
@@ -835,7 +836,8 @@
     "fx": [],
     "safety": "school",
     "card": "spell.skalice_vyroba",
-    "reviewed": false
+    "reviewed": false,
+    "blueprint": "m.stirred_reactor"
   },
   {
     "id": "rx.siran_amonny",

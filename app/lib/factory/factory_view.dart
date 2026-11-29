@@ -24,6 +24,10 @@ IconData machineIcon(String def) => switch (def) {
   'm.boiler' => Icons.factory,
   'm.stirred_reactor' => Icons.blender,
   'm.chimney' => Icons.cloud,
+  'm.catalytic_reactor' => Icons.hive,
+  'm.absorber' => Icons.water_drop,
+  'm.crystallizer' => Icons.diamond,
+  'm.scrubber' => Icons.cleaning_services,
   'p.belt' => Icons.double_arrow,
   'p.pipe' => Icons.horizontal_rule,
   'p.splitter' => Icons.call_split,
@@ -130,6 +134,7 @@ class _MapLayer extends Component {
   @override
   void render(Canvas canvas) {
     _tiles(canvas);
+    _pollution(canvas);
     final dim = c.flows;
     if (dim) {
       // "Co kam teče": the map goes dark so the flows stand out.
@@ -153,6 +158,23 @@ class _MapLayer extends Component {
       }
     }
     _guide(canvas);
+  }
+
+  /// What went up the chimneys shows (§5.7): sulphur dioxide yellows the
+  /// land (acid rain), carbon dioxide hangs as haze. Never a defeat.
+  void _pollution(Canvas canvas) {
+    final m = s.map;
+    final all = cellRect((0, 0), m.width, m.height);
+    final so2 = s.vented['so2'] ?? 0;
+    final co2 = s.vented['co2'] ?? 0;
+    if (so2 > 0) {
+      final a = (so2 / 400).clamp(0.0, 0.35);
+      canvas.drawRect(all, Paint()..color = const Color(0xFFD4C21A).withValues(alpha: a));
+    }
+    if (co2 > 0) {
+      final a = (co2 / 800).clamp(0.0, 0.3);
+      canvas.drawRect(all, Paint()..color = const Color(0xFFB0BEC5).withValues(alpha: a));
+    }
   }
 
   void _tiles(Canvas canvas) {

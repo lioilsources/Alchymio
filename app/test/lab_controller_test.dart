@@ -1,6 +1,8 @@
 import 'package:chem_content/chem_content.dart';
 import 'package:chem_content/io.dart';
+import 'package:chem_core/chem_core.dart';
 import 'package:chemomat/lab/lab_controller.dart';
+import 'package:chemomat/lab/progress.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final content = loadContentDir('../packages/chem_content/data');
@@ -11,10 +13,22 @@ void tickFor(LabController c, double seconds) {
   }
 }
 
+/// Progress as if the warehouse had sent every sample (§5.8).
+ProgressStore withSamples() => ProgressStore()
+  ..samples.addAll({
+    for (final b in content.reagents.values)
+      if (b.storage != null) b.storage!,
+  });
+
 /// Plays an experiment with taps only, the way a child would.
-LabController play(String id, {bool predictRight = true}) {
-  final c = LabController(content)..wearGoggles();
-  c.startExperiment(id);
+LabController play(
+  String id, {
+  bool predictRight = true,
+  bool show = false,
+  ProgressStore? progress,
+}) {
+  final c = LabController(content, progress: progress ?? withSamples())..wearGoggles();
+  c.startExperiment(id, show: show);
   final x = content.experiments[id]!;
   final perKind = <String, int>{};
   for (var i = 0; i < x.steps.length; i++) {
@@ -23,7 +37,7 @@ LabController play(String id, {bool predictRight = true}) {
       case AddStep(:final what, :final to, :final min):
         final targets = c.vessels.where((v) => v.equipment.id == to).toList();
         final isLast = i == x.steps.length - 1;
-        final list = isLast && x.success.event == 'colors'
+        final list = isLast && const {'colors', 'papers'}.contains(x.success.event)
             ? targets
             : [targets[(perKind[to] = (perKind[to] ?? -1) + 1) % targets.length]];
         if (x.success.reverse && i > c.tracker!.predictIndex) {
@@ -88,6 +102,18 @@ LabController play(String id, {bool predictRight = true}) {
       case HourglassStep():
         c.toggleHourglass();
         expect(c.fastTime, isTrue);
+      case MeasureStep(:final vessel):
+        c.selectTool(LabTool.thermometer);
+        c.tapVessel(c.vessels.firstWhere((v) => v.equipment.id == vessel).id);
+        c.selectTool(LabTool.thermometer);
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: thermometer');
+      case DipStep(:final vessel):
+        c.selectTool(LabTool.paper);
+        for (final v in c.vessels.where((v) => v.equipment.id == vessel)) {
+          c.tapVessel(v.id);
+        }
+        c.selectTool(LabTool.paper);
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: paper');
     }
   }
   tickFor(c, 90);
@@ -177,10 +203,10 @@ void main() {
   });
 
   test('every pair of shelf bottles gives a reaction or a line, never a crash', () {
-    final bottles = [...content.reagents.values.where((r) => !r.later)];
+    final bottles = [...content.reagents.values.where((r) => !r.later || r.storage != null)];
     for (final a in bottles) {
       for (final b in bottles) {
-        final c = LabController(content)..wearGoggles();
+        final c = LabController(content, progress: withSamples())..wearGoggles();
         final v = c.placeVessel('eq.beaker', 600)!;
         c.addBottle(v, a.id);
         c.line = null;
@@ -191,5 +217,77 @@ void main() {
         expect(reacted || c.line != null || colored, isTrue, reason: '${a.id} + ${b.id}');
       }
     }
+  });
+
+  test('a warehouse sample puts a later bottle on the school shelf for good', () {
+    final c = LabController(content);
+    bool has(String id) => c.shelf(Shelf.school).any((b) => b.id == id);
+    expect(has('bottle.h2so4_zr'), isFalse);
+    c.progress.samples.add('h2so4');
+    c.refreshShelf();
+    expect(has('bottle.h2so4_zr'), isTrue);
+    expect(c.supply.canTake(content.reagents['bottle.h2so4_zr']!, 1), isTrue);
+    expect(has('bottle.agno3'), isFalse); // not made by the Factory yet
+  });
+
+  test('burning sulphur in the hood sends a blueprint to the Factory', () {
+    final c = LabController(content)..wearGoggles();
+    final sent = <String>[];
+    c.onBlueprint = sent.add;
+    c.placeVessel('eq.burner', 1460);
+    final v = c.placeVessel('eq.crucible', 1460)!;
+    c.tapBottle('bottle.s');
+    c.addBottle(v, 'bottle.s');
+    while (c.burnerLevel < 3) {
+      c.tapBurner();
+    }
+    tickFor(c, 20);
+    expect(sent, ['rx.s_horeni']);
+    expect(c.blueprintShown, 'rx.s_horeni');
+  });
+
+  test('the indicator paper shows the pH step; dry paper says so', () {
+    final c = LabController(content)..wearGoggles();
+    final v = c.placeVessel('eq.test_tube', 600)!;
+    c.selectTool(LabTool.paper);
+    c.tapVessel(v.id);
+    expect(v.paperPh, isNull);
+    expect((c.line as SimpleLine).key, 'paperDry');
+    c.selectTool(LabTool.paper);
+    c.tapBottle('bottle.ocet');
+    c.addBottle(v, 'bottle.ocet');
+    c.selectTool(LabTool.paper);
+    c.tapVessel(v.id);
+    expect(v.paperPh, 3);
+    expect(c.paperColor(3), isNotNull);
+  });
+
+  test('the thermometer shows the lime getting hot', () {
+    final c = LabController(content, progress: withSamples())..wearGoggles();
+    final v = c.placeVessel('eq.beaker', 600)!;
+    c.selectTool(LabTool.thermometer);
+    c.tapVessel(v.id);
+    expect(v.thermometer, isTrue);
+    c.selectTool(LabTool.thermometer);
+    c.tapBottle('bottle.cao');
+    c.addBottle(v, 'bottle.cao');
+    c.tapBottle('bottle.voda');
+    c.addBottle(v, 'bottle.voda');
+    tickFor(c, 5);
+    expect(v.vessel.temperature, greaterThan(35));
+  });
+
+  test('the big show opens with the prediction star and takes nothing', () {
+    final p = withSamples();
+    final x = content.experiments['exp.sopka']!;
+    expect(p.showUnlocked(x), isFalse);
+    play('exp.sopka', progress: p, predictRight: false);
+    expect(p.showUnlocked(x), isFalse);
+    play('exp.sopka', progress: p);
+    expect(p.showUnlocked(x), isTrue);
+    final c = play('exp.sopka', progress: p, show: true);
+    expect(c.result, isNotNull);
+    expect(c.vessels.first.scale, greaterThan(2));
+    expect(c.vessels.first.vessel.capacityMl, greaterThan(1000));
   });
 }

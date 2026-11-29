@@ -15,10 +15,14 @@ void main(List<String> args) {
   stdout.writeln(
     'content_version ${content.contentVersion}: '
     '${content.substances.length} substances, ${content.materials.length} materials, '
-    '${content.reagents.length} bottles, ${report.reactionCount} reactions, '
+    '${content.reagents.length} bottles, ${report.reactionCount} reactions '
+    '(+${report.familyCount} from rule families), '
     '${report.processCount} processes, ${content.cards.length} cards, '
-    '${content.machines.length} machines, ${report.reachableCards} cards reachable in the LAB',
+    '${content.machines.length} machines, ${report.reachableCards} cards reachable',
   );
+  for (final n in report.notes) {
+    stdout.writeln('  note: $n');
+  }
   report.reviewed.forEach((type, v) {
     stdout.writeln('  reviewed $type: ${v.$1} yes, ${v.$2} no');
   });

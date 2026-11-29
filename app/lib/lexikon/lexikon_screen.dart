@@ -7,6 +7,7 @@ import '../lab/lab_controller.dart';
 import '../lab/widgets/bits.dart';
 import '../lab/widgets/painters.dart';
 import '../parental_gate.dart';
+import '../factory/factory_view.dart' show machineIcon;
 import 'equation_view.dart';
 import 'notation.dart';
 
@@ -15,7 +16,7 @@ const _tile = Color(0xFF3D5A80);
 const _accent = Color(0xFFFFE066);
 
 /// Card groups shown as tabs; `element` is the periodic table (§7.4).
-const lexikonTabs = ['spell', 'substance', 'equipment', 'process', 'element'];
+const lexikonTabs = ['spell', 'substance', 'equipment', 'machine', 'process', 'element'];
 
 /// The Lexikon of spells (§7): a grid per card type, silhouettes for locked
 /// cards, collection percentages, and the periodic table.
@@ -32,13 +33,15 @@ class LexikonScreen extends StatefulWidget {
 
 class _LexikonScreenState extends State<LexikonScreen> {
   String _tab = 'spell';
-  late final Set<String> _reach = widget.controller.reach.cards;
+  late final Set<String> _reach = widget.controller.game.cards;
 
   LabController get c => widget.controller;
 
   List<Card> _cards(String tab) => [
     for (final k in c.content.cards.values)
-      if (_reach.contains(k.id) && (k.type == tab || (tab == 'process' && k.type == 'warning'))) k,
+      if (_reach.contains(k.id) &&
+          (k.type == tab || (tab == 'process' && (k.type == 'warning' || k.type == 'concept'))))
+        k,
   ];
 
   bool _open(Card k) => cardUnlocked(c.content, c.progress.cards, c.progress.seen, k);
@@ -130,6 +133,7 @@ String tabLabel(AppLocalizations l, String t) => switch (t) {
   'substance' => l.typeSubstance,
   'equipment' => l.typeEquipment,
   'process' => l.typeProcess,
+  'machine' => l.typeMachine,
   _ => l.typeElement,
 };
 
@@ -220,6 +224,8 @@ class _CardPicture extends StatelessWidget {
       'substance' => Center(child: MatterDot(content, card.subject!, size: 48)),
       'equipment' => Icon(equipmentIcon(card.subject!), size: 54, color: Colors.white),
       'warning' => const Icon(Icons.warning_amber_rounded, size: 58, color: Color(0xFFFF8A65)),
+      'machine' => Icon(machineIcon(card.subject!), size: 54, color: const Color(0xFFB0BEC5)),
+      'concept' => const Icon(Icons.lightbulb, size: 54, color: Color(0xFFFFE066)),
       _ => CustomPaint(painter: FxIconPainter(seePictures(controller, card).first)),
     };
     if (!dark) return w;
@@ -246,6 +252,8 @@ IconData equipmentIcon(String id) => switch (id) {
   'eq.crucible' => Icons.coffee,
   'eq.balloon' => Icons.bubble_chart,
   'eq.hourglass' => Icons.hourglass_bottom,
+  'eq.thermometer' => Icons.thermostat,
+  'eq.ph_paper' => Icons.receipt_long,
   _ => Icons.handyman,
 };
 
@@ -310,7 +318,13 @@ class _CardPageState extends State<CardPage> {
     final x = c.experimentFor(k.id);
     final home = x == null ? null : content.homeGuides[x.home];
     final rxs = [for (final id in k.rx) content.reactions[id]].whereType<Reaction>().toList();
-    final canTry = k.type != 'warning' && (x != null || k.type == 'spell');
+    final canTry =
+        k.type != 'warning' &&
+        (x != null || (k.type == 'spell' && k.rx.any((r) => c.reach.reactions.contains(r))));
+    // "Vyrob ve velkém" (§7.2): the machine that runs one of the card's reactions.
+    final makeIn = k.type == 'spell' || k.type == 'process' ? c.machineFor(k) : null;
+    // Only cards of the released chapters; later ones would stay silhouettes.
+    final related = k.related.where(c.game.cards.contains).toList();
     return Scaffold(
       backgroundColor: _bg,
       body: SafeArea(
@@ -355,6 +369,14 @@ class _CardPageState extends State<CardPage> {
                     icon: const Icon(Icons.science),
                     label: Text(l.tryIt),
                   ),
+                if (makeIn != null && c.onMakeBig != null) ...[
+                  const SizedBox(width: 8),
+                  FilledButton.tonalIcon(
+                    onPressed: () => c.onMakeBig!(makeIn),
+                    icon: const Icon(Icons.factory),
+                    label: Text(l.makeBig),
+                  ),
+                ],
               ],
             ),
             if (k.type == 'substance') ..._substance(context, l, level),
@@ -401,13 +423,13 @@ class _CardPageState extends State<CardPage> {
             if (k.where != null) ...[_Section(l.sectionWhere), _Body(tr(context, k.where!))],
             if (rxs.isNotEmpty) ..._safety(context, l, rxs),
             if (x != null) ..._needs(context, l, x),
-            if (k.related.isNotEmpty) ...[
+            if (related.isNotEmpty) ...[
               _Section(l.sectionRelated),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  for (final id in k.related)
+                  for (final id in related)
                     if (content.cards[id] case final r?)
                       ActionChip(
                         label: Text(

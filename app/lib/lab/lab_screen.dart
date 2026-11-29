@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:chem_content/chem_content.dart';
 import 'package:chem_core/chem_core.dart' hide Material;
 import 'package:flame/game.dart';
@@ -120,7 +122,16 @@ class _LabScreenState extends State<LabScreen> with SingleTickerProviderStateMix
                     c.startExperiment(id);
                     setState(() => _catalog = false);
                   },
+                  onShow: (id) {
+                    c.startExperiment(id, show: true);
+                    setState(() => _catalog = false);
+                  },
                   onClose: () => setState(() => _catalog = false),
+                ),
+              if (c.blueprintShown != null)
+                _BlueprintFlight(
+                  key: ValueKey(c.blueprintShown),
+                  onDone: () => setState(() => c.blueprintShown = null),
                 ),
               if (c.result != null)
                 _Result(
@@ -370,6 +381,8 @@ class _DrawerBar extends StatelessWidget {
                 toggle(LabTool.rod, 'eq.rod'),
                 toggle(LabTool.splint, 'eq.splint'),
                 toggle(LabTool.balloon, 'eq.balloon'),
+                toggle(LabTool.thermometer, 'eq.thermometer'),
+                toggle(LabTool.paper, 'eq.ph_paper'),
                 GestureDetector(
                   onTap: c.toggleHourglass,
                   child: _ToolTile(
@@ -582,6 +595,14 @@ class _StepsPanel extends StatelessWidget {
         vesselIcon(vessel),
       ],
       HourglassStep() => [Icon(equipmentIcon('eq.hourglass'), color: Colors.white)],
+      MeasureStep(:final vessel) => [
+        Icon(equipmentIcon('eq.thermometer'), color: Colors.white),
+        vesselIcon(vessel),
+      ],
+      DipStep(:final vessel) => [
+        Icon(equipmentIcon('eq.ph_paper'), color: const Color(0xFFF2D21B)),
+        vesselIcon(vessel),
+      ],
     };
   }
 }
@@ -658,9 +679,15 @@ class _Prediction extends StatelessWidget {
 // ------------------------------------------------------------------ catalog
 
 class _Catalog extends StatelessWidget {
-  const _Catalog({required this.controller, required this.onPick, required this.onClose});
+  const _Catalog({
+    required this.controller,
+    required this.onPick,
+    required this.onShow,
+    required this.onClose,
+  });
   final LabController controller;
   final ValueChanged<String> onPick;
+  final ValueChanged<String> onShow;
   final VoidCallback onClose;
 
   @override
@@ -701,11 +728,11 @@ class _Catalog extends StatelessWidget {
                 children: [
                   for (final x in exps)
                     Material(
-                      color: const Color(0xFF3D5A80),
+                      color: _playable(x) ? const Color(0xFF3D5A80) : const Color(0xFF37474F),
                       borderRadius: BorderRadius.circular(20),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(20),
-                        onTap: () => onPick(x.id),
+                        onTap: _playable(x) ? () => onPick(x.id) : null,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -735,6 +762,40 @@ class _Catalog extends StatelessWidget {
                                   ),
                               ],
                             ),
+                            if (!_playable(x))
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 8),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    const Icon(Icons.factory, color: Colors.white54, size: 18),
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: Text(
+                                        l.catalogNeedsFactory,
+                                        textAlign: TextAlign.center,
+                                        style: const TextStyle(color: Colors.white54, fontSize: 12),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            if (x.show)
+                              Tooltip(
+                                message: l.bigShowLocked,
+                                child: TextButton.icon(
+                                  onPressed: controller.progress.showUnlocked(x) && _playable(x)
+                                      ? () => onShow(x.id)
+                                      : null,
+                                  icon: Icon(
+                                    controller.progress.showUnlocked(x)
+                                        ? Icons.celebration
+                                        : Icons.lock,
+                                    size: 18,
+                                  ),
+                                  label: Text(l.bigShow),
+                                ),
+                              ),
                           ],
                         ),
                       ),
@@ -751,6 +812,79 @@ class _Catalog extends StatelessWidget {
   String _picture(Experiment x) {
     final p = x.steps.whereType<PredictStep>().first;
     return p.options[p.answer];
+  }
+
+  /// Every bottle is on the shelf (some come from the warehouse, §5.8).
+  bool _playable(Experiment x) =>
+      x.bottles.every((b) => controller.onShelf(controller.content.reagents[b]!));
+}
+
+// ------------------------------------------------------------------ blueprint
+
+/// "From the test tube to the factory" (§14 M4): a test tube flies to the
+/// factory button and turns into a blueprint.
+class _BlueprintFlight extends StatefulWidget {
+  const _BlueprintFlight({super.key, required this.onDone});
+  final VoidCallback onDone;
+
+  @override
+  State<_BlueprintFlight> createState() => _BlueprintFlightState();
+}
+
+class _BlueprintFlightState extends State<_BlueprintFlight> with SingleTickerProviderStateMixin {
+  late final AnimationController _a = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  )..forward().whenComplete(widget.onDone);
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Positioned.fill(
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _a,
+          builder: (context, _) {
+            final t = Curves.easeInOut.transform(_a.value);
+            final size = MediaQuery.sizeOf(context);
+            // From the middle of the table to the drawer, where the factory button is.
+            final from = Offset(size.width * 0.45, size.height * 0.45);
+            final to = Offset(size.width * 0.62, size.height - 60);
+            final p = Offset.lerp(from, to, t)! + Offset(0, -math.sin(t * math.pi) * 140);
+            final blueprint = t > 0.5;
+            return Stack(
+              children: [
+                Positioned(
+                  left: p.dx - 32,
+                  top: p.dy - 32,
+                  child: Transform.scale(
+                    scale: 1.4 - t * 0.6,
+                    child: Icon(
+                      blueprint ? Icons.description : Icons.science,
+                      size: 64,
+                      color: blueprint ? const Color(0xFF64B5F6) : const Color(0xFFFFE066),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  left: to.dx - 36,
+                  top: to.dy - 36,
+                  child: Opacity(
+                    opacity: t,
+                    child: const Icon(Icons.factory, size: 72, color: Colors.white),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    );
   }
 }
 

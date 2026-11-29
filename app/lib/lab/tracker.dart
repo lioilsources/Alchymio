@@ -16,7 +16,12 @@ class ExperimentTracker {
   final Set<String> _flamed = {};
   final Set<String> _dried = {};
   final Set<String> _balloons = {};
+  final Set<String> _measured = {};
+  final Set<String> _dipped = {};
   bool _hourglass = false;
+
+  /// pH steps the indicator paper has shown (success `papers`).
+  final Set<int> papers = {};
 
   /// Vessel ids that boiled dry since the start.
   final Set<int> driedIds = {};
@@ -46,6 +51,8 @@ class ExperimentTracker {
     FlameStep(:final vessel) => _flamed.contains(vessel),
     BalloonStep(:final vessel) => _balloons.contains(vessel),
     HourglassStep() => _hourglass,
+    MeasureStep(:final vessel) => _measured.contains(vessel),
+    DipStep(:final vessel) => _dipped.contains(vessel),
     PredictStep() => predictionChoice != null,
   };
 
@@ -108,6 +115,12 @@ class ExperimentTracker {
   void flamed(String vesselKind) => _flamed.add(vesselKind);
   void balloon(String vesselKind) => _balloons.add(vesselKind);
   void hourglass() => _hourglass = true;
+  void measured(String vesselKind) => _measured.add(vesselKind);
+
+  void dipped(String vesselKind, int? ph) {
+    _dipped.add(vesselKind);
+    if (ph != null) papers.add(ph);
+  }
 
   void dried(String vesselKind, int vesselId) {
     _dried.add(vesselKind);

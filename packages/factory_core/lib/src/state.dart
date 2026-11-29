@@ -21,6 +21,19 @@ const pipeFlow = 0.2;
 const pipeCapacity = 8.0;
 const tankCapacity = 200.0;
 
+/// A warehouse sample of this many packets puts a bottle on the LAB shelf (§5.8).
+const sampleSize = 10.0;
+
+/// Portfolio medals: bronze, silver, gold at these totals (§5.8).
+const medalSteps = {'bronze': 10.0, 'silver': 100.0, 'gold': 1000.0};
+
+/// A machine red this long counts as waste (one minute).
+const wasteTicks = 600;
+
+/// Eco score from which a contract pays a clean-production bonus (§5.7).
+const ecoBonusFrom = 90;
+const ecoBonusShare = 0.2;
+
 /// Offline production is capped at two hours (§5.11).
 const maxOfflineSeconds = 2 * 60 * 60;
 
@@ -54,6 +67,24 @@ class FactoryState {
 
   /// Packets let out through chimneys.
   final Map<String, double> vented = {};
+
+  /// Substances the warehouse has held at least [sampleSize] of (LAB shelf).
+  final Set<String> samples = {};
+
+  /// Machine types ever built (Lexikon machine cards, §7.1).
+  final Set<String> built = {};
+
+  /// Recipe keys that finished at least one cycle (Lexikon spells).
+  final Set<String> recipesRun = {};
+
+  /// Portfolio: product → medals (`bronze`, `silver`, `gold`, `clean`, `nowaste`).
+  final Map<String, Set<String>> medals = {};
+
+  /// Harmful packets vented when a product first arrived ("clean line").
+  final Map<String, double> _harmAtFirst = {};
+
+  /// Coins of the clean-production bonus paid with the last contract.
+  int lastBonus = 0;
 
   /// Energy this tick: produced and wanted (§5.6).
   double energyMade = 0;
@@ -193,7 +224,10 @@ class FactoryState {
     if (part == null) {
       e = MachineEntity(id, def, x, y, rot % 4);
       final d = catalog.machines[def]!;
-      if (d.recipes.length == 1) (e as MachineEntity).recipe = 0;
+      if (d.recipes.length == 1 && !recipeLocked(d, d.recipes.first)) {
+        (e as MachineEntity).recipe = 0;
+      }
+      built.add(def);
     } else {
       e = switch (part.kind) {
         'belt' => Belt(id, def, x, y, dir),
@@ -240,10 +274,41 @@ class FactoryState {
     return true;
   }
 
+  /// A recipe whose reaction must first be discovered in the LAB: the
+  /// blueprint (`bp.<rx>`) comes from the discovery (§14 M4).
+  bool recipeLocked(MachineDef d, RecipeDef r) {
+    final x = r.reaction;
+    return x != null && x.blueprint == d.id && !unlocks.contains(blueprintUnlock(x.id));
+  }
+
+  static String blueprintUnlock(String rx) => 'bp.$rx';
+
+  /// Catalysts that may go into a machine's slot (`cat.<id>` unlocks).
+  List<String> catalystsFor(MachineEntity m) {
+    final r = recipeOf(m);
+    if (r == null) return const [];
+    return [
+      for (final k in r.catalysts)
+        if (unlocks.contains('cat.$k')) k,
+    ];
+  }
+
+  /// Puts a catalyst into the slot; it is never used up (§5.6).
+  bool setCatalyst(int id, String? k) {
+    final e = byId(id);
+    if (e is! MachineEntity) return false;
+    if (!catalog.machines[e.def]!.machine.caps.contains('catalyst_slot')) return false;
+    if (k != null && !unlocks.contains('cat.$k')) return false;
+    e.catalyst = k;
+    return true;
+  }
+
   /// Chooses a recipe; buffers that do not fit the new one are lost.
   void setRecipe(int id, int index) {
     final e = byId(id);
     if (e is! MachineEntity) return;
+    final d = catalog.machines[e.def]!;
+    if (index >= 0 && index < d.recipes.length && recipeLocked(d, d.recipes[index])) return;
     e.recipe = index;
     e.progress = 0;
     final r = recipeOf(e);
@@ -326,10 +391,39 @@ class FactoryState {
   }
 
   void _store(String s, double n) {
-    storage[s] = (storage[s] ?? 0) + n;
-    delivered[s] = (delivered[s] ?? 0) + n;
+    _receive(s, n);
     final b = _flow.last;
     b[s] = (b[s] ?? 0) + n;
+  }
+
+  /// Counts packets into the warehouse: samples and medals (§5.8).
+  void _receive(String s, double n) {
+    final before = delivered[s] ?? 0;
+    if (before == 0) _harmAtFirst[s] = harmfulVented;
+    storage[s] = (storage[s] ?? 0) + n;
+    final after = before + n;
+    delivered[s] = after;
+    if ((storage[s] ?? 0) >= sampleSize - 1e-9) samples.add(s);
+    final got = medals[s] ?? <String>{};
+    medalSteps.forEach((m, at) {
+      if (after >= at - 1e-9) got.add(m);
+    });
+    if (before < medalSteps['silver']! - 1e-9 && after >= medalSteps['silver']! - 1e-9) {
+      if (harmfulVented <= (_harmAtFirst[s] ?? 0) + 1e-9) got.add('clean');
+      if (!entities.whereType<MachineEntity>().any((m) => m.fullTicks >= wasteTicks)) {
+        got.add('nowaste');
+      }
+    }
+    if (got.isNotEmpty) medals[s] = got;
+  }
+
+  /// Harmful packets let out so far (eco score, "clean line").
+  double get harmfulVented {
+    var harm = 0.0;
+    vented.forEach((s, n) {
+      if (!data.harmlessVent.contains(s)) harm += n;
+    });
+    return harm;
   }
 
   /// Pushes from a buffer out through side [dir] of cell [c].
@@ -432,6 +526,17 @@ class FactoryState {
       return;
     }
     final ext = mac.extract;
+    _stepMachineWork(m, d, factor, ext);
+    m.fullTicks = m.status == MachineStatus.full ? m.fullTicks + 1 : 0;
+    for (final p in portsOf(m)) {
+      if (p.input) continue;
+      final s = portSubstance(m, p);
+      if (s == null) continue;
+      m.outBuf[s] = (m.outBuf[s] ?? 0) - _push(p.cell, p.side, s, m.outBuf[s] ?? 0);
+    }
+  }
+
+  void _stepMachineWork(MachineEntity m, MachineDef d, double factor, Extract? ext) {
     if (ext != null) {
       final s = _extracted(m);
       if (s == null) {
@@ -468,14 +573,9 @@ class FactoryState {
           for (final a in r.outputs) {
             m.outBuf[a.id] = (m.outBuf[a.id] ?? 0) + a.n;
           }
+          recipesRun.add(r.key);
         }
       }
-    }
-    for (final p in portsOf(m)) {
-      if (p.input) continue;
-      final s = portSubstance(m, p);
-      if (s == null) continue;
-      m.outBuf[s] = (m.outBuf[s] ?? 0) - _push(p.cell, p.side, s, m.outBuf[s] ?? 0);
     }
   }
 
@@ -526,7 +626,8 @@ class FactoryState {
     final k = data.contracts.where((c) => c.id == contractId).firstOrNull;
     if (k == null || contractsDone.contains(k.id) || !canDeliver(k)) return false;
     k.wants.forEach((s, n) => storage[s] = (storage[s] ?? 0) - n);
-    coins += k.coins;
+    lastBonus = ecoScore >= ecoBonusFrom ? (k.coins * ecoBonusShare).round() : 0;
+    coins += k.coins + lastBonus;
     contractsDone.add(k.id);
     for (final u in k.unlock) {
       unlocks.add(u);
@@ -536,13 +637,7 @@ class FactoryState {
   }
 
   /// Eco score 0–100: falls with every harmful packet vented (§5.7).
-  int get ecoScore {
-    var harm = 0.0;
-    vented.forEach((s, n) {
-      if (!data.harmlessVent.contains(s)) harm += n;
-    });
-    return (100 / (1 + harm / 50)).round();
-  }
+  int get ecoScore => (100 / (1 + harmfulVented / 50)).round();
 
   // ------------------------------------------------------------------ offline
 
@@ -565,8 +660,7 @@ class FactoryState {
     steadyRates().forEach((s, rate) {
       final n = rate * ticks;
       if (n <= 0) return;
-      storage[s] = (storage[s] ?? 0) + n;
-      delivered[s] = (delivered[s] ?? 0) + n;
+      _receive(s, n);
       added[s] = n;
     });
     return added;
@@ -591,6 +685,11 @@ class FactoryState {
       'delivered': sorted(delivered),
       'vented': sorted(vented),
       'flow': [for (final b in _flow) sorted(b)],
+      'samples': samples.toList()..sort(),
+      'built': built.toList()..sort(),
+      'recipes_run': recipesRun.toList()..sort(),
+      'medals': {for (final k in (medals.keys.toList()..sort())) k: medals[k]!.toList()..sort()},
+      'harm_at_first': sorted(_harmAtFirst),
       'entities': [for (final e in entities) e.toJson()],
     };
   }
@@ -612,6 +711,14 @@ class FactoryState {
     load('storage', f.storage);
     load('delivered', f.delivered);
     load('vented', f.vented);
+    load('harm_at_first', f._harmAtFirst);
+    List<String> strings(String k) => ((j[k] as List?) ?? const []).cast<String>();
+    f.samples.addAll(strings('samples'));
+    f.built.addAll(strings('built'));
+    f.recipesRun.addAll(strings('recipes_run'));
+    (j['medals'] as Map? ?? const {}).forEach(
+      (s, v) => f.medals[s as String] = (v as List).cast<String>().toSet(),
+    );
     f._flow
       ..clear()
       ..addAll([
@@ -621,6 +728,9 @@ class FactoryState {
     if (f._flow.isEmpty) f._flow.add({});
     for (final e in (j['entities'] as List)) {
       f._add(Entity.fromJson((e as Map).cast<String, Object?>()));
+    }
+    for (final m in f.entities.whereType<MachineEntity>()) {
+      f.built.add(m.def); // saves from before M4
     }
     f._energy();
     return f;

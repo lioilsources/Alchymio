@@ -43,7 +43,8 @@ sealed class Entity {
           ..progress = (j['progress'] as num? ?? 0).toDouble()
           ..catalyst = j['catalyst'] as String?
           ..ranLastTick = j['ran'] as bool? ?? false
-          ..status = MachineStatus.values[j['status'] as int? ?? 4];
+          ..status = MachineStatus.values[j['status'] as int? ?? 4]
+          ..fullTicks = j['full_ticks'] as int? ?? 0;
         (j['in'] as Map? ?? const {}).forEach(
           (k, v) => m.inBuf[k as String] = (v as num).toDouble(),
         );
@@ -169,6 +170,9 @@ class MachineEntity extends Entity {
   MachineStatus status = MachineStatus.idle;
   bool ranLastTick = false;
 
+  /// Ticks in a row with a full output (red light), for "no waste" (§5.8).
+  int fullTicks = 0;
+
   @override
   Map<String, Object?> toJson() => {
     't': 'machine',
@@ -182,6 +186,7 @@ class MachineEntity extends Entity {
     'catalyst': catalyst,
     'ran': ranLastTick,
     'status': status.index,
+    'full_ticks': fullTicks,
     'in': _sorted(inBuf),
     'out': _sorted(outBuf),
   };

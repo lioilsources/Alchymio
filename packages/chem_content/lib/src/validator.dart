@@ -1,7 +1,7 @@
 import 'package:chem_core/chem_core.dart';
 
 import 'content_models.dart';
-import 'lab_reach.dart';
+import 'game_reach.dart';
 import 'loader.dart';
 
 /// Result of [validate]: hard errors plus informational counts.
@@ -11,7 +11,10 @@ class ValidationReport {
 
   /// Record type → (reviewed, not reviewed). Informational only (DECISIONS §2.3).
   final Map<String, (int, int)> reviewed = {};
+
+  /// Hand-written reactions (§8.3) and ones derived by rule families.
   int reactionCount = 0;
+  int familyCount = 0;
   int reachableCards = 0;
   int processCount = 0;
 
@@ -85,7 +88,11 @@ ValidationReport validate(ChemContent c) {
   // 2 + 3 + 4: reactions.
   Formula formulaOf(String id) => c.substances[id]!.formula;
   for (final x in c.reactions.values) {
-    r.reactionCount++;
+    if (c.familyOf.containsKey(x.id)) {
+      r.familyCount++;
+    } else {
+      r.reactionCount++;
+    }
     var refsOk = true;
     for (final id in x.equation.ids) {
       if (isMaterial(id)) {
@@ -170,8 +177,63 @@ ValidationReport validate(ChemContent c) {
     }
   }
 
-  // 7: cs and en texts for everything the released build can unlock (LAB + Lexikon).
-  final reach = LabReach.of(c);
+  // 6: the unlock graph, Factory and LAB together, from the start state.
+  final game = GameReach.of(c);
+  final released = c.releasedChapters;
+  for (final k in c.factory.contracts) {
+    if (k.chapter <= released && !game.contractsDone.contains(k.id)) {
+      final missing = k.wants.keys.where((s) => !game.factoryMakes.contains(s));
+      r.errors.add(
+        Issue(
+          'factory.json',
+          k.id,
+          'point 6: contract never opens'
+              '${missing.isEmpty ? ' (an earlier one blocks it)' : ': cannot make ${missing.join(', ')}'}',
+        ),
+      );
+    }
+  }
+  for (final m in c.machines.values) {
+    if (m.chapter <= released && !game.unlocks.contains(m.id)) {
+      err(m.id, 'point 6: machine of chapter ${m.chapter} is never unlocked');
+    }
+  }
+  for (final x in c.experiments.values) {
+    if (!game.experiments.contains(x.id)) {
+      final missing = x.bottles.where((b) => !game.bottles.contains(b));
+      err(x.id, 'point 6: experiment never playable, missing ${missing.join(', ')}');
+    }
+  }
+  for (final b in c.reagents.values) {
+    if (b.storage != null && !game.bottles.contains(b.id)) {
+      err(b.id, 'point 6: the Factory never makes "${b.storage}" for this bottle');
+    }
+  }
+  for (final k in c.cards.values) {
+    if (k.type == 'machine' && c.machines[k.subject] == null) {
+      err(k.id, 'machine card for unknown "${k.subject}"');
+    }
+  }
+  // Every released product has a card, an experiment and a contract (§14 M4);
+  // where the plan's chemistry offers no LAB experiment it is listed only.
+  final wanted = {
+    for (final k in c.factory.contracts)
+      if (k.chapter <= released) ...k.wants.keys,
+  };
+  for (final s in wanted.toList()..sort()) {
+    final card = c.cards.values.any((k) => k.type == 'substance' && k.subject == s);
+    if (!card) err(s, 'point 6: product without a substance card');
+    final inLab = c.experiments.values.any((x) {
+      final bottles = x.bottles.map((b) => c.reagents[b]!).toList();
+      if (bottles.any((b) => b.perDose.containsKey(s))) return true;
+      final rx = c.reactions[x.success.rx];
+      return rx != null && rx.equation.ids.contains(s);
+    });
+    if (!inLab) r.notes.add('product $s has no LAB experiment');
+  }
+
+  // 7: cs and en texts for everything the released build can unlock.
+  final reach = game;
   for (final id in reach.cards) {
     final k = c.cards[id];
     if (k == null) {
@@ -188,7 +250,7 @@ ValidationReport validate(ChemContent c) {
 
     need('hint', k.hint);
     need('where', k.where);
-    if (k.type == 'substance' || k.type == 'equipment') {
+    if (const {'substance', 'equipment', 'machine', 'concept'}.contains(k.type)) {
       need('about', k.about);
     } else {
       for (final d in Card.depths) {
@@ -244,7 +306,9 @@ ValidationReport validate(ChemContent c) {
             HeatStep(:final vessel) ||
             DryStep(:final vessel) ||
             FlameStep(:final vessel) ||
-            BalloonStep(:final vessel):
+            BalloonStep(:final vessel) ||
+            MeasureStep(:final vessel) ||
+            DipStep(:final vessel):
           if (!x.equipment.contains(vessel)) err(x.id, 'step uses "$vessel" not in needs');
           if (s is BalloonStep && !x.equipment.contains('eq.balloon')) {
             err(x.id, 'needs eq.balloon');
@@ -255,6 +319,10 @@ ValidationReport validate(ChemContent c) {
           if ((s is HeatStep || s is DryStep) && !x.equipment.contains('eq.burner')) {
             err(x.id, 'heating needs eq.burner');
           }
+          if (s is MeasureStep && !x.equipment.contains('eq.thermometer')) {
+            err(x.id, 'needs eq.thermometer');
+          }
+          if (s is DipStep && !x.equipment.contains('eq.ph_paper')) err(x.id, 'needs eq.ph_paper');
         case PourStep(:final from, :final to):
           for (final v in [from, to]) {
             if (!x.equipment.contains(v)) err(x.id, 'step uses "$v" not in needs');
@@ -287,6 +355,9 @@ ValidationReport validate(ChemContent c) {
       case 'dried':
         if (!isMatter(su.substance ?? '')) err(x.id, 'success: unknown "${su.substance}"');
         if (!x.equipment.contains(su.vessel)) err(x.id, 'success: "${su.vessel}" not in needs');
+      case 'papers':
+        if ((su.count ?? 0) < 2) err(x.id, 'success: papers needs count >= 2');
+        if (!x.equipment.contains('eq.ph_paper')) err(x.id, 'success: papers needs eq.ph_paper');
       case 'balloon':
         if (!isMatter(su.substance ?? '')) err(x.id, 'success: unknown gas "${su.substance}"');
         if ((su.min ?? 0) <= 0) err(x.id, 'success: balloon needs min > 0');
@@ -362,6 +433,7 @@ ValidationReport validate(ChemContent c) {
     for (final m in f.maps.values) ...m.depositUnlocks.values,
     for (final m in f.maps.values) 'land.${m.id.split('.').last}',
     for (var k = 1; k <= 10; k++) 'chapter.$k',
+    for (final x in c.reactions.values) ...x.conditions.catalysts.map((k) => 'cat.$k'),
   };
   for (final u in f.startUnlocks) {
     if (!unlockable.contains(u)) ferr('start_unlocks', 'unknown "$u"');

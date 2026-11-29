@@ -38,7 +38,7 @@ class Card {
   final List<String> rx;
   final String? process;
 
-  /// The substance (`substance` cards) or equipment (`equipment` cards).
+  /// The substance, equipment or machine the card is about.
   final String? subject;
 
   /// What the game simplifies, stated openly (U1).
@@ -61,7 +61,15 @@ class Card {
   final String? labEvent;
   final bool reviewed;
 
-  static const types = {'spell', 'warning', 'process', 'substance', 'equipment'};
+  static const types = {
+    'spell',
+    'warning',
+    'process',
+    'substance',
+    'equipment',
+    'machine',
+    'concept',
+  };
   static const depths = ['wizard', 'apprentice', 'master'];
 
   factory Card.fromJson(Map<String, Object?> j) {
@@ -74,7 +82,7 @@ class Card {
       name: _l10n(j['name'], 'name'),
       rx: ((j['rx'] as List<Object?>?) ?? const []).cast<String>().toList(),
       process: j['process'] as String?,
-      subject: (j['substance'] ?? j['equipment']) as String?,
+      subject: (j['substance'] ?? j['equipment'] ?? j['machine']) as String?,
       simplification: opt('simplification'),
       hint: opt('hint'),
       why: {for (final e in why.entries) e.key: _l10n(e.value, 'why.${e.key}')},
@@ -464,6 +472,8 @@ sealed class ExperimentStep {
       'flame' => FlameStep(_str(j, 'in')),
       'balloon' => BalloonStep(_str(j, 'on')),
       'hourglass' => const HourglassStep(),
+      'measure' => MeasureStep(_str(j, 'in')),
+      'dip' => DipStep(_str(j, 'in')),
       _ => throw RecordException('unknown step ${j['do']}'),
     };
   }
@@ -518,6 +528,18 @@ class BalloonStep extends ExperimentStep {
   final String vessel;
 }
 
+/// Put the thermometer into a vessel of this kind.
+class MeasureStep extends ExperimentStep {
+  const MeasureStep(this.vessel);
+  final String vessel;
+}
+
+/// Dip an indicator paper into a vessel of this kind.
+class DipStep extends ExperimentStep {
+  const DipStep(this.vessel);
+  final String vessel;
+}
+
 /// Turn the hourglass (time ×10).
 class HourglassStep extends ExperimentStep {
   const HourglassStep();
@@ -546,7 +568,8 @@ class Success {
 
   /// `reaction`, `detection`, `colors` (that many vessels with distinct
   /// colours), `dried` ([substance] left as crystals in [vessel]) or
-  /// `balloon` (at least [min] doses of gas [substance] in a balloon).
+  /// `balloon` (at least [min] doses of gas [substance] in a balloon) or
+  /// `papers` (indicator paper showed [count] different pH steps).
   final String event;
   final String? rx;
 
@@ -559,7 +582,7 @@ class Success {
   final String? vessel;
   final double? min;
 
-  static const events = {'reaction', 'detection', 'colors', 'dried', 'balloon'};
+  static const events = {'reaction', 'detection', 'colors', 'dried', 'balloon', 'papers'};
 
   factory Success.fromJson(Map<String, Object?> j) => Success(
     event: _str(j, 'event'),
@@ -589,9 +612,14 @@ class Experiment {
     required this.safety,
     required this.homeReviewed,
     this.home,
+    this.show = false,
   });
   final String id;
   final int stars;
+
+  /// Has a Big Show (XXL) version, unlocked by the prediction star
+  /// (DECISIONS §2.1). It never takes anything from the warehouse.
+  final bool show;
   final L10n title;
   final List<String> equipment;
   final List<String> bottles;
@@ -629,6 +657,7 @@ class Experiment {
       ),
       homeReviewed: j['home_reviewed'] as bool? ?? false,
       home: j['home'] as String?,
+      show: j['show'] as bool? ?? false,
     );
   }
 }
@@ -637,5 +666,5 @@ class Experiment {
 const predictOptions = {
   'fx.nothing', 'fx.foam', 'fx.bubbles', 'fx.color', 'fx.colors', 'fx.flame', //
   'fx.blue', 'fx.red', 'fx.pink', 'fx.clear', 'fx.bang', 'fx.copper', 'fx.boil',
-  'fx.balloon', 'fx.crystals', 'fx.light',
+  'fx.balloon', 'fx.crystals', 'fx.light', 'fx.warm',
 };

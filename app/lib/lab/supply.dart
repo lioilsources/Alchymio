@@ -11,7 +11,7 @@ abstract interface class LabSupply {
 class UnlimitedSupply implements LabSupply {
   UnlimitedSupply(this.unlocked);
 
-  /// Bottle ids on the shelf.
+  /// Bottle ids on the shelf; grows when the warehouse sends samples.
   final Set<String> unlocked;
 
   @override

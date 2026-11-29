@@ -319,6 +319,43 @@ class FxIconPainter extends CustomPainter {
           );
         }
         canvas.drawCircle(c + Offset(0, -u * 2), u * 1.2, white);
+      case 'fx.warm':
+        // A red thermometer and heat waves above the beaker.
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(
+            Rect.fromCenter(center: c + Offset(u * 1.2, -u * 1.2), width: u * 0.9, height: u * 6),
+            Radius.circular(u * 0.45),
+          ),
+          white,
+        );
+        canvas.drawCircle(
+          c + Offset(u * 1.2, u * 1.8),
+          u * 0.8,
+          Paint()..color = const Color(0xFFD7263D),
+        );
+        canvas.drawRect(
+          Rect.fromLTRB(c.dx + u * 0.95, c.dy - u * 2.8, c.dx + u * 1.45, c.dy + u * 1.8),
+          Paint()..color = const Color(0xFFD7263D),
+        );
+        for (var i = 0; i < 2; i++) {
+          final x = c.dx - u * (1.6 - i * 1.3);
+          final wave = Path()..moveTo(x, c.dy - u * 1.2);
+          for (var k = 0; k < 3; k++) {
+            wave.quadraticBezierTo(
+              x + (k.isEven ? u * 0.6 : -u * 0.6),
+              c.dy - u * (1.8 + k * 1.1),
+              x,
+              c.dy - u * (2.4 + k * 1.1),
+            );
+          }
+          canvas.drawPath(
+            wave,
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = u * 0.3
+              ..color = const Color(0xFFFFB199),
+          );
+        }
       case 'fx.precipitate':
         canvas.drawRect(
           Rect.fromLTRB(c.dx - u * 2.3, c.dy + u * 2.6, c.dx + u * 2.3, c.dy + u * 3.8),

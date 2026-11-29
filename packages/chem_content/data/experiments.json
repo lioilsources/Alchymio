@@ -59,7 +59,8 @@
     },
     "safety": "home_ok",
     "home_reviewed": false,
-    "home": "home.sopka"
+    "home": "home.sopka",
+    "show": true
   },
   {
     "id": "exp.sumiva_skorapka",
@@ -251,7 +252,8 @@
     },
     "safety": "home_ok",
     "home_reviewed": false,
-    "home": "home.slon_pasta"
+    "home": "home.slon_pasta",
+    "show": true
   },
   {
     "id": "exp.modry_skrob",
@@ -751,6 +753,356 @@
     "rewards": {
       "cards": [
         "spell.oslnivy_horcik"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.tepla_neutralizace",
+    "stars": 2,
+    "title": {
+      "cs": "Teplá neutralizace",
+      "en": "Warm neutralisation"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.thermometer",
+        "eq.ph_paper"
+      ],
+      "bottles": [
+        "bottle.naoh",
+        "bottle.hcl"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.naoh",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "dip",
+        "in": "eq.beaker"
+      },
+      {
+        "do": "measure",
+        "in": "eq.beaker"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.warm",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.beaker",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.neutralizace_hcl_naoh"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_neutralizace"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.kysele_zasadite",
+    "stars": 1,
+    "title": {
+      "cs": "Kyselé, nebo zásadité?",
+      "en": "Acid or alkaline?"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube",
+        "eq.rack",
+        "eq.ph_paper"
+      ],
+      "bottles": [
+        "bottle.ocet",
+        "bottle.voda",
+        "bottle.mydlova_voda"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.ocet",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.mydlova_voda",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.color",
+            "fx.colors",
+            "fx.nothing"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "dip",
+        "in": "eq.test_tube"
+      }
+    ],
+    "success": {
+      "event": "papers",
+      "count": 3
+    },
+    "rewards": {
+      "cards": [
+        "concept.ph"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.soda_a_kyselina",
+    "stars": 1,
+    "title": {
+      "cs": "Soda a kyselina",
+      "en": "Soda and acid"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube"
+      ],
+      "bottles": [
+        "bottle.soda",
+        "bottle.hcl"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.soda",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "fam.carbonate_acid.nahco3.hcl"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_uhlicitany"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.horke_vapno",
+    "stars": 2,
+    "title": {
+      "cs": "Horké vápno",
+      "en": "Hot lime"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.thermometer",
+        "eq.ph_paper"
+      ],
+      "bottles": [
+        "bottle.cao",
+        "bottle.voda"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.cao",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "measure",
+        "in": "eq.beaker"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.warm",
+            "fx.bubbles"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.beaker",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.haseni_vapna"
+    },
+    "rewards": {
+      "cards": [
+        "spell.haseni_vapna"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.modry_plamen_siry",
+    "stars": 2,
+    "title": {
+      "cs": "Modrý plamen síry",
+      "en": "Sulphur's blue flame"
+    },
+    "needs": {
+      "equipment": [
+        "eq.crucible",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.s"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.s",
+        "to": "eq.crucible",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.flame",
+            "fx.bubbles"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "flame",
+        "in": "eq.crucible"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.s_horeni"
+    },
+    "rewards": {
+      "cards": [
+        "spell.horeni_siry"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.modra_skalice",
+    "stars": 3,
+    "title": {
+      "cs": "Modrá skalice z malachitu",
+      "en": "Blue vitriol from malachite"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.malachit",
+        "bottle.h2so4_zr"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.malachit",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "heat",
+        "in": "eq.test_tube"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.color",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.h2so4_zr",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.skalice_vyroba"
+    },
+    "rewards": {
+      "cards": [
+        "spell.skalice_vyroba"
       ],
       "stars": 1
     },
