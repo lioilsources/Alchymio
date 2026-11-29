@@ -1,0 +1,640 @@
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:chem_content/chem_content.dart';
+
+import 'catalog.dart';
+import 'entities.dart';
+import 'geometry.dart';
+
+/// Why something cannot be built here.
+enum BuildCheck { ok, locked, noCoins, outOfPlot, blocked, needsWater, needsDeposit, unique }
+
+/// Ticks per second of the simulation (§5.1).
+const ticksPerSecond = 10;
+
+/// Belts move one slot every this many ticks (2 packets per second).
+const beltEvery = 5;
+
+/// Pipes move at most this much per tick (2 packets per second).
+const pipeFlow = 0.2;
+const pipeCapacity = 8.0;
+const tankCapacity = 200.0;
+
+/// Offline production is capped at two hours (§5.11).
+const maxOfflineSeconds = 2 * 60 * 60;
+
+/// The whole Factory of one map. Deterministic: no clock, no randomness;
+/// the same state and inputs always give the same result (§5.1).
+class FactoryState {
+  FactoryState(this.catalog, this.mapId) : map = catalog.data.maps[mapId]! {
+    coins = catalog.data.startCoins;
+    unlocks.addAll(catalog.data.startUnlocks);
+    buildWidth = map.buildWidth;
+    final (sx, sy) = map.storageAt;
+    _add(Storage(_nextId++, 'p.storage', sx, sy));
+  }
+
+  final FactoryCatalog catalog;
+  final String mapId;
+  final FactoryMap map;
+
+  int tick = 0;
+  int coins = 0;
+  int buildWidth = 0;
+  int _nextId = 1;
+  final Set<String> unlocks = {};
+  final List<String> contractsDone = [];
+
+  /// Packets in the warehouse.
+  final Map<String, double> storage = {};
+
+  /// Packets that ever reached the warehouse (Portfolio, §5.8).
+  final Map<String, double> delivered = {};
+
+  /// Packets let out through chimneys.
+  final Map<String, double> vented = {};
+
+  /// Energy this tick: produced and wanted (§5.6).
+  double energyMade = 0;
+  double energyWanted = 0;
+
+  final List<Entity> entities = [];
+  final Map<int, int> _occupied = {};
+
+  /// Warehouse inflow in buckets of [_bucketTicks] (steady rates, §5.11).
+  static const _bucketTicks = 60;
+  static const _buckets = 10;
+  final List<Map<String, double>> _flow = [{}];
+
+  FactoryData get data => catalog.data;
+  Storage get warehouse => entities.whereType<Storage>().first;
+
+  /// Share of the energy demand that is met, 0–1.
+  double get energyFactor =>
+      energyWanted <= 0 ? 1 : math.min(1, energyMade / energyWanted).toDouble();
+
+  // ------------------------------------------------------------------ grid
+
+  int _key(Cell c) => c.$2 * map.width + c.$1;
+
+  bool inMap(Cell c) => c.$1 >= 0 && c.$2 >= 0 && c.$1 < map.width && c.$2 < map.height;
+
+  /// Tile letter: `.` ground, `~` water, `#` rock, or a deposit letter.
+  String tile(Cell c) => map.rows[c.$2][c.$1];
+
+  /// Substance of a deposit tile, if it may be drilled now.
+  String? depositAt(Cell c) {
+    final t = tile(c);
+    final sub = map.deposits[t];
+    if (sub == null) return null;
+    final need = map.depositUnlocks[t];
+    return need == null || unlocks.contains(need) ? sub : null;
+  }
+
+  Entity? at(Cell c) {
+    if (!inMap(c)) return null;
+    final id = _occupied[_key(c)];
+    return id == null ? null : byId(id);
+  }
+
+  Entity? byId(int id) {
+    for (final e in entities) {
+      if (e.id == id) return e;
+    }
+    return null;
+  }
+
+  /// Size of a definition after rotation.
+  (int, int) sizeOf(String def, int rot) {
+    final m = catalog.machines[def];
+    if (m != null) return rotatedSize(m.w, m.h, rot);
+    return data.parts[def]?.kind == 'storage' ? (3, 3) : (1, 1);
+  }
+
+  List<Cell> footprint(String def, int x, int y, int rot) {
+    final (w, h) = sizeOf(def, rot);
+    return [
+      for (var dy = 0; dy < h; dy++)
+        for (var dx = 0; dx < w; dx++) (x + dx, y + dy),
+    ];
+  }
+
+  List<Cell> cellsOf(Entity e) => footprint(e.def, e.x, e.y, e is MachineEntity ? e.rot : 0);
+
+  void _add(Entity e) {
+    entities.add(e);
+    for (final c in cellsOf(e)) {
+      _occupied[_key(c)] = e.id;
+    }
+  }
+
+  List<Port> portsOf(MachineEntity m) {
+    final d = catalog.machines[m.def]!;
+    return layoutPorts(d.w, d.h, d.inPorts, d.outPorts, m.origin, m.rot);
+  }
+
+  RecipeDef? recipeOf(MachineEntity m) {
+    final d = catalog.machines[m.def]!;
+    return m.recipe >= 0 && m.recipe < d.recipes.length ? d.recipes[m.recipe] : null;
+  }
+
+  /// Substance each port carries with the chosen recipe (null = blanked).
+  String? portSubstance(MachineEntity m, Port p) {
+    final d = catalog.machines[m.def]!;
+    if (!p.input && d.machine.extract != null) return _extracted(m);
+    final r = recipeOf(m);
+    if (r == null) return null;
+    final list = p.input ? r.inputs : r.outputs;
+    return p.index < list.length ? list[p.index].id : null;
+  }
+
+  String? _extracted(MachineEntity m) {
+    final e = catalog.machines[m.def]!.machine.extract!;
+    if (e.what != 'deposit') return e.what;
+    for (final c in cellsOf(m)) {
+      final s = depositAt(c);
+      if (s != null) return s;
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------------ build
+
+  BuildCheck canBuild(String def, int x, int y, {int rot = 0}) {
+    if (!unlocks.contains(def)) return BuildCheck.locked;
+    if (data.parts[def]?.kind == 'storage') return BuildCheck.unique;
+    if (coins < catalog.cost(def)) return BuildCheck.noCoins;
+    final cells = footprint(def, x, y, rot);
+    for (final c in cells) {
+      if (!inMap(c) || c.$1 >= buildWidth) return BuildCheck.outOfPlot;
+      if (_occupied.containsKey(_key(c))) return BuildCheck.blocked;
+    }
+    final m = catalog.machines[def]?.machine;
+    final on = m?.extract?.on;
+    final tiles = cells.map(tile).toList();
+    if (on == 'water') {
+      return tiles.every((t) => t == '~') ? BuildCheck.ok : BuildCheck.needsWater;
+    }
+    if (tiles.any((t) => t == '~' || t == '#')) return BuildCheck.blocked;
+    if (on == 'deposit' && !cells.any((c) => depositAt(c) != null)) {
+      return BuildCheck.needsDeposit;
+    }
+    return BuildCheck.ok;
+  }
+
+  /// Builds and pays; returns the new entity or null.
+  Entity? build(String def, int x, int y, {int rot = 0, Dir dir = Dir.e}) {
+    if (canBuild(def, x, y, rot: rot) != BuildCheck.ok) return null;
+    coins -= catalog.cost(def);
+    final id = _nextId++;
+    final Entity e;
+    final part = data.parts[def];
+    if (part == null) {
+      e = MachineEntity(id, def, x, y, rot % 4);
+      final d = catalog.machines[def]!;
+      if (d.recipes.length == 1) (e as MachineEntity).recipe = 0;
+    } else {
+      e = switch (part.kind) {
+        'belt' => Belt(id, def, x, y, dir),
+        'pipe' => Pipe(id, def, x, y, dir),
+        _ => Node(id, def, x, y, dir, part.kind),
+      };
+    }
+    _add(e);
+    return e;
+  }
+
+  /// Removes and refunds the full price (§5.12). The warehouse stays.
+  bool demolish(int id) {
+    final e = byId(id);
+    if (e == null || e is Storage) return false;
+    entities.remove(e);
+    _occupied.removeWhere((_, v) => v == id);
+    coins += catalog.cost(e.def);
+    return true;
+  }
+
+  /// Turns a machine a quarter clockwise, if it still fits.
+  bool rotate(int id) {
+    final e = byId(id);
+    if (e is! MachineEntity) {
+      if (e is Belt) e.dir = e.dir.cw;
+      if (e is Pipe) e.dir = e.dir.cw;
+      if (e is Node) e.dir = e.dir.cw;
+      return e != null;
+    }
+    final next = (e.rot + 1) % 4;
+    final mine = cellsOf(e).map(_key).toSet();
+    for (final c in footprint(e.def, e.x, e.y, next)) {
+      if (!inMap(c) || c.$1 >= buildWidth) return false;
+      final k = _key(c);
+      if (_occupied.containsKey(k) && !mine.contains(k)) return false;
+      if ('~#'.contains(tile(c))) return false;
+    }
+    _occupied.removeWhere((_, v) => v == id);
+    e.rot = next;
+    for (final c in cellsOf(e)) {
+      _occupied[_key(c)] = id;
+    }
+    return true;
+  }
+
+  /// Chooses a recipe; buffers that do not fit the new one are lost.
+  void setRecipe(int id, int index) {
+    final e = byId(id);
+    if (e is! MachineEntity) return;
+    e.recipe = index;
+    e.progress = 0;
+    final r = recipeOf(e);
+    final keep = {...?r?.inputs.map((a) => a.id)};
+    e.inBuf.removeWhere((k, _) => !keep.contains(k));
+    e.outBuf.clear();
+  }
+
+  // ------------------------------------------------------------------ flow
+
+  /// Offers [n] of [s] to the cell [c], entering through its side [from].
+  /// Returns how much was taken.
+  double offer(Cell c, Dir from, String s, double n) {
+    final e = at(c);
+    if (e == null || n <= 0) return 0;
+    final solid = catalog.isSolid(s);
+    switch (e) {
+      case Belt():
+        if (!solid || from == e.dir || e.slots[0] != null || n < 1) return 0;
+        e.slots[0] = s;
+        return 1;
+      case Pipe():
+        if (solid || from == e.dir) return 0;
+        if (e.substance != null && e.substance != s && e.amount > 1e-9) {
+          e.mismatch = true;
+          return 0;
+        }
+        final take = math.min(n, pipeCapacity - e.amount);
+        if (take <= 0) return 0;
+        e.substance = s;
+        e.amount += take;
+        return take;
+      case Node():
+        return _offerNode(e, from, s, n, solid);
+      case Storage():
+        if (c == e.outPortCell && from == Dir.s) return 0;
+        final take = solid ? (n >= 1 ? 1.0 : 0.0) : n;
+        _store(s, take);
+        return take;
+      case MachineEntity():
+        return _offerMachine(e, c, from, s, n, solid);
+    }
+  }
+
+  double _offerNode(Node e, Dir from, String s, double n, bool solid) {
+    final back = e.dir.opposite;
+    final ok = switch (e.kind) {
+      'splitter' || 'bridge' => from == back,
+      'sorter' => from == back && s == e.filter,
+      'tank' => from != e.dir && !solid,
+      _ => from != e.dir,
+    };
+    if (!ok) return 0;
+    if (e.amount > 1e-9 && e.substance != s) return 0;
+    final cap = e.kind == 'tank' ? tankCapacity : (solid ? 1.0 : 2.0);
+    final take = solid ? (n >= 1 && e.amount < 1 ? 1.0 : 0.0) : math.min(n, cap - e.amount);
+    if (take <= 0) return 0;
+    e.substance = s;
+    e.amount += take;
+    return take;
+  }
+
+  double _offerMachine(MachineEntity m, Cell c, Dir from, String s, double n, bool solid) {
+    final d = catalog.machines[m.def]!;
+    if (d.machine.caps.contains('vent')) {
+      vented[s] = (vented[s] ?? 0) + n;
+      return n;
+    }
+    for (final p in portsOf(m)) {
+      if (!p.input || p.cell != c || p.side != from) continue;
+      if (portSubstance(m, p) != s) return 0;
+      final need = recipeOf(m)!.inputs[p.index].n;
+      final room = 2 * need - (m.inBuf[s] ?? 0);
+      final take = solid ? (room >= 1 && n >= 1 ? 1.0 : 0.0) : math.min(n, room);
+      if (take <= 0) return 0;
+      m.inBuf[s] = (m.inBuf[s] ?? 0) + take;
+      return take;
+    }
+    return 0;
+  }
+
+  void _store(String s, double n) {
+    storage[s] = (storage[s] ?? 0) + n;
+    delivered[s] = (delivered[s] ?? 0) + n;
+    final b = _flow.last;
+    b[s] = (b[s] ?? 0) + n;
+  }
+
+  /// Pushes from a buffer out through side [dir] of cell [c].
+  double _push(Cell c, Dir dir, String s, double have) {
+    if (have <= 1e-9) return 0;
+    final solid = catalog.isSolid(s);
+    if (solid) {
+      if (tick % beltEvery != 0 || have < 1 - 1e-9) return 0;
+      return offer(stepCell(c, dir), dir.opposite, s, 1);
+    }
+    return offer(stepCell(c, dir), dir.opposite, s, math.min(have, pipeFlow));
+  }
+
+  // ------------------------------------------------------------------ step
+
+  /// One simulation tick (0.1 s).
+  void step() {
+    tick++;
+    _energy();
+    final factor = energyFactor;
+    for (final e in List.of(entities)) {
+      switch (e) {
+        case Belt():
+          _stepBelt(e);
+        case Pipe():
+          if (e.amount > 1e-9 && e.substance != null) {
+            e.amount -= _push(e.origin, e.dir, e.substance!, e.amount);
+          }
+          if (e.amount <= 1e-9) {
+            e.amount = 0;
+            e.substance = null;
+          }
+        case Node():
+          _stepNode(e);
+        case Storage():
+          final s = e.dispense;
+          if (s != null) {
+            storage[s] = (storage[s] ?? 0) - _push(e.outPortCell, Dir.s, s, storage[s] ?? 0);
+          }
+        case MachineEntity():
+          _stepMachine(e, factor);
+      }
+    }
+    if (tick % _bucketTicks == 0) {
+      _flow.add({});
+      if (_flow.length > _buckets + 1) _flow.removeAt(0);
+    }
+  }
+
+  void _stepBelt(Belt b) {
+    if (tick % beltEvery != 0) return;
+    final front = b.slots[3];
+    if (front != null && offer(stepCell(b.origin, b.dir), b.dir.opposite, front, 1) >= 1) {
+      b.slots[3] = null;
+    }
+    for (var i = 2; i >= 0; i--) {
+      if (b.slots[i + 1] == null && b.slots[i] != null) {
+        b.slots[i + 1] = b.slots[i];
+        b.slots[i] = null;
+      }
+    }
+  }
+
+  void _stepNode(Node e) {
+    final s = e.substance;
+    if (s == null || e.amount <= 1e-9) {
+      e.amount = 0;
+      e.substance = null;
+      return;
+    }
+    if (e.kind == 'bridge') {
+      final exit = stepCell(e.origin, e.dir, e.length);
+      e.amount -= _push(exit, e.dir, s, e.amount);
+    } else if (e.kind == 'splitter') {
+      final outs = [e.dir.ccw, e.dir, e.dir.cw];
+      for (var k = 0; k < 3; k++) {
+        final d = outs[(e.turn + k) % 3];
+        final moved = _push(e.origin, d, s, e.amount);
+        if (moved > 0) {
+          e.amount -= moved;
+          e.turn = (e.turn + k + 1) % 3;
+          break;
+        }
+      }
+    } else {
+      e.amount -= _push(e.origin, e.dir, s, e.amount);
+    }
+    if (e.amount <= 1e-9) {
+      e.amount = 0;
+      e.substance = null;
+    }
+  }
+
+  void _stepMachine(MachineEntity m, double factor) {
+    final d = catalog.machines[m.def]!;
+    final mac = d.machine;
+    m.ranLastTick = false;
+    if (mac.caps.contains('vent') || mac.power > 0 && d.recipes.isEmpty && mac.extract == null) {
+      m.status = mac.power > 0 ? MachineStatus.running : MachineStatus.idle;
+      return;
+    }
+    final ext = mac.extract;
+    if (ext != null) {
+      final s = _extracted(m);
+      if (s == null) {
+        m.status = MachineStatus.idle;
+      } else if ((m.outBuf[s] ?? 0) >= 2) {
+        m.status = MachineStatus.full;
+      } else if (factor <= 0) {
+        m.status = MachineStatus.noPower;
+      } else {
+        m.outBuf[s] = math.min(2, (m.outBuf[s] ?? 0) + ext.perTick * factor);
+        m.status = factor < 1 ? MachineStatus.noPower : MachineStatus.running;
+        m.ranLastTick = true;
+      }
+    } else {
+      final r = recipeOf(m);
+      if (r == null) {
+        m.status = MachineStatus.idle;
+      } else if (r.inputs.any((a) => (m.inBuf[a.id] ?? 0) < a.n - 1e-9) ||
+          r.catalysts.any((k) => m.catalyst != k)) {
+        m.status = MachineStatus.waiting;
+      } else if (r.outputs.any((a) => (m.outBuf[a.id] ?? 0) + a.n > 2 * a.n + 1e-9)) {
+        m.status = MachineStatus.full;
+      } else if (factor <= 0) {
+        m.status = MachineStatus.noPower;
+      } else {
+        m.progress += factor;
+        m.ranLastTick = true;
+        m.status = factor < 1 ? MachineStatus.noPower : MachineStatus.running;
+        if (m.progress >= r.cycle - 1e-9) {
+          m.progress -= r.cycle;
+          for (final a in r.inputs) {
+            m.inBuf[a.id] = (m.inBuf[a.id] ?? 0) - a.n;
+          }
+          for (final a in r.outputs) {
+            m.outBuf[a.id] = (m.outBuf[a.id] ?? 0) + a.n;
+          }
+        }
+      }
+    }
+    for (final p in portsOf(m)) {
+      if (p.input) continue;
+      final s = portSubstance(m, p);
+      if (s == null) continue;
+      m.outBuf[s] = (m.outBuf[s] ?? 0) - _push(p.cell, p.side, s, m.outBuf[s] ?? 0);
+    }
+  }
+
+  /// Energy is one balance for the whole map, no wires (§5.6). Demand comes
+  /// from machines that worked or wanted to work last tick.
+  void _energy() {
+    var made = 0.0, wanted = 0.0;
+    for (final m in entities.whereType<MachineEntity>()) {
+      final mac = catalog.machines[m.def]!.machine;
+      if (mac.power > 0) made += mac.power;
+      final active = m.ranLastTick || m.status == MachineStatus.noPower;
+      if (mac.power < 0 && active) wanted -= mac.power;
+      if (m.ranLastTick) {
+        made += mac.powerWhenRunning;
+        final r = recipeOf(m);
+        if (r != null && r.heat > 0) made += r.heat / 2;
+      }
+    }
+    energyMade = made;
+    energyWanted = wanted;
+  }
+
+  // ------------------------------------------------------------------ contracts
+
+  /// Contracts not done yet whose chapter is open, at most [count].
+  List<Contract> openContracts({int count = 2}) {
+    final out = <Contract>[];
+    for (final k in data.contracts) {
+      if (contractsDone.contains(k.id)) continue;
+      if (k.chapter > 1 && !unlocks.contains('chapter.${k.chapter}') && !_chapterOpen(k.chapter)) {
+        continue;
+      }
+      out.add(k);
+      if (out.length >= count) break;
+    }
+    return out;
+  }
+
+  /// A chapter opens once every contract of the previous one is done.
+  bool _chapterOpen(int chapter) =>
+      data.contracts.where((k) => k.chapter < chapter).every((k) => contractsDone.contains(k.id));
+
+  bool canDeliver(Contract k) =>
+      k.wants.entries.every((w) => (storage[w.key] ?? 0) >= w.value - 1e-9);
+
+  /// Hands the goods over: coins and unlocks (§5.9).
+  bool deliver(String contractId) {
+    final k = data.contracts.where((c) => c.id == contractId).firstOrNull;
+    if (k == null || contractsDone.contains(k.id) || !canDeliver(k)) return false;
+    k.wants.forEach((s, n) => storage[s] = (storage[s] ?? 0) - n);
+    coins += k.coins;
+    contractsDone.add(k.id);
+    for (final u in k.unlock) {
+      unlocks.add(u);
+      if (u == 'land.${map.id.split('.').last}') buildWidth = map.width;
+    }
+    return true;
+  }
+
+  /// Eco score 0–100: falls with every harmful packet vented (§5.7).
+  int get ecoScore {
+    var harm = 0.0;
+    vented.forEach((s, n) {
+      if (!data.harmlessVent.contains(s)) harm += n;
+    });
+    return (100 / (1 + harm / 50)).round();
+  }
+
+  // ------------------------------------------------------------------ offline
+
+  /// Steady warehouse inflow per tick, measured over the last full buckets.
+  Map<String, double> steadyRates() {
+    final full = _flow.length - 1;
+    if (full <= 0) return {};
+    final sum = <String, double>{};
+    for (final b in _flow.take(full)) {
+      b.forEach((k, v) => sum[k] = (sum[k] ?? 0) + v);
+    }
+    return {for (final e in sum.entries) e.key: e.value / (full * _bucketTicks)};
+  }
+
+  /// Adds what the steady flows would have made while the app was closed,
+  /// at most two hours (§5.11). Returns the added packets.
+  Map<String, double> catchUp(int seconds) {
+    final ticks = math.min(math.max(seconds, 0), maxOfflineSeconds) * ticksPerSecond;
+    final added = <String, double>{};
+    steadyRates().forEach((s, rate) {
+      final n = rate * ticks;
+      if (n <= 0) return;
+      storage[s] = (storage[s] ?? 0) + n;
+      delivered[s] = (delivered[s] ?? 0) + n;
+      added[s] = n;
+    });
+    return added;
+  }
+
+  // ------------------------------------------------------------------ save
+
+  Map<String, Object?> toJson() {
+    Map<String, double> sorted(Map<String, double> m) => {
+      for (final k in (m.keys.toList()..sort())) k: m[k]!,
+    };
+    return {
+      'version': 1,
+      'map': mapId,
+      'tick': tick,
+      'coins': coins,
+      'build_width': buildWidth,
+      'next_id': _nextId,
+      'unlocks': unlocks.toList()..sort(),
+      'contracts_done': contractsDone,
+      'storage': sorted(storage),
+      'delivered': sorted(delivered),
+      'vented': sorted(vented),
+      'flow': [for (final b in _flow) sorted(b)],
+      'entities': [for (final e in entities) e.toJson()],
+    };
+  }
+
+  factory FactoryState.fromJson(FactoryCatalog catalog, Map<String, Object?> j) {
+    final f = FactoryState(catalog, j['map'] as String);
+    f.entities.clear();
+    f._occupied.clear();
+    f.unlocks
+      ..clear()
+      ..addAll((j['unlocks'] as List).cast<String>());
+    f.tick = j['tick'] as int;
+    f.coins = j['coins'] as int;
+    f.buildWidth = j['build_width'] as int;
+    f._nextId = j['next_id'] as int;
+    f.contractsDone.addAll((j['contracts_done'] as List).cast<String>());
+    void load(String k, Map<String, double> into) =>
+        (j[k] as Map? ?? const {}).forEach((s, v) => into[s as String] = (v as num).toDouble());
+    load('storage', f.storage);
+    load('delivered', f.delivered);
+    load('vented', f.vented);
+    f._flow
+      ..clear()
+      ..addAll([
+        for (final b in (j['flow'] as List? ?? const [{}]))
+          {for (final e in (b as Map).entries) e.key as String: (e.value as num).toDouble()},
+      ]);
+    if (f._flow.isEmpty) f._flow.add({});
+    for (final e in (j['entities'] as List)) {
+      f._add(Entity.fromJson((e as Map).cast<String, Object?>()));
+    }
+    f._energy();
+    return f;
+  }
+
+  /// A short fingerprint of the whole state (determinism tests, §14 M3).
+  String fingerprint() {
+    final bytes = utf8.encode(jsonEncode(toJson()));
+    var h = 0xcbf29ce484222325;
+    const prime = 0x100000001b3;
+    for (final b in bytes) {
+      h ^= b;
+      h *= prime; // wraps at 64 bits on the VM
+    }
+    return h.toUnsigned(64).toRadixString(16).padLeft(16, '0');
+  }
+}

@@ -345,4 +345,85 @@ class AppLocalizationsEn extends AppLocalizations {
   String gateQuestion(int a, int b) {
     return 'What is $a × $b?';
   }
+
+  @override
+  String get factory => 'Factory';
+
+  @override
+  String get lab => 'LAB';
+
+  @override
+  String get coins => 'Coins';
+
+  @override
+  String get energy => 'Energy: made / needed';
+
+  @override
+  String get eco => 'Eco score';
+
+  @override
+  String get flows => 'What flows where';
+
+  @override
+  String get rotate => 'Rotate';
+
+  @override
+  String get demolish => 'Demolish';
+
+  @override
+  String get deliver => 'Deliver';
+
+  @override
+  String get recipe => 'Recipe';
+
+  @override
+  String get storageTitle => 'Warehouse';
+
+  @override
+  String get dispense => 'Tap the substance the warehouse should hand out through its bottom port.';
+
+  @override
+  String get filter => 'Lets through only';
+
+  @override
+  String get bridgeLength => 'Bridge length';
+
+  @override
+  String get statusRunning => 'Running';
+
+  @override
+  String get statusWaiting => 'Waiting for supplies';
+
+  @override
+  String get statusFull => 'Output full: carry the products away';
+
+  @override
+  String get statusNoPower => 'Not enough energy';
+
+  @override
+  String get statusIdle => 'Pick a recipe';
+
+  @override
+  String get buildLocked => 'Still locked: finish a contract.';
+
+  @override
+  String get buildNoCoins => 'Not enough coins.';
+
+  @override
+  String get buildOutOfPlot => 'You do not own this land yet.';
+
+  @override
+  String get buildBlocked => 'You cannot build here.';
+
+  @override
+  String get buildNeedsWater => 'A pump goes on water.';
+
+  @override
+  String get buildNeedsDeposit => 'A drill goes on an unlocked deposit.';
+
+  @override
+  String get buildUnique => 'There is only one warehouse.';
+
+  @override
+  String get awayTitle => 'While you were away, the factory made:';
 }

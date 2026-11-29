@@ -165,6 +165,10 @@ class Machine {
     required this.caps,
     required this.chapter,
     required this.recipes,
+    this.cost = 0,
+    this.power = 0,
+    this.powerWhenRunning = 0,
+    this.extract,
   });
   final String id;
   final L10n names;
@@ -172,6 +176,18 @@ class Machine {
   final Set<String> caps;
   final int chapter;
   final List<Recipe> recipes;
+
+  /// Coins to build; demolishing returns all of it (§5.12).
+  final int cost;
+
+  /// Energy per tick: negative draws, positive produces (solar).
+  final int power;
+
+  /// Extra energy while a recipe runs (boiler).
+  final int powerWhenRunning;
+
+  /// Raw-material extraction (pump, air collector, drill).
+  final Extract? extract;
 
   factory Machine.fromJson(Map<String, Object?> j) {
     final size = (j['size'] as List<Object?>).cast<int>();
@@ -184,6 +200,191 @@ class Machine {
       recipes: ((j['recipes'] as List<Object?>?) ?? const [])
           .map((r) => Recipe.fromJson((r as Map).cast<String, Object?>()))
           .toList(),
+      cost: j['cost'] as int? ?? 0,
+      power: j['power'] as int? ?? 0,
+      powerWhenRunning: j['power_when_running'] as int? ?? 0,
+      extract: j['extract'] == null
+          ? null
+          : Extract.fromJson((j['extract'] as Map).cast<String, Object?>()),
+    );
+  }
+}
+
+/// What an extracting machine takes from the map (§5.2).
+class Extract {
+  Extract({required this.what, required this.perTick, this.on});
+
+  /// A substance/material id, or `deposit` (whatever lies under the drill).
+  final String what;
+  final double perTick;
+
+  /// `water`, `deposit` or null (anywhere on ground).
+  final String? on;
+
+  factory Extract.fromJson(Map<String, Object?> j) => Extract(
+    what: _str(j, 'what'),
+    perTick: (j['per_tick'] as num).toDouble(),
+    on: j['on'] as String?,
+  );
+}
+
+/// A logistics part of the Factory (§5.3): belt, pipe, splitter, …
+class FactoryPart {
+  FactoryPart({required this.id, required this.names, required this.kind, required this.cost});
+  final String id;
+  final L10n names;
+  final String kind;
+  final int cost;
+
+  static const kinds = {
+    'belt', 'pipe', 'splitter', 'merger', 'sorter', 'bridge', 'tank', 'storage', //
+  };
+
+  factory FactoryPart.fromJson(Map<String, Object?> j) => FactoryPart(
+    id: _str(j, 'id'),
+    names: _l10n(j['names'], 'names'),
+    kind: _str(j, 'kind'),
+    cost: j['cost'] as int? ?? 0,
+  );
+}
+
+/// A Factory map (§5.1): rows of tiles, `.` ground, `~` water, `#` rock,
+/// letters are deposits named in [deposits].
+class FactoryMap {
+  FactoryMap({
+    required this.id,
+    required this.names,
+    required this.chapter,
+    required this.rows,
+    required this.deposits,
+    required this.depositUnlocks,
+    required this.buildWidth,
+    required this.storageAt,
+  });
+  final String id;
+  final L10n names;
+  final int chapter;
+  final List<String> rows;
+
+  /// Tile letter → substance id.
+  final Map<String, String> deposits;
+
+  /// Tile letter → unlock id that allows drilling it.
+  final Map<String, String> depositUnlocks;
+
+  /// Columns buildable before the bigger plot is unlocked.
+  final int buildWidth;
+  final (int, int) storageAt;
+
+  int get width => rows.first.length;
+  int get height => rows.length;
+
+  factory FactoryMap.fromJson(Map<String, Object?> j) {
+    Map<String, String> m(String k) => ((j[k] as Map?) ?? const {}).cast<String, String>();
+    final at = (j['storage_at'] as List<Object?>).cast<int>();
+    return FactoryMap(
+      id: _str(j, 'id'),
+      names: _l10n(j['names'], 'names'),
+      chapter: j['chapter'] as int,
+      rows: (j['rows'] as List<Object?>).cast<String>().toList(),
+      deposits: m('deposits'),
+      depositUnlocks: m('deposit_unlocks'),
+      buildWidth: j['build_width'] as int,
+      storageAt: (at[0], at[1]),
+    );
+  }
+}
+
+/// Who wants something from the Factory (§5.9).
+class Giver {
+  Giver({required this.id, required this.names, required this.color});
+  final String id;
+  final L10n names;
+  final String color;
+
+  factory Giver.fromJson(Map<String, Object?> j) =>
+      Giver(id: _str(j, 'id'), names: _l10n(j['names'], 'names'), color: _str(j, 'color'));
+}
+
+/// A contract: deliver [wants] to the warehouse, get coins and unlocks.
+class Contract {
+  Contract({
+    required this.id,
+    required this.giver,
+    required this.chapter,
+    required this.wants,
+    required this.coins,
+    required this.unlock,
+  });
+  final String id;
+  final String giver;
+  final int chapter;
+
+  /// Substance id → packets.
+  final Map<String, int> wants;
+  final int coins;
+  final List<String> unlock;
+
+  factory Contract.fromJson(Map<String, Object?> j) {
+    final reward = (j['reward'] as Map).cast<String, Object?>();
+    return Contract(
+      id: _str(j, 'id'),
+      giver: _str(j, 'giver'),
+      chapter: j['chapter'] as int,
+      wants: {
+        for (final w in (j['wants'] as List<Object?>)) ((w as Map)['s'] as String): (w['n'] as int),
+      },
+      coins: reward['coins'] as int? ?? 0,
+      unlock: ((reward['unlock'] as List<Object?>?) ?? const []).cast<String>().toList(),
+    );
+  }
+}
+
+/// Everything the Factory reads from `factory.json`.
+class FactoryData {
+  FactoryData({
+    required this.startCoins,
+    required this.startUnlocks,
+    required this.harmlessVent,
+    required this.parts,
+    required this.maps,
+    required this.givers,
+    required this.contracts,
+  });
+  final int startCoins;
+  final Set<String> startUnlocks;
+
+  /// Vented without hurting the eco score (air and water).
+  final Set<String> harmlessVent;
+  final Map<String, FactoryPart> parts;
+  final Map<String, FactoryMap> maps;
+  final Map<String, Giver> givers;
+
+  /// In story order.
+  final List<Contract> contracts;
+
+  static FactoryData empty() => FactoryData(
+    startCoins: 0,
+    startUnlocks: {},
+    harmlessVent: {},
+    parts: {},
+    maps: {},
+    givers: {},
+    contracts: [],
+  );
+
+  factory FactoryData.fromJson(Map<String, Object?> j) {
+    List<Map<String, Object?>> list(String k) => [
+      for (final x in (j[k] as List<Object?>? ?? const [])) (x as Map).cast<String, Object?>(),
+    ];
+    return FactoryData(
+      startCoins: j['start_coins'] as int? ?? 0,
+      startUnlocks: ((j['start_unlocks'] as List?) ?? const []).cast<String>().toSet(),
+      harmlessVent: ((j['harmless_vent'] as List?) ?? const []).cast<String>().toSet(),
+      parts: {for (final p in list('parts').map(FactoryPart.fromJson)) p.id: p},
+      maps: {for (final m in list('maps').map(FactoryMap.fromJson)) m.id: m},
+      givers: {for (final g in list('givers').map(Giver.fromJson)) g.id: g},
+      contracts: list('contracts').map(Contract.fromJson).toList(),
     );
   }
 }

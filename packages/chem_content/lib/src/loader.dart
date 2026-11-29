@@ -28,6 +28,7 @@ const contentFiles = [
   'home.json',
   'elements.json',
   'machines.json',
+  'factory.json',
   'indicators.json',
   'detections.json',
   'non_reactions.json',
@@ -54,6 +55,7 @@ class ChemContent {
   final Map<String, Equipment> equipment = {};
   final Map<String, Experiment> experiments = {};
   final Map<String, HomeGuide> homeGuides = {};
+  FactoryData factory = FactoryData.empty();
 
   /// Element symbol → names, in Z order.
   final Map<String, ElementInfo> elements = {};
@@ -135,6 +137,14 @@ class ChemContent {
       for (final e in (el['elements'] as List? ?? const [])) {
         final info = ElementInfo.fromJson((e as Map).cast<String, Object?>());
         elements[info.symbol] = info;
+      }
+    }
+    final fj = raw['factory.json'];
+    if (fj is Map) {
+      try {
+        factory = FactoryData.fromJson(fj.cast<String, Object?>());
+      } catch (e) {
+        loadIssues.add(Issue('factory.json', '-', e.toString()));
       }
     }
     each('indicators.json', Indicator.fromJson, (_, v) => indicators.add(v));

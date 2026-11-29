@@ -21,8 +21,10 @@ class LabScreen extends StatefulWidget {
     this.onLexikon,
     this.onJournal,
     this.onSettings,
+    this.onFactory,
   });
   final LabController controller;
+  final VoidCallback? onFactory;
   final VoidCallback? onLexikon;
   final VoidCallback? onJournal;
   final VoidCallback? onSettings;
@@ -98,6 +100,7 @@ class _LabScreenState extends State<LabScreen> with SingleTickerProviderStateMix
                     onLexikon: widget.onLexikon,
                     onJournal: widget.onJournal,
                     onSettings: widget.onSettings,
+                    onFactory: widget.onFactory,
                     onCatalog: () => setState(() => _catalog = true),
                     onFree: () {
                       c.freeTable();
@@ -286,8 +289,10 @@ class _DrawerBar extends StatelessWidget {
     this.onLexikon,
     this.onJournal,
     this.onSettings,
+    this.onFactory,
   });
   final LabController controller;
+  final VoidCallback? onFactory;
   final VoidCallback onCatalog;
   final VoidCallback onFree;
   final VoidCallback? onLexikon;
@@ -377,6 +382,7 @@ class _DrawerBar extends StatelessWidget {
             ),
           ),
           const VerticalDivider(color: Colors.white24),
+          if (onFactory != null) nav(Icons.factory, l.factory, onFactory),
           nav(Icons.menu_book, l.catalog, onCatalog),
           nav(Icons.table_restaurant, l.freeTable, onFree),
           nav(Icons.auto_awesome, l.lexikon, onLexikon),

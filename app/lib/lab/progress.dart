@@ -94,6 +94,11 @@ class ProgressStore {
 
   final List<JournalEntry> journal = [];
 
+  /// The Factory map (`FactoryState.toJson`) and when it was saved, for
+  /// the offline catch-up (§5.11).
+  Map<String, Object?>? factory;
+  DateTime? factorySavedAt;
+
   void recordStars(String experiment, int n) {
     if (n > (stars[experiment] ?? 0)) stars[experiment] = n;
   }
@@ -108,6 +113,8 @@ class ProgressStore {
     'seen': seen.toList()..sort(),
     'notation': notation,
     'journal': [for (final e in journal) e.toJson()],
+    'factory': ?factory,
+    'factory_saved_at': ?factorySavedAt?.toIso8601String(),
   });
 
   factory ProgressStore.fromJson(String text) {
@@ -119,6 +126,9 @@ class ProgressStore {
     p.discovered.addAll(((j['discovered'] as List?) ?? const []).cast<String>());
     p.seen.addAll(((j['seen'] as List?) ?? const []).cast<String>());
     p.notation = ((j['notation'] as int?) ?? 1).clamp(0, 3);
+    p.factory = (j['factory'] as Map?)?.cast<String, Object?>();
+    final at = j['factory_saved_at'] as String?;
+    p.factorySavedAt = at == null ? null : DateTime.parse(at);
     for (final e in (j['journal'] as List? ?? const [])) {
       p.journal.add(JournalEntry.fromJson((e as Map).cast<String, Object?>()));
     }

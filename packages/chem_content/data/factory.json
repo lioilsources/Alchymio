@@ -1,0 +1,410 @@
+{
+ "start_coins": 200,
+ "start_unlocks": [
+  "m.pump",
+  "m.evaporator",
+  "m.solar_panel",
+  "p.belt",
+  "p.pipe",
+  "p.splitter",
+  "p.merger",
+  "p.storage",
+  "m.chimney"
+ ],
+ "harmless_vent": [
+  "n2",
+  "o2",
+  "h2o",
+  "mat.vzduch",
+  "mat.morska_voda"
+ ],
+ "parts": [
+  {
+   "id": "p.belt",
+   "names": {
+    "cs": "pás",
+    "en": "conveyor belt"
+   },
+   "kind": "belt",
+   "cost": 1
+  },
+  {
+   "id": "p.pipe",
+   "names": {
+    "cs": "potrubí",
+    "en": "pipe"
+   },
+   "kind": "pipe",
+   "cost": 1
+  },
+  {
+   "id": "p.splitter",
+   "names": {
+    "cs": "rozbočka",
+    "en": "splitter"
+   },
+   "kind": "splitter",
+   "cost": 10
+  },
+  {
+   "id": "p.merger",
+   "names": {
+    "cs": "slučovač",
+    "en": "merger"
+   },
+   "kind": "merger",
+   "cost": 10
+  },
+  {
+   "id": "p.sorter",
+   "names": {
+    "cs": "třídič",
+    "en": "sorter"
+   },
+   "kind": "sorter",
+   "cost": 20
+  },
+  {
+   "id": "p.bridge",
+   "names": {
+    "cs": "most",
+    "en": "bridge"
+   },
+   "kind": "bridge",
+   "cost": 15
+  },
+  {
+   "id": "p.tank",
+   "names": {
+    "cs": "nádrž",
+    "en": "tank"
+   },
+   "kind": "tank",
+   "cost": 40
+  },
+  {
+   "id": "p.storage",
+   "names": {
+    "cs": "Sklad",
+    "en": "Warehouse"
+   },
+   "kind": "storage",
+   "cost": 0
+  }
+ ],
+ "maps": [
+  {
+   "id": "map.k1",
+   "names": {
+    "cs": "Přístav",
+    "en": "Harbour"
+   },
+   "chapter": 1,
+   "rows": [
+    "~~~.............................",
+    "~~~.............................",
+    "~~~.............................",
+    "~~~~......##....................",
+    "~~~~.......#....................",
+    "~~~~................ccc.........",
+    "~~~~................ccc.........",
+    "~~~~................ccc.........",
+    "~~~~~...........................",
+    "~~~~~...........................",
+    "~~~~~.............##............",
+    "~~~~~..............#............",
+    "~~~~~...........................",
+    "~~~~~...........................",
+    "~~~~............................",
+    "~~~~.......................##...",
+    "~~~~........................#...",
+    "~~~~............................",
+    "~~~~~~..........................",
+    "~~~~~~..........................",
+    "~~~~~~..........................",
+    "~~~~~~..........................",
+    "~~~~.............lll............",
+    "~~~~.............lll............",
+    "~~~~.....##......lll............",
+    "~~~~......#.....................",
+    "~~~~.................#..........",
+    "~~~~............................",
+    "~~~~............................",
+    "~~~............##...............",
+    "~~~.............................",
+    "~~~............................."
+   ],
+   "deposits": {
+    "c": "c",
+    "l": "caco3"
+   },
+   "deposit_unlocks": {
+    "c": "dep.uhli",
+    "l": "dep.vapenec"
+   },
+   "build_width": 24,
+   "storage_at": [
+    11,
+    14
+   ]
+  }
+ ],
+ "givers": [
+  {
+   "id": "npc.kucharka",
+   "names": {
+    "cs": "kuchařka",
+    "en": "cook"
+   },
+   "color": "#E57373"
+  },
+  {
+   "id": "npc.akvaristka",
+   "names": {
+    "cs": "akvaristka",
+    "en": "aquarium keeper"
+   },
+   "color": "#4FC3F7"
+  },
+  {
+   "id": "npc.svarec",
+   "names": {
+    "cs": "svářeč",
+    "en": "welder"
+   },
+   "color": "#FFB74D"
+  },
+  {
+   "id": "npc.zmrzlinar",
+   "names": {
+    "cs": "zmrzlinář",
+    "en": "ice-cream maker"
+   },
+   "color": "#F8BBD0"
+  },
+  {
+   "id": "npc.meteorolozka",
+   "names": {
+    "cs": "meteoroložka",
+    "en": "meteorologist"
+   },
+   "color": "#9575CD"
+  },
+  {
+   "id": "npc.limonadnik",
+   "names": {
+    "cs": "limonádník",
+    "en": "lemonade maker"
+   },
+   "color": "#DCE775"
+  },
+  {
+   "id": "npc.zednik",
+   "names": {
+    "cs": "zedník",
+    "en": "bricklayer"
+   },
+   "color": "#A1887F"
+  },
+  {
+   "id": "npc.naterka",
+   "names": {
+    "cs": "natěračka",
+    "en": "painter"
+   },
+   "color": "#81C784"
+  },
+  {
+   "id": "npc.nemocnice",
+   "names": {
+    "cs": "nemocnice",
+    "en": "hospital"
+   },
+   "color": "#E0E0E0"
+  },
+  {
+   "id": "npc.hasici",
+   "names": {
+    "cs": "hasiči",
+    "en": "firefighters"
+   },
+   "color": "#EF5350"
+  }
+ ],
+ "contracts": [
+  {
+   "id": "c.k1.sul",
+   "giver": "npc.kucharka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "nacl",
+     "n": 20
+    }
+   ],
+   "reward": {
+    "coins": 100,
+    "unlock": [
+     "m.air_collector"
+    ]
+   }
+  },
+  {
+   "id": "c.k1.voda",
+   "giver": "npc.akvaristka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "h2o",
+     "n": 30
+    }
+   ],
+   "reward": {
+    "coins": 120,
+    "unlock": [
+     "m.air_separator"
+    ]
+   }
+  },
+  {
+   "id": "c.k1.kyslik",
+   "giver": "npc.svarec",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "o2",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 200,
+    "unlock": [
+     "m.electrolyzer"
+    ]
+   }
+  },
+  {
+   "id": "c.k1.dusik",
+   "giver": "npc.zmrzlinar",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "n2",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 200,
+    "unlock": [
+     "p.tank",
+     "p.sorter"
+    ]
+   }
+  },
+  {
+   "id": "c.k1.vodik",
+   "giver": "npc.meteorolozka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "h2",
+     "n": 30
+    }
+   ],
+   "reward": {
+    "coins": 250,
+    "unlock": [
+     "dep.uhli",
+     "m.drill",
+     "m.furnace",
+     "m.boiler"
+    ]
+   }
+  },
+  {
+   "id": "c.k2.co2",
+   "giver": "npc.limonadnik",
+   "chapter": 2,
+   "wants": [
+    {
+     "s": "co2",
+     "n": 60
+    }
+   ],
+   "reward": {
+    "coins": 300,
+    "unlock": [
+     "dep.vapenec"
+    ]
+   }
+  },
+  {
+   "id": "c.k2.vapno",
+   "giver": "npc.zednik",
+   "chapter": 2,
+   "wants": [
+    {
+     "s": "cao",
+     "n": 50
+    }
+   ],
+   "reward": {
+    "coins": 350,
+    "unlock": [
+     "m.stirred_reactor"
+    ]
+   }
+  },
+  {
+   "id": "c.k2.hasene",
+   "giver": "npc.naterka",
+   "chapter": 2,
+   "wants": [
+    {
+     "s": "ca_oh_2",
+     "n": 50
+    }
+   ],
+   "reward": {
+    "coins": 400,
+    "unlock": [
+     "p.bridge"
+    ]
+   }
+  },
+  {
+   "id": "c.k2.nemocnice",
+   "giver": "npc.nemocnice",
+   "chapter": 2,
+   "wants": [
+    {
+     "s": "o2",
+     "n": 200
+    }
+   ],
+   "reward": {
+    "coins": 600,
+    "unlock": [
+     "land.k1"
+    ]
+   }
+  },
+  {
+   "id": "c.k2.hasici",
+   "giver": "npc.hasici",
+   "chapter": 2,
+   "wants": [
+    {
+     "s": "co2",
+     "n": 150
+    }
+   ],
+   "reward": {
+    "coins": 600,
+    "unlock": [
+     "chapter.3"
+    ]
+   }
+  }
+ ]
+}

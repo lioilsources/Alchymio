@@ -42,6 +42,10 @@ jobs:
         working-directory: packages/chem_content
         run: dart test
 
+      - name: Test factory_core
+        working-directory: packages/factory_core
+        run: dart test
+
       - name: Validate content
         run: dart run chem_content:validate packages/chem_content/data
 

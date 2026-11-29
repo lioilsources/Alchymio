@@ -1,10 +1,12 @@
 import 'dart:io';
 
 import 'package:chem_content/chem_content.dart';
+import 'package:factory_core/factory_core.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'factory/factory_controller.dart';
 import 'lab/lab_controller.dart';
 import 'lab/progress.dart';
 
@@ -53,3 +55,33 @@ final labControllerProvider = FutureProvider<LabController>((ref) async {
   final save = await ref.watch(saveFileProvider.future);
   return LabController(content, progress: save.load());
 });
+
+/// The Factory, restored from the saved progress (one JSON, §9).
+final factoryControllerProvider = FutureProvider<FactoryController>((ref) async {
+  final lab = await ref.watch(labControllerProvider.future);
+  final f = FactoryController(lab.content);
+  final saved = lab.progress.factory;
+  if (saved != null) {
+    try {
+      f.state = FactoryState.fromJson(f.catalog, saved);
+    } catch (_) {
+      // A broken map starts again; the LAB, Lexikon and journal stay.
+    }
+  }
+  return f;
+});
+
+/// Puts the Factory into the progress before saving.
+void storeFactory(LabController lab, FactoryController f, DateTime now) {
+  lab.progress.factory = f.state.toJson();
+  lab.progress.factorySavedAt = now;
+}
+
+/// What the steady flows made since the last save (at most two hours).
+Map<String, double> catchUpFactory(LabController lab, FactoryController f, DateTime now) {
+  final at = lab.progress.factorySavedAt;
+  if (at == null) return {};
+  final added = f.state.catchUp(now.difference(at).inSeconds);
+  lab.progress.factorySavedAt = now;
+  return added;
+}

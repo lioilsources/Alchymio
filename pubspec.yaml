@@ -5,6 +5,7 @@ environment:
 workspace:
   - packages/chem_core
   - packages/chem_content
+  - packages/factory_core
   - tools
   - app
 dev_dependencies:

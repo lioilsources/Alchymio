@@ -1,0 +1,636 @@
+import 'package:factory_core/factory_core.dart';
+import 'package:flame/game.dart';
+import 'package:flutter/material.dart' hide Card;
+
+import '../l10n/app_localizations.dart';
+import '../lab/scene/glass.dart';
+import '../lab/widgets/bits.dart';
+import '../lexikon/equation_view.dart';
+import '../lexikon/notation.dart';
+import 'factory_controller.dart';
+import 'factory_view.dart';
+
+/// Below this zoom the map is only for looking, not building (§5.12).
+const minBuildZoom = 0.6;
+
+/// The Factory: the map in the middle, coins and energy on top, the
+/// toolbar below, contracts on the right, the inspector on the left.
+class FactoryScreen extends StatefulWidget {
+  const FactoryScreen({super.key, required this.controller, required this.notation, this.onLab});
+  final FactoryController controller;
+
+  /// Notation level for recipe equations (§3).
+  final int Function() notation;
+  final VoidCallback? onLab;
+
+  @override
+  State<FactoryScreen> createState() => _FactoryScreenState();
+}
+
+class _FactoryScreenState extends State<FactoryScreen> {
+  late final FactoryGame game = FactoryGame(widget.controller);
+  bool _drawing = false;
+  Offset _startPan = Offset.zero;
+  double _startZoom = 1;
+  Offset _startFocal = Offset.zero;
+  Size _view = Size.zero;
+
+  FactoryController get c => widget.controller;
+
+  void _scaleStart(ScaleStartDetails d) {
+    final line = c.tool == FactoryTool.build && c.isLine(c.selected);
+    _drawing = d.pointerCount == 1 && line && game.zoom >= minBuildZoom;
+    if (_drawing) {
+      c.lineStart(game.cellAt(d.localFocalPoint));
+      return;
+    }
+    _startPan = game.pan;
+    _startZoom = game.zoom;
+    _startFocal = d.localFocalPoint;
+  }
+
+  void _scaleUpdate(ScaleUpdateDetails d) {
+    if (_drawing) {
+      c.lineTo(game.cellAt(d.localFocalPoint));
+      return;
+    }
+    final world = _startFocal / _startZoom + _startPan;
+    game.zoom = (_startZoom * d.scale).clamp(0.35, 2.0);
+    game.pan = world - d.localFocalPoint / game.zoom;
+    game.clampView(_view);
+  }
+
+  void _scaleEnd(ScaleEndDetails d) {
+    if (_drawing) c.lineEnd();
+    _drawing = false;
+  }
+
+  void _tap(TapUpDetails d) {
+    if (c.tool != FactoryTool.inspect && game.zoom < minBuildZoom) return;
+    final r = c.tap(game.cellAt(d.localPosition));
+    if (r != null && r != BuildCheck.ok) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text(buildCheckText(AppLocalizations.of(context), r)),
+            duration: const Duration(seconds: 2),
+          ),
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF263238),
+      body: SafeArea(
+        child: ListenableBuilder(
+          listenable: c,
+          builder: (context, _) => Column(
+            children: [
+              _TopBar(controller: c, onLab: widget.onLab),
+              Expanded(
+                child: Stack(
+                  children: [
+                    LayoutBuilder(
+                      builder: (context, box) {
+                        _view = Size(box.maxWidth, box.maxHeight);
+                        game.fitOnce(_view);
+                        return GestureDetector(
+                          onScaleStart: _scaleStart,
+                          onScaleUpdate: _scaleUpdate,
+                          onScaleEnd: _scaleEnd,
+                          onTapUp: _tap,
+                          child: ClipRect(child: GameWidget(game: game)),
+                        );
+                      },
+                    ),
+                    Positioned(right: 8, top: 8, child: _Contracts(controller: c)),
+                    if (c.inspectedEntity != null)
+                      Positioned(
+                        left: 8,
+                        top: 8,
+                        bottom: 8,
+                        child: _Inspector(controller: c, notation: widget.notation()),
+                      ),
+                  ],
+                ),
+              ),
+              _Toolbar(controller: c),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+String buildCheckText(AppLocalizations l, BuildCheck r) => switch (r) {
+  BuildCheck.locked => l.buildLocked,
+  BuildCheck.noCoins => l.buildNoCoins,
+  BuildCheck.outOfPlot => l.buildOutOfPlot,
+  BuildCheck.blocked => l.buildBlocked,
+  BuildCheck.needsWater => l.buildNeedsWater,
+  BuildCheck.needsDeposit => l.buildNeedsDeposit,
+  BuildCheck.unique => l.buildUnique,
+  BuildCheck.ok => '',
+};
+
+String defName(BuildContext context, FactoryController c, String def) {
+  final names = c.content.machines[def]?.names ?? c.content.factory.parts[def]?.names;
+  return names == null ? def : tr(context, names);
+}
+
+// ------------------------------------------------------------------ top bar
+
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.controller, this.onLab});
+  final FactoryController controller;
+  final VoidCallback? onLab;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final s = controller.state;
+    final short = s.energyFactor < 0.999;
+    Widget chip(IconData icon, String text, Color color, {String? tip}) => Tooltip(
+      message: tip ?? text,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        decoration: BoxDecoration(
+          color: const Color(0xFF37474F),
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: color, size: 26),
+            const SizedBox(width: 6),
+            Text(
+              text,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+    Widget button(IconData icon, String tip, VoidCallback onTap, {bool on = false}) => Tooltip(
+      message: tip,
+      child: Material(
+        color: on ? const Color(0xFFFFE066) : const Color(0xFF37474F),
+        shape: const CircleBorder(),
+        child: InkWell(
+          customBorder: const CircleBorder(),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Icon(icon, color: on ? const Color(0xFF37474F) : Colors.white, size: 28),
+          ),
+        ),
+      ),
+    );
+    return Container(
+      height: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      color: const Color(0xFF1C262B),
+      child: Row(
+        children: [
+          if (onLab != null) button(Icons.science, l.lab, onLab!),
+          const SizedBox(width: 8),
+          chip(Icons.monetization_on, '${s.coins}', const Color(0xFFFFD54F), tip: l.coins),
+          chip(
+            Icons.bolt,
+            '${s.energyMade.round()} / ${s.energyWanted.round()}',
+            short ? const Color(0xFFEF5350) : const Color(0xFF66BB6A),
+            tip: l.energy,
+          ),
+          chip(Icons.eco, '${s.ecoScore}', const Color(0xFF81C784), tip: l.eco),
+          const Spacer(),
+          button(Icons.timeline, l.flows, controller.toggleFlows, on: controller.flows),
+          const SizedBox(width: 6),
+          button(Icons.rotate_right, l.rotate, controller.rotateSelection),
+          const SizedBox(width: 6),
+          button(
+            Icons.delete_outline,
+            l.demolish,
+            controller.demolishMode,
+            on: controller.tool == FactoryTool.demolish,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ toolbar
+
+class _Toolbar extends StatelessWidget {
+  const _Toolbar({required this.controller});
+  final FactoryController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = controller;
+    final guide = c.nextGuide;
+    return Container(
+      height: 96,
+      color: const Color(0xFF37474F),
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        children: [
+          for (final def in c.palette)
+            _ToolTile(
+              controller: c,
+              def: def,
+              pointed: guide != null && guide.def == def && c.selected != def,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ToolTile extends StatefulWidget {
+  const _ToolTile({required this.controller, required this.def, required this.pointed});
+  final FactoryController controller;
+  final String def;
+  final bool pointed;
+
+  @override
+  State<_ToolTile> createState() => _ToolTileState();
+}
+
+class _ToolTileState extends State<_ToolTile> with SingleTickerProviderStateMixin {
+  late final AnimationController _bounce = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 600),
+  )..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _bounce.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = widget.controller;
+    final open = c.unlocked(widget.def);
+    final on = c.selected == widget.def && c.tool == FactoryTool.build;
+    final cost = c.catalog.cost(widget.def);
+    return GestureDetector(
+      onTap: () => c.pick(widget.def),
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Container(
+            width: 84,
+            margin: const EdgeInsets.symmetric(horizontal: 3, vertical: 6),
+            decoration: BoxDecoration(
+              color: on
+                  ? const Color(0xFFFFE066)
+                  : (open ? const Color(0xFF546E7A) : const Color(0xFF2E3B40)),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Opacity(
+              opacity: open ? 1 : 0.4,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    open ? machineIcon(widget.def) : Icons.lock,
+                    size: 32,
+                    color: on ? const Color(0xFF37474F) : Colors.white,
+                  ),
+                  Text(
+                    defName(context, c, widget.def),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: on ? const Color(0xFF37474F) : Colors.white,
+                    ),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.monetization_on, size: 12, color: Color(0xFFFFD54F)),
+                      Text(
+                        '$cost',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: on ? const Color(0xFF37474F) : Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (widget.pointed)
+            AnimatedBuilder(
+              animation: _bounce,
+              builder: (_, _) => Positioned(
+                left: 36,
+                top: -20 - _bounce.value * 10,
+                child: const Icon(Icons.touch_app, size: 40, color: Colors.white),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+// ------------------------------------------------------------------ contracts
+
+class _Contracts extends StatelessWidget {
+  const _Contracts({required this.controller});
+  final FactoryController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final s = controller.state;
+    final content = controller.content;
+    final open = s.openContracts();
+    final guideDone = controller.nextGuide == null;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.end,
+      children: [
+        for (final k in open)
+          Container(
+            width: 250,
+            margin: const EdgeInsets.only(bottom: 8),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xEE37474F),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    CircleAvatar(
+                      backgroundColor: hexColor(content.factory.givers[k.giver]!.color),
+                      child: const Icon(Icons.person, color: Colors.white),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        tr(context, content.factory.givers[k.giver]!.names),
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                for (final w in k.wants.entries)
+                  Row(
+                    children: [
+                      MatterDot(content, w.key, size: 20),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: LinearProgressIndicator(
+                          value: ((s.storage[w.key] ?? 0) / w.value).clamp(0.0, 1.0),
+                          minHeight: 10,
+                          borderRadius: BorderRadius.circular(5),
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        '${(s.storage[w.key] ?? 0).floor().clamp(0, w.value)}/${w.value}',
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ],
+                  ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    const Icon(Icons.monetization_on, color: Color(0xFFFFD54F), size: 20),
+                    Text(' ${k.coins}', style: const TextStyle(color: Colors.white)),
+                    const Spacer(),
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        FilledButton(
+                          onPressed: s.canDeliver(k) ? () => controller.deliver(k.id) : null,
+                          child: Text(l.deliver),
+                        ),
+                        if (guideDone && s.canDeliver(k) && s.contractsDone.isEmpty)
+                          const Positioned(
+                            left: 20,
+                            top: 30,
+                            child: Icon(Icons.touch_app, size: 40, color: Colors.white),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// ------------------------------------------------------------------ inspector
+
+class _Inspector extends StatelessWidget {
+  const _Inspector({required this.controller, required this.notation});
+  final FactoryController controller;
+  final int notation;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = controller;
+    final s = c.state;
+    final e = c.inspectedEntity!;
+    final content = c.content;
+    Widget section(String t) => Padding(
+      padding: const EdgeInsets.only(top: 10, bottom: 4),
+      child: Text(
+        t,
+        style: const TextStyle(color: Color(0xFFFFE066), fontWeight: FontWeight.w800),
+      ),
+    );
+    final children = <Widget>[
+      Row(
+        children: [
+          Icon(machineIcon(e.def), color: Colors.white, size: 30),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              defName(context, c, e.def),
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          IconButton(
+            onPressed: c.closeInspector,
+            icon: const Icon(Icons.close, color: Colors.white),
+            tooltip: l.close,
+          ),
+        ],
+      ),
+    ];
+    switch (e) {
+      case MachineEntity():
+        final def = c.catalog.machines[e.def]!;
+        children.add(Text(statusText(l, e.status), style: const TextStyle(color: Colors.white70)));
+        if (def.recipes.isNotEmpty) {
+          children.add(section(l.recipe));
+          for (var i = 0; i < def.recipes.length; i++) {
+            final r = def.recipes[i];
+            List<EqTerm> terms(List<Amount> a) => [for (final x in a) EqTerm(x.id, x.n.round())];
+            children.add(
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Material(
+                  color: e.recipe == i ? const Color(0xFF3D5A80) : const Color(0xFF455A64),
+                  borderRadius: BorderRadius.circular(12),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => c.setRecipe(i),
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: EquationView.sides(
+                        content: content,
+                        sides: (terms(r.inputs), terms(r.outputs)),
+                        level: notation,
+                        fontSize: 15,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            );
+          }
+        }
+        children.add(
+          Row(
+            children: [
+              IconButton.filledTonal(
+                onPressed: c.rotateInspected,
+                icon: const Icon(Icons.rotate_right),
+                tooltip: l.rotate,
+              ),
+              const SizedBox(width: 8),
+              IconButton.filledTonal(
+                onPressed: c.demolishInspected,
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l.demolish,
+              ),
+            ],
+          ),
+        );
+      case Storage():
+        children.add(section(l.storageTitle));
+        final items = s.storage.entries.where((x) => x.value >= 0.5).toList()
+          ..sort((a, b) => a.key.compareTo(b.key));
+        children.add(Text(l.dispense, style: const TextStyle(color: Colors.white70)));
+        for (final it in items) {
+          children.add(
+            ListTile(
+              dense: true,
+              selected: e.dispense == it.key,
+              selectedTileColor: const Color(0xFF3D5A80),
+              leading: MatterDot(content, it.key, size: 22),
+              title: Text(
+                notation >= 2
+                    ? formulaFor(content, it.key, Localizations.localeOf(context).languageCode)
+                    : wordFor(content, it.key, Localizations.localeOf(context).languageCode),
+                style: const TextStyle(color: Colors.white),
+              ),
+              trailing: Text('${it.value.floor()}', style: const TextStyle(color: Colors.white)),
+              onTap: () => c.setDispense(e.dispense == it.key ? null : it.key),
+            ),
+          );
+        }
+      case Node(:final kind):
+        if (kind == 'sorter') {
+          children.add(section(l.filter));
+          for (final sub in s.delivered.keys.toList()..sort()) {
+            children.add(
+              ListTile(
+                dense: true,
+                selected: e.filter == sub,
+                selectedTileColor: const Color(0xFF3D5A80),
+                leading: MatterDot(content, sub, size: 22),
+                title: Text(
+                  wordFor(content, sub, Localizations.localeOf(context).languageCode),
+                  style: const TextStyle(color: Colors.white),
+                ),
+                onTap: () => c.setFilter(sub),
+              ),
+            );
+          }
+        }
+        if (kind == 'bridge') {
+          children.add(section(l.bridgeLength));
+          children.add(
+            SegmentedButton<int>(
+              segments: [for (var n = 1; n <= 3; n++) ButtonSegment(value: n, label: Text('$n'))],
+              selected: {e.length},
+              onSelectionChanged: (v) => c.setBridgeLength(v.first),
+            ),
+          );
+        }
+        children.add(
+          Row(
+            children: [
+              IconButton.filledTonal(
+                onPressed: c.rotateInspected,
+                icon: const Icon(Icons.rotate_right),
+                tooltip: l.rotate,
+              ),
+              const SizedBox(width: 8),
+              IconButton.filledTonal(
+                onPressed: c.demolishInspected,
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l.demolish,
+              ),
+            ],
+          ),
+        );
+      case Belt() || Pipe():
+        children.add(
+          IconButton.filledTonal(
+            onPressed: c.demolishInspected,
+            icon: const Icon(Icons.delete_outline),
+            tooltip: l.demolish,
+          ),
+        );
+    }
+    return Container(
+      width: 330,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xF0263238),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: ListView(children: children),
+    );
+  }
+}
+
+String statusText(AppLocalizations l, MachineStatus s) => switch (s) {
+  MachineStatus.running => l.statusRunning,
+  MachineStatus.waiting => l.statusWaiting,
+  MachineStatus.full => l.statusFull,
+  MachineStatus.noPower => l.statusNoPower,
+  MachineStatus.idle => l.statusIdle,
+};

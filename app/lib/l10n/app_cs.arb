@@ -121,5 +121,32 @@
         "type": "int"
       }
     }
-  }
+  },
+  "factory": "Fabrika",
+  "lab": "LAB",
+  "coins": "Mince",
+  "energy": "Energie: vyrobeno / potřeba",
+  "eco": "Eko-skóre",
+  "flows": "Co kam teče",
+  "rotate": "Otočit",
+  "demolish": "Zbourat",
+  "deliver": "Odevzdat",
+  "recipe": "Recept",
+  "storageTitle": "Sklad",
+  "dispense": "Ťukni na látku, kterou má Sklad vydávat dolním hrdlem.",
+  "filter": "Propustí jen",
+  "bridgeLength": "Délka mostu",
+  "statusRunning": "Běží",
+  "statusWaiting": "Čeká na suroviny",
+  "statusFull": "Plný výstup: odveď produkty",
+  "statusNoPower": "Málo energie",
+  "statusIdle": "Vyber recept",
+  "buildLocked": "Ještě zamčeno: splň zakázku.",
+  "buildNoCoins": "Málo mincí.",
+  "buildOutOfPlot": "Tenhle pozemek ještě nemáš.",
+  "buildBlocked": "Sem se stavět nedá.",
+  "buildNeedsWater": "Pumpa patří na vodu.",
+  "buildNeedsDeposit": "Vrták patří na odemčené ložisko.",
+  "buildUnique": "Sklad je jen jeden.",
+  "awayTitle": "Zatímco jsi byl pryč, fabrika vyrobila:"
 }
