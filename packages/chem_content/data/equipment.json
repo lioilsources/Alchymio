@@ -173,5 +173,46 @@
     },
     "kind": "tool",
     "milestone": "M4"
+  },
+  {
+    "id": "eq.funnel",
+    "names": {
+      "cs": "nálevka s filtračním papírem",
+      "en": "funnel with filter paper"
+    },
+    "kind": "tool",
+    "milestone": "M5"
+  },
+  {
+    "id": "eq.burette",
+    "names": {
+      "cs": "byreta",
+      "en": "burette"
+    },
+    "kind": "tool",
+    "milestone": "M5",
+    "storage": "mat.lab_sklo"
+  },
+  {
+    "id": "eq.distillation",
+    "names": {
+      "cs": "destilační aparatura",
+      "en": "distillation apparatus"
+    },
+    "kind": "tool",
+    "milestone": "M5",
+    "storage": "mat.lab_sklo"
+  },
+  {
+    "id": "eq.hofmann",
+    "names": {
+      "cs": "Hofmannův přístroj",
+      "en": "Hofmann voltameter"
+    },
+    "kind": "vessel",
+    "capacity_ml": 120,
+    "heat": "stand",
+    "milestone": "M5",
+    "storage": "mat.lab_sklo"
   }
 ]

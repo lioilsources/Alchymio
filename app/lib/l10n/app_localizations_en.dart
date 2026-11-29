@@ -503,4 +503,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get catalogNeedsFactory => 'The Factory makes a bottle for this one.';
+
+  @override
+  String get fx_smoke => 'Smoke';
+
+  @override
+  String get lineBuretteEmpty => 'Fill the burette first: tap a bottle.';
+
+  @override
+  String get unknownTitle => 'Unknown sample';
+
+  @override
+  String get unknownHint => 'What is in the bottle with no label? Run tests and choose.';
+
+  @override
+  String get unknownRight => 'Right, the sample is solved!';
+
+  @override
+  String get unknownWrong => 'Not that one. Try another test.';
+
+  @override
+  String get unknownSolvedToday => 'Today\'s sample is solved. A new one comes tomorrow.';
+
+  @override
+  String get testPaper => 'Paper';
+
+  @override
+  String get testFlame => 'Flame';
+
+  @override
+  String testDrop(String name) {
+    return 'Add a drop: $name';
+  }
 }

@@ -18,6 +18,8 @@ ProgressStore withSamples() => ProgressStore()
   ..samples.addAll({
     for (final b in content.reagents.values)
       if (b.storage != null) b.storage!,
+    for (final q in content.equipment.values)
+      if (q.storage != null) q.storage!,
   });
 
 /// Plays an experiment with taps only, the way a child would.
@@ -83,6 +85,18 @@ LabController play(
         c.moveVessel(a.id, home);
         c.dropVessel(a.id);
         expect(b.vessel.contents, isNotEmpty, reason: '$id: poured');
+      case FlameStep(:final vessel) when x.success.event == 'flames':
+        // Each pair of tongs goes into the flame in turn.
+        while (c.burnerLevel < 3) {
+          c.tapBurner();
+        }
+        for (final v in c.vessels.where((v) => v.equipment.id == vessel).toList()) {
+          c.moveVessel(v.id, c.burnerX!);
+          c.dropVessel(v.id);
+          tickFor(c, 1);
+          c.moveVessel(v.id, c.burnerX! - 300);
+          c.dropVessel(v.id);
+        }
       case HeatStep(:final vessel) || DryStep(:final vessel) || FlameStep(:final vessel):
         final v = c.vessels.firstWhere((v) => v.equipment.id == vessel);
         c.moveVessel(v.id, c.burnerX!);
@@ -107,6 +121,31 @@ LabController play(
         c.tapVessel(c.vessels.firstWhere((v) => v.equipment.id == vessel).id);
         c.selectTool(LabTool.thermometer);
         expect(c.tracker!.isDone(i), isTrue, reason: '$id: thermometer');
+      case FunnelStep(:final vessel):
+        c.selectTool(LabTool.funnel);
+        c.tapVessel(c.vessels.firstWhere((v) => v.equipment.id == vessel).id);
+        c.selectTool(LabTool.funnel);
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: funnel');
+      case DistilStep(:final vessel):
+        c.selectTool(LabTool.distillation);
+        c.tapVessel(c.vessels.firstWhere((v) => v.equipment.id == vessel).id);
+        c.selectTool(LabTool.distillation);
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: distillation');
+      case CurrentStep(:final vessel):
+        if (c.heldBottle != null) c.tapBottle(c.heldBottle!);
+        if (c.tool != LabTool.none) c.selectTool(c.tool);
+        c.tapVessel(c.vessels.firstWhere((v) => v.equipment.id == vessel).id);
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: current');
+      case BuretteStep(:final what, :final to, :final min):
+        c.selectTool(LabTool.burette);
+        c.tapBottle(what);
+        final v = c.vessels.firstWhere((v) => v.equipment.id == to);
+        for (var k = 0; k < (min * 10).round(); k++) {
+          c.tapVessel(v.id);
+          tickFor(c, 0.2);
+        }
+        c.selectTool(LabTool.burette);
+        expect(c.tracker!.isDone(i), isTrue, reason: '$id: burette');
       case DipStep(:final vessel):
         c.selectTool(LabTool.paper);
         for (final v in c.vessels.where((v) => v.equipment.id == vessel)) {
@@ -227,7 +266,7 @@ void main() {
     c.refreshShelf();
     expect(has('bottle.h2so4_zr'), isTrue);
     expect(c.supply.canTake(content.reagents['bottle.h2so4_zr']!, 1), isTrue);
-    expect(has('bottle.agno3'), isFalse); // not made by the Factory yet
+    expect(has('bottle.olej'), isFalse); // not made by the Factory yet
   });
 
   test('burning sulphur in the hood sends a blueprint to the Factory', () {
@@ -289,5 +328,23 @@ void main() {
     expect(c.result, isNotNull);
     expect(c.vessels.first.scale, greaterThan(2));
     expect(c.vessels.first.vessel.capacityMl, greaterThan(1000));
+  });
+
+  test('the unknown sample: tests on the table, one right answer', () {
+    final c = LabController(content)..wearGoggles();
+    c.startUnknown(DateTime(2027, 5, 4));
+    final u = c.unknown!;
+    for (final t in u.tests) {
+      c.runUnknownTest(t);
+    }
+    tickFor(c, 5);
+    expect(c.vessels.length, greaterThanOrEqualTo(u.tests.length - 1));
+    final wrong = u.options.firstWhere((o) => o != u.answer);
+    c.answerUnknown(wrong);
+    expect(c.unknownRight, isFalse);
+    expect(c.unknownSolvedToday, isFalse);
+    c.answerUnknown(u.answer);
+    expect(c.unknownRight, isTrue);
+    expect(c.unknownSolvedToday, isTrue);
   });
 }

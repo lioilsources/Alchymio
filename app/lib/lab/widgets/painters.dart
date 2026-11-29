@@ -319,6 +319,14 @@ class FxIconPainter extends CustomPainter {
           );
         }
         canvas.drawCircle(c + Offset(0, -u * 2), u * 1.2, white);
+      case 'fx.smoke':
+        for (final o in [
+          const Offset(-1.2, -2.4),
+          const Offset(0.4, -3.2),
+          const Offset(1.4, -2.2),
+        ]) {
+          canvas.drawCircle(c + o * u, u * 1.1, Paint()..color = const Color(0xEEF5F5F5));
+        }
       case 'fx.warm':
         // A red thermometer and heat waves above the beaker.
         canvas.drawRRect(

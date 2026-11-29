@@ -200,7 +200,10 @@ ValidationReport validate(ChemContent c) {
   }
   for (final x in c.experiments.values) {
     if (!game.experiments.contains(x.id)) {
-      final missing = x.bottles.where((b) => !game.bottles.contains(b));
+      final missing = [
+        ...x.bottles.where((b) => !game.bottles.contains(b)),
+        ...x.equipment.where((q) => !game.tools.contains(q)),
+      ];
       err(x.id, 'point 6: experiment never playable, missing ${missing.join(', ')}');
     }
   }
@@ -230,6 +233,17 @@ ValidationReport validate(ChemContent c) {
       return rx != null && rx.equation.ids.contains(s);
     });
     if (!inLab) r.notes.add('product $s has no LAB experiment');
+  }
+
+  // 9: rule families. Derived reactions went through points 2–4 above with
+  // the hand-written ones; pairs without a product in the data are listed.
+  for (final id in c.familyOf.keys) {
+    for (final s in c.reactions[id]!.equation.ids) {
+      if (!c.substances.containsKey(s)) err(id, 'point 9: product "$s" missing');
+    }
+  }
+  for (final p in c.familySkipped) {
+    r.notes.add('family pair left out: $p');
   }
 
   // 7: cs and en texts for everything the released build can unlock.
@@ -308,7 +322,10 @@ ValidationReport validate(ChemContent c) {
             FlameStep(:final vessel) ||
             BalloonStep(:final vessel) ||
             MeasureStep(:final vessel) ||
-            DipStep(:final vessel):
+            DipStep(:final vessel) ||
+            FunnelStep(:final vessel) ||
+            DistilStep(:final vessel) ||
+            CurrentStep(:final vessel):
           if (!x.equipment.contains(vessel)) err(x.id, 'step uses "$vessel" not in needs');
           if (s is BalloonStep && !x.equipment.contains('eq.balloon')) {
             err(x.id, 'needs eq.balloon');
@@ -323,6 +340,18 @@ ValidationReport validate(ChemContent c) {
             err(x.id, 'needs eq.thermometer');
           }
           if (s is DipStep && !x.equipment.contains('eq.ph_paper')) err(x.id, 'needs eq.ph_paper');
+          for (final (kind, tool) in [
+            (s is FunnelStep, 'eq.funnel'),
+            (s is DistilStep, 'eq.distillation'),
+          ]) {
+            if (kind && !x.equipment.contains(tool)) err(x.id, 'needs $tool');
+          }
+          if (s is CurrentStep && vessel != 'eq.hofmann') err(x.id, 'current runs in eq.hofmann');
+        case BuretteStep(:final what, :final to):
+          if (!x.bottles.contains(what)) err(x.id, 'burette uses "$what" not in needs.bottles');
+          if (!x.equipment.contains(to) || !x.equipment.contains('eq.burette')) {
+            err(x.id, 'burette step needs eq.burette and "$to"');
+          }
         case PourStep(:final from, :final to):
           for (final v in [from, to]) {
             if (!x.equipment.contains(v)) err(x.id, 'step uses "$v" not in needs');
@@ -355,6 +384,16 @@ ValidationReport validate(ChemContent c) {
       case 'dried':
         if (!isMatter(su.substance ?? '')) err(x.id, 'success: unknown "${su.substance}"');
         if (!x.equipment.contains(su.vessel)) err(x.id, 'success: "${su.vessel}" not in needs');
+      case 'filtered':
+        if (!isMatter(su.substance ?? '')) err(x.id, 'success: unknown "${su.substance}"');
+        if (!x.equipment.contains('eq.funnel')) err(x.id, 'success: filtered needs eq.funnel');
+      case 'distilled':
+        if (!isMatter(su.substance ?? '')) err(x.id, 'success: unknown "${su.substance}"');
+        if (!x.equipment.contains('eq.distillation')) {
+          err(x.id, 'success: distilled needs eq.distillation');
+        }
+      case 'flames':
+        if ((su.count ?? 0) < 2) err(x.id, 'success: flames needs count >= 2');
       case 'papers':
         if ((su.count ?? 0) < 2) err(x.id, 'success: papers needs count >= 2');
         if (!x.equipment.contains('eq.ph_paper')) err(x.id, 'success: papers needs eq.ph_paper');
@@ -431,7 +470,9 @@ ValidationReport validate(ChemContent c) {
     ...c.machines.keys,
     ...f.parts.keys,
     for (final m in f.maps.values) ...m.depositUnlocks.values,
-    for (final m in f.maps.values) 'land.${m.id.split('.').last}',
+    for (final m in f.maps.values)
+      for (final p in m.plots)
+        if (p.unlock != null) p.unlock!,
     for (var k = 1; k <= 10; k++) 'chapter.$k',
     for (final x in c.reactions.values) ...x.conditions.catalysts.map((k) => 'cat.$k'),
   };
@@ -456,7 +497,7 @@ ValidationReport validate(ChemContent c) {
     final (sx, sy) = m.storageAt;
     for (var y = sy; y < sy + 3; y++) {
       for (var x = sx; x < sx + 3; x++) {
-        if (y >= m.height || x >= m.buildWidth || m.rows[y][x] != '.') {
+        if (y >= m.plots.first.height || x >= m.buildWidth || m.rows[y][x] != '.') {
           ferr(m.id, 'warehouse must stand on ground inside the plot');
         }
       }

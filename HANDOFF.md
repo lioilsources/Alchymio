@@ -1,6 +1,58 @@
 # HANDOFF
 
-## Stav: M4 — Propojení a K3 (2026-11-29)
+## Stav: M5 — K4–K6 a chytřejší LAB (2026-11-29)
+
+Větev `m5-kovy-sklo-dusik`, PR do `main`. M4 je na `main` (PR #4).
+
+Hotové:
+- **Fabrika K4–K6:** mapa Přístav je 48×48, pozemek roste 24×32 → 32×32 → 48×48; ložiska
+  hematitu, bauxitu, písku a zemního plynu; zakázky 18–28 (železo, měď, hliník, soda, sklo,
+  laboratorní sklo, vodík, čpavek, kyselina dusičná, síran amonný, močovina); Vysoká pec,
+  Sklárna, Solvayova věž; katalyzátory Fe, Ni, Pt. `released_chapters: 6`.
+- **LAB, rodiny pravidel:** srážení, kov + kyselina, vytěsňování (`families.json`: řada
+  reaktivity, barvy plamene); plamenové zkoušky; dohromady 37 odvozených reakcí.
+- **Pomůcky:** nálevka s filtračním papírem; po Sklárně (vzorek laboratorního skla ve Skladu)
+  byreta, destilační aparatura a Hofmannův přístroj. Každá má aspoň jeden pokus.
+- **Pokusy M5:** Žlutá sraženina, Zlatý déšť, Filtrace, Zinek a modrá skalice, Hřebík
+  v kyselině, Hliník v kyselině, Prací soda šumí, Barvy plamene, Titrace, Čistá voda
+  ze slané, Voda na dva plyny.
+- **Neznámý vzorek:** denní detektivní úloha v LABu (tlačítko v šuplíku), generovaná ze
+  seedu data, 6 zkoušek na stole, výběr ze 4 lahví.
+
+Akceptace M5:
+- Validátor bod 9 zelený: odvozené reakce prošly bilancí a odkazy, dvojice bez produktu
+  v datech validátor vypíše jako poznámku.
+- Každá nová pomůcka má pokus; všechny pokusy jdou dokončit ťukáním
+  (`app/test/lab_controller_test.dart`).
+- Neznámý vzorek má vždy právě jedno řešení: test přes 366 dní
+  (`packages/chem_content/test/unknown_test.dart`).
+
+## Co je na Ol1novi
+
+1. **Vzhled:** dlaždice, stroje a zadavatelé jsou pořád ikony.
+2. Merge PR M5; TestFlight a dogfooding (viz `docs/release.md` — ruční kroky v účtech).
+3. Čísla zakázek K3–K6 jsou odhad; K4–K6 zatím bez dynamického průchodu (jen graf odemykání
+   a běh každého receptu ve stroji).
+
+## Kde pokračovat: M6 — Organika a nekonečno, plán §14
+
+## Otevřené body (pro Ol1na)
+
+- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže
+  (`ca_oh_2` rozpustnost, GHS u skalice, …); nově GHS dusičnanu vápenatého (PubChem dal jen
+  GHS07, CLP možná víc).
+- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
+- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings`.
+- Hlas maskota (§12) zatím není.
+- Domácí návody čekají na učitele (`home_reviewed`).
+- 60 fps na zařízení neověřeno.
+- Bílý dým (NH3 + HCl) jako pokus odložen: reakce je v datech „za sucha“ z plynů a LAB
+  zatím neumí nechat potkat plyny ze dvou nádob.
+
+## Historie
+
+### M4 — Propojení a K3
+
 
 Větev `m4-propojeni`, PR do `main`. M3 je na `main` (PR #3).
 
@@ -34,27 +86,6 @@ Akceptace M4:
 - Validátor bod 6 (graf odemykání, `GameReach`) zelený; rozbitý graf hlásí, co chybí.
 - Každý produkt K1–K3 má kartu a zakázku; pokus mají všechny kromě dusíku, chloru
   a sádrovce (plán pro ně LAB reakci nenabízí, validátor je vypisuje jako poznámku).
-
-## Co je na Ol1novi
-
-1. **Vzhled (STOP z M3 stále otevřený):** dlaždice, stroje a zadavatelé jsou zatím ikony;
-   ilustrace z FLUX čekají na výběr.
-2. Merge PR M4, dogfooding (K3 je dlouhá: zakázky 11–17 chtějí víc strojů a delší linky).
-3. Ladění čísel K3 (množství, mince) a rozhodnutí, zda dusík, chlor a sádrovec mají mít pokus.
-
-## Kde pokračovat: M5 — K4–K6 a chytřejší LAB, plán §14
-
-## Otevřené body (pro Ol1na)
-
-- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže
-  (`ca_oh_2` rozpustnost, GHS u skalice, …) — data se bez kontroly neměnila.
-- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
-- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings`.
-- Hlas maskota (§12) zatím není.
-- Domácí návody čekají na učitele (`home_reviewed`).
-- 60 fps na zařízení neověřeno (M1, M3, M4).
-
-## Historie
 
 ### M3 — Fabrika: první mapa K1–K2
 
@@ -207,4 +238,30 @@ Akceptace M3:
     nepoužívá.
 59. **Elektrolýza solanky** chce vodu se solí 1 : 1, odparka dává 1 : 9 — přebytek vody je na hráči
     (rozbočka do Skladu); test průchodu to tak dělá.
+60. **Mapa Přístav 48×48** s rostoucím pozemkem (24×32, `land.k1` 32×32, `land.k4` 48×48)
+    místo druhé mapy: Sklad a rozestavěné linky zůstávají. Plán připouští mapy do 64×64.
+61. **Zakázky K4–K6** (plán je neuvádí): 18 kovář Fe 40; 19 elektrikářka Cu 30; 20 cyklistka
+    Al 30 (kapitola 5, písek, Solvayova věž, Sklárna); 21 pradlena Na2CO3 40; 22 sklář sklo 20;
+    23 učitelka chemie laboratorní sklo 2 (kapitola 6, zemní plyn, Ni, Fe); 24 raketářka H2 100;
+    25 rybářka NH3 50 (Pt); 26 barvířka HNO3 30; 27 zemědělec (NH4)2SO4 40; 28 farmářka
+    močovina 40 (kapitola 7). Zakázka 17 otevře kapitolu 4, pozemek 48×48, hematit a Vysokou pec.
+62. **Soli navíc pro rodiny** (ZnSO4, MgSO4, FeCl2, AlCl3, AgI, Ca(NO3)2) z PubChem nástrojem
+    `pubchem_fetch`; MgSO4 bez symbolu (většina hlášení ho neklasifikuje).
+63. **Rodiny M5:** srážení = výměna partnerů dvou rozpuštěných iontových látek, běží, když je
+    některý produkt nerozpustný (`soluble: no`); kov + kyselina jen pro kovy před vodíkem
+    a ne s kyselinou dusičnou; vytěsňování z rozpustné soli ušlechtilejšího kovu. K, Na, Ca
+    jsou z kovových rodin vynechané (reagují s vodou).
+64. **Školní skříňka:** AgNO3, KI a Pb(NO3)2 jsou od M5 napevno (srážení, Neznámý vzorek);
+    čpavková voda, hliníkové piliny a prací soda přijdou ze Skladu.
+65. **Pomůcky po Sklárně** (byreta, destilace, Hofmannův přístroj) se objeví v šuplíku se
+    vzorkem laboratorního skla ve Skladu (`storage` u pomůcky).
+66. **Nálevka:** ťuknutím na nádobu; při nalévání zůstane nerozpuštěná pevná látka na papíře.
+    **Byreta:** ťuk na láhev ji naplní, ťuk na nádobu pustí kapku 0,1 dávky.
+67. **Destilace:** pára z vařící vody kondenzuje v kádince vedle; líh se zatím nedestiluje
+    (látky nemají bod varu).
+68. **Hofmannův přístroj** je uzavřená nádoba, proud se zapne ťuknutím; elektrolyt je prací
+    soda (ve skutečnosti obvykle síran sodný nebo kyselina sírová).
+69. **Plamenová zkouška:** sůl v kleštích nebo kelímku v plameni obarví plamen podle kationtu.
+70. **Neznámý vzorek:** 12 lahví z police, 6 zkoušek, 4 možnosti; výsledky zkoušek počítá
+    stejný engine jako stůl; možnosti se vybírají tak, aby je dostupné zkoušky rozlišily.
 

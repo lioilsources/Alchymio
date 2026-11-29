@@ -1064,6 +1064,66 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Láhev pro tenhle pokus vyrobí Fabrika.'**
   String get catalogNeedsFactory;
+
+  /// No description provided for @fx_smoke.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dým'**
+  String get fx_smoke;
+
+  /// No description provided for @lineBuretteEmpty.
+  ///
+  /// In cs, this message translates to:
+  /// **'Byretu nejdřív naplň: ťukni na láhev.'**
+  String get lineBuretteEmpty;
+
+  /// No description provided for @unknownTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Neznámý vzorek'**
+  String get unknownTitle;
+
+  /// No description provided for @unknownHint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co je v neoznačené láhvi? Udělej zkoušky a vyber.'**
+  String get unknownHint;
+
+  /// No description provided for @unknownRight.
+  ///
+  /// In cs, this message translates to:
+  /// **'Správně, vzorek je vyřešený!'**
+  String get unknownRight;
+
+  /// No description provided for @unknownWrong.
+  ///
+  /// In cs, this message translates to:
+  /// **'To není ono. Zkus ještě jinou zkoušku.'**
+  String get unknownWrong;
+
+  /// No description provided for @unknownSolvedToday.
+  ///
+  /// In cs, this message translates to:
+  /// **'Dnešní vzorek máš vyřešený. Zítra přijde nový.'**
+  String get unknownSolvedToday;
+
+  /// No description provided for @testPaper.
+  ///
+  /// In cs, this message translates to:
+  /// **'Papírek'**
+  String get testPaper;
+
+  /// No description provided for @testFlame.
+  ///
+  /// In cs, this message translates to:
+  /// **'Plamen'**
+  String get testFlame;
+
+  /// No description provided for @testDrop.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kápni: {name}'**
+  String testDrop(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

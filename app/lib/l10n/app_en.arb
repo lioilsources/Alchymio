@@ -161,5 +161,15 @@
   "makeBig": "Make it big",
   "typeMachine": "Machines",
   "thermometerC": "{t} °C",
-  "catalogNeedsFactory": "The Factory makes a bottle for this one."
+  "catalogNeedsFactory": "The Factory makes a bottle for this one.",
+  "fx_smoke": "Smoke",
+  "lineBuretteEmpty": "Fill the burette first: tap a bottle.",
+  "unknownTitle": "Unknown sample",
+  "unknownHint": "What is in the bottle with no label? Run tests and choose.",
+  "unknownRight": "Right, the sample is solved!",
+  "unknownWrong": "Not that one. Try another test.",
+  "unknownSolvedToday": "Today's sample is solved. A new one comes tomorrow.",
+  "testPaper": "Paper",
+  "testFlame": "Flame",
+  "testDrop": "Add a drop: {name}"
 }

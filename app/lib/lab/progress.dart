@@ -95,6 +95,9 @@ class ProgressStore {
   /// later bottles on the school shelf for good (§5.8).
   final Set<String> samples = {};
 
+  /// Days (`yyyymmdd`) whose unknown sample was solved (§14 M5).
+  final Set<int> unknownsSolved = {};
+
   /// Experiments whose Big Show was played (DECISIONS §2.1).
   final Set<String> shows = {};
 
@@ -125,6 +128,7 @@ class ProgressStore {
     'seen': seen.toList()..sort(),
     'samples': samples.toList()..sort(),
     'shows': shows.toList()..sort(),
+    'unknowns_solved': unknownsSolved.toList()..sort(),
     'notation': notation,
     'journal': [for (final e in journal) e.toJson()],
     'factory': ?factory,
@@ -141,6 +145,7 @@ class ProgressStore {
     p.seen.addAll(((j['seen'] as List?) ?? const []).cast<String>());
     p.samples.addAll(((j['samples'] as List?) ?? const []).cast<String>());
     p.shows.addAll(((j['shows'] as List?) ?? const []).cast<String>());
+    p.unknownsSolved.addAll(((j['unknowns_solved'] as List?) ?? const []).cast<int>());
     p.notation = ((j['notation'] as int?) ?? 1).clamp(0, 3);
     p.factory = (j['factory'] as Map?)?.cast<String, Object?>();
     final at = j['factory_saved_at'] as String?;

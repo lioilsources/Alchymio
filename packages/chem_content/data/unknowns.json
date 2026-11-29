@@ -1,0 +1,16 @@
+{
+  "candidates": [
+    "bottle.sul", "bottle.soda", "bottle.cukr", "bottle.skrob", "bottle.skorapka",
+    "bottle.ocet", "bottle.mydlova_voda", "bottle.skalice", "bottle.ki", "bottle.vapenna_voda",
+    "bottle.citron", "bottle.hroznovy_cukr"
+  ],
+  "tests": [
+    { "id": "test.paper", "kind": "paper" },
+    { "id": "test.flame", "kind": "flame" },
+    { "id": "test.agno3", "kind": "reagent", "bottle": "bottle.agno3" },
+    { "id": "test.naoh", "kind": "reagent", "bottle": "bottle.naoh" },
+    { "id": "test.hcl", "kind": "reagent", "bottle": "bottle.hcl" },
+    { "id": "test.jod", "kind": "reagent", "bottle": "bottle.jod" }
+  ],
+  "options": 4
+}

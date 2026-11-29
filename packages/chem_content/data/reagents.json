@@ -484,7 +484,8 @@
     "shelf": "school",
     "safety": "school",
     "later": true,
-    "reviewed": false
+    "reviewed": false,
+    "storage": "nh3"
   },
   {
     "id": "bottle.agno3",
@@ -498,7 +499,6 @@
     },
     "shelf": "school",
     "safety": "school",
-    "later": true,
     "reviewed": false
   },
   {
@@ -513,7 +513,6 @@
     },
     "shelf": "school",
     "safety": "school",
-    "later": true,
     "reviewed": false
   },
   {
@@ -528,7 +527,6 @@
     },
     "shelf": "school",
     "safety": "game_only",
-    "later": true,
     "reviewed": false
   },
   {
@@ -591,6 +589,38 @@
     "safety": "school",
     "later": true,
     "storage": "cao",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.na2co3",
+    "names": {
+      "cs": "prací soda",
+      "en": "washing soda"
+    },
+    "per_dose": {
+      "na2co3": 1,
+      "h2o": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "storage": "na2co3",
+    "reviewed": false
+  },
+  {
+    "id": "bottle.al",
+    "names": {
+      "cs": "hliníkové piliny",
+      "en": "aluminium filings"
+    },
+    "per_dose": {
+      "al": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "storage": "al",
+    "fine": true,
     "reviewed": false
   },
   {

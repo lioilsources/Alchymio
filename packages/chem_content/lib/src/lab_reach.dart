@@ -13,13 +13,21 @@ class LabReach {
   final Set<String> substances;
   final Set<String> cards;
 
-  factory LabReach.of(ChemContent c, {Set<String>? bottles}) {
+  /// [tools]: equipment in the drawer (default: all without a warehouse
+  /// condition). The Hofmann voltameter brings electric current.
+  factory LabReach.of(ChemContent c, {Set<String>? bottles, Set<String>? tools}) {
+    final drawer =
+        tools ??
+        {
+          for (final q in c.equipment.values)
+            if (q.storage == null) q.id,
+        };
     final have = <String>{'o2'};
     for (final r in c.reagents.values) {
       if (bottles == null ? !r.later : bottles.contains(r.id)) have.addAll(r.perDose.keys);
     }
     bool labCan(Conditions k) =>
-        !k.current &&
+        (!k.current || drawer.contains('eq.hofmann')) &&
         !k.pressure &&
         !k.melt &&
         k.temp != TempLevel.furnace &&
@@ -53,7 +61,8 @@ class LabReach {
       for (final d in c.detections)
         if (d.needs.every(have.contains)) d.card,
       for (final x in c.experiments.values)
-        if (x.bottles.every((b) => bottles == null ? !c.reagents[b]!.later : bottles.contains(b)))
+        if (x.bottles.every((b) => bottles == null ? !c.reagents[b]!.later : bottles.contains(b)) &&
+            x.equipment.every(drawer.contains))
           ...x.rewardCards,
       for (final k in c.cards.values)
         if (k.type == 'warning') k.id,

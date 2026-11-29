@@ -935,7 +935,35 @@
     "rx": [
       "rx.nh3_hcl"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Dva neviditelné štiplavé plyny se potkají ve vzduchu. Co z nich může vzniknout, když nejsou ve vodě?",
+      "en": "Two invisible stinging gases meet in the air. What can they make when they are not in water?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Čpavek a chlorovodík jsou neviditelné plyny. Když se potkají, spojí se v drobounké bílé krystalky a ty ve vzduchu vypadají jako dým.",
+        "en": "Ammonia and hydrogen chloride are invisible gases. When they meet, they join into tiny white crystals that look like smoke in the air."
+      },
+      "apprentice": {
+        "cs": "Čpavek je zásaditý plyn a chlorovodík kyselý. Když se jejich páry potkají, zneutralizují se a vznikne chlorid amonný, bílá pevná sůl. Je jí tak málo a krystalky jsou tak drobné, že se vznášejí jako bílý dým. Je to vlastně neutralizace, jen bez vody, přímo ve vzduchu. Oba plyny jsou ale štiplavé a dráždí oči i plíce, proto se tenhle pokus dělá jen ve hře.",
+        "en": "Ammonia is a basic gas and hydrogen chloride an acidic one. When their vapours meet, they neutralise each other and form ammonium chloride, a white solid salt. There is so little of it and the crystals are so tiny that they float like white smoke. It is really a neutralisation, just without water, right in the air. Both gases sting and irritate the eyes and lungs, though, so this experiment is only done in the game."
+      },
+      "master": {
+        "cs": "NH3(g) + HCl(g) → NH4Cl(s). Molekula amoniaku má volný elektronový pár na dusíku a přijme na něj proton H⁺ z chlorovodíku; vznikne amonný kationt NH4⁺ a s aniontem Cl⁻ tvoří iontovou sůl. Je to acidobazická reakce podle Brønsteda bez rozpouštědla. Pevný produkt vzniká přímo z plynů jako aerosol mikroskopických krystalků, které rozptylují světlo. Reakce je exotermní.",
+        "en": "NH3(g) + HCl(g) → NH4Cl(s). The ammonia molecule has a lone pair of electrons on nitrogen and accepts a proton H⁺ from hydrogen chloride onto it; this forms the ammonium cation NH4⁺, which makes an ionic salt with the Cl⁻ anion. It is a Brønsted acid–base reaction without a solvent. The solid product forms straight from the gases as an aerosol of microscopic crystals that scatter light. The reaction is exothermic."
+      }
+    },
+    "where": {
+      "cs": "Chlorid amonný, kterému se říká salmiak, se používá při pájení a býval ve starých monočláncích. Na severu Evropy se jím ochucují slané lékořicové bonbóny.",
+      "en": "Ammonium chloride, also called sal ammoniac, is used in soldering and used to be inside old batteries. In northern Europe it flavours salty liquorice sweets."
+    },
+    "related": [
+      "sub.nh3",
+      "sub.hcl",
+      "spell.synteza_hcl",
+      "spell.rodina_neutralizace"
+    ]
   },
   {
     "id": "spell.bila_sracenina",
@@ -951,7 +979,35 @@
     "rx": [
       "rx.agno3_nacl"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Kuchyňská sůl a jedna stříbrná lahvička. Co uvidíš, když se jejich roztoky potkají?",
+      "en": "Table salt and one silver bottle. What will you see when their solutions meet?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Stříbro z jednoho roztoku se chytí chloru z kuchyňské soli. Spolu se ve vodě neudrží a vznikne bílý mrak.",
+        "en": "The silver from one solution grabs the chlorine from table salt. Together they can't stay in the water, and a white cloud forms."
+      },
+      "apprentice": {
+        "cs": "Dusičnan stříbrný i kuchyňská sůl se ve vodě dobře rozpouštějí, takže oba roztoky jsou čiré. Po slití se stříbro spojí s chlorem do chloridu stříbrného, který je ve vodě nerozpustný. Ten vypadne jako bílá sýrovitá sraženina. Na světle pomalu šedne a tmavne, protože se z ní uvolňuje drobounké stříbro. Chemici tak poznají, že v roztoku jsou chloridy. Dusičnan stříbrný barví kůži do černa a leptá, proto se s ním pracuje v rukavicích.",
+        "en": "Silver nitrate and table salt both dissolve well in water, so both solutions are clear. When mixed, the silver joins with the chlorine into silver chloride, which does not dissolve in water. It falls out as a white, curdy precipitate. In light it slowly turns grey and darkens, because tiny bits of silver are set free. This is how chemists tell that there is chloride in a solution. Silver nitrate stains skin black and is corrosive, so it is handled with gloves."
+      },
+      "master": {
+        "cs": "AgNO3 + NaCl → AgCl↓ + NaNO3, iontově Ag⁺ + Cl⁻ → AgCl(s). Ionty Na⁺ a NO3⁻ zůstávají v roztoku. Chlorid stříbrný je tak málo rozpustný, že se sráží i při nepatrném množství chloridů, a proto slouží jako jejich důkaz. Na světle se rozkládá: 2 AgCl → 2 Ag + Cl2, kovové stříbro ho barví šedě. Je to srážecí reakce, oxidační čísla se při ní nemění.",
+        "en": "AgNO3 + NaCl → AgCl↓ + NaNO3, as ions Ag⁺ + Cl⁻ → AgCl(s). The Na⁺ and NO3⁻ ions stay in solution. Silver chloride is so poorly soluble that it precipitates even with a tiny amount of chloride, so it serves as a test for it. In light it breaks down: 2 AgCl → 2 Ag + Cl2, and the metallic silver turns it grey. It is a precipitation reaction; no oxidation numbers change."
+      }
+    },
+    "where": {
+      "cs": "Laboratoře takto zjišťují chloridy v pitné vodě. Na citlivosti stříbrných solí ke světlu stála stará fotografie na film.",
+      "en": "Labs use it to find chloride in drinking water. Old film photography relied on silver salts being sensitive to light."
+    },
+    "related": [
+      "spell.rodina_srazeni",
+      "proc.filtrace",
+      "spell.zlaty_dest",
+      "sub.nacl"
+    ]
   },
   {
     "id": "spell.zlaty_dest",
@@ -967,7 +1023,35 @@
     "rx": [
       "rx.pbi2"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Dva čiré roztoky a jeden z nich nese těžký jedovatý kov. Jakou barvu má sraženina, když se potkají?",
+      "en": "Two clear solutions, one carrying a heavy poisonous metal. What colour is the precipitate when they meet?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Olovo z jednoho roztoku se spojí s jodem z druhého a vypadne zářivě žlutá sraženina. Sloučeniny olova jsou jedovaté, proto tohle kouzlo patří jen do hry.",
+        "en": "Lead from one solution joins with iodine from the other, and a bright yellow precipitate falls out. Lead compounds are poisonous, so this spell belongs only in the game."
+      },
+      "apprentice": {
+        "cs": "Dusičnan olovnatý i jodid draselný se ve vodě rozpouštějí, takže oba roztoky jsou čiré. Po slití si ionty vymění partnery a olovo s jodem vytvoří jodid olovnatý, který je ve studené vodě nerozpustný a vypadne jako žlutý prášek. V horké vodě se trochu rozpustí, a když roztok pomalu chladne, vyrostou z něj třpytivé zlaté šupinky, které se snášejí jako déšť. Olovo a jeho sloučeniny jsou ale jedovaté i v malém množství a v těle se hromadí. Proto se s nimi děti nesetkají ani ve škole, jen ve hře.",
+        "en": "Lead nitrate and potassium iodide both dissolve in water, so both solutions are clear. When mixed, the ions swap partners and lead and iodine form lead iodide, which does not dissolve in cold water and falls out as a yellow powder. It dissolves a little in hot water, and as the solution slowly cools, glittering golden flakes grow and drift down like rain. Lead and its compounds are poisonous even in small amounts, though, and build up in the body. So children don't meet them even at school, only in the game."
+      },
+      "master": {
+        "cs": "Pb(NO3)2 + 2 KI → PbI2↓ + 2 KNO3, iontově Pb²⁺ + 2 I⁻ → PbI2(s). Ionty K⁺ a NO3⁻ zůstanou v roztoku. Rozpustnost jodidu olovnatého s teplotou výrazně roste, a proto se při pomalém chladnutí horkého roztoku vylučuje jako šestiúhelníkové lesklé krystalky. Je to srážecí reakce, oxidační čísla se nemění. Olovnaté ionty jsou toxické, protože se v těle váží na bílkoviny a narušují jejich funkci.",
+        "en": "Pb(NO3)2 + 2 KI → PbI2↓ + 2 KNO3, as ions Pb²⁺ + 2 I⁻ → PbI2(s). The K⁺ and NO3⁻ ions stay in solution. The solubility of lead iodide rises sharply with temperature, so as a hot solution cools slowly it comes out as shiny six-sided crystals. It is a precipitation reaction; no oxidation numbers change. Lead ions are toxic because they bind to proteins in the body and disturb how they work."
+      }
+    },
+    "where": {
+      "cs": "Kvůli jedovatosti olova se už nepřidává do benzínu ani barev. Jodid olovnatý se dnes zkoumá ve vědeckých laboratořích jako surovina pro nové solární články.",
+      "en": "Because lead is poisonous, it is no longer added to petrol or paint. Lead iodide is now studied in research labs as a material for new kinds of solar cells."
+    },
+    "related": [
+      "spell.rodina_srazeni",
+      "spell.bila_sracenina",
+      "proc.krystalizace",
+      "proc.filtrace"
+    ]
   },
   {
     "id": "spell.cerny_had",
@@ -1090,7 +1174,37 @@
     "rx": [
       "rx.ch4_horeni"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Zemní plyn ze sporáku hoří tichým plamenem. Jakou má barvu a co z něj zbude?",
+      "en": "Natural gas from the stove burns with a quiet flame. What colour is it, and what is left?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Methan je hlavní část zemního plynu. Hoří modrým plamenem a mění se na oxid uhličitý a vodní páru.",
+        "en": "Methane is the main part of natural gas. It burns with a blue flame and turns into carbon dioxide and water vapour."
+      },
+      "apprentice": {
+        "cs": "Methan je nejjednodušší látka z uhlíku a vodíku. Když hoří s dostatkem vzduchu, uhlík se spojí s kyslíkem na oxid uhličitý a vodík na vodu. Uvolní se hodně tepla, a proto se jím topí a vaří. Modrá barva znamená, že plyn hoří dokonale. Když vzduch chybí, plamen žloutne, čadí a může vznikat jedovatý oxid uhelnatý. Methan sám nevoní; do plynu se přidává páchnoucí látka, aby se únik hned poznal.",
+        "en": "Methane is the simplest substance made of carbon and hydrogen. When it burns with enough air, the carbon joins with oxygen into carbon dioxide and the hydrogen into water. A lot of heat is released, which is why it is used for heating and cooking. A blue colour means the gas is burning completely. When air is short, the flame turns yellow and sooty and poisonous carbon monoxide can form. Methane has no smell of its own; a smelly substance is added to the gas so a leak is noticed at once."
+      },
+      "master": {
+        "cs": "CH4 + 2 O2 → CO2 + 2 H2O. Je to redoxní reakce: uhlík se oxiduje z −IV na +IV a kyslík se redukuje z 0 na −II. Reakce je silně exotermní. Modrá barva plamene pochází ze světla krátce žijících částic, které vznikají při hoření. Při nedostatku kyslíku probíhá nedokonalé hoření, například 2 CH4 + 3 O2 → 2 CO + 4 H2O, a vznikají i saze.",
+        "en": "CH4 + 2 O2 → CO2 + 2 H2O. It is a redox reaction: carbon is oxidised from −IV to +IV and oxygen is reduced from 0 to −II. The reaction is strongly exothermic. The blue colour of the flame comes from light given off by short-lived particles that form during burning. When oxygen is short, incomplete combustion happens, for example 2 CH4 + 3 O2 → 2 CO + 4 H2O, and soot forms too."
+      }
+    },
+    "where": {
+      "cs": "V plynových sporácích, kotlích a elektrárnách a v plynovém kahanu v laboratoři. Methan vzniká i v bažinách a v kravských žaludcích.",
+      "en": "In gas stoves, boilers and power stations, and in the gas burner in a lab. Methane also forms in swamps and in cows' stomachs."
+    },
+    "related": [
+      "tool.burner",
+      "mach.boiler",
+      "spell.horeni_lihu",
+      "spell.horeni_uhliku",
+      "spell.sabatier",
+      "sub.co2"
+    ]
   },
   {
     "id": "spell.horeni_lihu",
@@ -1386,7 +1500,37 @@
     "rx": [
       "rx.haber"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Dusíku je ve vzduchu nejvíc, ale rostliny ho odtud vzít neumějí. Spoj ho s vodíkem na železném pomocníkovi.",
+      "en": "Air is mostly nitrogen, but plants can't take it from there. Join it with hydrogen on an iron helper."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Dusík ze vzduchu a vodík se za horka, pod velkým tlakem a s pomocí železa spojí na čpavek. Ze čpavku se dělají hnojiva, která pomáhají živit lidi na celém světě.",
+        "en": "Nitrogen from the air and hydrogen join into ammonia when hot, under high pressure and with help from iron. Ammonia is made into fertilisers that help feed people all over the world."
+      },
+      "apprentice": {
+        "cs": "Rostliny potřebují dusík a ve vzduchu je ho spousta, jenže jeho molekuly drží pevně pohromadě a rostliny je rozbít neumějí. Fritz Haber a Carl Bosch před víc než sto lety přišli na to, jak dusík spojit s vodíkem na čpavek. Potřeba je horko, obrovský tlak a železný katalyzátor, který reakci urychlí, ale sám se nespotřebuje. Ne všechen plyn zreaguje najednou, a proto se nezreagovaný vrací zpátky do reaktoru. Díky hnojivům z této výroby se dnes uživí asi polovina lidí na Zemi.",
+        "en": "Plants need nitrogen, and there is plenty in the air, but its molecules hold together tightly and plants can't break them. More than a hundred years ago Fritz Haber and Carl Bosch worked out how to join nitrogen with hydrogen into ammonia. It takes heat, huge pressure and an iron catalyst that speeds the reaction up without being used up. Not all the gas reacts at once, so the unreacted gas is sent back into the reactor. Fertilisers from this process now help feed about half the people on Earth."
+      },
+      "master": {
+        "cs": "N2 + 3 H2 ⇌ 2 NH3. Trojná vazba N≡N je velmi pevná, a proto je potřeba katalyzátor ze železa, na jehož povrchu se molekuly dusíku rozštěpí. Reakce je vratná a exotermní. Ze 4 molekul plynu vzniknou 2, takže vysoký tlak posouvá rovnováhu ke čpavku (Le Chatelierův princip). Nižší teplota by rovnováze také pomohla, ale reakce by byla pomalá, proto se volí kompromis. Vodík pochází hlavně ze zemního plynu, dusík ze vzduchu.",
+        "en": "N2 + 3 H2 ⇌ 2 NH3. The N≡N triple bond is very strong, so an iron catalyst is needed, on whose surface the nitrogen molecules split. The reaction is reversible and exothermic. Four molecules of gas become two, so high pressure shifts the equilibrium towards ammonia (Le Chatelier's principle). A lower temperature would also help the equilibrium, but the reaction would be slow, so a compromise is chosen. The hydrogen comes mostly from natural gas, the nitrogen from air."
+      }
+    },
+    "where": {
+      "cs": "Ve velkých továrnách na čpavek a hnojiva. Většina dusíku v bílkovinách v tvém těle prošla někdy touto výrobou.",
+      "en": "In big ammonia and fertiliser plants. Much of the nitrogen in the proteins of your body once passed through this process."
+    },
+    "related": [
+      "sub.nh3",
+      "spell.hnojiva",
+      "spell.ostwald",
+      "spell.vodik_z_plynu",
+      "mach.catalytic_reactor",
+      "proc.deleni_vzduchu"
+    ]
   },
   {
     "id": "spell.ostwald",
@@ -1406,7 +1550,36 @@
       "cs": "Souhrn tří kroků přes oxid dusnatý a oxid dusičitý.",
       "en": "Summary of three steps via nitric oxide and nitrogen dioxide."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Čpavek umí ještě víc než hnojiva. Rozžhav ho s kyslíkem na drahém kovovém pomocníkovi.",
+      "en": "Ammonia can do more than fertiliser. Heat it with oxygen on a precious-metal helper."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Čpavek a kyslík se na rozžhavené platině spojí a přes několik kroků z nich vznikne kyselina dusičná. Je to velmi silná a nebezpečná kyselina, proto zůstává jen ve Fabrice.",
+        "en": "Ammonia and oxygen combine on red-hot platinum, and after a few steps they become nitric acid. It is a very strong and dangerous acid, so it stays in the Factory."
+      },
+      "apprentice": {
+        "cs": "Wilhelm Ostwald přišel na to, jak z čpavku udělat kyselinu dusičnou. Směs čpavku se vzduchem proudí přes rozžhavenou síťku z platiny, která slouží jako katalyzátor. Vznikne bezbarvý plyn oxid dusnatý, ten s dalším kyslíkem zhnědne na oxid dusičitý a ten se pohltí ve vodě na kyselinu. Hnědé dýmy jsou jedovaté a kyselina silně leptá, proto se s ní pracuje jen v uzavřené továrně. Ve hře je celá cesta zapsaná jednou souhrnnou rovnicí.",
+        "en": "Wilhelm Ostwald worked out how to make nitric acid from ammonia. A mixture of ammonia and air flows over a red-hot platinum mesh that acts as a catalyst. A colourless gas, nitric oxide, forms; with more oxygen it turns brown as nitrogen dioxide, and that is absorbed in water to give the acid. The brown fumes are poisonous and the acid is strongly corrosive, so it is only handled in a closed factory. In the game the whole route is written as one summary equation."
+      },
+      "master": {
+        "cs": "Souhrnně NH3 + 2 O2 → HNO3 + H2O. Ve skutečnosti tři kroky: 4 NH3 + 5 O2 → 4 NO + 6 H2O na platinovém katalyzátoru, 2 NO + O2 → 2 NO2 a 3 NO2 + H2O → 2 HNO3 + NO. Dusík se oxiduje z −III v amoniaku až na +V v kyselině dusičné. Oxid dusnatý z posledního kroku se vrací do druhého, takže se nic neztrácí. Všechny kroky jsou exotermní.",
+        "en": "Overall NH3 + 2 O2 → HNO3 + H2O. In reality three steps: 4 NH3 + 5 O2 → 4 NO + 6 H2O on a platinum catalyst, 2 NO + O2 → 2 NO2, and 3 NO2 + H2O → 2 HNO3 + NO. Nitrogen is oxidised from −III in ammonia all the way to +V in nitric acid. The nitric oxide from the last step goes back into the second, so nothing is lost. All the steps are exothermic."
+      }
+    },
+    "where": {
+      "cs": "V chemických závodech, kde se kyselina dusičná dál zpracovává na barviva, plasty a léky.",
+      "en": "In chemical plants where nitric acid is processed further into dyes, plastics and medicines."
+    },
+    "related": [
+      "sub.hno3",
+      "sub.nh3",
+      "spell.haber",
+      "mach.catalytic_reactor",
+      "mach.absorber"
+    ]
   },
   {
     "id": "spell.vysoka_pec",
@@ -1428,7 +1601,36 @@
       "cs": "Souhrnná rovnice; uvnitř pece rudu redukuje hlavně oxid uhelnatý.",
       "en": "Summary equation; inside the furnace mostly carbon monoxide reduces the ore."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Železo se v rudě drží s kyslíkem. Najdi něco černého, co mu ten kyslík v žáru ukradne.",
+      "en": "In ore, iron holds on to oxygen. Find something black that will steal that oxygen in great heat."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Ve vysoké peci hoří koks a vzniká z něj plyn, který vezme rudě kyslík. Zůstane roztavené železo.",
+        "en": "In the blast furnace coke burns and makes a gas that takes the oxygen from the ore. Molten iron is left."
+      },
+      "apprentice": {
+        "cs": "Železná ruda je vlastně rez, železo spojené s kyslíkem. Do vysoké pece se sype ruda a koks, což je uhlí zbavené plynů. Koks hoří v horkém vzduchu a vzniká oxid uhličitý, který se na dalším rozžhaveném koksu změní na oxid uhelnatý. Právě ten vezme rudě kyslík a zbude železo, které se v žáru roztaví a steče na dno. Takové surové železo obsahuje hodně uhlíku a je křehké; na ocel se z něj uhlík ještě musí odstranit.",
+        "en": "Iron ore is really rust, iron joined to oxygen. Ore and coke, which is coal with its gases driven off, are poured into the blast furnace. The coke burns in hot air and forms carbon dioxide, which turns into carbon monoxide on more red-hot coke. That is what takes the oxygen from the ore, leaving iron, which melts in the heat and runs to the bottom. This raw iron contains a lot of carbon and is brittle; to make steel, carbon still has to be removed from it."
+      },
+      "master": {
+        "cs": "Nejdřív C + O2 → CO2, pak na žhavém koksu CO2 + C → 2 CO. Oxid uhelnatý je hlavní redukční činidlo: Fe2O3 + 3 CO → 2 Fe + 3 CO2, železo se redukuje z +III na 0. Souhrnná rovnice 2 Fe2O3 + 3 C → 4 Fe + 3 CO2 skrývá, že uhlík působí hlavně přes plyn. Přidaný vápenec se rozloží na CaO, ten spojí nečistoty z rudy, hlavně SiO2, do lehké strusky, která plave na železe.",
+        "en": "First C + O2 → CO2, then on hot coke CO2 + C → 2 CO. Carbon monoxide is the main reducing agent: Fe2O3 + 3 CO → 2 Fe + 3 CO2, with iron reduced from +III to 0. The summary equation 2 Fe2O3 + 3 C → 4 Fe + 3 CO2 hides that carbon works mostly through the gas. Added limestone breaks down into CaO, which binds impurities from the ore, mainly SiO2, into light slag that floats on the iron."
+      }
+    },
+    "where": {
+      "cs": "V hutích a ocelárnách. Z oceli jsou mosty, kolejnice, auta i hřebíky.",
+      "en": "In ironworks and steelworks. Bridges, rails, cars and nails are made of steel."
+    },
+    "related": [
+      "mach.blast_furnace",
+      "sub.fe",
+      "spell.med_redukce",
+      "spell.horeni_uhliku",
+      "spell.horeni_zeleza"
+    ]
   },
   {
     "id": "spell.sklo",
@@ -1448,7 +1650,37 @@
       "cs": "Sklo nemá stálé složení; vzorec je typický poměr.",
       "en": "Glass has no fixed composition; the formula is a typical ratio."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Písek z lomu se sám neroztaví ani v obyčejné peci. Co mu pomůže, abys přes něj viděl?",
+      "en": "Sand from the quarry won't melt even in an ordinary furnace. What will help it so you can see through it?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Písek, soda a vápenec se v obrovském žáru roztaví dohromady. Když tavenina vychladne, je z ní průhledné sklo.",
+        "en": "Sand, soda and limestone melt together in huge heat. When the melt cools, it is clear glass."
+      },
+      "apprentice": {
+        "cs": "Hlavní surovinou skla je písek, který taje až v obrovském žáru. Soda jeho teplotu tání sníží, takže se sklo dá tavit snáz. Samotný písek se sodou by se ale ve vodě pomalu rozpouštěl, a proto se přidává vápenec, který sklo zpevní. Ze sody a vápence při tom unikne oxid uhličitý v bublinách. Skutečné sklo nemá přesný vzorec: podle přísad je barevné, odolnější nebo třpytivější. Do sklářské pece se přidávají i staré střepy, protože tají snadněji.",
+        "en": "The main raw material of glass is sand, which only melts in enormous heat. Soda lowers its melting point so the glass is easier to melt. Sand with soda alone would slowly dissolve in water, though, so limestone is added to make the glass strong. Carbon dioxide escapes from the soda and limestone in bubbles as this happens. Real glass has no exact formula: depending on what is added it can be coloured, tougher or more sparkly. Old broken glass is also added to the furnace, because it melts more easily."
+      },
+      "master": {
+        "cs": "Na2CO3 + CaCO3 + 6 SiO2 → Na2O·CaO·6SiO2 + 2 CO2. Uhličitany se v žáru rozloží a oxidy Na2O a CaO naruší síť vazeb Si–O–Si v oxidu křemičitém; sodík jako tavidlo snižuje teplotu tání, vápník jako stabilizátor zlepšuje odolnost vůči vodě. Po ochlazení se síť nestihne uspořádat do krystalu a vznikne amorfní látka. Vzorec je jen typický poměr, skutečné složení skla je proměnlivé a obsahuje i další oxidy.",
+        "en": "Na2CO3 + CaCO3 + 6 SiO2 → Na2O·CaO·6SiO2 + 2 CO2. The carbonates break down in the heat, and the oxides Na2O and CaO disrupt the network of Si–O–Si bonds in silicon dioxide; sodium as a flux lowers the melting point, calcium as a stabiliser makes it resist water. On cooling the network has no time to arrange into a crystal, and an amorphous substance forms. The formula is only a typical ratio; real glass has a varying composition and contains other oxides too."
+      }
+    },
+    "where": {
+      "cs": "Ve sklárnách na okna, lahve a sklenice. České sklo a bižuterie jsou známé po celém světě.",
+      "en": "In glassworks making windows, bottles and drinking glasses. Czech glass and glass jewellery are famous all over the world."
+    },
+    "related": [
+      "sub.sklo",
+      "mach.glassworks",
+      "proc.laboratorni_sklo",
+      "spell.solvay",
+      "spell.paleni_vapna",
+      "sub.na2co3"
+    ]
   },
   {
     "id": "spell.solvay",
@@ -1613,7 +1845,36 @@
       "cs": "Probíhá v roztaveném kryolitu; uhlík pochází z anod, které se spotřebovávají.",
       "en": "It runs in molten cryolite; the carbon comes from anodes that burn away."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Hliník drží s kyslíkem tak pevně, že ho od sebe nerozdělí ani oheň. Zkus to proudem.",
+      "en": "Aluminium holds on to oxygen so tightly that not even fire can split them. Try current."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Oxid hlinitý se roztaví a velký elektrický proud z něj vytrhne hliník. Kyslík se spojí s uhlíkovými elektrodami a odejde jako oxid uhličitý.",
+        "en": "Aluminium oxide is melted, and a big electric current pulls the aluminium out of it. The oxygen joins with carbon electrodes and leaves as carbon dioxide."
+      },
+      "apprentice": {
+        "cs": "Hliník je v přírodě vždycky spojený s kyslíkem, hlavně v rudě zvané bauxit. Ta se nejdřív vyčistí na bílý oxid hlinitý. Ten má ale hrozně vysokou teplotu tání, a tak se rozpouští v roztaveném nerostu kryolitu. Taveninou se pustí silný proud: hliník se usazuje na dně a kyslík reaguje s uhlíkovými elektrodami, které postupně ubývají. Spotřebuje se obrovské množství elektřiny, a proto byl hliník kdysi vzácnější než zlato. Recyklace plechovek ušetří většinu té energie.",
+        "en": "In nature aluminium is always joined to oxygen, mostly in an ore called bauxite. That is first purified into white aluminium oxide. But its melting point is terribly high, so it is dissolved in a molten mineral called cryolite. A strong current is passed through the melt: aluminium collects at the bottom and the oxygen reacts with the carbon electrodes, which slowly wear away. It uses a huge amount of electricity, which is why aluminium was once more precious than gold. Recycling cans saves most of that energy."
+      },
+      "master": {
+        "cs": "Souhrnně 2 Al2O3 + 3 C → 4 Al + 3 CO2. Na katodě se redukuje hliník: Al³⁺ + 3 e⁻ → Al. Na uhlíkové anodě se oxidují oxidové ionty a kyslík hned spálí anodu: 2 O²⁻ + C → CO2 + 4 e⁻. Hliník je v řadě reaktivity daleko před uhlíkem, proto ho uhlík sám v peci nezredukuje a je potřeba elektrolýza. Postup objevili nezávisle Charles Hall a Paul Héroult v roce 1886.",
+        "en": "Overall 2 Al2O3 + 3 C → 4 Al + 3 CO2. Aluminium is reduced at the cathode: Al³⁺ + 3 e⁻ → Al. At the carbon anode the oxide ions are oxidised and the oxygen at once burns the anode: 2 O²⁻ + C → CO2 + 4 e⁻. Aluminium is far more reactive than carbon, so carbon can't reduce it in a furnace on its own and electrolysis is needed. The method was discovered independently by Charles Hall and Paul Héroult in 1886."
+      }
+    },
+    "where": {
+      "cs": "Hliníkárny stojí často u velkých vodních elektráren, protože potřebují spoustu levné elektřiny. Z jejich hliníku jsou plechovky, letadla i alobal.",
+      "en": "Aluminium smelters are often built near big hydroelectric plants, because they need lots of cheap electricity. Their aluminium becomes cans, aeroplanes and kitchen foil."
+    },
+    "related": [
+      "sub.al",
+      "mach.electrolyzer",
+      "spell.elektrolyza_vody",
+      "spell.elektrolyza_solanky",
+      "spell.rodina_kov_kyselina"
+    ]
   },
   {
     "id": "spell.med_redukce",
@@ -1719,7 +1980,37 @@
       "cs": "Močovina vzniká ve skutečnosti ve dvou krocích přes karbamát amonný.",
       "en": "Urea really forms in two steps via ammonium carbamate."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Čpavek je pro rostliny moc divoký. Zkroť ho kyselinou sírovou, nebo ho spoj s oxidem uhličitým.",
+      "en": "Ammonia is too wild for plants. Tame it with sulfuric acid, or join it with carbon dioxide."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Rostliny potřebují k růstu dusík. Ze čpavku se vyrábějí pevná hnojiva, síran amonný a močovina, která se dají rozsypat na pole.",
+        "en": "Plants need nitrogen to grow. Ammonia is made into solid fertilisers, ammonium sulfate and urea, that can be spread on fields."
+      },
+      "apprentice": {
+        "cs": "Čpavek je plyn, který se na pole sypat nedá. Proto se mění na pevné soli. Když se potká s kyselinou sírovou, zneutralizují se a vznikne síran amonný, který rostlinám dodá dusík i síru. Když se čpavek za horka a pod tlakem spojí s oxidem uhličitým, vznikne močovina, která obsahuje dusíku ještě víc. Rostliny z dusíku stavějí bílkoviny a zelené barvivo listů. Moc hnojiva ale škodí: co rostliny nevezmou, spláchne déšť do řek.",
+        "en": "Ammonia is a gas, which can't be spread on a field. So it is turned into solid salts. When it meets sulfuric acid, they neutralise each other and form ammonium sulfate, which gives plants both nitrogen and sulfur. When ammonia joins with carbon dioxide while hot and under pressure, it forms urea, which holds even more nitrogen. Plants use nitrogen to build proteins and the green colour of their leaves. Too much fertiliser does harm, though: whatever plants don't take up, rain washes into rivers."
+      },
+      "master": {
+        "cs": "2 NH3 + H2SO4 → (NH4)2SO4 je neutralizace: amoniak přijme protony a vzniknou ionty NH4⁺, které se síranovými SO4²⁻ tvoří sůl. CO2 + 2 NH3 → CO(NH2)2 + H2O se ve skutečnosti děje ve dvou krocích: nejdřív vznikne karbamát amonný NH2COONH4 a ten se pak za horka rozloží na močovinu a vodu. Obě reakce vycházejí z amoniaku z Haberovy–Boschovy syntézy. Půdní bakterie mění amonný dusík na formy, které rostliny přijímají kořeny.",
+        "en": "2 NH3 + H2SO4 → (NH4)2SO4 is a neutralisation: ammonia accepts protons and forms NH4⁺ ions, which make a salt with the sulfate ions SO4²⁻. CO2 + 2 NH3 → CO(NH2)2 + H2O really happens in two steps: first ammonium carbamate NH2COONH4 forms, which then breaks down when hot into urea and water. Both reactions start from ammonia made by the Haber–Bosch process. Soil bacteria turn ammonium nitrogen into forms that plant roots take up."
+      }
+    },
+    "where": {
+      "cs": "Na polích, v zahradnictvích a ve sklenících. Bez hnojiv by se na světě vypěstovalo mnohem méně jídla.",
+      "en": "On farms, in garden centres and in greenhouses. Without fertilisers the world would grow far less food."
+    },
+    "related": [
+      "sub.nh4_2so4",
+      "sub.co_nh2_2",
+      "sub.nh3",
+      "spell.haber",
+      "spell.kontaktni_zpusob",
+      "mach.stirred_reactor"
+    ]
   },
   {
     "id": "spell.ocet_vyroba",
@@ -1807,7 +2098,37 @@
       "cs": "Konverze oxidu uhelnatého se ve skutečnosti katalyzuje oxidy železa a chromu.",
       "en": "The shift reaction really runs on iron and chromium oxide catalysts."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Vodík je schovaný v zemním plynu i ve vodě. Rozžhav je spolu na niklu a pak ještě jednou s vodou.",
+      "en": "Hydrogen hides in natural gas and in water. Heat them together on nickel, and then once more with water."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Zemní plyn a vodní pára se v žáru na niklu rozpadnou a uvolní spoustu vodíku. Ve druhém kroku se z vody získá ještě víc vodíku.",
+        "en": "Natural gas and steam fall apart in great heat on nickel and set free lots of hydrogen. In a second step, even more hydrogen is won from water."
+      },
+      "apprentice": {
+        "cs": "Většina vodíku na světě se vyrábí ze zemního plynu. V prvním kroku se methan rozžhaví s vodní párou na niklovém katalyzátoru a vznikne vodík a oxid uhelnatý. Reakce teplo spotřebovává, proto potřebuje velký žár. Oxid uhelnatý je jedovatý, ale ještě se hodí: ve druhém kroku reaguje s další párou a vznikne další vodík a oxid uhličitý. Vodík pak jde hlavně na výrobu čpavku. Při tom ale uniká oxid uhličitý, a proto se hledají čistší cesty, třeba elektrolýza vody.",
+        "en": "Most of the world's hydrogen is made from natural gas. In the first step, methane is heated with steam on a nickel catalyst, forming hydrogen and carbon monoxide. The reaction takes in heat, so it needs great heat. Carbon monoxide is poisonous but still useful: in the second step it reacts with more steam to make more hydrogen and carbon dioxide. The hydrogen then goes mainly into making ammonia. Carbon dioxide escapes along the way, though, so cleaner routes such as electrolysis of water are being sought."
+      },
+      "master": {
+        "cs": "Parní reforming CH4 + H2O → CO + 3 H2 je silně endotermní a běží v rozžhavených trubkách s niklovým katalyzátorem. Konverze oxidu uhelnatého CO + H2O → CO2 + H2 je mírně exotermní; ve skutečnosti se katalyzuje oxidy železa a chromu. Souhrnně CH4 + 2 H2O → CO2 + 4 H2. Uhlík se oxiduje z −IV na +IV a vodík z vody se redukuje z +I na 0. Oxid uhličitý se nakonec z plynu vypere.",
+        "en": "Steam reforming CH4 + H2O → CO + 3 H2 is strongly endothermic and runs in red-hot tubes with a nickel catalyst. The water–gas shift CO + H2O → CO2 + H2 is slightly exothermic; in reality it runs on iron and chromium oxide catalysts. Overall CH4 + 2 H2O → CO2 + 4 H2. Carbon is oxidised from −IV to +IV and hydrogen from water is reduced from +I to 0. The carbon dioxide is finally washed out of the gas."
+      }
+    },
+    "where": {
+      "cs": "V továrnách na čpavek a v rafineriích, které vodíkem čistí paliva od síry.",
+      "en": "In ammonia plants and in refineries that use hydrogen to clean sulfur out of fuels."
+    },
+    "related": [
+      "spell.haber",
+      "spell.elektrolyza_vody",
+      "spell.horeni_methanu",
+      "spell.sabatier",
+      "sub.h2",
+      "mach.catalytic_reactor"
+    ]
   },
   {
     "id": "spell.sabatier",
@@ -1823,7 +2144,37 @@
     "rx": [
       "rx.sabatier"
     ],
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Na Marsu je vzduch skoro celý z oxidu uhličitého. Přidej vodík a niklového pomocníka a vyrob palivo.",
+      "en": "On Mars the air is almost all carbon dioxide. Add hydrogen and a nickel helper and make fuel."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Oxid uhličitý a vodík se na niklu spojí na methan a vodu. Z odpadního plynu je tak palivo i voda.",
+        "en": "Carbon dioxide and hydrogen join on nickel into methane and water. So waste gas becomes fuel and water."
+      },
+      "apprentice": {
+        "cs": "Francouzský chemik Paul Sabatier zjistil, že nikl pomáhá vodíku spojit se s oxidem uhličitým. Vznikne methan, tedy zemní plyn, a voda. Je to opak hoření methanu: z oxidu uhličitého se zase stává palivo. Energii na to ale dodává vodík, který se musí nejdřív vyrobit, třeba elektrolýzou vody. Proto se o reakci mluví u vesmírných lodí a plánů na Mars, kde by se palivo na cestu zpátky vyrábělo z tamního vzduchu.",
+        "en": "The French chemist Paul Sabatier found that nickel helps hydrogen join with carbon dioxide. This forms methane, which is natural gas, and water. It is the opposite of burning methane: carbon dioxide becomes fuel again. The energy for it comes from the hydrogen, though, which has to be made first, for example by electrolysis of water. That is why the reaction comes up for spacecraft and plans for Mars, where fuel for the trip home could be made from the local air."
+      },
+      "master": {
+        "cs": "CO2 + 4 H2 → CH4 + 2 H2O na niklovém katalyzátoru. Uhlík se redukuje z +IV na −IV a vodík se oxiduje z 0 na +I. Reakce je exotermní a vratná, za vysokých teplot rovnováha ustupuje zpět. Z 5 molekul plynu vzniknou 3, takže tlak pomáhá produktům. Kombinace s elektrolýzou vody 2 H2O → 2 H2 + O2 dává z oxidu uhličitého a vody methan i kyslík. Paul Sabatier za katalytické hydrogenace dostal v roce 1912 Nobelovu cenu.",
+        "en": "CO2 + 4 H2 → CH4 + 2 H2O on a nickel catalyst. Carbon is reduced from +IV to −IV and hydrogen is oxidised from 0 to +I. The reaction is exothermic and reversible; at high temperatures the equilibrium shifts back. Five molecules of gas become three, so pressure helps the products. Combined with electrolysis of water 2 H2O → 2 H2 + O2, it turns carbon dioxide and water into methane and oxygen. Paul Sabatier won the Nobel Prize in 1912 for catalytic hydrogenation."
+      }
+    },
+    "where": {
+      "cs": "Na Mezinárodní vesmírné stanici pomáhá získávat vodu z oxidu uhličitého, který astronauti vydechnou. Na Zemi se tak zkouší ukládat přebytečnou elektřinu do plynu.",
+      "en": "On the International Space Station it helps recover water from the carbon dioxide astronauts breathe out. On Earth it is being tried as a way to store spare electricity as gas."
+    },
+    "related": [
+      "spell.horeni_methanu",
+      "spell.elektrolyza_vody",
+      "spell.vodik_z_plynu",
+      "sub.co2",
+      "sub.h2",
+      "mach.catalytic_reactor"
+    ]
   },
   {
     "id": "spell.aspirin",
@@ -2118,7 +2469,35 @@
       "cs": "Tvarování skla nemění látku; poměr 20 : 1 je herní.",
       "en": "Shaping glass does not change the substance; the 20 : 1 ratio is a game value."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Sklo už máš. Teď z něj ještě udělat trubice, baňky a kohoutky.",
+      "en": "You already have glass. Now it needs to become tubes, flasks and taps."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Rozžhavené sklo je měkké jako těsto a dá se foukat a ohýbat. Když vychladne, zůstane ve tvaru, jaký mu sklář dal.",
+        "en": "Red-hot glass is soft like dough and can be blown and bent. When it cools, it keeps the shape the glassblower gave it."
+      },
+      "apprentice": {
+        "cs": "Sklo nemá pevný bod tání jako led. Při zahřívání postupně měkne, až se dá foukat do bublin, natahovat do trubic a ohýbat. Sklář tak vyrobí baňky, chladiče i dlouhé byrety s kohoutkem. Když sklo vychladne, ztvrdne v novém tvaru. Chemicky se při tom nic nemění: pořád je to stejné sklo, jen jinak tvarované. Hotové kusy se musí chladit pomalu, jinak by v nich zůstalo napětí a praskly by.",
+        "en": "Glass has no fixed melting point like ice. As it heats up it slowly softens until it can be blown into bubbles, pulled into tubes and bent. That is how a glassblower makes flasks, condensers and long burettes with taps. When the glass cools, it hardens in its new shape. Nothing changes chemically: it is still the same glass, just shaped differently. Finished pieces must cool slowly, or stress would stay inside and they would crack."
+      },
+      "master": {
+        "cs": "Sklo je amorfní látka: jeho částice nemají pravidelnou mřížku, a proto taje v širokém rozmezí teplot postupným poklesem viskozity. Tvarování je fyzikální děj bez chemické rovnice, proto je ve hře zapsané jako proces bez bilance atomů. Pomalé chlazení, žíhání, uvolní vnitřní pnutí. Laboratorní sklo bývá borosilikátové, s oxidem boritým místo části sodíku a vápníku; méně se roztahuje teplem, a tak snáší prudké změny teploty. Poměr 20 dílů skla na jednu sadu je herní hodnota.",
+        "en": "Glass is an amorphous substance: its particles have no regular lattice, so it melts over a wide temperature range as its viscosity gradually drops. Shaping is a physical change with no chemical equation, which is why the game writes it as a process without an atom balance. Slow cooling, called annealing, releases internal stress. Lab glass is usually borosilicate, with boron oxide replacing part of the sodium and calcium; it expands less with heat, so it copes with sudden temperature changes. The ratio of 20 parts of glass per set is a game value."
+      }
+    },
+    "where": {
+      "cs": "Sklářští mistři v laboratořích dodnes ručně foukají a opravují zvláštní skleněné přístroje nad plamenem.",
+      "en": "Scientific glassblowers still hand-blow and repair special glass apparatus over a flame in labs today."
+    },
+    "related": [
+      "mach.glassworks",
+      "sub.lab_sklo",
+      "sub.sklo",
+      "spell.sklo"
+    ]
   },
   {
     "id": "proc.destilace_ropy",
@@ -3942,14 +4321,7 @@
       "cs": "Neutralizace",
       "en": "Neutralisation"
     },
-    "rx": [
-      "fam.neutralization.ch3cooh.ca_oh_2",
-      "fam.neutralization.ch3cooh.naoh",
-      "fam.neutralization.h2so4.cu_oh_2",
-      "fam.neutralization.h2so4.naoh",
-      "fam.neutralization.hcl.ca_oh_2",
-      "fam.neutralization.hno3.naoh"
-    ],
+    "rx": [],
     "hint": {
       "cs": "Dva protivníci se potkají a zbude po nich něco úplně obyčejného. Jeden je kyselý, druhý ten opačný.",
       "en": "Two opposites meet and leave behind something completely ordinary. One is sour, the other is its opposite."
@@ -3991,15 +4363,7 @@
       "cs": "Reakce uhličitanů s kyselinami",
       "en": "Carbonates and acids"
     },
-    "rx": [
-      "fam.carbonate_acid.na2co3.ch3cooh",
-      "fam.carbonate_acid.na2co3.h2so4",
-      "fam.carbonate_acid.na2co3.hcl",
-      "fam.carbonate_acid.na2co3.hno3",
-      "fam.carbonate_acid.nahco3.h2so4",
-      "fam.carbonate_acid.nahco3.hcl",
-      "fam.carbonate_acid.nahco3.hno3"
-    ],
+    "rx": [],
     "hint": {
       "cs": "Skořápka, vápenec i jedlá soda mají stejné tajemství. Prozradí ho, když potkají něco kyselého.",
       "en": "Eggshell, limestone and baking soda share a secret. They give it away when they meet something sour."
@@ -4769,6 +5133,755 @@
     "related": [
       "mach.scrubber",
       "spell.odsireni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.rodina_srazeni",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Výměna partnerů",
+      "en": "Swap partners"
+    },
+    "name": {
+      "cs": "Srážecí reakce",
+      "en": "Precipitation"
+    },
+    "rx": [],
+    "hint": {
+      "cs": "Dva čiré roztoky se slijí dohromady a najednou v nich něco plave. Odkud se to vzalo?",
+      "en": "Two clear solutions are poured together and suddenly something is floating in them. Where did it come from?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Rozpuštěné soli jsou jako tanečníci v párech. Když se dva roztoky slijí, páry se vymění, a když se nový pár ve vodě neudrží, spadne ke dnu jako sraženina.",
+        "en": "Dissolved salts are like dancers in pairs. When two solutions are mixed, the pairs swap, and if a new pair can't stay in the water, it falls to the bottom as a precipitate."
+      },
+      "apprentice": {
+        "cs": "Když se sůl rozpustí ve vodě, rozpadne se na dva druhy nabitých částic, iontů: kladný kov a záporný zbytek. V roztoku se volně pohybují. Slij-li dva roztoky, mohou se ionty potkat s novými partnery. Většina dvojic zůstane rozpuštěná, ale některé se ve vodě rozpustit nedokážou a vypadnou jako jemný prášek, sraženina. Dusičnan stříbrný s jodidem draselným dá žlutý jodid stříbrný, chlorid vápenatý se sodou dá bílý uhličitan vápenatý, tedy vápenec. Sraženina se dá oddělit filtrací.",
+        "en": "When a salt dissolves in water, it breaks into two kinds of charged particles called ions: a positive metal and a negative partner. They move freely in the solution. If you mix two solutions, the ions can meet new partners. Most pairs stay dissolved, but some can't dissolve in water and fall out as a fine powder called a precipitate. Silver nitrate with potassium iodide gives yellow silver iodide; calcium chloride with washing soda gives white calcium carbonate, which is limestone. The precipitate can be separated by filtering."
+      },
+      "master": {
+        "cs": "Obecně: AB + CD → AD↓ + CB, například AgNO3 + KI → AgI↓ + KNO3 nebo CaCl2 + Na2CO3 → CaCO3↓ + 2 NaCl. Skutečná změna je jen spojení dvou iontů do nerozpustné soli: Ag⁺ + I⁻ → AgI(s), Ca²⁺ + CO3²⁻ → CaCO3(s). Ostatní ionty (K⁺, NO3⁻, Na⁺, Cl⁻) zůstanou v roztoku a jen přihlížejí. O tom, jestli sraženina vznikne, rozhoduje tabulka rozpustnosti kationt × aniont: dusičnany a soli sodíku a draslíku jsou rozpustné, uhličitany a halogenidy stříbra většinou ne. Oxidační čísla se nemění.",
+        "en": "In general: AB + CD → AD↓ + CB, for example AgNO3 + KI → AgI↓ + KNO3 or CaCl2 + Na2CO3 → CaCO3↓ + 2 NaCl. The real change is only two ions joining into an insoluble salt: Ag⁺ + I⁻ → AgI(s), Ca²⁺ + CO3²⁻ → CaCO3(s). The other ions (K⁺, NO3⁻, Na⁺, Cl⁻) stay in solution and just watch. Whether a precipitate forms is decided by the solubility table of cation × anion: nitrates and sodium and potassium salts are soluble, carbonates and silver halides mostly are not. No oxidation numbers change."
+      }
+    },
+    "where": {
+      "cs": "Chemici srážením dokazují, co je v roztoku, třeba chloridy ve vodě. Úpravny vody srážením odstraňují nečistoty a vodní kámen v konvici je vlastně sraženina uhličitanu vápenatého.",
+      "en": "Chemists use precipitation to show what is in a solution, for example chloride in water. Water treatment plants remove impurities by precipitation, and limescale in a kettle is really a calcium carbonate precipitate."
+    },
+    "related": [
+      "spell.bila_sracenina",
+      "spell.zlaty_dest",
+      "spell.modra_sracenina",
+      "spell.cerna_sracenina",
+      "proc.filtrace"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.rodina_kov_kyselina",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Kov v kyselině",
+      "en": "Metal in acid"
+    },
+    "name": {
+      "cs": "Reakce kovu s kyselinou",
+      "en": "Metal and acid"
+    },
+    "rx": [],
+    "hint": {
+      "cs": "Některé kovy v kyselině bublají a jiné jen klidně leží. Hledej, kde v řadě kovů stojí vodík.",
+      "en": "Some metals bubble in acid and others just lie there calmly. Look for where hydrogen stands in the line of metals."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Neušlechtilý kov vezme kyselině vodík a sám se v ní rozpustí. Vodík unikne jako bublinky plynu.",
+        "en": "A base metal takes the hydrogen away from an acid and dissolves in it itself. The hydrogen escapes as bubbles of gas."
+      },
+      "apprentice": {
+        "cs": "Kovy se dají seřadit podle toho, jak ochotně reagují: K, Na, Ca, Mg, Al, Zn, Fe, Sn, Pb, H, Cu, Ag, Au. Kovy vlevo od vodíku ho z kyseliny vytlačí: rozpustí se, vznikne sůl a bublinky vodíku. Měď, stříbro a zlato stojí vpravo, proto se v kyselině chlorovodíkové ani zředěné sírové nic nestane. Železný hřebík ve zředěné kyselině sírové pomalu bublá a roztok zezelená, hliník se nejdřív musí zbavit tenké ochranné vrstvičky oxidu. Draslík, sodík a vápník jsou tak prudké, že reagují už s vodou; ty s kyselinou nikdy nemíchej, ani ve škole.",
+        "en": "Metals can be lined up by how eagerly they react: K, Na, Ca, Mg, Al, Zn, Fe, Sn, Pb, H, Cu, Ag, Au. Metals to the left of hydrogen push it out of an acid: they dissolve, a salt forms and hydrogen bubbles up. Copper, silver and gold stand to the right, so nothing happens in hydrochloric or dilute sulfuric acid. An iron nail in dilute sulfuric acid bubbles slowly and the solution turns green; aluminium first has to lose its thin protective layer of oxide. Potassium, sodium and calcium are so fierce they react even with water; they are never mixed with acid, not even at school."
+      },
+      "master": {
+        "cs": "Obecně: kov + kyselina → sůl + H2, například Fe + H2SO4 → FeSO4 + H2 nebo 2 Al + 6 HCl → 2 AlCl3 + 3 H2. Je to redoxní reakce: kov se oxiduje (Fe → Fe²⁺ + 2 e⁻) a ionty H⁺ z kyseliny se redukují (2 H⁺ + 2 e⁻ → H2). Proběhne jen tehdy, když kov stojí v řadě reaktivity před vodíkem, tedy snáz odevzdává elektrony. Aniont kyseliny se nemění a zůstane v soli. Plyn se pozná špejlí: hořící špejle u ústí zkumavky štěkne.",
+        "en": "In general: metal + acid → salt + H2, for example Fe + H2SO4 → FeSO4 + H2 or 2 Al + 6 HCl → 2 AlCl3 + 3 H2. It is a redox reaction: the metal is oxidised (Fe → Fe²⁺ + 2 e⁻) and the H⁺ ions from the acid are reduced (2 H⁺ + 2 e⁻ → H2). It only happens when the metal stands before hydrogen in the reactivity series, meaning it gives up electrons more easily. The acid's anion does not change and stays in the salt. You can identify the gas with a splint: a burning splint at the mouth of the test tube goes pop."
+      }
+    },
+    "where": {
+      "cs": "Proto se kyselé potraviny nedávají do neošetřených kovových nádob a zinkové plechy chrání železo před rezivěním. V laboratoři se tak dříve připravoval vodík.",
+      "en": "That is why acidic food is not kept in untreated metal containers, and zinc coatings protect iron from rust. In labs this used to be how hydrogen was made."
+    },
+    "related": [
+      "spell.stekajici_vodik",
+      "spell.horcik_kyselina",
+      "spell.rodina_vytesnovani",
+      "spell.sodik_voda",
+      "sub.h2",
+      "tool.splint"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.rodina_vytesnovani",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Silnější kov vyhrává",
+      "en": "The stronger metal wins"
+    },
+    "name": {
+      "cs": "Vytěsňování kovů",
+      "en": "Metal displacement"
+    },
+    "rx": [],
+    "hint": {
+      "cs": "Modrý roztok skrývá kov. Ponoř do něj kov, který je v řadě před ním, a dívej se na jeho povrch.",
+      "en": "The blue solution hides a metal. Dip in a metal that comes before it in the line and watch its surface."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Ochotnější kov vystrčí méně ochotný kov ze soli a sám zaujme jeho místo. Vytlačený kov se objeví jako načervenalý povlak.",
+        "en": "A more eager metal pushes a less eager one out of its salt and takes its place. The pushed-out metal appears as a reddish coating."
+      },
+      "apprentice": {
+        "cs": "Platí stejná řada kovů jako u kyselin: K, Na, Ca, Mg, Al, Zn, Fe, Sn, Pb, H, Cu, Ag, Au. Kov, který stojí víc vlevo, vytěsní z roztoku soli kov, který stojí víc vpravo. Ponoříš-li zinek do roztoku modré skalice, zinek se pomalu rozpouští a na jeho povrchu roste červenohnědá měď. Modrá barva bledne, protože modré měďnaté ionty z roztoku mizí. Obráceně to nejde: měď ponořená do roztoku zinkové soli zůstane, jaká byla.",
+        "en": "The same line of metals as for acids applies: K, Na, Ca, Mg, Al, Zn, Fe, Sn, Pb, H, Cu, Ag, Au. A metal further to the left displaces a metal further to the right from a salt solution. If you dip zinc into blue vitriol solution, the zinc slowly dissolves and reddish-brown copper grows on its surface. The blue colour fades, because the blue copper ions leave the solution. It doesn't work the other way round: copper dipped into a zinc salt solution stays as it was."
+      },
+      "master": {
+        "cs": "Zn + CuSO4 → ZnSO4 + Cu, podobně Fe + CuSO4 → FeSO4 + Cu. Jde o redoxní reakci: zinek odevzdá dva elektrony (Zn → Zn²⁺ + 2 e⁻) a měďnaté ionty je přijmou (Cu²⁺ + 2 e⁻ → Cu). Síranové ionty SO4²⁻ se nemění. Reakce běží jen směrem, kdy elektrony odevzdává méně ušlechtilý kov, ten víc vlevo v řadě reaktivity. Roztok se přitom trochu ohřeje.",
+        "en": "Zn + CuSO4 → ZnSO4 + Cu, and similarly Fe + CuSO4 → FeSO4 + Cu. It is a redox reaction: zinc gives up two electrons (Zn → Zn²⁺ + 2 e⁻) and the copper ions take them (Cu²⁺ + 2 e⁻ → Cu). The sulfate ions SO4²⁻ do not change. The reaction only runs in the direction where the less noble metal, the one further left in the reactivity series, gives up the electrons. The solution warms up a little as it happens."
+      }
+    },
+    "where": {
+      "cs": "Stejným dějem se dříve získávala měď z důlních vod pomocí starého železa. Na podobném principu fungují baterie, ve kterých si kovy předávají elektrony přes drát.",
+      "en": "The same change was once used to win copper from mine water with scrap iron. Batteries work on a similar idea, with metals passing electrons to each other through a wire."
+    },
+    "related": [
+      "spell.pomedeny_hrebik",
+      "spell.rodina_kov_kyselina",
+      "sub.cuso4",
+      "sub.zn",
+      "sub.cu"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.plamenove_zkousky",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Barevné plameny",
+      "en": "Coloured flames"
+    },
+    "name": {
+      "cs": "Plamenové zkoušky",
+      "en": "Flame tests"
+    },
+    "rx": [],
+    "lab_event": "flame_test",
+    "hint": {
+      "cs": "Kuchyňská sůl, modrá skalice a jedna bílá sůl z poličky. Podrž je v plameni a sleduj, co se stane s jeho barvou.",
+      "en": "Table salt, blue vitriol and a white salt from the shelf. Hold them in the flame and watch what happens to its colour."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Každý kov má v plameni svou barvu, jako podpis. Sodík svítí žlutě, draslík fialově, měď modrozeleně a vápník cihlově červeně.",
+        "en": "Every metal has its own colour in a flame, like a signature. Sodium glows yellow, potassium violet, copper blue-green and calcium brick red."
+      },
+      "apprentice": {
+        "cs": "Atom má uprostřed jádro a kolem něj elektrony. V horkém plameni elektrony dostanou energii navíc a vyskočí výš. Hned se ale vracejí zpátky a energii vydají jako světlo. Kolik energie vydají, záleží na tom, o jaký kov jde, a proto má každý kov v plameni svou typickou barvu. Nezáleží tolik na tom, s čím je kov ve sloučenině: kuchyňská sůl i soda barví plamen stejně žlutě, protože obě obsahují sodík. Žlutá sodíku je tak silná, že přebije slabší fialovou draslíku.",
+        "en": "An atom has a nucleus in the middle with electrons around it. In a hot flame the electrons get extra energy and jump up higher. But they soon fall back and give the energy out as light. How much energy they give out depends on the metal, which is why every metal has its own typical colour in a flame. It matters less what the metal is joined to: table salt and washing soda both colour the flame the same yellow, because both contain sodium. Sodium's yellow is so strong that it drowns out the weaker violet of potassium."
+      },
+      "master": {
+        "cs": "Teplo plamene excituje elektrony atomů kovu do vyšších energetických hladin. Při návratu do základního stavu vyzáří foton, jehož energie odpovídá rozdílu hladin, a tím i určité vlnové délce, tedy barvě. Hladiny jsou pro každý prvek jiné, proto dává každý prvek své čárové spektrum: Na žlutou čáru, K fialovou, Cu modrozelenou, Ca cihlově červenou. Zkouška dokazuje kationt kovu, aniont na barvu skoro nemá vliv. Je to fyzikální jev, ne chemická reakce: látka se nemění na jinou, jen vyzařuje světlo.",
+        "en": "The heat of the flame excites electrons of the metal atoms to higher energy levels. As they fall back to the ground state they emit a photon whose energy matches the gap between the levels, and so a certain wavelength, which is a colour. The levels differ for every element, so each element gives its own line spectrum: Na a yellow line, K violet, Cu blue-green, Ca brick red. The test reveals the metal cation; the anion has almost no effect on the colour. It is a physical effect, not a chemical reaction: the substance does not turn into another one, it only gives out light."
+      }
+    },
+    "where": {
+      "cs": "Když na plynovém sporáku překypí slaná voda, plamen zežloutne. Oranžově žluté pouliční lampy svítí sodíkem a astronomové podle barev světla poznají, z čeho jsou hvězdy.",
+      "en": "When salty water boils over on a gas stove, the flame turns yellow. Orange-yellow street lamps glow with sodium, and astronomers can tell what stars are made of from the colours of their light."
+    },
+    "related": [
+      "tool.burner",
+      "tool.tongs",
+      "sub.nacl",
+      "sub.cuso4",
+      "spell.sodik_voda"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "proc.filtrace",
+    "type": "process",
+    "kid_name": {
+      "cs": "Síto na sraženinu",
+      "en": "Sieve for a precipitate"
+    },
+    "name": {
+      "cs": "Filtrace",
+      "en": "Filtration"
+    },
+    "lab_event": "filtered",
+    "hint": {
+      "cs": "V kapalině plave bílý zákal. Jak bys ho chytil, aby protekla jen čirá kapalina?",
+      "en": "A white cloud is floating in the liquid. How would you catch it so that only clear liquid gets through?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Filtrační papír je jako hustá síť. Kapalina jím proteče, ale pevná zrnka zůstanou nahoře.",
+        "en": "Filter paper is like a fine net. The liquid flows through, but solid grains stay on top."
+      },
+      "apprentice": {
+        "cs": "Filtrační papír má drobné póry, které nejsou pouhým okem vidět. Molekuly vody i rozpuštěné látky jsou tak malé, že projdou. Zrnka sraženiny jsou mnohem větší, a tak se na papíře zachytí. Pod nálevkou se sbírá čirá kapalina, filtrát, a na papíře zůstane pevná látka. Filtrace není reakce: nic nového nevzniká, jen se oddělí to, co už ve směsi bylo. Rozpuštěnou sůl filtrací neoddělíš, ta projde s vodou.",
+        "en": "Filter paper has tiny pores that you can't see with the naked eye. Water molecules and dissolved substances are so small that they pass through. Grains of precipitate are much bigger, so they get caught on the paper. Clear liquid, the filtrate, collects under the funnel, and the solid stays on the paper. Filtering is not a reaction: nothing new forms, it only separates what was already in the mixture. You can't filter out a dissolved salt; it passes through with the water."
+      },
+      "master": {
+        "cs": "Filtrace dělí heterogenní směs pevné látky a kapaliny podle velikosti částic. Částice větší než póry filtru tvoří filtrační koláč, menší částice, molekuly a ionty projdou do filtrátu. Po srážení AgNO3 + NaCl → AgCl↓ + NaNO3 zůstane na papíře bílý chlorid stříbrný a ionty Na⁺ a NO3⁻ odtečou ve filtrátu. Homogenní roztok, třeba slaná voda, se filtrací nerozdělí; na to je odpaření nebo destilace. Hrubší sraženiny se filtrují snáz, protože póry neucpou.",
+        "en": "Filtration separates a heterogeneous mixture of a solid and a liquid by particle size. Particles bigger than the filter's pores form the filter cake; smaller particles, molecules and ions pass into the filtrate. After precipitation AgNO3 + NaCl → AgCl↓ + NaNO3, white silver chloride stays on the paper and the Na⁺ and NO3⁻ ions flow off in the filtrate. A homogeneous solution such as salty water can't be separated by filtering; that needs evaporation or distillation. Coarse precipitates filter more easily, because they don't clog the pores."
+      }
+    },
+    "where": {
+      "cs": "Filtr na kávu, sáček s čajem, filtr v akvárku i ve vysavači. Úpravny vody propouštějí vodu přes vrstvy písku, aby zachytily kal.",
+      "en": "A coffee filter, a tea bag, the filter in a fish tank or a vacuum cleaner. Water treatment plants pass water through layers of sand to catch the sludge."
+    },
+    "related": [
+      "tool.funnel",
+      "spell.rodina_srazeni",
+      "spell.bila_sracenina",
+      "proc.krystalizace"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "proc.titrace",
+    "type": "process",
+    "kid_name": {
+      "cs": "Kapka po kapce",
+      "en": "Drop by drop"
+    },
+    "name": {
+      "cs": "Titrace",
+      "en": "Titration"
+    },
+    "hint": {
+      "cs": "Růžový roztok čeká na tu jedinou kapku, po které zbledne. Kolik jich bude potřeba?",
+      "en": "A pink solution is waiting for the one drop that makes it fade. How many will it take?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Do louhu s indikátorem se po kapkách přidává kyselina, dokud se barva nezmění. Podle toho, kolik kyseliny bylo potřeba, poznáš, kolik louhu tam bylo.",
+        "en": "Acid is added drop by drop to lye with an indicator until the colour changes. From how much acid it took, you can tell how much lye there was."
+      },
+      "apprentice": {
+        "cs": "Titrace je chemické měření. V baňce je hydroxid sodný a pár kapek fenolftaleinu, který ho barví růžově. Z byrety, dlouhé trubice s ryskami a kohoutkem, se pomalu přikapává kyselina chlorovodíková. Každá kapka část hydroxidu zneutralizuje. Ve chvíli, kdy je všechen hydroxid spotřebovaný, roztok zbledne, a to je konec titrace. Na byretě se odečte, kolik kyseliny odteklo. Proto se kape pomalu: jedna kapka navíc a cíl přeskočíš.",
+        "en": "Titration is a chemical measurement. The flask holds sodium hydroxide and a few drops of phenolphthalein, which colours it pink. Hydrochloric acid is slowly dripped in from a burette, a long tube with marks and a tap. Each drop neutralises part of the hydroxide. The moment all the hydroxide is used up, the solution turns colourless, and that is the end of the titration. You read on the burette how much acid has run out. That is why you drip slowly: one extra drop and you overshoot."
+      },
+      "master": {
+        "cs": "V baňce probíhá neutralizace HCl + NaOH → NaCl + H2O, tedy H⁺ + OH⁻ → H2O. Bod ekvivalence nastane, když látkové množství přidaných H⁺ právě odpovídá OH⁻ v baňce: n(HCl) = n(NaOH). Protože n = c · V, platí c(HCl) · V(HCl) = c(NaOH) · V(NaOH), a ze známé koncentrace jednoho roztoku a obou objemů se spočítá koncentrace druhého. Fenolftalein se odbarví pod pH asi 8, což je u silné kyseliny a silné zásady velmi blízko bodu ekvivalence. U dvojsytné kyseliny sírové se počítá s dvojnásobkem H⁺.",
+        "en": "Neutralisation runs in the flask: HCl + NaOH → NaCl + H2O, that is H⁺ + OH⁻ → H2O. The equivalence point is reached when the amount of added H⁺ exactly matches the OH⁻ in the flask: n(HCl) = n(NaOH). Since n = c · V, c(HCl) · V(HCl) = c(NaOH) · V(NaOH), so from the known concentration of one solution and both volumes you can work out the concentration of the other. Phenolphthalein loses its colour below about pH 8, which for a strong acid and a strong base is very close to the equivalence point. For diprotic sulfuric acid you count twice the H⁺."
+      }
+    },
+    "where": {
+      "cs": "Laboratoře titrací kontrolují, jak silný je ocet, jak kyselé je víno nebo mléko a kolik vápníku je ve vodě. Titrace patří k nejstarším a nejčastějším měřením v chemii.",
+      "en": "Labs use titration to check how strong vinegar is, how acidic wine or milk is and how much calcium is in water. Titration is one of the oldest and most common measurements in chemistry."
+    },
+    "related": [
+      "tool.burette",
+      "spell.rodina_neutralizace",
+      "spell.kouzelna_ruzova",
+      "concept.ph"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "proc.destilace",
+    "type": "process",
+    "kid_name": {
+      "cs": "Čistá voda ze slané",
+      "en": "Clean water from salty"
+    },
+    "name": {
+      "cs": "Destilace",
+      "en": "Distillation"
+    },
+    "lab_event": "distilled",
+    "hint": {
+      "cs": "Sůl z vody nevyfiltruješ. Ale co když voda odejde jako pára a jinde se zase vrátí?",
+      "en": "You can't filter salt out of water. But what if the water leaves as steam and comes back somewhere else?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Když se slaná voda vaří, odchází z ní jen voda jako pára a sůl zůstane v baňce. Pára se v chladiči ochladí a skape jako čistá voda.",
+        "en": "When salty water boils, only the water leaves as steam and the salt stays in the flask. The steam cools in the condenser and drips out as clean water."
+      },
+      "apprentice": {
+        "cs": "Destilace dělí látky podle toho, při jaké teplotě se vaří. Voda se vaří při 100 °C, sůl až při mnohonásobně vyšší teplotě. Pára proto obsahuje jen vodu. Vede trubicí do chladiče, kolem kterého proudí studená voda, a tam se srazí zpátky na kapky. Ty se sbírají do druhé nádoby jako destilovaná voda. Destilace není reakce: voda i sůl zůstávají samy sebou, jen se od sebe oddělí.",
+        "en": "Distillation separates substances by the temperature at which they boil. Water boils at 100 °C, salt only at a temperature many times higher. So the steam contains only water. It goes through a tube into a condenser with cold water flowing around it, and there it turns back into drops. These are collected in a second container as distilled water. Distillation is not a reaction: the water and the salt stay themselves, they are only separated."
+      },
+      "master": {
+        "cs": "Destilace dělí složky homogenní směsi podle rozdílné teploty varu. Voda vře při 100 °C, chlorid sodný až kolem 1465 °C, takže se v páře prakticky neobjeví. Pára H2O(g) v chladiči předá teplo chladicí vodě, která proudí opačným směrem, a kondenzuje na H2O(l). Výsledný destilát neobsahuje rozpuštěné ionty, a proto skoro nevede proud. Směsi kapalin s blízkými teplotami varu se dělí hůř a v průmyslu se na ně používají vysoké kolony s mnoha patry.",
+        "en": "Distillation separates the parts of a homogeneous mixture by their different boiling points. Water boils at 100 °C, sodium chloride only at about 1465 °C, so it practically never appears in the vapour. The steam H2O(g) gives its heat to the cooling water flowing the opposite way in the condenser and condenses to H2O(l). The distillate contains no dissolved ions, so it hardly conducts electricity. Mixtures of liquids with close boiling points are harder to separate; industry uses tall columns with many trays for them."
+      }
+    },
+    "where": {
+      "cs": "Destilovaná voda se dává do žehliček a laboratorních přístrojů. Na lodích a v pouštních zemích se destilací získává pitná voda z moře a v rafinerii se tak dělí ropa.",
+      "en": "Distilled water goes into steam irons and lab instruments. On ships and in desert countries, distillation turns seawater into drinking water, and refineries use it to split crude oil."
+    },
+    "related": [
+      "tool.distillation",
+      "proc.destilace_ropy",
+      "proc.odparka",
+      "proc.krystalizace"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.al",
+    "type": "substance",
+    "substance": "al",
+    "kid_name": {
+      "cs": "hliník",
+      "en": "aluminium"
+    },
+    "name": {
+      "cs": "hliník",
+      "en": "aluminium"
+    },
+    "hint": {
+      "cs": "Lehký stříbřitý kov z plechovek. Z rudy ho dostane jen hodně elektřiny.",
+      "en": "A light, silvery metal from drink cans. Only a lot of electricity gets it out of its ore."
+    },
+    "about": {
+      "cs": "Hliník je lehký stříbřitý kov, asi třikrát lehčí než železo. Na vzduchu se hned pokryje tenoučkou průhlednou vrstvou oxidu, která ho chrání, a proto nerezaví. Je ho v zemské kůře nejvíc ze všech kovů, ale vyrobit ho z rudy je těžké a spotřebuje to obrovské množství elektřiny. Proto se hliník vyplatí recyklovat. Jemný hliníkový prášek je hořlavý.",
+      "en": "Aluminium is a light, silvery metal, about three times lighter than iron. In air it at once gets a very thin, see-through layer of oxide that protects it, so it doesn't rust. It is the most common metal in the Earth's crust, but getting it out of ore is hard and takes a huge amount of electricity. That is why recycling aluminium pays off. Fine aluminium powder is flammable."
+    },
+    "where": {
+      "cs": "V plechovkách, alobalu, letadlech, kolech, okenních rámech a elektrických vedeních.",
+      "en": "In drink cans, kitchen foil, aeroplanes, bicycles, window frames and power lines."
+    },
+    "related": [
+      "spell.hlinik",
+      "spell.rodina_kov_kyselina",
+      "mach.electrolyzer"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.co_nh2_2",
+    "type": "substance",
+    "substance": "co_nh2_2",
+    "kid_name": {
+      "cs": "močovina",
+      "en": "urea"
+    },
+    "name": {
+      "cs": "močovina",
+      "en": "urea"
+    },
+    "hint": {
+      "cs": "Bílé hnojivo, které se rodí z čpavku a oxidu uhličitého. Jeho jméno ti prozradí, kde ho najdeš i v přírodě.",
+      "en": "A white fertiliser born from ammonia and carbon dioxide. Its Czech name tells you where you also find it in nature."
+    },
+    "about": {
+      "cs": "Močovina tvoří bílé krystalky, které se velmi dobře rozpouštějí ve vodě. Obsahuje hodně dusíku, a proto je to jedno z nejpoužívanějších hnojiv. Tělo savců se jí zbavuje přebytečného dusíku a odchází z něj v moči, odtud název. Roku 1828 ji Friedrich Wöhler vyrobil v laboratoři z neživých látek a ukázal, že látky z živých těl nejsou kouzelné.",
+      "en": "Urea forms white crystals that dissolve very well in water. It contains a lot of nitrogen, so it is one of the most used fertilisers. Mammals get rid of extra nitrogen as urea, which leaves the body in urine. In 1828 Friedrich Wöhler made it in a lab from non-living substances and showed that substances from living bodies are not magic."
+    },
+    "where": {
+      "cs": "Na polích jako hnojivo, v krémech na suchou kůži a v kapalině, která čistí výfukové plyny dieselových aut.",
+      "en": "On fields as fertiliser, in creams for dry skin and in the fluid that cleans the exhaust of diesel cars."
+    },
+    "related": [
+      "spell.hnojiva",
+      "sub.nh3",
+      "sub.co2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.hno3",
+    "type": "substance",
+    "substance": "hno3",
+    "kid_name": {
+      "cs": "kyselina dusičná",
+      "en": "nitric acid"
+    },
+    "name": {
+      "cs": "kyselina dusičná",
+      "en": "nitric acid"
+    },
+    "hint": {
+      "cs": "Čpavek, kyslík a horká platinová síťka. Na konci čeká velmi silná kyselina.",
+      "en": "Ammonia, oxygen and a hot platinum mesh. At the end waits a very strong acid."
+    },
+    "about": {
+      "cs": "Kyselina dusičná je bezbarvá kapalina a silná kyselina. Je velmi nebezpečná: leptá kůži a oči, kůži zbarví do žluta, její výpary jsou jedovaté a podporuje hoření jiných látek. Rozpustí i měď a stříbro, které jiné kyseliny nechají být. Ve hře ji vyrábíš jen ve Fabrice; do ruky ji dostanou jen dospělí v laboratoři s ochrannými pomůckami a digestoří.",
+      "en": "Nitric acid is a colourless liquid and a strong acid. It is very dangerous: it burns skin and eyes, stains skin yellow, its fumes are poisonous and it makes other substances burn more fiercely. It even dissolves copper and silver, which other acids leave alone. In the game you only make it in the Factory; only adults handle it, in a lab with protective gear and a fume hood."
+    },
+    "where": {
+      "cs": "V chemických továrnách na barviva, plasty a léky a při leptání kovů.",
+      "en": "In chemical plants making dyes, plastics and medicines, and for etching metals."
+    },
+    "related": [
+      "spell.ostwald",
+      "sub.nh3",
+      "mach.catalytic_reactor"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.nh3",
+    "type": "substance",
+    "substance": "nh3",
+    "kid_name": {
+      "cs": "čpavek",
+      "en": "ammonia"
+    },
+    "name": {
+      "cs": "amoniak",
+      "en": "ammonia"
+    },
+    "hint": {
+      "cs": "Neviditelný plyn, který štípe v nose už z dálky. Vzniká ze vzduchu a vodíku pod obrovským tlakem.",
+      "en": "An invisible gas that stings your nose from far away. It is made from air and hydrogen under huge pressure."
+    },
+    "about": {
+      "cs": "Amoniak, česky čpavek, je bezbarvý plyn s ostrým štiplavým zápachem. Dráždí oči, nos i plíce a ve větším množství je jedovatý. Je lehčí než vzduch a velmi dobře se rozpouští ve vodě; tomu roztoku se říká čpavková voda a je zásaditý. Vzniká i v přírodě, když se rozkládá moč, proto je cítit ve chlévě. Čisticí prostředky s čpavkem se nikdy nemíchají s jinými čističi.",
+      "en": "Ammonia is a colourless gas with a sharp, stinging smell. It irritates the eyes, nose and lungs, and in larger amounts it is poisonous. It is lighter than air and dissolves very well in water; that solution is called ammonia water and it is basic. It also forms in nature when urine breaks down, which is why you can smell it in a cowshed. Cleaners with ammonia are never mixed with other cleaners."
+    },
+    "where": {
+      "cs": "Z čpavku se vyrábějí hnojiva, například síran amonný a močovina. Velké zimní stadiony jím chladí led a je v některých čističích oken.",
+      "en": "Ammonia is used to make fertilisers such as ammonium sulfate and urea. Big ice rinks use it to keep the ice cold, and it is in some window cleaners."
+    },
+    "related": [
+      "spell.haber",
+      "spell.hnojiva",
+      "spell.bily_dym",
+      "spell.ostwald",
+      "warn.necisti_cistice"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.nh4_2so4",
+    "type": "substance",
+    "substance": "nh4_2so4",
+    "kid_name": {
+      "cs": "síran amonný",
+      "en": "ammonium sulfate"
+    },
+    "name": {
+      "cs": "síran amonný",
+      "en": "ammonium sulfate"
+    },
+    "hint": {
+      "cs": "Čpavek a kyselina sírová se potkají a zbudou bílé krystalky, na které se těší rostliny.",
+      "en": "Ammonia and sulfuric acid meet and leave white crystals that plants look forward to."
+    },
+    "about": {
+      "cs": "Síran amonný je bílá krystalická sůl, která se dobře rozpouští ve vodě. Dodává rostlinám dva prvky najednou: dusík, ze kterého stavějí bílkoviny, a síru. Jeho roztok je mírně kyselý. Sám o sobě není nebezpečný, ale hnojiva se nejedí a patří do rukou dospělých.",
+      "en": "Ammonium sulfate is a white crystalline salt that dissolves well in water. It gives plants two elements at once: nitrogen, which they build proteins from, and sulfur. Its solution is slightly acidic. It is not dangerous in itself, but fertilisers are not to be eaten and belong in adults' hands."
+    },
+    "where": {
+      "cs": "Na polích jako hnojivo, hlavně pro rostliny, které mají rády kyselejší půdu. V malém množství se přidává i do těsta jako pomocník pro kvasinky.",
+      "en": "On fields as fertiliser, especially for plants that like more acidic soil. In tiny amounts it is also added to dough to help the yeast."
+    },
+    "related": [
+      "spell.hnojiva",
+      "sub.nh3",
+      "sub.h2so4",
+      "concept.ph"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.sklo",
+    "type": "substance",
+    "substance": "na2o_cao_6sio2",
+    "kid_name": {
+      "cs": "sklo",
+      "en": "glass"
+    },
+    "name": {
+      "cs": "sodnovápenaté sklo",
+      "en": "soda-lime glass"
+    },
+    "hint": {
+      "cs": "Písek, soda a vápenec se v žáru roztaví v něco, čím je vidět skrz.",
+      "en": "Sand, soda and limestone melt in the heat into something you can see through."
+    },
+    "about": {
+      "cs": "Sodnovápenaté sklo je nejobyčejnější sklo: průhledné, tvrdé a křehké. Na rozdíl od soli nemá pravidelné krystaly, jeho částice jsou rozházené jako ve ztuhlé kapalině. Proto při zahřívání neroztaje najednou, ale postupně měkne a dá se tvarovat. Vzorec ve hře je zjednodušení: skutečné sklo nemá přesné složení a podle přísad se liší.",
+      "en": "Soda-lime glass is the most ordinary glass: clear, hard and brittle. Unlike salt it has no regular crystals; its particles are jumbled like in a frozen liquid. So when heated it doesn't melt all at once but slowly softens and can be shaped. The formula in the game is a simplification: real glass has no exact composition and varies with what is added."
+    },
+    "where": {
+      "cs": "V oknech, lahvích, sklenicích a zavařovačkách. Staré sklo se dá roztavit a použít znovu.",
+      "en": "In windows, bottles, drinking glasses and jars. Old glass can be melted down and used again."
+    },
+    "related": [
+      "spell.sklo",
+      "mach.glassworks",
+      "sub.lab_sklo",
+      "sub.na2co3",
+      "sub.caco3"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.lab_sklo",
+    "type": "substance",
+    "substance": "mat.lab_sklo",
+    "kid_name": {
+      "cs": "laboratorní sklo",
+      "en": "lab glassware"
+    },
+    "name": {
+      "cs": "sada laboratorního skla",
+      "en": "lab glassware set"
+    },
+    "hint": {
+      "cs": "Byreta, destilační aparatura i Hofmannův přístroj čekají, až Sklárna vyfoukne sklo do správného tvaru.",
+      "en": "The burette, the distillation apparatus and the Hofmann voltameter are waiting for the Glassworks to blow glass into the right shapes."
+    },
+    "about": {
+      "cs": "Sada laboratorního skla obsahuje trubice, baňky, kohoutky a chladiče, ze kterých se v LABu skládají nové pomůcky. Ve Sklárně vzniká tvarováním skla, chemicky se sklo nemění. Opravdové laboratorní sklo bývá zvláštní druh skla s přísadou boru, které vydrží prudké změny teploty lépe než sklo okenní. Česko má v laboratorním skle dlouhou tradici.",
+      "en": "The lab glassware set holds tubes, flasks, taps and condensers that are put together into new tools in the LAB. The Glassworks makes it by shaping glass; the glass does not change chemically. Real lab glass is usually a special kind of glass with added boron, which copes with sudden temperature changes better than window glass. Czechia has a long tradition of making lab glass."
+    },
+    "where": {
+      "cs": "Ve školních i výzkumných laboratořích. Z podobně odolného skla bývají i skleněné pekáče a konvice.",
+      "en": "In school and research labs. Glass baking dishes and kettles are often made of similarly tough glass."
+    },
+    "related": [
+      "proc.laboratorni_sklo",
+      "mach.glassworks",
+      "sub.sklo",
+      "tool.burette",
+      "tool.distillation",
+      "tool.hofmann"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "tool.funnel",
+    "type": "equipment",
+    "equipment": "eq.funnel",
+    "kid_name": {
+      "cs": "nálevka",
+      "en": "funnel"
+    },
+    "name": {
+      "cs": "nálevka s filtračním papírem",
+      "en": "funnel with filter paper"
+    },
+    "hint": {
+      "cs": "Sraženina se nechce sama oddělit od kapaliny. Co ji zachytí?",
+      "en": "The precipitate won't separate from the liquid by itself. What will catch it?"
+    },
+    "about": {
+      "cs": "Nálevka se nasadí na baňku a vloží se do ní filtrační papír složený do kornoutu. Směs se lije po skleněné tyčince, aby nešplíchala. Kapalina proteče do baňky a pevná sraženina zůstane na papíře. Papír se nesmí protrhnout, jinak filtrace nefunguje.",
+      "en": "The funnel sits on a flask with filter paper folded into a cone inside it. The mixture is poured along a glass rod so it doesn't splash. The liquid flows into the flask and the solid precipitate stays on the paper. The paper must not tear, or the filtering won't work."
+    },
+    "where": {
+      "cs": "V každé chemické laboratoři. Doma funguje stejně filtr v kávovaru.",
+      "en": "In every chemistry lab. At home a coffee-maker filter works the same way."
+    },
+    "related": [
+      "proc.filtrace",
+      "spell.rodina_srazeni",
+      "tool.flask",
+      "tool.rod"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "tool.burette",
+    "type": "equipment",
+    "equipment": "eq.burette",
+    "kid_name": {
+      "cs": "byreta",
+      "en": "burette"
+    },
+    "name": {
+      "cs": "byreta",
+      "en": "burette"
+    },
+    "hint": {
+      "cs": "Kapátko je na přesné měření moc hrubé. Potřebuješ dlouhou skleněnou trubici s kohoutkem, a tu ti vyrobí Sklárna.",
+      "en": "A dropper is too rough for precise measuring. You need a long glass tube with a tap, and the Glassworks can make it."
+    },
+    "about": {
+      "cs": "Byreta je dlouhá úzká skleněná trubice s ryskami a kohoutkem dole. Upevní se svisle do stojanu, nalije se do ní roztok a kohoutkem se pouští po kapkách. Podle rysek se odečte, kolik roztoku odteklo. Díky tomu se dá přesně zjistit, kolik kyseliny bylo potřeba k neutralizaci.",
+      "en": "A burette is a long, narrow glass tube with marks and a tap at the bottom. It is clamped upright in a stand, filled with a solution and let out drop by drop through the tap. The marks show how much solution has run out. This lets you find out exactly how much acid was needed for neutralisation."
+    },
+    "where": {
+      "cs": "V laboratořích při titraci, třeba při kontrole potravin a vody.",
+      "en": "In labs for titration, for example when checking food and water."
+    },
+    "related": [
+      "proc.titrace",
+      "sub.lab_sklo",
+      "spell.rodina_neutralizace"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "tool.distillation",
+    "type": "equipment",
+    "equipment": "eq.distillation",
+    "kid_name": {
+      "cs": "destilačka",
+      "en": "still"
+    },
+    "name": {
+      "cs": "destilační aparatura",
+      "en": "distillation apparatus"
+    },
+    "hint": {
+      "cs": "Tři skleněné díly: jeden se zahřívá, druhý chladí, třetí sbírá. Kde je vezmeš?",
+      "en": "Three glass parts: one is heated, one cools, one collects. Where will you get them?"
+    },
+    "about": {
+      "cs": "Destilační aparatura se skládá ze tří dílů. V baňce nad kahanem se kapalina vaří, pára stoupá do chladiče, skleněné trubice obalené pláštěm se studenou vodou, a tam zkapalní. Kapky stékají do jímadla. Ve hře ji sestavíš ze sady laboratorního skla. Celá aparatura nesmí být úplně uzavřená, aby v ní nestoupal tlak.",
+      "en": "The distillation apparatus has three parts. In a flask over the burner the liquid boils, the vapour rises into the condenser, a glass tube wrapped in a jacket of cold water, and turns back into liquid there. The drops run into a receiver. In the game you build it from the lab glassware set. The apparatus must never be completely sealed, so pressure doesn't build up inside."
+    },
+    "where": {
+      "cs": "V laboratořích na čištění kapalin a výrobu destilované vody.",
+      "en": "In labs for purifying liquids and making distilled water."
+    },
+    "related": [
+      "proc.destilace",
+      "sub.lab_sklo",
+      "tool.burner",
+      "proc.destilace_ropy"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "tool.hofmann",
+    "type": "equipment",
+    "equipment": "eq.hofmann",
+    "kid_name": {
+      "cs": "trojitá trubice",
+      "en": "triple tube"
+    },
+    "name": {
+      "cs": "Hofmannův přístroj",
+      "en": "Hofmann voltameter"
+    },
+    "hint": {
+      "cs": "Proud rozebere vodu na dva plyny. Chceš je chytit každý zvlášť a porovnat, kterého je víc?",
+      "en": "Current splits water into two gases. Do you want to catch each one separately and compare which there is more of?"
+    },
+    "about": {
+      "cs": "Hofmannův přístroj má tři svislé skleněné trubice spojené dole. Prostřední slouží k nalití vody, v krajních jsou dole elektrody. Po zapnutí proudu stoupají na elektrodách bublinky a plyn se hromadí nahoře v trubicích, takže je vidět, že vodíku je dvakrát víc než kyslíku. Plyny se dají vypustit kohoutky a vyzkoušet špejlí. Pojmenovaný je po německém chemikovi Augustu Wilhelmu von Hofmannovi.",
+      "en": "The Hofmann voltameter has three upright glass tubes joined at the bottom. The middle one is for pouring in water; the outer two have electrodes at the bottom. When the current is switched on, bubbles rise from the electrodes and gas collects at the top of the tubes, so you can see there is twice as much hydrogen as oxygen. The gases can be let out through taps and tested with a splint. It is named after the German chemist August Wilhelm von Hofmann."
+    },
+    "where": {
+      "cs": "Ve školních laboratořích, kde ukazuje, z čeho je voda složená.",
+      "en": "In school labs, where it shows what water is made of."
+    },
+    "related": [
+      "spell.elektrolyza_vody",
+      "sub.lab_sklo",
+      "tool.splint",
+      "mach.electrolyzer"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.blast_furnace",
+    "type": "machine",
+    "machine": "m.blast_furnace",
+    "kid_name": {
+      "cs": "Ohnivá věž na železo",
+      "en": "Fire tower for iron"
+    },
+    "name": {
+      "cs": "Vysoká pec",
+      "en": "Blast furnace"
+    },
+    "hint": {
+      "cs": "Rezavá ruda a černé uhlí. Kdo v obrovském žáru vezme rudě kyslík?",
+      "en": "Rusty ore and black coal. In huge heat, who takes the oxygen away from the ore?"
+    },
+    "about": {
+      "cs": "Vysoká pec mění železnou rudu a koks na železo. Ve hře jí stačí ruda a uhlík. Opravdová vysoká pec je věž vysoká jako několikapatrový dům, vyložená žáruvzdornými cihlami. Shora se do ní sype ruda, koks a vápenec, zespodu se vhání horký vzduch. Dole se hromadí roztavené železo a nad ním struska z nečistot a obojí se občas vypustí otvorem u dna. Pec běží bez přestávky celé roky; kdyby vychladla, železo v ní by ztuhlo.",
+      "en": "The blast furnace turns iron ore and coke into iron. In the game it only needs ore and carbon. A real blast furnace is a tower as tall as a building of several floors, lined with heat-proof bricks. Ore, coke and limestone are poured in at the top and hot air is blown in at the bottom. Molten iron collects at the bottom with slag from the impurities above it, and both are let out from time to time through a hole near the base. The furnace runs non-stop for years; if it cooled down, the iron inside would set solid."
+    },
+    "where": {
+      "cs": "V ocelárnách, v Česku například na Ostravsku a v Třinci.",
+      "en": "In steelworks; in Czechia, for example, around Ostrava and in Třinec."
+    },
+    "related": [
+      "spell.vysoka_pec",
+      "sub.fe",
+      "spell.med_redukce",
+      "spell.horeni_uhliku"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.glassworks",
+    "type": "machine",
+    "machine": "m.glassworks",
+    "kid_name": {
+      "cs": "Dílna na sklo",
+      "en": "Glass workshop"
+    },
+    "name": {
+      "cs": "Sklárna",
+      "en": "Glassworks"
+    },
+    "hint": {
+      "cs": "Byreta i destilačka jsou ze skla. Najdeš stroj, který z písku udělá sklo a ze skla pomůcky?",
+      "en": "The burette and the still are made of glass. Can you find a machine that turns sand into glass and glass into tools?"
+    },
+    "about": {
+      "cs": "Sklárna umí dvě věci: v peci roztaví písek, sodu a vápenec na sklo a ze skla pak vytvaruje sadu laboratorního skla. Ta odemkne v LABu byretu, destilační aparaturu a Hofmannův přístroj. Opravdová sklářská pec je velká vana z žáruvzdorných cihel, ve které je sklo pořád roztavené jako hustý med. Z jednoho konce se přisypává surovina a staré střepy, z druhého se odebírá žhavé sklo, které se fouká, lisuje nebo rozlévá do plochých tabulí.",
+      "en": "The Glassworks does two things: in its furnace it melts sand, soda and limestone into glass, and then it shapes the glass into a lab glassware set. That unlocks the burette, the distillation apparatus and the Hofmann voltameter in the LAB. A real glass furnace is a large tank of heat-proof bricks where the glass stays molten like thick honey. Raw materials and old broken glass are added at one end, and glowing glass is taken out at the other to be blown, pressed or spread into flat sheets."
+    },
+    "where": {
+      "cs": "Ve sklárnách na okna, lahve a lustry. České sklo je známé po celém světě.",
+      "en": "In glassworks making windows, bottles and chandeliers. Czech glass is famous all over the world."
+    },
+    "related": [
+      "spell.sklo",
+      "proc.laboratorni_sklo",
+      "sub.sklo",
+      "sub.lab_sklo",
+      "spell.solvay"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.solvay_tower",
+    "type": "machine",
+    "machine": "m.solvay_tower",
+    "kid_name": {
+      "cs": "Věž na sodu",
+      "en": "Soda tower"
+    },
+    "name": {
+      "cs": "Solvayova věž",
+      "en": "Solvay tower"
+    },
+    "hint": {
+      "cs": "Sklárna chce sodu. Sůl a vápenec máš, chybí jen stroj, kde se domluví.",
+      "en": "The Glassworks wants soda. You have salt and limestone; you just need a machine where they can work it out."
+    },
+    "about": {
+      "cs": "Solvayova věž vyrábí ze soli a vápence sodu, uhličitan sodný, a jako odpad dává chlorid vápenatý. Čpavek, který uvnitř pomáhá, se pořád vrací, takže ho nemusíš dodávat. Opravdová věž je vysoký válec s mnoha patry. Shora stéká slaný roztok s čpavkem, zespodu proti němu bublá oxid uhličitý a na patrech se vylučuje jedlá soda. Ta se pak zahřeje na sodu a čpavek se z roztoku získá zpět pomocí vápna.",
+      "en": "The Solvay tower turns salt and limestone into soda, sodium carbonate, and gives calcium chloride as waste. The ammonia that helps inside keeps coming back, so you don't have to supply it. A real tower is a tall cylinder with many levels. Salty water with ammonia trickles down from the top, carbon dioxide bubbles up against it from the bottom, and baking soda comes out on the levels. That is then heated into soda, and the ammonia is won back from the solution with lime."
+    },
+    "where": {
+      "cs": "V sodovkárnách, které dodávají sodu sklárnám, mydlárnám a na praní.",
+      "en": "In soda works that supply soda to glassworks, soap makers and for washing."
+    },
+    "related": [
+      "spell.solvay",
+      "spell.paleni_vapna",
+      "sub.na2co3",
+      "sub.nahco3",
+      "mach.glassworks"
     ],
     "reviewed": false
   }

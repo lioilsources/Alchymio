@@ -1108,5 +1108,645 @@
     },
     "safety": "school",
     "home_reviewed": false
+  },
+  {
+    "id": "exp.zluta_srazenina",
+    "stars": 1,
+    "title": {
+      "cs": "Žlutá sraženina",
+      "en": "Yellow precipitate"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube"
+      ],
+      "bottles": [
+        "bottle.agno3",
+        "bottle.ki"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.agno3",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.precipitate",
+            "fx.bubbles"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.ki",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "fam.precipitation.agno3.ki"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_srazeni"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.zlaty_dest",
+    "stars": 2,
+    "title": {
+      "cs": "Zlatý déšť",
+      "en": "Golden rain"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube"
+      ],
+      "bottles": [
+        "bottle.pb_no3_2",
+        "bottle.ki"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.pb_no3_2",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.precipitate",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.ki",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.pbi2"
+    },
+    "rewards": {
+      "cards": [
+        "spell.zlaty_dest"
+      ],
+      "stars": 1
+    },
+    "safety": "game_only",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.filtrace",
+    "stars": 2,
+    "title": {
+      "cs": "Filtrace",
+      "en": "Filtering"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.flask",
+        "eq.funnel"
+      ],
+      "bottles": [
+        "bottle.agno3",
+        "bottle.sul"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.agno3",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.sul",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "funnel",
+        "on": "eq.flask"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.clear",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "pour",
+        "from": "eq.beaker",
+        "to": "eq.flask"
+      }
+    ],
+    "success": {
+      "event": "filtered",
+      "substance": "agcl",
+      "in": "eq.flask"
+    },
+    "rewards": {
+      "cards": [
+        "proc.filtrace"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.zinek_skalice",
+    "stars": 2,
+    "title": {
+      "cs": "Zinek a modrá skalice",
+      "en": "Zinc and blue vitriol"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.hourglass"
+      ],
+      "bottles": [
+        "bottle.skalice",
+        "bottle.voda",
+        "bottle.zn"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.skalice",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.beaker",
+        "min": 3
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.copper",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.zn",
+        "to": "eq.beaker",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "fam.displacement.zn.cuso4"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_vytesnovani"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.hrebik_kyselina",
+    "stars": 2,
+    "title": {
+      "cs": "Hřebík v kyselině",
+      "en": "Nail in acid"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube"
+      ],
+      "bottles": [
+        "bottle.hrebik",
+        "bottle.h2so4_zr"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.hrebik",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.flame"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.h2so4_zr",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "fam.metal_acid.fe.h2so4"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_kov_kyselina"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.hlinik_kyselina",
+    "stars": 2,
+    "title": {
+      "cs": "Hliník v kyselině",
+      "en": "Aluminium in acid"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube"
+      ],
+      "bottles": [
+        "bottle.al",
+        "bottle.hcl"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.al",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "fam.metal_acid.al.hcl"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_kov_kyselina"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.praci_soda",
+    "stars": 1,
+    "title": {
+      "cs": "Prací soda šumí",
+      "en": "Washing soda fizzes"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube"
+      ],
+      "bottles": [
+        "bottle.na2co3",
+        "bottle.hcl"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.na2co3",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.precipitate"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "fam.carbonate_acid.na2co3.hcl"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_uhlicitany"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.plamenove_zkousky",
+    "stars": 2,
+    "title": {
+      "cs": "Barvy plamene",
+      "en": "Flame colours"
+    },
+    "needs": {
+      "equipment": [
+        "eq.tongs",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.sul",
+        "bottle.skorapka",
+        "bottle.skalice"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.sul",
+        "to": "eq.tongs",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.skorapka",
+        "to": "eq.tongs",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.skalice",
+        "to": "eq.tongs",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.flame",
+            "fx.colors",
+            "fx.nothing"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "flame",
+        "in": "eq.tongs"
+      }
+    ],
+    "success": {
+      "event": "flames",
+      "count": 3
+    },
+    "rewards": {
+      "cards": [
+        "spell.plamenove_zkousky"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.titrace",
+    "stars": 3,
+    "title": {
+      "cs": "Titrace",
+      "en": "Titration"
+    },
+    "needs": {
+      "equipment": [
+        "eq.flask",
+        "eq.burette",
+        "eq.dropper"
+      ],
+      "bottles": [
+        "bottle.naoh",
+        "bottle.fenolftalein",
+        "bottle.hcl"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.naoh",
+        "to": "eq.flask",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.fenolftalein",
+        "to": "eq.flask",
+        "min": 0.1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.pink",
+            "fx.clear",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "burette",
+        "what": "bottle.hcl",
+        "to": "eq.flask",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.neutralizace_hcl_naoh",
+      "ph_max": 7
+    },
+    "rewards": {
+      "cards": [
+        "proc.titrace"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.destilace",
+    "stars": 3,
+    "title": {
+      "cs": "Čistá voda ze slané",
+      "en": "Clean water from salty"
+    },
+    "needs": {
+      "equipment": [
+        "eq.flask",
+        "eq.distillation",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.sul",
+        "bottle.voda"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.sul",
+        "to": "eq.flask",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.flask",
+        "min": 3
+      },
+      {
+        "do": "distil",
+        "in": "eq.flask"
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.clear",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "heat",
+        "in": "eq.flask"
+      }
+    ],
+    "success": {
+      "event": "distilled",
+      "substance": "h2o",
+      "min": 1
+    },
+    "rewards": {
+      "cards": [
+        "proc.destilace"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.hofmann",
+    "stars": 2,
+    "title": {
+      "cs": "Voda na dva plyny",
+      "en": "Water into two gases"
+    },
+    "needs": {
+      "equipment": [
+        "eq.hofmann"
+      ],
+      "bottles": [
+        "bottle.voda",
+        "bottle.na2co3"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.voda",
+        "to": "eq.hofmann",
+        "min": 4
+      },
+      {
+        "do": "add",
+        "what": "bottle.na2co3",
+        "to": "eq.hofmann",
+        "min": 0.1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.foam"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "current",
+        "in": "eq.hofmann"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.elektrolyza_vody"
+    },
+    "rewards": {
+      "cards": [
+        "spell.elektrolyza_vody"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
   }
 ]

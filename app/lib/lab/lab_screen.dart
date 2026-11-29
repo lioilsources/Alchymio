@@ -115,6 +115,8 @@ class _LabScreenState extends State<LabScreen> with SingleTickerProviderStateMix
               if (c.tracker != null)
                 Positioned(right: 8, top: 132, child: _StepsPanel(controller: c)),
               if (c.tracker?.wantsPrediction ?? false) _Prediction(controller: c),
+              if (c.unknown != null)
+                Positioned(right: 8, top: 132, bottom: 104, child: _UnknownPanel(controller: c)),
               if (_catalog)
                 _Catalog(
                   controller: c,
@@ -320,6 +322,7 @@ class _DrawerBar extends StatelessWidget {
     'eq.tongs',
     'eq.burner',
     'eq.tripod',
+    'eq.hofmann',
   ];
 
   @override
@@ -375,7 +378,8 @@ class _DrawerBar extends StatelessWidget {
             child: ListView(
               scrollDirection: Axis.horizontal,
               children: [
-                for (final id in placeable) draggable(id),
+                for (final id in placeable)
+                  if (c.inDrawer(id)) draggable(id),
                 const VerticalDivider(color: Colors.white24),
                 toggle(LabTool.dropper, 'eq.dropper'),
                 toggle(LabTool.rod, 'eq.rod'),
@@ -383,6 +387,9 @@ class _DrawerBar extends StatelessWidget {
                 toggle(LabTool.balloon, 'eq.balloon'),
                 toggle(LabTool.thermometer, 'eq.thermometer'),
                 toggle(LabTool.paper, 'eq.ph_paper'),
+                toggle(LabTool.funnel, 'eq.funnel'),
+                if (c.inDrawer('eq.burette')) toggle(LabTool.burette, 'eq.burette'),
+                if (c.inDrawer('eq.distillation')) toggle(LabTool.distillation, 'eq.distillation'),
                 GestureDetector(
                   onTap: c.toggleHourglass,
                   child: _ToolTile(
@@ -398,6 +405,7 @@ class _DrawerBar extends StatelessWidget {
           if (onFactory != null) nav(Icons.factory, l.factory, onFactory),
           nav(Icons.menu_book, l.catalog, onCatalog),
           nav(Icons.table_restaurant, l.freeTable, onFree),
+          nav(Icons.search, l.unknownTitle, () => c.startUnknown(DateTime.now())),
           nav(Icons.auto_awesome, l.lexikon, onLexikon),
           nav(Icons.edit_note, l.journal, onJournal),
           nav(Icons.settings, l.settings, onSettings),
@@ -602,6 +610,31 @@ class _StepsPanel extends StatelessWidget {
       DipStep(:final vessel) => [
         Icon(equipmentIcon('eq.ph_paper'), color: const Color(0xFFF2D21B)),
         vesselIcon(vessel),
+      ],
+      FunnelStep(:final vessel) => [
+        Icon(equipmentIcon('eq.funnel'), color: Colors.white),
+        vesselIcon(vessel),
+      ],
+      DistilStep(:final vessel) => [
+        Icon(equipmentIcon('eq.distillation'), color: Colors.white),
+        vesselIcon(vessel),
+      ],
+      CurrentStep(:final vessel) => [
+        const Icon(Icons.bolt, color: Color(0xFFFFE066)),
+        vesselIcon(vessel),
+      ],
+      BuretteStep(:final what, :final to) => [
+        Icon(equipmentIcon('eq.burette'), color: Colors.white),
+        const Icon(Icons.arrow_forward, color: Colors.white70, size: 18),
+        vesselIcon(to),
+        const SizedBox(width: 4),
+        Flexible(
+          child: Text(
+            tr(context, content.reagents[what]!.names),
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(color: Colors.white70, fontSize: 12),
+          ),
+        ),
       ],
     };
   }
@@ -817,6 +850,108 @@ class _Catalog extends StatelessWidget {
   /// Every bottle is on the shelf (some come from the warehouse, §5.8).
   bool _playable(Experiment x) =>
       x.bottles.every((b) => controller.onShelf(controller.content.reagents[b]!));
+}
+
+// ------------------------------------------------------------------ unknown sample
+
+/// The daily unknown sample (§14 M5): run tests, then name the bottle.
+class _UnknownPanel extends StatelessWidget {
+  const _UnknownPanel({required this.controller});
+  final LabController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = controller;
+    final u = c.unknown!;
+    final content = c.content;
+    String testName(UnknownTest t) => switch (t.kind) {
+      'paper' => l.testPaper,
+      'flame' => l.testFlame,
+      _ => l.testDrop(tr(context, content.reagents[t.bottle]!.names)),
+    };
+    IconData testIcon(UnknownTest t) => switch (t.kind) {
+      'paper' => equipmentIcon('eq.ph_paper'),
+      'flame' => Icons.local_fire_department,
+      _ => equipmentIcon('eq.dropper'),
+    };
+    return Container(
+      width: 300,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: const Color(0xE6263238),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: ListView(
+        children: [
+          Text(
+            l.unknownTitle,
+            style: const TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.w800),
+          ),
+          Text(
+            c.unknownSolvedToday ? l.unknownSolvedToday : l.unknownHint,
+            style: const TextStyle(color: Colors.white70),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final t in u.tests)
+                ActionChip(
+                  avatar: Icon(testIcon(t), size: 18),
+                  label: Text(testName(t)),
+                  onPressed: c.unknownTestsRun.contains(t.id) ? null : () => c.runUnknownTest(t),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 6,
+            crossAxisSpacing: 6,
+            childAspectRatio: 1.4,
+            children: [
+              for (final b in u.options)
+                Material(
+                  color: c.unknownRight == true && b == u.answer
+                      ? const Color(0xFF2E7D32)
+                      : const Color(0xFF3D5A80),
+                  borderRadius: BorderRadius.circular(12),
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(12),
+                    onTap: () => c.answerUnknown(b),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 26,
+                          height: 36,
+                          child: CustomPaint(
+                            painter: BottlePainter(
+                              bottleColor(content, content.reagents[b]!),
+                              solid: bottleIsSolid(content, content.reagents[b]!),
+                            ),
+                          ),
+                        ),
+                        Text(
+                          tr(context, content.reagents[b]!.names),
+                          textAlign: TextAlign.center,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(color: Colors.white, fontSize: 13),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 // ------------------------------------------------------------------ blueprint

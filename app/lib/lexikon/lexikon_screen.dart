@@ -254,6 +254,10 @@ IconData equipmentIcon(String id) => switch (id) {
   'eq.hourglass' => Icons.hourglass_bottom,
   'eq.thermometer' => Icons.thermostat,
   'eq.ph_paper' => Icons.receipt_long,
+  'eq.funnel' => Icons.filter_alt,
+  'eq.burette' => Icons.colorize,
+  'eq.distillation' => Icons.device_thermostat,
+  'eq.hofmann' => Icons.electric_bolt,
   _ => Icons.handyman,
 };
 

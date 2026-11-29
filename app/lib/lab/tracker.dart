@@ -18,6 +18,15 @@ class ExperimentTracker {
   final Set<String> _balloons = {};
   final Set<String> _measured = {};
   final Set<String> _dipped = {};
+  final Set<String> _funnels = {};
+  final Set<String> _distils = {};
+  final Set<String> _currents = {};
+
+  /// (bottle, vessel kind) → doses from the burette.
+  final Map<(String, String), double> _burette = {};
+
+  /// Flame colours seen in a flame test (success `flames`).
+  final Set<String> flames = {};
   bool _hourglass = false;
 
   /// pH steps the indicator paper has shown (success `papers`).
@@ -53,6 +62,10 @@ class ExperimentTracker {
     HourglassStep() => _hourglass,
     MeasureStep(:final vessel) => _measured.contains(vessel),
     DipStep(:final vessel) => _dipped.contains(vessel),
+    FunnelStep(:final vessel) => _funnels.contains(vessel),
+    DistilStep(:final vessel) => _distils.contains(vessel),
+    CurrentStep(:final vessel) => _currents.contains(vessel),
+    BuretteStep(:final what, :final to, :final min) => (_burette[(what, to)] ?? 0) >= min - 1e-9,
     PredictStep() => predictionChoice != null,
   };
 
@@ -116,6 +129,14 @@ class ExperimentTracker {
   void balloon(String vesselKind) => _balloons.add(vesselKind);
   void hourglass() => _hourglass = true;
   void measured(String vesselKind) => _measured.add(vesselKind);
+  void funnel(String vesselKind) => _funnels.add(vesselKind);
+  void distil(String vesselKind) => _distils.add(vesselKind);
+  void current(String vesselKind) => _currents.add(vesselKind);
+
+  void burette(String bottle, String vesselKind, double doses) {
+    _burette[(bottle, vesselKind)] = (_burette[(bottle, vesselKind)] ?? 0) + doses;
+    if (!bottlesUsed.contains(bottle)) bottlesUsed.add(bottle);
+  }
 
   void dipped(String vesselKind, int? ph) {
     _dipped.add(vesselKind);

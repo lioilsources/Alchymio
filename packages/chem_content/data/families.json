@@ -1,0 +1,14 @@
+{
+  "reactivity": ["K", "Na", "Ca", "Mg", "Al", "Zn", "Fe", "Sn", "Pb", "H", "Cu", "Ag", "Au"],
+  "reacts_with_water": ["K", "Na", "Ca"],
+  "flame_colors": {
+    "Li": "#C8102E",
+    "Na": "#FFC400",
+    "K": "#B57EDC",
+    "Ca": "#E2583E",
+    "Sr": "#FF2400",
+    "Ba": "#8FD14F",
+    "Cu": "#1FB5A0"
+  },
+  "source": "Plán §6.4: řada reaktivity a barvy plamene (Li karmínová, Na žlutá, K fialová, Ca cihlově červená, Sr červená, Ba zelená, Cu modrozelená)"
+}
