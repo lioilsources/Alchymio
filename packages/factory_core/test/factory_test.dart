@@ -237,4 +237,52 @@ void main() {
     // A minute of game time; the app needs 10 ticks per frame-second.
     expect(sw.elapsedMilliseconds, lessThan(3000), reason: '${sw.elapsedMilliseconds} ms');
   });
+
+  test('every recipe of chapters 4–6 runs in its machine', () {
+    final keys = {
+      'm.blast_furnace': 'rx.vysoka_pec_souhrn',
+      'm.furnace': 'rx.med_redukce',
+      'm.electrolyzer': 'rx.hlinik',
+      'm.solvay_tower': 'rx.solvay_souhrn',
+      'm.glassworks': 'rx.sklo',
+      'm.catalytic_reactor': 'rx.haber',
+      'm.stirred_reactor': 'rx.siran_amonny',
+    };
+    final more = {'m.glassworks': 'pr.laboratorni_sklo', 'm.catalytic_reactor': 'rx.ostwald'};
+    for (final (def, key) in [...keys.entries, ...more.entries].map((e) => (e.key, e.value))) {
+      final f = fresh()
+        ..coins = 1 << 20
+        ..unlocks.addAll([def, 'land.k1', 'land.k4', 'cat.fe', 'cat.pt', 'cat.ni']);
+      for (var i = 0; i < 4; i++) {
+        f.build('m.solar_panel', 5 + 2 * i, 1);
+      }
+      final m = f.build(def, 8, 20) as MachineEntity;
+      final d = catalog.machines[def]!;
+      final i = d.recipes.indexWhere((r) => r.key == key);
+      f.setRecipe(m.id, i);
+      expect(m.recipe, i, reason: key);
+      final r = f.recipeOf(m)!;
+      if (r.catalysts.isNotEmpty) expect(f.setCatalyst(m.id, r.catalysts.first), isTrue);
+      for (final a in r.inputs) {
+        m.inBuf[a.id] = a.n;
+      }
+      for (var t = 0; t < r.cycle + 5; t++) {
+        f.step();
+      }
+      for (final a in r.outputs) {
+        expect(m.outBuf[a.id] ?? 0, greaterThan(0), reason: '$key makes ${a.id}');
+      }
+    }
+  });
+
+  test('the land grows: 24 columns, then 32×32, then 48×48', () {
+    final f = fresh();
+    expect((f.buildWidth, f.buildHeight), (24, 32));
+    f.unlocks.add('land.k1');
+    expect((f.buildWidth, f.buildHeight), (32, 32));
+    f.unlocks.add('land.k4');
+    expect((f.buildWidth, f.buildHeight), (48, 48));
+    f.coins = 1000;
+    expect(f.canBuild('m.evaporator', 40, 40), BuildCheck.ok);
+  });
 }

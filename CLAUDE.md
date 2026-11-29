@@ -25,7 +25,7 @@ disku (`rsync` bez `build/`, `.dart_tool/`, `run/`).
 - `packages/factory_core/` — čistý Dart: Fabrika (mřížka, pásy, potrubí, stroje, energie, Sklad, zakázky, uložení, dopočet)
 - `packages/chem_content/data/` — veškerá chemie v JSON (jediný zdroj pravdy, U2)
 - `packages/chem_content/lib/` — loader, validátor (§11), rodiny pravidel (`families.dart`),
-  graf odemykání (`game_reach.dart`); `bin/validate.dart`
+  graf odemykání (`game_reach.dart`), Neznámý vzorek (`unknown.dart`); `bin/validate.dart`
 - `app/` — Flutter + Flame: `lib/lab/` logika stolu (čistý Dart), `lib/lab/scene/` Flame, `lib/lab/widgets/`
   `lib/lexikon/` Lexikon, úrovně zápisu, periodická tabulka; `lib/journal/` Deník;
   `lib/factory/` Fabrika (controller, Flame mapa, obrazovka, Portfolio); `app_state.dart` most LAB ↔ Fabrika

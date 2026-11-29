@@ -258,6 +258,14 @@ class FactoryPart {
 
 /// A Factory map (§5.1): rows of tiles, `.` ground, `~` water, `#` rock,
 /// letters are deposits named in [deposits].
+/// A buildable area of a map, `width × height` from the top-left corner.
+class Plot {
+  const Plot(this.unlock, this.width, this.height);
+  final String? unlock;
+  final int width;
+  final int height;
+}
+
 class FactoryMap {
   FactoryMap({
     required this.id,
@@ -266,7 +274,7 @@ class FactoryMap {
     required this.rows,
     required this.deposits,
     required this.depositUnlocks,
-    required this.buildWidth,
+    required this.plots,
     required this.storageAt,
   });
   final String id;
@@ -280,9 +288,13 @@ class FactoryMap {
   /// Tile letter → unlock id that allows drilling it.
   final Map<String, String> depositUnlocks;
 
-  /// Columns buildable before the bigger plot is unlocked.
-  final int buildWidth;
+  /// Buildable plots from the top-left corner, smallest first; each but the
+  /// first needs its unlock (`land.…`) from a contract.
+  final List<Plot> plots;
   final (int, int) storageAt;
+
+  /// Columns buildable at the start.
+  int get buildWidth => plots.first.width;
 
   int get width => rows.first.length;
   int get height => rows.length;
@@ -297,7 +309,23 @@ class FactoryMap {
       rows: (j['rows'] as List<Object?>).cast<String>().toList(),
       deposits: m('deposits'),
       depositUnlocks: m('deposit_unlocks'),
-      buildWidth: j['build_width'] as int,
+      plots: j['plots'] == null
+          ? [
+              Plot(null, j['build_width'] as int, (j['rows'] as List).length),
+              Plot(
+                'land.${_str(j, 'id').split('.').last}',
+                (j['rows'] as List).first.length as int,
+                (j['rows'] as List).length,
+              ),
+            ]
+          : [
+              for (final p in (j['plots'] as List<Object?>).cast<Map<String, Object?>>())
+                Plot(
+                  p['unlock'] as String?,
+                  (p['size'] as List)[0] as int,
+                  (p['size'] as List)[1] as int,
+                ),
+            ],
       storageAt: (at[0], at[1]),
     );
   }
@@ -421,9 +449,14 @@ class Equipment {
     this.heat = 'burner',
     this.solidsOnly = false,
     required this.milestone,
+    this.storage,
   });
   final String id;
   final L10n names;
+
+  /// Comes into the drawer once the warehouse holds a sample of this
+  /// (lab glass from the Glassworks, plan §6.2 "po Sklárně").
+  final String? storage;
 
   /// `vessel` or `tool`.
   final String kind;
@@ -447,6 +480,7 @@ class Equipment {
     heat: j['heat'] as String? ?? 'burner',
     solidsOnly: j['solids_only'] as bool? ?? false,
     milestone: _str(j, 'milestone'),
+    storage: j['storage'] as String?,
   );
 }
 
@@ -473,6 +507,10 @@ sealed class ExperimentStep {
       'balloon' => BalloonStep(_str(j, 'on')),
       'hourglass' => const HourglassStep(),
       'measure' => MeasureStep(_str(j, 'in')),
+      'funnel' => FunnelStep(_str(j, 'on')),
+      'burette' => BuretteStep(_str(j, 'what'), _str(j, 'to'), (j['min'] as num? ?? 1).toDouble()),
+      'distil' => DistilStep(_str(j, 'in')),
+      'current' => CurrentStep(_str(j, 'in')),
       'dip' => DipStep(_str(j, 'in')),
       _ => throw RecordException('unknown step ${j['do']}'),
     };
@@ -534,6 +572,32 @@ class MeasureStep extends ExperimentStep {
   final String vessel;
 }
 
+/// Put the funnel with filter paper on a vessel of this kind.
+class FunnelStep extends ExperimentStep {
+  const FunnelStep(this.vessel);
+  final String vessel;
+}
+
+/// Let at least [min] doses of bottle [what] drip from the burette into [to].
+class BuretteStep extends ExperimentStep {
+  const BuretteStep(this.what, this.to, this.min);
+  final String what;
+  final String to;
+  final double min;
+}
+
+/// Put the distillation apparatus on a vessel of this kind.
+class DistilStep extends ExperimentStep {
+  const DistilStep(this.vessel);
+  final String vessel;
+}
+
+/// Switch the current on (Hofmann voltameter).
+class CurrentStep extends ExperimentStep {
+  const CurrentStep(this.vessel);
+  final String vessel;
+}
+
 /// Dip an indicator paper into a vessel of this kind.
 class DipStep extends ExperimentStep {
   const DipStep(this.vessel);
@@ -569,7 +633,10 @@ class Success {
   /// `reaction`, `detection`, `colors` (that many vessels with distinct
   /// colours), `dried` ([substance] left as crystals in [vessel]) or
   /// `balloon` (at least [min] doses of gas [substance] in a balloon) or
-  /// `papers` (indicator paper showed [count] different pH steps).
+  /// `papers` (indicator paper showed [count] different pH steps),
+  /// `filtered` ([substance] caught on the filter over [vessel]),
+  /// `distilled` (at least [min] of [substance] in the receiver, nothing
+  /// dissolved in it) or `flames` ([count] different flame colours).
   final String event;
   final String? rx;
 
@@ -582,7 +649,17 @@ class Success {
   final String? vessel;
   final double? min;
 
-  static const events = {'reaction', 'detection', 'colors', 'dried', 'balloon', 'papers'};
+  static const events = {
+    'reaction',
+    'detection',
+    'colors',
+    'dried',
+    'balloon',
+    'papers',
+    'filtered',
+    'distilled',
+    'flames',
+  };
 
   factory Success.fromJson(Map<String, Object?> j) => Success(
     event: _str(j, 'event'),
@@ -666,5 +743,5 @@ class Experiment {
 const predictOptions = {
   'fx.nothing', 'fx.foam', 'fx.bubbles', 'fx.color', 'fx.colors', 'fx.flame', //
   'fx.blue', 'fx.red', 'fx.pink', 'fx.clear', 'fx.bang', 'fx.copper', 'fx.boil',
-  'fx.balloon', 'fx.crystals', 'fx.light', 'fx.warm',
+  'fx.balloon', 'fx.crystals', 'fx.light', 'fx.warm', 'fx.smoke', 'fx.precipitate',
 };

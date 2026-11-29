@@ -1304,6 +1304,184 @@
     "pubchem_cid": 24931
   },
   {
+    "id": "znso4",
+    "formula": "ZnSO4",
+    "names": {
+      "cs": "síran zinečnatý",
+      "en": "zinc sulfate"
+    },
+    "state": "s",
+    "color": "#F4F4F0",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Zn^2+",
+      "anion": "SO4^2-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07",
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "zinc sulfate",
+    "source": "PubChem CID 24424 (vzorec a GHS, 2026-11-29)",
+    "reviewed": false,
+    "pubchem_cid": 24424
+  },
+  {
+    "id": "mgso4",
+    "formula": "MgSO4",
+    "names": {
+      "cs": "síran hořečnatý",
+      "en": "magnesium sulfate"
+    },
+    "state": "s",
+    "color": "#F7F7F7",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Mg^2+",
+      "anion": "SO4^2-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [],
+    "safety": "school",
+    "pubchem": "magnesium sulfate",
+    "source": "PubChem CID 24083 (vzorec, 2026-11-29); GHS ručně, viz hazards_note",
+    "reviewed": false,
+    "pubchem_cid": 24083,
+    "hazards_manual": true,
+    "hazards_note": "Většina hlášení ECHA C&L síran hořečnatý neklasifikuje (hořká sůl); bez symbolu podle pravidla v HANDOFF #13."
+  },
+  {
+    "id": "fecl2",
+    "formula": "FeCl2",
+    "names": {
+      "cs": "chlorid železnatý",
+      "en": "iron(II) chloride"
+    },
+    "state": "s",
+    "color": "#C9E3B5",
+    "aq_color": "#B9D9A0",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Fe^2+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05",
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "ferrous chloride",
+    "source": "PubChem CID 24458 (vzorec a GHS, 2026-11-29)",
+    "reviewed": false,
+    "pubchem_cid": 24458
+  },
+  {
+    "id": "alcl3",
+    "formula": "AlCl3",
+    "names": {
+      "cs": "chlorid hlinitý",
+      "en": "aluminium chloride"
+    },
+    "state": "s",
+    "color": "#F2F2EE",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Al^3+",
+      "anion": "Cl-",
+      "n": [
+        1,
+        3
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS05"
+    ],
+    "safety": "school",
+    "pubchem": "aluminum chloride",
+    "source": "PubChem CID 24012 (vzorec a GHS, 2026-11-29)",
+    "reviewed": false,
+    "pubchem_cid": 24012
+  },
+  {
+    "id": "agi",
+    "formula": "AgI",
+    "names": {
+      "cs": "jodid stříbrný",
+      "en": "silver iodide"
+    },
+    "state": "s",
+    "color": "#F3E98B",
+    "soluble": "no",
+    "class": "salt",
+    "aq": {
+      "cation": "Ag+",
+      "anion": "I-",
+      "n": [
+        1,
+        1
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS09"
+    ],
+    "safety": "school",
+    "pubchem": "silver iodide",
+    "source": "PubChem CID 24563 (vzorec a GHS, 2026-11-29)",
+    "reviewed": false,
+    "pubchem_cid": 24563
+  },
+  {
+    "id": "ca_no3_2",
+    "formula": "Ca(NO3)2",
+    "names": {
+      "cs": "dusičnan vápenatý",
+      "en": "calcium nitrate"
+    },
+    "state": "s",
+    "color": "#F7F7F7",
+    "soluble": "yes",
+    "class": "salt",
+    "aq": {
+      "cation": "Ca^2+",
+      "anion": "NO3-",
+      "n": [
+        1,
+        2
+      ]
+    },
+    "acid_eq": 0,
+    "hazards": [
+      "GHS07"
+    ],
+    "safety": "school",
+    "pubchem": "calcium nitrate",
+    "source": "PubChem CID 24963 (vzorec a GHS, 2026-11-29)",
+    "reviewed": false,
+    "pubchem_cid": 24963
+  },
+  {
     "id": "naclo",
     "formula": "NaClO",
     "names": {

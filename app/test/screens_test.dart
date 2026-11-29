@@ -176,7 +176,6 @@ void main() {
     final c = FactoryController(content);
     c.state
       ..coins = 5000
-      ..buildWidth = 32
       ..unlocks.addAll(['m.furnace', 'm.catalytic_reactor', 'cat.v2o5', 'land.k1']);
     final furnace = c.state.build('m.furnace', 8, 6) as MachineEntity;
     final cat = c.state.build('m.catalytic_reactor', 14, 6) as MachineEntity;
@@ -210,5 +209,24 @@ void main() {
     );
     await frames(t, 0.3);
     await shot('lexikon_machine_card');
+  });
+
+  testWidgets('M5: unknown sample, filter, distillation, Hofmann, flame test', (t) async {
+    setSize(t);
+    final c = LabController(content, progress: withSamples())..wearGoggles();
+    await t.pumpWidget(wrap(LabScreen(key: const ValueKey('u'), controller: c, audio: false)));
+    c.startUnknown(DateTime(2027, 5, 4));
+    for (final x in c.unknown!.tests.take(4)) {
+      c.runUnknownTest(x);
+    }
+    await frames(t, 1.5);
+    await shot('lab_unknown');
+    for (final id in ['exp.filtrace', 'exp.destilace', 'exp.hofmann', 'exp.plamenove_zkousky']) {
+      final p = play(id, progress: withSamples());
+      await t.pumpWidget(wrap(LabScreen(key: ValueKey(id), controller: p, audio: false)));
+      p.result = null;
+      await frames(t, 0.5);
+      await shot('lab_${id.substring(4)}');
+    }
   });
 }

@@ -43,7 +43,6 @@ class FactoryState {
   FactoryState(this.catalog, this.mapId) : map = catalog.data.maps[mapId]! {
     coins = catalog.data.startCoins;
     unlocks.addAll(catalog.data.startUnlocks);
-    buildWidth = map.buildWidth;
     final (sx, sy) = map.storageAt;
     _add(Storage(_nextId++, 'p.storage', sx, sy));
   }
@@ -54,7 +53,22 @@ class FactoryState {
 
   int tick = 0;
   int coins = 0;
-  int buildWidth = 0;
+
+  /// The biggest plot whose unlock the player has (§5.9 "větší pozemek").
+  Plot get plot {
+    var best = map.plots.first;
+    for (final p in map.plots) {
+      if (p.unlock == null || unlocks.contains(p.unlock)) {
+        if (p.width * p.height >= best.width * best.height) best = p;
+      }
+    }
+    return best;
+  }
+
+  int get buildWidth => plot.width;
+  int get buildHeight => plot.height;
+
+  bool inPlot(Cell c) => inMap(c) && c.$1 < buildWidth && c.$2 < buildHeight;
   int _nextId = 1;
   final Set<String> unlocks = {};
   final List<String> contractsDone = [];
@@ -198,7 +212,7 @@ class FactoryState {
     if (coins < catalog.cost(def)) return BuildCheck.noCoins;
     final cells = footprint(def, x, y, rot);
     for (final c in cells) {
-      if (!inMap(c) || c.$1 >= buildWidth) return BuildCheck.outOfPlot;
+      if (!inPlot(c)) return BuildCheck.outOfPlot;
       if (_occupied.containsKey(_key(c))) return BuildCheck.blocked;
     }
     final m = catalog.machines[def]?.machine;
@@ -261,7 +275,7 @@ class FactoryState {
     final next = (e.rot + 1) % 4;
     final mine = cellsOf(e).map(_key).toSet();
     for (final c in footprint(e.def, e.x, e.y, next)) {
-      if (!inMap(c) || c.$1 >= buildWidth) return false;
+      if (!inPlot(c)) return false;
       final k = _key(c);
       if (_occupied.containsKey(k) && !mine.contains(k)) return false;
       if ('~#'.contains(tile(c))) return false;
@@ -629,10 +643,7 @@ class FactoryState {
     lastBonus = ecoScore >= ecoBonusFrom ? (k.coins * ecoBonusShare).round() : 0;
     coins += k.coins + lastBonus;
     contractsDone.add(k.id);
-    for (final u in k.unlock) {
-      unlocks.add(u);
-      if (u == 'land.${map.id.split('.').last}') buildWidth = map.width;
-    }
+    unlocks.addAll(k.unlock);
     return true;
   }
 
@@ -677,7 +688,6 @@ class FactoryState {
       'map': mapId,
       'tick': tick,
       'coins': coins,
-      'build_width': buildWidth,
       'next_id': _nextId,
       'unlocks': unlocks.toList()..sort(),
       'contracts_done': contractsDone,
@@ -703,7 +713,6 @@ class FactoryState {
       ..addAll((j['unlocks'] as List).cast<String>());
     f.tick = j['tick'] as int;
     f.coins = j['coins'] as int;
-    f.buildWidth = j['build_width'] as int;
     f._nextId = j['next_id'] as int;
     f.contractsDone.addAll((j['contracts_done'] as List).cast<String>());
     void load(String k, Map<String, double> into) =>

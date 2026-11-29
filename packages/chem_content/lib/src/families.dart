@@ -25,9 +25,53 @@ class FamilyResult {
 const familyCards = {
   'neutralization': 'spell.rodina_neutralizace',
   'carbonate_acid': 'spell.rodina_uhlicitany',
+  'precipitation': 'spell.rodina_srazeni',
+  'metal_acid': 'spell.rodina_kov_kyselina',
+  'displacement': 'spell.rodina_vytesnovani',
 };
 
-FamilyResult deriveFamilies(Map<String, Substance> substances, Iterable<Reaction> manual) {
+/// Tables the rules read (`families.json`): the reactivity series and the
+/// flame colours of metals (§6.4).
+class FamilyTables {
+  const FamilyTables({
+    this.reactivity = const [],
+    this.reactsWithWater = const {},
+    this.flameColors = const {},
+  });
+
+  /// Element symbols, most reactive first; `H` marks hydrogen's place.
+  final List<String> reactivity;
+
+  /// Metals that react with water and so are left out of the metal rules.
+  final Set<String> reactsWithWater;
+
+  /// Element symbol → flame colour (#RRGGBB).
+  final Map<String, String> flameColors;
+
+  factory FamilyTables.fromJson(Map<String, Object?> j) => FamilyTables(
+    reactivity: ((j['reactivity'] as List?) ?? const []).cast<String>(),
+    reactsWithWater: ((j['reacts_with_water'] as List?) ?? const []).cast<String>().toSet(),
+    flameColors: ((j['flame_colors'] as Map?) ?? const {}).cast<String, String>(),
+  );
+
+  int rank(String symbol) => reactivity.indexOf(symbol);
+}
+
+/// The single element of a cation like `Zn^2+`, or null (NH4+, H+).
+String? cationElement(String cation) {
+  try {
+    final comp = Ion.parse(cation).formula.composition;
+    return comp.length == 1 ? comp.keys.single : null;
+  } on ChemParseException {
+    return null;
+  }
+}
+
+FamilyResult deriveFamilies(
+  Map<String, Substance> substances,
+  Iterable<Reaction> manual, [
+  FamilyTables tables = const FamilyTables(),
+]) {
   final out = FamilyResult();
   final taken = <String>{
     for (final r in manual) (r.equation.left.map((t) => t.id).toList()..sort()).join('+'),
@@ -77,7 +121,14 @@ FamilyResult deriveFamilies(Map<String, Substance> substances, Iterable<Reaction
     return Safety.values[i];
   }
 
-  void add(String family, List<Substance> left, List<String> right, Rate rate, double heat) {
+  void add(
+    String family,
+    List<Substance> left,
+    List<String> right,
+    Rate rate,
+    double heat, {
+    TempLevel temp = TempLevel.room,
+  }) {
     final key = (left.map((s) => s.id).toList()..sort()).join('+');
     final pair = left.map((s) => s.id).join(' + ');
     if (taken.contains(key)) return;
@@ -92,7 +143,7 @@ FamilyResult deriveFamilies(Map<String, Substance> substances, Iterable<Reaction
       Reaction(
         id: id,
         equation: eq,
-        conditions: Conditions(medium: Medium.aq),
+        conditions: Conditions(medium: Medium.aq, temp: temp),
         rate: rate,
         heat: heat,
         safety: safetyOf([...left, for (final r in right) substances[r]!]),
@@ -125,7 +176,115 @@ FamilyResult deriveFamilies(Map<String, Substance> substances, Iterable<Reaction
       add('carbonate_acid', [c, a], [salt.id, 'co2', 'h2o'], strong ? Rate.fast : Rate.medium, 0);
     }
   }
+
+  // Precipitation: two dissolved ionic substances swap partners; it runs
+  // when one of the new pairs is insoluble (solubility from the data).
+  bool dissolvedIonic(Substance s) =>
+      s.aq != null &&
+      s.aq!.cation != 'H+' &&
+      s.soluble == Solubility.yes &&
+      s.hydrateWater == 0 && // in water a crystal hydrate is its anhydrous salt
+      (s.cls == SubstanceClass.salt || s.cls == SubstanceClass.base);
+  final ionic = [
+    for (final id in ids)
+      if (dissolvedIonic(substances[id]!)) substances[id]!,
+  ];
+  for (var i = 0; i < ionic.length; i++) {
+    for (var j = i + 1; j < ionic.length; j++) {
+      final a = ionic[i], b = ionic[j];
+      if (a.aq!.cation == b.aq!.cation || a.aq!.anion == b.aq!.anion) continue;
+      final p1 =
+          saltOf(a.aq!.cation, b.aq!.anion) ?? _hydroxide(substances, a.aq!.cation, b.aq!.anion);
+      final p2 =
+          saltOf(b.aq!.cation, a.aq!.anion) ?? _hydroxide(substances, b.aq!.cation, a.aq!.anion);
+      if (p1 == null || p2 == null) {
+        final insoluble = [p1, p2].any((p) => p != null && p.soluble == Solubility.no);
+        if (insoluble) out.skipped.add('${a.id} + ${b.id}: one product missing');
+        continue;
+      }
+      if (p1.soluble != Solubility.no && p2.soluble != Solubility.no) continue;
+      add('precipitation', [a, b], [p1.id, p2.id], Rate.instant, 0);
+    }
+  }
+
+  // Metals from the series, without the ones that react with water.
+  String? metalSymbol(Substance s) {
+    if (s.cls != SubstanceClass.element) return null;
+    final comp = s.formula.composition;
+    if (comp.length != 1 || comp.values.single != 1) return null;
+    final sym = comp.keys.single;
+    if (tables.rank(sym) < 0 || tables.reactsWithWater.contains(sym)) return null;
+    return sym;
+  }
+
+  final metals = [
+    for (final id in ids)
+      if (metalSymbol(substances[id]!) != null) substances[id]!,
+  ];
+  final hRank = tables.rank('H');
+
+  /// The salt of metal [sym] with [anion] (any charge of the metal).
+  Substance? metalSalt(String sym, String anion) {
+    for (final id in ids) {
+      final s = substances[id]!;
+      if (s.cls == SubstanceClass.salt &&
+          s.aq?.anion == anion &&
+          cationElement(s.aq!.cation) == sym &&
+          s.hydrateWater == 0) {
+        return s;
+      }
+    }
+    return null;
+  }
+
+  // Metal + acid: a metal before hydrogen gives a salt and hydrogen.
+  for (final m in metals) {
+    final sym = metalSymbol(m)!;
+    if (hRank < 0 || tables.rank(sym) > hRank) continue;
+    for (final a in acids) {
+      if (a.strength != Strength.strong || a.aq!.anion == 'NO3-') continue; // nitric acid oxidises
+      final salt = metalSalt(sym, a.aq!.anion);
+      if (salt == null) {
+        out.skipped.add('${m.id} + ${a.id}: no salt $sym ${a.aq!.anion}');
+        continue;
+      }
+      add('metal_acid', [m, a], [salt.id, 'h2'], Rate.medium, 8);
+    }
+  }
+
+  // Displacement: a more reactive metal pushes a nobler one out of its salt.
+  for (final m in metals) {
+    final sym = metalSymbol(m)!;
+    for (final id in ids) {
+      final s = substances[id]!;
+      if (s.cls != SubstanceClass.salt || s.soluble != Solubility.yes || s.hydrateWater > 0) {
+        continue;
+      }
+      final other = cationElement(s.aq!.cation);
+      if (other == null || tables.rank(other) <= tables.rank(sym) || other == 'H') continue;
+      final noble = substances.values
+          .where((x) => metalSymbol(x) == other || x.id == other.toLowerCase())
+          .firstOrNull;
+      final salt = metalSalt(sym, s.aq!.anion);
+      if (noble == null || salt == null) {
+        out.skipped.add(
+          '${m.id} + ${s.id}: ${salt == null ? 'no salt $sym ${s.aq!.anion}' : 'no metal $other'}',
+        );
+        continue;
+      }
+      add('displacement', [m, s], [salt.id, noble.id], Rate.slow, 4);
+    }
+  }
   return out;
+}
+
+/// A hydroxide is a base, not a salt: `Cu^2+` + `OH-` → copper hydroxide.
+Substance? _hydroxide(Map<String, Substance> substances, String cation, String anion) {
+  if (anion != 'OH-') return null;
+  for (final s in substances.values) {
+    if (s.cls == SubstanceClass.base && s.aq?.cation == cation && s.aq?.anion == 'OH-') return s;
+  }
+  return null;
 }
 
 /// Smallest coefficients (1–8) that balance left → right, or null.

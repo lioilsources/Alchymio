@@ -24,7 +24,19 @@ abstract final class LabLayout {
   static const double tripodLift = 46;
 }
 
-enum LabTool { none, spoon, dropper, rod, splint, balloon, thermometer, paper }
+enum LabTool {
+  none,
+  spoon,
+  dropper,
+  rod,
+  splint,
+  balloon,
+  thermometer,
+  paper,
+  funnel,
+  burette,
+  distillation,
+}
 
 /// What the mascot says. The UI turns it into localized text.
 sealed class MascotLine {
@@ -95,6 +107,20 @@ class TableVessel {
   /// Big Show: drawn this many times larger (DECISIONS §2.1).
   double scale = 1;
 
+  /// A funnel with filter paper sits on this vessel; what does not
+  /// dissolve stays on the paper when something is poured in (§6.2).
+  bool funnel = false;
+  final Map<String, double> filterCake = {};
+
+  /// Distillation: water boiling off here condenses in this vessel.
+  int? receiver;
+
+  /// Hofmann voltameter: current switched on.
+  bool current = false;
+
+  /// Colour of the flame test now (a metal salt held in the flame).
+  String? flameColor;
+
   /// For the journal: bottles poured in and pictures of what was seen.
   final List<String> bottles = [];
   final Set<String> seen = {};
@@ -163,6 +189,25 @@ class LabController extends ChangeNotifier {
 
   /// Big Show: the XXL version of the experiment (DECISIONS §2.1).
   bool bigShow = false;
+
+  /// Today's unknown sample, while the detective table is open (§14 M5).
+  UnknownPuzzle? unknown;
+
+  /// Tests already run on it, and the last answer (null = none yet).
+  final Set<String> unknownTestsRun = {};
+  bool? unknownRight;
+
+  /// The bottle the burette was filled from.
+  String? buretteBottle;
+
+  /// Doses let out of the burette in this experiment (shown on its scale).
+  double buretteUsed = 0;
+
+  /// Equipment in the drawer: lab glass comes from the Glassworks (§6.2).
+  bool inDrawer(String equipmentId) {
+    final q = content.equipment[equipmentId];
+    return q != null && (q.storage == null || progress.samples.contains(q.storage));
+  }
 
   final List<TableVessel> vessels = [];
   int _nextId = 1;
@@ -308,7 +353,7 @@ class LabController extends ChangeNotifier {
     bigShow = show;
     if (show) progress.shows.add(id);
     final vesselIds = x.equipment.where((e) => content.equipment[e]!.isVessel).toList();
-    final copies = const {'colors', 'papers'}.contains(x.success.event)
+    final copies = const {'colors', 'papers', 'flames'}.contains(x.success.event)
         ? (x.success.count ?? 1)
         : 1;
     final total = vesselIds.length * copies;
@@ -350,6 +395,71 @@ class LabController extends ChangeNotifier {
     tool = LabTool.none;
     result = null;
     bigShow = false;
+    buretteBottle = null;
+    buretteUsed = 0;
+    unknown = null;
+    unknownTestsRun.clear();
+    unknownRight = null;
+  }
+
+  /// Opens the detective table with the unknown sample of [day].
+  void startUnknown(DateTime day) {
+    _clear();
+    tracker = null;
+    unknown = UnknownPuzzle.forDay(content, day, shelfIds);
+    say(goggles ? const SimpleLine('unknown') : const SimpleLine('goggles'));
+  }
+
+  bool get unknownSolvedToday => unknown != null && progress.unknownsSolved.contains(unknown!.seed);
+
+  /// Runs one test on the sample: the real chemistry, on the table.
+  void runUnknownTest(UnknownTest t) {
+    final u = unknown;
+    if (u == null || unknownTestsRun.contains(t.id)) return;
+    if (!goggles) {
+      say(const SimpleLine('goggles'));
+      return;
+    }
+    final slot = unknownTestsRun.length;
+    unknownTestsRun.add(t.id);
+    final x = 380.0 + slot * 150;
+    final sample = content.reagents[u.answer]!;
+    final water = content.reagents['bottle.voda']!;
+    switch (t.kind) {
+      case 'flame':
+        burnerX = math.min(x, LabLayout.hoodLeft - 80);
+        burnerLevel = 3;
+        final v = placeVessel('eq.crucible', burnerX!)!;
+        v.vessel.addReagent(sample, 1);
+      case 'paper':
+        final v = placeVessel('eq.test_tube', x)!;
+        v.vessel
+          ..addReagent(sample, 1)
+          ..addReagent(water, 1);
+        v.paperPh = phStep(v.vessel, content.chemData);
+        v.paperFor = 1e9; // stays for the detective
+      default:
+        final v = placeVessel('eq.test_tube', x)!;
+        v.vessel
+          ..addReagent(sample, 1)
+          ..addReagent(water, 1)
+          ..addReagent(content.reagents[t.bottle]!, 1);
+        _fx.add(LabFx(v.id, kind: 'add'));
+    }
+    _layout();
+    notifyListeners();
+  }
+
+  /// The child names the sample.
+  void answerUnknown(String bottle) {
+    final u = unknown;
+    if (u == null) return;
+    unknownRight = bottle == u.answer;
+    if (unknownRight!) {
+      progress.unknownsSolved.add(u.seed);
+      onJournal?.call();
+    }
+    say(SimpleLine(unknownRight! ? 'unknownRight' : 'unknownWrong'));
   }
 
   /// Puts a vessel (or the burner) from the drawer on the table.
@@ -379,6 +489,9 @@ class LabController extends ChangeNotifier {
         'eq.balloon' => LabTool.balloon,
         'eq.thermometer' => LabTool.thermometer,
         'eq.ph_paper' => LabTool.paper,
+        'eq.funnel' => LabTool.funnel,
+        'eq.burette' => LabTool.burette,
+        'eq.distillation' => LabTool.distillation,
         _ => LabTool.none,
       });
       return null;
@@ -387,6 +500,7 @@ class LabController extends ChangeNotifier {
       capacityMl: eq.capacityMl! * (bigShow ? Tuning.showDoses : 1),
       coolingTauS: eq.heat == 'burner' ? Tuning.coolingTauS : Tuning.smallCoolingTauS,
     );
+    if (equipmentId == 'eq.hofmann') vessel.closure = Closure.closed; // gases stay in the arms
     final v = TableVessel(_nextId++, eq, vessel, x)..scale = bigShow ? Tuning.showScale : 1;
     vessels.add(v);
     _layout();
@@ -439,6 +553,12 @@ class LabController extends ChangeNotifier {
       say(const SimpleLine('goggles'));
       return;
     }
+    if (tool == LabTool.burette) {
+      // Fill the burette; it then drips into the vessel tapped.
+      buretteBottle = id;
+      notifyListeners();
+      return;
+    }
     heldBottle = heldBottle == id ? null : id;
     notifyListeners();
   }
@@ -476,7 +596,20 @@ class LabController extends ChangeNotifier {
       case LabTool.paper:
         _paper(tv);
         return;
+      case LabTool.funnel:
+        _funnel(tv);
+        return;
+      case LabTool.burette:
+        _burette(tv);
+        return;
+      case LabTool.distillation:
+        _distil(tv);
+        return;
       default:
+    }
+    if (tv.equipment.id == 'eq.hofmann' && heldBottle == null) {
+      _switchCurrent(tv);
+      return;
     }
     final bottleId = heldBottle;
     if (bottleId == null) {
@@ -592,6 +725,65 @@ class LabController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _funnel(TableVessel tv) {
+    if (tracker != null && !tracker!.allows((s) => s is FunnelStep)) {
+      say(const SimpleLine('locked'));
+      return;
+    }
+    tv.funnel = !tv.funnel;
+    if (tv.funnel) tracker?.funnel(tv.equipment.id);
+    notifyListeners();
+  }
+
+  /// One drop (0.1 dose) from the burette.
+  void _burette(TableVessel tv) {
+    final b = buretteBottle;
+    if (b == null) {
+      say(const SimpleLine('buretteEmpty'));
+      return;
+    }
+    if (tracker != null && !tracker!.allows((s) => s is BuretteStep)) {
+      say(const SimpleLine('locked'));
+      return;
+    }
+    final bottle = content.reagents[b]!;
+    if (!supply.canTake(bottle, 0.1)) return;
+    supply.take(bottle, 0.1);
+    tv.vessel.addReagent(bottle, 0.1);
+    buretteUsed += 0.1;
+    tracker?.burette(b, tv.equipment.id, 0.1);
+    if (!tv.bottles.contains(b)) tv.bottles.add(b);
+    _fx.add(LabFx(tv.id, kind: 'add'));
+    notifyListeners();
+  }
+
+  /// Puts the distillation apparatus on a vessel: a receiver stands next to it.
+  void _distil(TableVessel tv) {
+    if (tv.receiver != null) return;
+    if (tracker != null && !tracker!.allows((s) => s is DistilStep)) {
+      say(const SimpleLine('locked'));
+      return;
+    }
+    final r = placeVessel('eq.beaker', math.min(tv.x + 260, LabLayout.width - 80));
+    if (r == null) return;
+    tv.receiver = r.id;
+    tracker?.distil(tv.equipment.id);
+    notifyListeners();
+  }
+
+  void _switchCurrent(TableVessel tv) {
+    if (!tv.current && tracker != null && !tracker!.allows((s) => s is CurrentStep)) {
+      say(const SimpleLine('locked'));
+      return;
+    }
+    tv.current = !tv.current;
+    if (tv.current) tracker?.current(tv.equipment.id);
+    notifyListeners();
+  }
+
+  /// Gas doses in a vessel (Hofmann arms show hydrogen and oxygen).
+  double gasAmount(TableVessel tv, String id) => tv.vessel.amount(id);
+
   /// Colour of the indicator paper for a pH step (universal indicator).
   String? paperColor(int ph) {
     for (final i in content.indicators) {
@@ -665,7 +857,16 @@ class LabController extends ChangeNotifier {
     }
     for (final e in from.vessel.contents.entries.toList()) {
       final n = from.vessel.remove(e.key, e.value * share);
+      if (to.funnel && _staysOnFilter(e.key, from.vessel)) {
+        to.filterCake[e.key] = (to.filterCake[e.key] ?? 0) + n;
+        continue;
+      }
       to.vessel.add(e.key, n);
+    }
+    if (to.funnel && to.filterCake.isNotEmpty) {
+      for (final c in content.cards.values) {
+        if (c.labEvent == 'filtered') _unlock(c.id);
+      }
     }
     to.vessel.temperature = (to.vessel.temperature + from.vessel.temperature) / 2;
     to.watchNothing = 2.5;
@@ -675,6 +876,13 @@ class LabController extends ChangeNotifier {
     }
     tracker?.poured(from.equipment.id, to.equipment.id);
     _fx.add(LabFx(to.id, kind: 'pour'));
+  }
+
+  /// Undissolved solids stay on the filter paper; solutions run through.
+  bool _staysOnFilter(String id, Vessel from) {
+    final s = content.substances[id];
+    if (s != null) return s.isSolid && (s.soluble == Solubility.no || !from.hasWater());
+    return content.materials[id]?.state == MatterState.s;
   }
 
   void predict(int choice) {
@@ -700,7 +908,9 @@ class LabController extends ChangeNotifier {
         inFlame: tv.inFlame,
         ignite: tv.igniteFor > 0,
         inHood: tv.x > LabLayout.hoodLeft,
+        current: tv.current,
       );
+      final boiledBefore = tv.vessel.exchange['h2o'] ?? 0;
       tv.igniteFor = math.max(0, tv.igniteFor - dt);
       tv.paperFor = math.max(0, tv.paperFor - dt);
       tv.recentGas.updateAll((_, t) => t + dt);
@@ -758,6 +968,27 @@ class LabController extends ChangeNotifier {
         }
         if (!vessels.contains(tv) || tracker == null && result != null) break;
       }
+      // Distillation: the steam condenses in the receiver.
+      final boiled = (tv.vessel.exchange['h2o'] ?? 0) - boiledBefore;
+      final rec = tv.receiver == null ? null : vesselById(tv.receiver!);
+      if (rec != null && boiled > 0) {
+        rec.vessel.add('h2o', boiled);
+        tv.vessel.exchange['h2o'] = boiledBefore;
+        if (rec.vessel.amount('h2o') >= 1) {
+          for (final c in content.cards.values) {
+            if (c.labEvent == 'distilled' && _unlock(c.id)) changed = true;
+          }
+        }
+      }
+      // Flame test: a metal salt in the flame colours it (§6.4).
+      tv.flameColor = tv.inFlame ? _flameColor(tv.vessel) : null;
+      if (tv.flameColor != null) {
+        tracker?.flames.add(tv.flameColor!);
+        tv.seen.add('fx.flame');
+        for (final c in content.cards.values) {
+          if (c.labEvent == 'flame_test' && _unlock(c.id)) changed = true;
+        }
+      }
       if (tv.vessel.temperature >= Tuning.hotC || tv.inFlame) tracker?.heated(kind);
       if (tv.inFlame) tracker?.flamed(kind);
       if (tv.vessel.closure == Closure.balloon && _gasIn(tv) > 0.05) tv.seen.add('fx.balloon');
@@ -798,6 +1029,18 @@ class LabController extends ChangeNotifier {
       }
     }
     if (changed) notifyListeners();
+  }
+
+  /// The flame colour of the first metal in the vessel that has one.
+  String? _flameColor(Vessel v) {
+    final colors = content.familyTables.flameColors;
+    for (final id in v.contents.keys) {
+      final s = content.substances[id];
+      final cation = s?.aq?.cation;
+      final el = cation == null ? null : cationElement(cation);
+      if (el != null && colors.containsKey(el)) return colors[el];
+    }
+    return null;
   }
 
   /// Gas doses held in the vessel (a balloon inflates with it).
@@ -871,6 +1114,18 @@ class LabController extends ChangeNotifier {
         );
       case 'papers':
         won = t.papers.length >= (s.count ?? 99);
+      case 'flames':
+        won = t.flames.length >= (s.count ?? 99);
+      case 'filtered':
+        won = vessels.any(
+          (tv) => tv.equipment.id == s.vessel && (tv.filterCake[s.substance] ?? 0) > 0,
+        );
+      case 'distilled':
+        won = vessels.any((tv) {
+          final r = tv.receiver == null ? null : vesselById(tv.receiver!);
+          if (r == null || r.vessel.amount(s.substance!) < (s.min ?? 1)) return false;
+          return r.vessel.contents.keys.every((k) => k == s.substance);
+        });
       case 'balloon':
         won = vessels.any(
           (tv) =>

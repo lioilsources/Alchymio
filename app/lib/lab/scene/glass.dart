@@ -40,6 +40,7 @@ class GlassShape {
     'eq.dish' => dish(),
     'eq.crucible' => crucible(),
     'eq.tongs' => tongs(),
+    'eq.hofmann' => beaker(),
     _ => beaker(),
   };
 

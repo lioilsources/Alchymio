@@ -28,6 +28,9 @@ IconData machineIcon(String def) => switch (def) {
   'm.absorber' => Icons.water_drop,
   'm.crystallizer' => Icons.diamond,
   'm.scrubber' => Icons.cleaning_services,
+  'm.blast_furnace' => Icons.fireplace,
+  'm.glassworks' => Icons.wine_bar,
+  'm.solvay_tower' => Icons.science,
   'p.belt' => Icons.double_arrow,
   'p.pipe' => Icons.horizontal_rule,
   'p.splitter' => Icons.call_split,
@@ -223,6 +226,8 @@ class _MapLayer extends Component {
       }
     }
     // Land not yet bought is shaded (§5.9 "větší pozemek").
+    // Land not bought yet is shaded: right of the plot and below it.
+    final shade = Paint()..color = const Color(0x88000000);
     if (s.buildWidth < m.width) {
       canvas.drawRect(
         Rect.fromLTWH(
@@ -231,7 +236,18 @@ class _MapLayer extends Component {
           (m.width - s.buildWidth) * cellPx,
           m.height * cellPx,
         ),
-        Paint()..color = const Color(0x88000000),
+        shade,
+      );
+    }
+    if (s.buildHeight < m.height) {
+      canvas.drawRect(
+        Rect.fromLTWH(
+          0,
+          s.buildHeight * cellPx,
+          s.buildWidth * cellPx,
+          (m.height - s.buildHeight) * cellPx,
+        ),
+        shade,
       );
     }
   }

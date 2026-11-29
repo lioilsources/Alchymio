@@ -489,6 +489,113 @@ class VesselComponent extends PositionComponent
     }
     if (tv.thermometer) _thermometer(canvas);
     if (tv.paperFor > 0) _paper(canvas);
+    if (tv.funnel) _funnel(canvas);
+    if (tv.receiver != null) _condenser(canvas);
+    if (tv.equipment.id == 'eq.hofmann') _hofmann(canvas);
+    final fc = tv.flameColor;
+    if (fc != null) {
+      _flame(
+        canvas,
+        Offset(shape.mouthX, shape.mouthY - 6),
+        26,
+        64,
+        hexColor(fc),
+        0.8 + 0.2 * math.sin(_time * 12),
+      );
+    }
+  }
+
+  /// A funnel with filter paper on the mouth; caught solids lie in it.
+  void _funnel(Canvas canvas) {
+    final x = shape.mouthX, top = -70.0;
+    final cone = Path()
+      ..moveTo(x - 46, top)
+      ..lineTo(x + 46, top)
+      ..lineTo(x + 6, top + 50)
+      ..lineTo(x + 6, top + 74)
+      ..lineTo(x - 6, top + 74)
+      ..lineTo(x - 6, top + 50)
+      ..close();
+    canvas.drawPath(cone, Paint()..color = const Color(0x55FFFFFF));
+    canvas.drawPath(
+      cone,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = const Color(0xCCFFFFFF),
+    );
+    final paper = Path()
+      ..moveTo(x - 38, top + 4)
+      ..lineTo(x + 38, top + 4)
+      ..lineTo(x, top + 46)
+      ..close();
+    canvas.drawPath(paper, Paint()..color = const Color(0xFFF5F0E1));
+    var y = top + 40.0;
+    tv.filterCake.forEach((id, n) {
+      final col = hexColor(data.substances[id]?.color ?? data.materials[id]?.color ?? '#FFFFFF');
+      final h = math.min(14.0, 4 + n * 6);
+      canvas.drawOval(
+        Rect.fromCenter(center: Offset(x, y), width: 30, height: h),
+        Paint()..color = col,
+      );
+      y -= h * 0.7;
+    });
+  }
+
+  /// The condenser: a tube from the mouth down to the receiver.
+  void _condenser(Canvas canvas) {
+    final r = c.vesselById(tv.receiver!);
+    if (r == null) return;
+    final dx = (r.x - tv.x) / tv.scale;
+    final tube = Path()
+      ..moveTo(shape.mouthX, -10)
+      ..lineTo(shape.mouthX + 30, -40)
+      ..lineTo(size.x / 2 + dx - 20, 20)
+      ..lineTo(size.x / 2 + dx, 40);
+    canvas.drawPath(
+      tube,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 12
+        ..color = const Color(0x5590CAF9),
+    );
+    canvas.drawPath(
+      tube,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = const Color(0xCCFFFFFF),
+    );
+  }
+
+  /// Two arms above the Hofmann voltameter: hydrogen left, oxygen right;
+  /// the gas pushes the water down, twice as far on the hydrogen side.
+  void _hofmann(Canvas canvas) {
+    const armH = 150.0, armW = 22.0;
+    final arms = [(size.x * 0.25, 'h2'), (size.x * 0.75, 'o2')];
+    for (final (x, gas) in arms) {
+      final rect = Rect.fromLTWH(x - armW / 2, -armH, armW, armH);
+      canvas.drawRect(rect, Paint()..color = const Color(0x66CFE8FF));
+      final n = tv.vessel.amount(gas);
+      final h = math.min(armH - 10, n * 70);
+      canvas.drawRect(
+        Rect.fromLTWH(x - armW / 2, -armH, armW, h),
+        Paint()..color = const Color(0xCCFFFFFF),
+      );
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2
+          ..color = const Color(0xCCFFFFFF),
+      );
+    }
+    // The switch: yellow when the current is on.
+    canvas.drawCircle(
+      Offset(size.x / 2, size.y + 4),
+      10,
+      Paint()..color = tv.current ? const Color(0xFFFFE066) : const Color(0xFF607D8B),
+    );
   }
 
   /// A thermometer standing in the vessel; the column and the number show

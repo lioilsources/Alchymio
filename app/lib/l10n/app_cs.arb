@@ -199,5 +199,22 @@
       }
     }
   },
-  "catalogNeedsFactory": "Láhev pro tenhle pokus vyrobí Fabrika."
+  "catalogNeedsFactory": "Láhev pro tenhle pokus vyrobí Fabrika.",
+  "fx_smoke": "Dým",
+  "lineBuretteEmpty": "Byretu nejdřív naplň: ťukni na láhev.",
+  "unknownTitle": "Neznámý vzorek",
+  "unknownHint": "Co je v neoznačené láhvi? Udělej zkoušky a vyber.",
+  "unknownRight": "Správně, vzorek je vyřešený!",
+  "unknownWrong": "To není ono. Zkus ještě jinou zkoušku.",
+  "unknownSolvedToday": "Dnešní vzorek máš vyřešený. Zítra přijde nový.",
+  "testPaper": "Papírek",
+  "testFlame": "Plamen",
+  "testDrop": "Kápni: {name}",
+  "@testDrop": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

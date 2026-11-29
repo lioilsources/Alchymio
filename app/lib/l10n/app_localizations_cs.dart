@@ -503,4 +503,36 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get catalogNeedsFactory => 'Láhev pro tenhle pokus vyrobí Fabrika.';
+
+  @override
+  String get fx_smoke => 'Dým';
+
+  @override
+  String get lineBuretteEmpty => 'Byretu nejdřív naplň: ťukni na láhev.';
+
+  @override
+  String get unknownTitle => 'Neznámý vzorek';
+
+  @override
+  String get unknownHint => 'Co je v neoznačené láhvi? Udělej zkoušky a vyber.';
+
+  @override
+  String get unknownRight => 'Správně, vzorek je vyřešený!';
+
+  @override
+  String get unknownWrong => 'To není ono. Zkus ještě jinou zkoušku.';
+
+  @override
+  String get unknownSolvedToday => 'Dnešní vzorek máš vyřešený. Zítra přijde nový.';
+
+  @override
+  String get testPaper => 'Papírek';
+
+  @override
+  String get testFlame => 'Plamen';
+
+  @override
+  String testDrop(String name) {
+    return 'Kápni: $name';
+  }
 }

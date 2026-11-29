@@ -4,6 +4,7 @@ import 'package:chem_core/chem_core.dart';
 
 import 'content_models.dart';
 import 'families.dart';
+import 'unknown.dart';
 
 /// One problem found while loading or validating content.
 class Issue {
@@ -34,6 +35,8 @@ const contentFiles = [
   'detections.json',
   'non_reactions.json',
   'forbidden.json',
+  'families.json',
+  'unknowns.json',
 ];
 
 /// All content, parsed. Malformed records are skipped and reported in
@@ -57,6 +60,12 @@ class ChemContent {
 
   /// Reactions derived by rule families (§6.4 B), also in [reactions].
   final Map<String, String> familyOf = {};
+
+  /// Reactivity series and flame colours (`families.json`).
+  FamilyTables familyTables = const FamilyTables();
+
+  /// The daily unknown sample: candidate bottles and tests (§14 M5).
+  UnknownSetup unknowns = const UnknownSetup();
 
   /// Family pairs left out because a product is missing (validator §11.9).
   final List<String> familySkipped = [];
@@ -139,7 +148,11 @@ class ChemContent {
     each('materials.json', Material.fromJson, (id, v) => materials[id] = v);
     each('reagents.json', Reagent.fromJson, (id, v) => reagents[id] = v);
     each('reactions.json', Reaction.fromJson, (id, v) => reactions[id] = v);
-    final fam = deriveFamilies(substances, reactions.values);
+    final un = raw['unknowns.json'];
+    if (un is Map) unknowns = UnknownSetup.fromJson(un.cast<String, Object?>());
+    final ft = raw['families.json'];
+    if (ft is Map) familyTables = FamilyTables.fromJson(ft.cast<String, Object?>());
+    final fam = deriveFamilies(substances, reactions.values, familyTables);
     for (final r in fam.reactions) {
       reactions[r.id] = r;
       fileOf[r.id] = 'families';
@@ -148,6 +161,11 @@ class ChemContent {
     familySkipped.addAll(fam.skipped);
     each('processes.json', Process.fromJson, (id, v) => processes[id] = v);
     each('cards.json', Card.fromJson, (id, v) => cards[id] = v);
+    // Family cards list their derived reactions themselves.
+    familyOf.forEach((rx, _) {
+      final card = cards[reactions[rx]!.card];
+      if (card != null && !card.rx.contains(rx)) card.rx.add(rx);
+    });
     each('machines.json', Machine.fromJson, (id, v) => machines[id] = v);
     each('equipment.json', Equipment.fromJson, (id, v) => equipment[id] = v);
     each('experiments.json', Experiment.fromJson, (id, v) => experiments[id] = v);

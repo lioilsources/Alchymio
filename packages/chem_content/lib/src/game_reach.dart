@@ -35,6 +35,9 @@ class GameReach {
 
   /// Bottles on the LAB shelf at the end.
   final Set<String> bottles = {};
+
+  /// Equipment in the LAB drawer (some needs lab glass from the warehouse).
+  final Set<String> tools = {};
   late LabReach lab;
 
   /// Every card a player can unlock.
@@ -58,14 +61,15 @@ class GameReach {
   }
 
   int get _size =>
-      unlocks.length + factoryMakes.length + recipes.length + bottles.length + contractsDone.length;
+      unlocks.length +
+      factoryMakes.length +
+      recipes.length +
+      bottles.length +
+      tools.length +
+      contractsDone.length;
 
   void _factory() {
     final f = c.factory;
-    final wide = <String>{
-      for (final m in f.maps.values)
-        if (unlocks.contains('land.${m.id.split('.').last}')) m.id,
-    };
     for (final m in c.machines.values) {
       if (!unlocks.contains(m.id)) continue;
       final e = m.extract;
@@ -82,7 +86,11 @@ class GameReach {
             if (sub == null) continue;
             final need = map.depositUnlocks[t];
             if (need != null && !unlocks.contains(need)) continue;
-            if (x >= map.buildWidth && !wide.contains(map.id)) continue;
+            final inPlot = map.plots.any(
+              (p) =>
+                  (p.unlock == null || unlocks.contains(p.unlock)) && x < p.width && y < p.height,
+            );
+            if (!inPlot) continue;
             factoryMakes.add(sub);
           }
         }
@@ -145,7 +153,10 @@ class GameReach {
     for (final b in c.reagents.values) {
       if (!b.later || (b.storage != null && factoryMakes.contains(b.storage))) bottles.add(b.id);
     }
-    lab = LabReach.of(c, bottles: bottles);
+    for (final q in c.equipment.values) {
+      if (q.storage == null || factoryMakes.contains(q.storage)) tools.add(q.id);
+    }
+    lab = LabReach.of(c, bottles: bottles, tools: tools);
     for (final id in lab.reactions) {
       final x = c.reactions[id.split(':').first]!;
       if (x.blueprint != null && !id.contains(':')) unlocks.add('bp.${x.id}');
@@ -154,7 +165,9 @@ class GameReach {
 
   void _cards() {
     for (final x in c.experiments.values) {
-      if (x.bottles.every(bottles.contains)) experiments.add(x.id);
+      if (x.bottles.every(bottles.contains) && x.equipment.every(tools.contains)) {
+        experiments.add(x.id);
+      }
     }
     cards.addAll(lab.cards);
     for (final k in c.cards.values) {
