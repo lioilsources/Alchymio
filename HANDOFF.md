@@ -1,6 +1,63 @@
 # HANDOFF
 
-## Stav: M3 — Fabrika: první mapa K1–K2 (2026-11-28)
+## Stav: M4 — Propojení a K3 (2026-11-29)
+
+Větev `m4-propojeni`, PR do `main`. M3 je na `main` (PR #3).
+
+Hotové:
+- **Sklad → police v LABu:** látka, které je ve Skladu poprvé ≥ 10 balíčků, natrvalo postaví
+  na školní polici láhev s polem `storage` (kyselina sírová zředěná i koncentrovaná, bělidlo,
+  pálené vápno). Fabrika to oznámí hláškou.
+- **Objev v LABu → plánek ve Fabrice:** reakce s `blueprint` má recept ve stroji zamčený, dokud
+  ji hráč neobjeví v LABu (hoření síry → Pec, modrá skalice → Míchaný reaktor). Objev pošle
+  plánek, LAB ukáže animaci „od zkumavky k fabrice“, maskot to řekne.
+- **Portfolio s medailemi** (bronz / stříbro / zlato, čistá linka, bez plýtvání), **eko-bonus**
+  +20 % za zakázku při eko-skóre ≥ 90, **kyselý déšť a opar** na mapě podle toho, co šlo komínem.
+- **Karty Strojů** (15 strojů K1–K3) a **Pojem pH** v Lexikonu; karty se odemykají i z Fabriky
+  (stavba, první cyklus receptu, vzorek ve Skladu). Tlačítko **Vyrob ve velkém** otevře Fabriku
+  s vybraným strojem.
+- **Teploměr a indikátorový papírek** (nástroje v šuplíku, kroky `measure` a `dip`, úspěch
+  `papers`).
+- **K3:** ložiska síry a malachitu, zakázky 11–17, Katalytický reaktor s katalyzátorem V2O5
+  (slot v inspektoru), Absorbér, Pračka plynů (sádrovec), Krystalizátor; elektrolýza solanky
+  a syntéza HCl.
+- **LAB:** rodiny pravidel neutralizace a uhličitan + kyselina (`chem_content/lib/src/families.dart`,
+  13 odvozených reakcí); 6 nových pokusů; Alarm a karta Varování (z M1) platí i pro bělidlo
+  ze Skladu.
+- **Velká show** pro Sopku a Sloní pastu (DECISIONS §2.1): odemkne ji hvězda za předpověď,
+  nic nebere ze Skladu.
+
+Akceptace M4:
+- Průchod K1 → K3 bez ladicího odemykání: `packages/factory_core/test/campaign_test.dart`
+  staví linky (router pásů a potrubí), splní zakázky 1–17 jen za mince ze zakázek a plánky
+  získá skutečnými objevy v `ReactionEngine`.
+- Validátor bod 6 (graf odemykání, `GameReach`) zelený; rozbitý graf hlásí, co chybí.
+- Každý produkt K1–K3 má kartu a zakázku; pokus mají všechny kromě dusíku, chloru
+  a sádrovce (plán pro ně LAB reakci nenabízí, validátor je vypisuje jako poznámku).
+
+## Co je na Ol1novi
+
+1. **Vzhled (STOP z M3 stále otevřený):** dlaždice, stroje a zadavatelé jsou zatím ikony;
+   ilustrace z FLUX čekají na výběr.
+2. Merge PR M4, dogfooding (K3 je dlouhá: zakázky 11–17 chtějí víc strojů a delší linky).
+3. Ladění čísel K3 (množství, mince) a rozhodnutí, zda dusík, chlor a sádrovec mají mít pokus.
+
+## Kde pokračovat: M5 — K4–K6 a chytřejší LAB, plán §14
+
+## Otevřené body (pro Ol1na)
+
+- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže
+  (`ca_oh_2` rozpustnost, GHS u skalice, …) — data se bez kontroly neměnila.
+- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
+- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings`.
+- Hlas maskota (§12) zatím není.
+- Domácí návody čekají na učitele (`home_reviewed`).
+- 60 fps na zařízení neověřeno (M1, M3, M4).
+
+## Historie
+
+### M3 — Fabrika: první mapa K1–K2
+
 
 Větev `m3-fabrika`, PR do `main`. M2 je na `main` (PR #2).
 
@@ -37,29 +94,6 @@ Akceptace M3:
 - Dopočet nepřekročí 2 hodiny (tamtéž).
 - **60 fps se 100 stroji a 800 kusy neověřeno na zařízení**; simulace minuty takové mapy
   trvá v testu desítky ms. Vykreslení je jedna vrstva bez komponent na kus.
-
-## Co je na Ol1novi
-
-1. **STOP podle plánu: kurátorství dlaždic a zadavatelů.** Teď jsou dlaždice a stroje
-   procedurální (Material ikony), zadavatelé barevný kruh s postavou. Ilustrace zadavatelů
-   a dlaždic Fabriky z FLUX (§12, aspoň 4 varianty) ještě nejsou.
-2. Merge PR M3, dogfooding Fabriky (ovládání tahem, čitelnost portů).
-3. Ladění čísel (ceny, rychlosti, množství zakázek) podle dogfoodingu.
-
-## Kde pokračovat: M4 — Propojení a K3, plán §14
-
-## Otevřené body (pro Ol1na)
-
-- Látka ≥ 10 balíčků ve Skladu → police v LABu (§5.8) a Portfolio s medailemi patří do M4
-  (Propojení); data (`delivered`) už se počítají.
-- Karty Strojů v Lexikonu (§7.1) zatím nejsou.
-- Katalyzátorový slot stroje je v jádru (`catalyst`), v UI až s K3.
-- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže v historii
-  (`ca_oh_2` rozpustnost, GHS u skalice, …) — data se bez kontroly neměnila.
-- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
-- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings`.
-- Hlas maskota (§12) zatím není.
-- Domácí návody čekají na učitele (`home_reviewed`).
 
 ## Rozhodnuto bez plánu
 
@@ -142,3 +176,35 @@ Akceptace M3:
 43. **Sklad** přijme cokoli z kterékoli strany kromě svého výdejního hrdla (dole uprostřed).
 44. **Kreslení pásu tahem** vede pravoúhle; poslední díl míří ve směru posledního kroku, takže
     tah končící na budově míří do ní.
+45. **Zakázky K3** (plán je neuvádí): 11 vinař — SO2 40 (500, Katalytický reaktor, V2O5,
+    Absorbér); 12 automechanička — H2SO4 40 (700, Pračka plynů); 13 štukatér — sádrovec 30
+    (600, Krystalizátor, ložisko malachitu); 14 mydlářka — NaOH 50 (600); 15 plavčík — Cl2 40
+    (600); 16 zámečnice — HCl 40 (700); 17 zahradník — modrá skalice 30 (900, kapitola 4).
+    Zakázka 10 navíc otevře ložisko síry.
+46. **Ložiska síry a malachitu** jsou na mapě Přístav v části, kterou otevře zakázka 9.
+    Malachit už v K3 (plán §5.2 ho má v K4), jinak by modrá skalice v K3 neměla měď.
+47. **Plánky** jen u K3 receptů (`rx.s_horeni` v Peci, `rx.skalice_vyroba` v Míchaném
+    reaktoru); K1–K2 bez plánků, aby úvod zůstal bez LABu. Pole `blueprint` = stroj.
+48. **Katalyzátor** je odemčení `cat.<látka>` ze zakázky; vkládá se ťuknutím v inspektoru
+    a nespotřebuje se.
+49. **Láhve ze Skladu** jen pro `later` láhve s `storage`. Školní skříňka z M1–M3 zůstává
+    odemčená napevno, aby LAB + Lexikon šly hrát i bez Fabriky (vydání po M2).
+50. **Medaile:** bronz/stříbro/zlato za 10/100/1000 balíčků ve Skladu; „čistá linka“
+    a „bez plýtvání“ se posoudí při stříbru: od prvního balíčku produktu nic škodlivého
+    komínem / žádný stroj nestojí s plným výstupem déle než minutu.
+51. **Eko-bonus:** zakázka při eko-skóre ≥ 90 dá +20 % mincí.
+52. **Rodiny pravidel** se odvozují z iontů látek v datech; ruční reakce se stejnými výchozími
+    látkami má přednost; dvojice bez soli v datech se vynechá a validátor ji vypíše
+    (např. kyselina citronová + soda: citrany v datech nejsou).
+53. **Karty z Fabriky:** Stroj postavením, Kouzlo a Postup prvním dokončeným cyklem receptu,
+    Látka vzorkem ve Skladu (vzorek se počítá i jako „potkaná látka“ pro periodickou tabulku).
+54. **Vydané kapitoly** (`released_chapters: 3` v `meta.json`) určují, co Lexikon ukazuje
+    (`GameReach`) a které recepty inspektor nabízí.
+55. **Papírek** ukazuje barvu univerzálního indikátoru a stupnici 1–13; suchý papírek nic.
+56. **Velká show:** sklo 2,4× větší, objem a dávky ×6 (`Tuning.showScale`, `showDoses`).
+57. **Pokusy s digestoří** mají kahan rovnou v digestoři.
+58. **Recept na HCl** je syntéza v Peci; zakázka chce plyn HCl, Absorbér na láhev se zatím
+    nepoužívá.
+59. **Elektrolýza solanky** chce vodu se solí 1 : 1, odparka dává 1 : 9 — přebytek vody je na hráči
+    (rozbočka do Skladu); test průchodu to tak dělá.
+

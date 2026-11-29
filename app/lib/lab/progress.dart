@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:chem_content/chem_content.dart';
+
 /// One page of the lab journal (§6.7). Filled in by the LAB; the child may
 /// add a drawing. Equations are stored as reaction ids and drawn at the
 /// current notation level when the page is shown.
@@ -89,6 +91,13 @@ class ProgressStore {
   /// periodic table §7.4).
   final Set<String> seen = {};
 
+  /// Warehouse samples (≥ 10 packets) copied from the Factory: they put
+  /// later bottles on the school shelf for good (§5.8).
+  final Set<String> samples = {};
+
+  /// Experiments whose Big Show was played (DECISIONS §2.1).
+  final Set<String> shows = {};
+
   /// Notation level 0–3 (§3); default 1.
   int notation = 1;
 
@@ -105,12 +114,17 @@ class ProgressStore {
 
   int get totalStars => stars.values.fold(0, (a, b) => a + b);
 
+  /// The Big Show opens with the star for a right prediction (DECISIONS §2.1).
+  bool showUnlocked(Experiment x) => x.show && (stars[x.id] ?? 0) > x.rewardStars;
+
   String toJson() => jsonEncode({
     'schema': schema,
     'stars': stars,
     'cards': cards.toList()..sort(),
     'discovered': discovered.toList()..sort(),
     'seen': seen.toList()..sort(),
+    'samples': samples.toList()..sort(),
+    'shows': shows.toList()..sort(),
     'notation': notation,
     'journal': [for (final e in journal) e.toJson()],
     'factory': ?factory,
@@ -125,6 +139,8 @@ class ProgressStore {
     p.cards.addAll(((j['cards'] as List?) ?? const []).cast<String>());
     p.discovered.addAll(((j['discovered'] as List?) ?? const []).cast<String>());
     p.seen.addAll(((j['seen'] as List?) ?? const []).cast<String>());
+    p.samples.addAll(((j['samples'] as List?) ?? const []).cast<String>());
+    p.shows.addAll(((j['shows'] as List?) ?? const []).cast<String>());
     p.notation = ((j['notation'] as int?) ?? 1).clamp(0, 3);
     p.factory = (j['factory'] as Map?)?.cast<String, Object?>();
     final at = j['factory_saved_at'] as String?;

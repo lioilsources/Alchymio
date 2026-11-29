@@ -2,6 +2,16 @@ import 'package:chem_content/chem_content.dart';
 import 'package:factory_core/factory_core.dart';
 import 'package:flutter/foundation.dart';
 
+/// Something worth a short message on the Factory screen.
+class FactoryNews {
+  FactoryNews.bonus(this.coins) : kind = 'bonus', id = null;
+  FactoryNews.blueprint(String rx) : kind = 'blueprint', id = rx, coins = 0;
+  FactoryNews.bottle(String bottle) : kind = 'bottle', id = bottle, coins = 0;
+  final String kind;
+  final String? id;
+  final int coins;
+}
+
 /// What a tap on the map does.
 enum FactoryTool { inspect, build, demolish }
 
@@ -68,7 +78,7 @@ class FactoryController extends ChangeNotifier {
     for (final p in content.factory.parts.values)
       if (p.kind != 'storage') p.id,
     for (final m in content.machines.values)
-      if (m.chapter <= 2) m.id,
+      if (m.chapter <= content.releasedChapters) m.id,
   ];
 
   bool unlocked(String def) => state.unlocks.contains(def);
@@ -226,9 +236,58 @@ class FactoryController extends ChangeNotifier {
 
   bool deliver(String contract) {
     final ok = state.deliver(contract);
-    if (ok) _changed();
+    if (ok) {
+      if (state.lastBonus > 0) news.add(FactoryNews.bonus(state.lastBonus));
+      _changed();
+    }
     notifyListeners();
     return ok;
+  }
+
+  void setCatalyst(String? k) {
+    final id = inspected;
+    if (id != null && state.setCatalyst(id, k)) _changed();
+    notifyListeners();
+  }
+
+  /// Recipes the released chapters can run at all (others stay hidden).
+  late final Set<String> _playable = GameReach.of(content).recipes;
+
+  bool recipeShown(MachineEntity m, int index) =>
+      _playable.contains(catalog.machines[m.def]!.recipes[index].key);
+
+  /// Whether recipe [index] of the inspected machine still waits for its
+  /// LAB discovery (blueprint).
+  bool recipeLocked(MachineEntity m, int index) {
+    final d = catalog.machines[m.def]!;
+    return state.recipeLocked(d, d.recipes[index]);
+  }
+
+  /// A LAB discovery brings a blueprint (§14 M4).
+  void blueprint(String rx) {
+    if (state.unlocks.add(FactoryState.blueprintUnlock(rx))) {
+      news.add(FactoryNews.blueprint(rx));
+      _changed();
+      notifyListeners();
+    }
+  }
+
+  /// "Vyrob ve velkém" from a Lexikon card: the machine in the toolbar.
+  void focusMachine(String def) {
+    if (unlocked(def)) {
+      selected = def;
+      tool = FactoryTool.build;
+    }
+    notifyListeners();
+  }
+
+  /// Messages for the screen to show once (bonus, blueprint, new bottle).
+  final List<FactoryNews> news = [];
+
+  List<FactoryNews> drainNews() {
+    final out = List.of(news);
+    news.clear();
+    return out;
   }
 
   void _changed() => onChanged?.call();

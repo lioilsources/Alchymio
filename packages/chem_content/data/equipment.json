@@ -155,5 +155,23 @@
     },
     "kind": "tool",
     "milestone": "M2"
+  },
+  {
+    "id": "eq.thermometer",
+    "names": {
+      "cs": "teploměr",
+      "en": "thermometer"
+    },
+    "kind": "tool",
+    "milestone": "M4"
+  },
+  {
+    "id": "eq.ph_paper",
+    "names": {
+      "cs": "indikátorový papírek",
+      "en": "indicator paper"
+    },
+    "kind": "tool",
+    "milestone": "M4"
   }
 ]

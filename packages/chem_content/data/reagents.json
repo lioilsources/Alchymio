@@ -544,7 +544,8 @@
     "shelf": "school",
     "safety": "school",
     "later": true,
-    "reviewed": false
+    "reviewed": false,
+    "storage": "h2so4"
   },
   {
     "id": "bottle.h2so4_konc",
@@ -558,7 +559,8 @@
     "shelf": "school",
     "safety": "game_only",
     "later": true,
-    "reviewed": false
+    "reviewed": false,
+    "storage": "h2so4"
   },
   {
     "id": "bottle.chlornan",
@@ -573,6 +575,22 @@
     "shelf": "school",
     "safety": "game_only",
     "later": true,
+    "reviewed": false,
+    "storage": "naclo"
+  },
+  {
+    "id": "bottle.cao",
+    "names": {
+      "cs": "pálené vápno",
+      "en": "quicklime"
+    },
+    "per_dose": {
+      "cao": 1
+    },
+    "shelf": "school",
+    "safety": "school",
+    "later": true,
+    "storage": "cao",
     "reviewed": false
   },
   {

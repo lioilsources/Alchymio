@@ -148,5 +148,56 @@
   "buildNeedsWater": "Pumpa patří na vodu.",
   "buildNeedsDeposit": "Vrták patří na odemčené ložisko.",
   "buildUnique": "Sklad je jen jeden.",
-  "awayTitle": "Zatímco jsi byl pryč, fabrika vyrobila:"
+  "awayTitle": "Zatímco jsi byl pryč, fabrika vyrobila:",
+  "fx_warm": "Zahřeje se",
+  "linePaperDry": "Papírek potřebuje kapalinu. Namoč ho do roztoku.",
+  "lineBlueprint": "Objev! Fabrika dostala nový plánek.",
+  "bigShow": "Velká show",
+  "bigShowLocked": "Velkou show odemkneš správnou předpovědí.",
+  "portfolio": "Portfolio",
+  "portfolioEmpty": "Zatím nic. Odvez první balíčky do Skladu.",
+  "portfolioMade": "vyrobeno {n}",
+  "@portfolioMade": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "medalBronze": "bronz",
+  "medalSilver": "stříbro",
+  "medalGold": "zlato",
+  "medalClean": "čistá linka",
+  "medalNoWaste": "bez plýtvání",
+  "catalyst": "Katalyzátor",
+  "catalystMissing": "Tenhle katalyzátor ještě nemáš. Získáš ho za zakázku.",
+  "recipeLocked": "Nejdřív tuhle reakci objev v LABu.",
+  "ecoBonus": "+{n} mincí za čistou výrobu",
+  "@ecoBonus": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "newBlueprint": "Nový plánek z LABu",
+  "newBottle": "Nová láhev v LABu: {name}",
+  "@newBottle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "makeBig": "Vyrob ve velkém",
+  "typeMachine": "Stroje",
+  "thermometerC": "{t} °C",
+  "@thermometerC": {
+    "placeholders": {
+      "t": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogNeedsFactory": "Láhev pro tenhle pokus vyrobí Fabrika."
 }

@@ -1,5 +1,6 @@
 import 'package:chemomat/factory/factory_controller.dart';
 import 'package:chemomat/factory/factory_screen.dart';
+import 'package:chemomat/factory/portfolio_screen.dart';
 import 'package:chemomat/journal/journal_screen.dart';
 import 'package:chemomat/l10n/app_localizations.dart';
 import 'package:chemomat/main.dart' show chemoTheme;
@@ -12,7 +13,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:factory_core/factory_core.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'lab_controller_test.dart' show content, play;
+import 'lab_controller_test.dart' show content, play, withSamples;
 import 'lab_screen_test.dart' show frames, shots;
 
 final _shotKey = GlobalKey();
@@ -137,5 +138,77 @@ void main() {
     c.toggleFlows();
     await frames(t, 0.2);
     await shot('factory_flows');
+  });
+
+  testWidgets('M4: thermometer, paper, big show, catalogue', (t) async {
+    setSize(t);
+    final c = LabController(content, progress: withSamples())..wearGoggles();
+    await t.pumpWidget(wrap(LabScreen(key: const ValueKey('m4'), controller: c, audio: false)));
+    c.startExperiment('exp.tepla_neutralizace');
+    final v = c.vessels.first;
+    c.tapBottle('bottle.naoh');
+    c.addBottle(v, 'bottle.naoh');
+    c.selectTool(LabTool.paper);
+    c.tapVessel(v.id);
+    c.selectTool(LabTool.thermometer);
+    c.tapVessel(v.id);
+    c.predict(1);
+    await frames(t, 0.5);
+    await shot('lab_m4_paper_thermometer');
+
+    final s = LabController(content, progress: withSamples())..wearGoggles();
+    s.progress.stars['exp.sopka'] = 2;
+    await t.pumpWidget(wrap(LabScreen(key: const ValueKey('show'), controller: s, audio: false)));
+    s.startExperiment('exp.sopka', show: true);
+    final big = s.vessels.first;
+    for (final b in ['bottle.soda', 'bottle.saponat', 'bottle.ocet']) {
+      if (b == 'bottle.ocet') s.predict(1);
+      s.tapBottle(b);
+      s.addBottle(big, b);
+      s.addBottle(big, b);
+    }
+    await frames(t, 1.5);
+    await shot('lab_big_show');
+  });
+
+  testWidgets('M4: factory inspector, portfolio, machine card', (t) async {
+    setSize(t);
+    final c = FactoryController(content);
+    c.state
+      ..coins = 5000
+      ..buildWidth = 32
+      ..unlocks.addAll(['m.furnace', 'm.catalytic_reactor', 'cat.v2o5', 'land.k1']);
+    final furnace = c.state.build('m.furnace', 8, 6) as MachineEntity;
+    final cat = c.state.build('m.catalytic_reactor', 14, 6) as MachineEntity;
+    c.state.setRecipe(cat.id, 0);
+    c.state.storage['nacl'] = 0;
+    for (final (s, n) in [('nacl', 140.0), ('h2o', 1200.0), ('o2', 40.0)]) {
+      c.state.storage[s] = n;
+      c.state.delivered[s] = n;
+      c.state.medals[s] = {
+        for (final e in medalSteps.entries)
+          if (n >= e.value) e.key,
+        if (s != 'o2') 'clean',
+      };
+    }
+    await t.pumpWidget(wrap(FactoryScreen(controller: c, notation: () => 1)));
+    c.tap((furnace.x, furnace.y));
+    await frames(t, 0.3);
+    await shot('factory_locked_recipe');
+    c.tap((cat.x, cat.y));
+    await frames(t, 0.3);
+    await shot('factory_catalyst');
+    await t.pumpWidget(wrap(PortfolioScreen(controller: c, notation: 1)));
+    await frames(t, 0.3);
+    await shot('factory_portfolio');
+
+    final lab = LabController(content)..progress.cards.add('mach.catalytic_reactor');
+    await t.pumpWidget(
+      wrap(
+        CardPage(controller: lab, card: content.cards['mach.catalytic_reactor']!, onTry: (_) {}),
+      ),
+    );
+    await frames(t, 0.3);
+    await shot('lexikon_machine_card');
   });
 }

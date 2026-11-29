@@ -426,4 +426,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get awayTitle => 'While you were away, the factory made:';
+
+  @override
+  String get fx_warm => 'It gets warm';
+
+  @override
+  String get linePaperDry => 'The paper needs a liquid. Dip it into a solution.';
+
+  @override
+  String get lineBlueprint => 'A discovery! The factory got a new blueprint.';
+
+  @override
+  String get bigShow => 'Big show';
+
+  @override
+  String get bigShowLocked => 'Predict right to unlock the big show.';
+
+  @override
+  String get portfolio => 'Portfolio';
+
+  @override
+  String get portfolioEmpty => 'Nothing yet. Send your first packets to the warehouse.';
+
+  @override
+  String portfolioMade(int n) {
+    return 'made $n';
+  }
+
+  @override
+  String get medalBronze => 'bronze';
+
+  @override
+  String get medalSilver => 'silver';
+
+  @override
+  String get medalGold => 'gold';
+
+  @override
+  String get medalClean => 'clean line';
+
+  @override
+  String get medalNoWaste => 'no waste';
+
+  @override
+  String get catalyst => 'Catalyst';
+
+  @override
+  String get catalystMissing => 'You don\'t have this catalyst yet. A contract will bring it.';
+
+  @override
+  String get recipeLocked => 'Discover this reaction in the LAB first.';
+
+  @override
+  String ecoBonus(int n) {
+    return '+$n coins for clean production';
+  }
+
+  @override
+  String get newBlueprint => 'New blueprint from the LAB';
+
+  @override
+  String newBottle(String name) {
+    return 'New bottle in the LAB: $name';
+  }
+
+  @override
+  String get makeBig => 'Make it big';
+
+  @override
+  String get typeMachine => 'Machines';
+
+  @override
+  String thermometerC(int t) {
+    return '$t °C';
+  }
+
+  @override
+  String get catalogNeedsFactory => 'The Factory makes a bottle for this one.';
 }

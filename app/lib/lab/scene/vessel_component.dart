@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:flutter/painting.dart' show TextPainter, TextSpan, TextStyle;
+
 import 'package:chem_core/chem_core.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
@@ -54,7 +56,11 @@ class VesselComponent extends PositionComponent
   void update(double dt) {
     _time += dt;
     if (!_dragging) {
-      position = Vector2(tv.x - size.x / 2, LabLayout.tableY - size.y - tv.lift);
+      scale = Vector2.all(tv.scale);
+      position = Vector2(
+        tv.x - size.x * tv.scale / 2,
+        LabLayout.tableY - size.y * tv.scale - tv.lift,
+      );
     }
     _colorTimer -= dt;
     if (_colorTimer <= 0) {
@@ -481,6 +487,84 @@ class VesselComponent extends PositionComponent
         1,
       );
     }
+    if (tv.thermometer) _thermometer(canvas);
+    if (tv.paperFor > 0) _paper(canvas);
+  }
+
+  /// A thermometer standing in the vessel; the column and the number show
+  /// the temperature (§6.2).
+  void _thermometer(Canvas canvas) {
+    final t = tv.vessel.temperature;
+    final x = shape.mouthX + shape.mouthWidth * 0.25;
+    final top = -50.0, bottom = shape.innerBottom - 10;
+    final glass = RRect.fromRectAndRadius(
+      Rect.fromLTRB(x - 5, top, x + 5, bottom),
+      const Radius.circular(5),
+    );
+    canvas.drawRRect(glass, Paint()..color = const Color(0xDDFFFFFF));
+    final f = ((t - 0) / 120).clamp(0.0, 1.0);
+    final colTop = bottom - 8 - f * (bottom - top - 16);
+    canvas.drawRect(
+      Rect.fromLTRB(x - 2, colTop, x + 2, bottom - 4),
+      Paint()..color = const Color(0xFFD7263D),
+    );
+    canvas.drawCircle(Offset(x, bottom - 4), 7, Paint()..color = const Color(0xFFD7263D));
+    final label = TextPainter(
+      text: TextSpan(
+        text: '${t.round()}°',
+        style: const TextStyle(color: Color(0xFFFFFFFF), fontSize: 20, fontWeight: FontWeight.w800),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final box = Rect.fromLTWH(x + 8, top - 4, label.width + 12, label.height + 4);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(box, const Radius.circular(8)),
+      Paint()..color = const Color(0xCC263238),
+    );
+    label.paint(canvas, Offset(box.left + 6, box.top + 2));
+  }
+
+  /// A dipped indicator paper next to the vessel and the colour scale
+  /// 1–13 under it; the matching step is framed.
+  void _paper(Canvas canvas) {
+    final ph = tv.paperPh;
+    final x = size.x + 10;
+    final strip = Rect.fromLTWH(x, 10, 16, 70);
+    canvas.drawRect(strip, Paint()..color = const Color(0xFFF5F0E1));
+    final col = ph == null ? null : c.paperColor(ph);
+    if (col != null) {
+      canvas.drawRect(Rect.fromLTWH(x, 50, 16, 30), Paint()..color = hexColor(col));
+    }
+    const steps = [1, 3, 5, 7, 9, 11, 13];
+    for (var i = 0; i < steps.length; i++) {
+      final sc = c.paperColor(steps[i]);
+      if (sc == null) continue;
+      final r = Rect.fromLTWH(x - 40 + i * 14, 90, 13, 13);
+      canvas.drawRect(r, Paint()..color = hexColor(sc));
+      if (steps[i] == ph) {
+        canvas.drawRect(
+          r.inflate(2),
+          Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 2
+            ..color = const Color(0xFFFFFFFF),
+        );
+      }
+    }
+    if (ph != null) {
+      final label = TextPainter(
+        text: TextSpan(
+          text: '$ph',
+          style: const TextStyle(
+            color: Color(0xFFFFFFFF),
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      label.paint(canvas, Offset(x + 22, 52));
+    }
   }
 
   void _flame(Canvas canvas, Offset base, double w, double h, Color color, double life) {
@@ -515,7 +599,7 @@ class VesselComponent extends PositionComponent
   @override
   void onDragUpdate(DragUpdateEvent event) {
     position += event.localDelta;
-    c.moveVessel(tv.id, position.x + size.x / 2);
+    c.moveVessel(tv.id, position.x + size.x * tv.scale / 2);
   }
 
   @override

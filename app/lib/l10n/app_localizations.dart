@@ -926,6 +926,144 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Zatímco jsi byl pryč, fabrika vyrobila:'**
   String get awayTitle;
+
+  /// No description provided for @fx_warm.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zahřeje se'**
+  String get fx_warm;
+
+  /// No description provided for @linePaperDry.
+  ///
+  /// In cs, this message translates to:
+  /// **'Papírek potřebuje kapalinu. Namoč ho do roztoku.'**
+  String get linePaperDry;
+
+  /// No description provided for @lineBlueprint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Objev! Fabrika dostala nový plánek.'**
+  String get lineBlueprint;
+
+  /// No description provided for @bigShow.
+  ///
+  /// In cs, this message translates to:
+  /// **'Velká show'**
+  String get bigShow;
+
+  /// No description provided for @bigShowLocked.
+  ///
+  /// In cs, this message translates to:
+  /// **'Velkou show odemkneš správnou předpovědí.'**
+  String get bigShowLocked;
+
+  /// No description provided for @portfolio.
+  ///
+  /// In cs, this message translates to:
+  /// **'Portfolio'**
+  String get portfolio;
+
+  /// No description provided for @portfolioEmpty.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zatím nic. Odvez první balíčky do Skladu.'**
+  String get portfolioEmpty;
+
+  /// No description provided for @portfolioMade.
+  ///
+  /// In cs, this message translates to:
+  /// **'vyrobeno {n}'**
+  String portfolioMade(int n);
+
+  /// No description provided for @medalBronze.
+  ///
+  /// In cs, this message translates to:
+  /// **'bronz'**
+  String get medalBronze;
+
+  /// No description provided for @medalSilver.
+  ///
+  /// In cs, this message translates to:
+  /// **'stříbro'**
+  String get medalSilver;
+
+  /// No description provided for @medalGold.
+  ///
+  /// In cs, this message translates to:
+  /// **'zlato'**
+  String get medalGold;
+
+  /// No description provided for @medalClean.
+  ///
+  /// In cs, this message translates to:
+  /// **'čistá linka'**
+  String get medalClean;
+
+  /// No description provided for @medalNoWaste.
+  ///
+  /// In cs, this message translates to:
+  /// **'bez plýtvání'**
+  String get medalNoWaste;
+
+  /// No description provided for @catalyst.
+  ///
+  /// In cs, this message translates to:
+  /// **'Katalyzátor'**
+  String get catalyst;
+
+  /// No description provided for @catalystMissing.
+  ///
+  /// In cs, this message translates to:
+  /// **'Tenhle katalyzátor ještě nemáš. Získáš ho za zakázku.'**
+  String get catalystMissing;
+
+  /// No description provided for @recipeLocked.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nejdřív tuhle reakci objev v LABu.'**
+  String get recipeLocked;
+
+  /// No description provided for @ecoBonus.
+  ///
+  /// In cs, this message translates to:
+  /// **'+{n} mincí za čistou výrobu'**
+  String ecoBonus(int n);
+
+  /// No description provided for @newBlueprint.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nový plánek z LABu'**
+  String get newBlueprint;
+
+  /// No description provided for @newBottle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nová láhev v LABu: {name}'**
+  String newBottle(String name);
+
+  /// No description provided for @makeBig.
+  ///
+  /// In cs, this message translates to:
+  /// **'Vyrob ve velkém'**
+  String get makeBig;
+
+  /// No description provided for @typeMachine.
+  ///
+  /// In cs, this message translates to:
+  /// **'Stroje'**
+  String get typeMachine;
+
+  /// No description provided for @thermometerC.
+  ///
+  /// In cs, this message translates to:
+  /// **'{t} °C'**
+  String thermometerC(int t);
+
+  /// No description provided for @catalogNeedsFactory.
+  ///
+  /// In cs, this message translates to:
+  /// **'Láhev pro tenhle pokus vyrobí Fabrika.'**
+  String get catalogNeedsFactory;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

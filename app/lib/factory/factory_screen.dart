@@ -9,6 +9,7 @@ import '../lexikon/equation_view.dart';
 import '../lexikon/notation.dart';
 import 'factory_controller.dart';
 import 'factory_view.dart';
+import 'portfolio_screen.dart';
 
 /// Below this zoom the map is only for looking, not building (§5.12).
 const minBuildZoom = 0.6;
@@ -36,6 +37,34 @@ class _FactoryScreenState extends State<FactoryScreen> {
   Size _view = Size.zero;
 
   FactoryController get c => widget.controller;
+
+  @override
+  void initState() {
+    super.initState();
+    c.addListener(_news);
+  }
+
+  @override
+  void dispose() {
+    c.removeListener(_news);
+    super.dispose();
+  }
+
+  /// Bonus coins, blueprints and new LAB bottles, one message each.
+  void _news() {
+    if (c.news.isEmpty || !mounted) return;
+    final l = AppLocalizations.of(context);
+    for (final n in c.drainNews()) {
+      final text = switch (n.kind) {
+        'bonus' => l.ecoBonus(n.coins),
+        'blueprint' => l.newBlueprint,
+        _ => l.newBottle(tr(context, c.content.reagents[n.id]!.names)),
+      };
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(text), duration: const Duration(seconds: 3)));
+    }
+  }
 
   void _scaleStart(ScaleStartDetails d) {
     final line = c.tool == FactoryTool.build && c.isLine(c.selected);
@@ -89,7 +118,16 @@ class _FactoryScreenState extends State<FactoryScreen> {
           listenable: c,
           builder: (context, _) => Column(
             children: [
-              _TopBar(controller: c, onLab: widget.onLab),
+              _TopBar(
+                controller: c,
+                onLab: widget.onLab,
+                onPortfolio: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) => PortfolioScreen(controller: c, notation: widget.notation()),
+                  ),
+                ),
+              ),
               Expanded(
                 child: Stack(
                   children: [
@@ -145,7 +183,8 @@ String defName(BuildContext context, FactoryController c, String def) {
 // ------------------------------------------------------------------ top bar
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.controller, this.onLab});
+  const _TopBar({required this.controller, this.onLab, this.onPortfolio});
+  final VoidCallback? onPortfolio;
   final FactoryController controller;
   final VoidCallback? onLab;
 
@@ -211,6 +250,8 @@ class _TopBar extends StatelessWidget {
           ),
           chip(Icons.eco, '${s.ecoScore}', const Color(0xFF81C784), tip: l.eco),
           const Spacer(),
+          if (onPortfolio != null) button(Icons.emoji_events, l.portfolio, onPortfolio!),
+          const SizedBox(width: 6),
           button(Icons.timeline, l.flows, controller.toggleFlows, on: controller.flows),
           const SizedBox(width: 6),
           button(Icons.rotate_right, l.rotate, controller.rotateSelection),
@@ -494,7 +535,9 @@ class _Inspector extends StatelessWidget {
         if (def.recipes.isNotEmpty) {
           children.add(section(l.recipe));
           for (var i = 0; i < def.recipes.length; i++) {
+            if (!c.recipeShown(e, i)) continue;
             final r = def.recipes[i];
+            final locked = c.recipeLocked(e, i);
             List<EqTerm> terms(List<Amount> a) => [for (final x in a) EqTerm(x.id, x.n.round())];
             children.add(
               Padding(
@@ -504,20 +547,82 @@ class _Inspector extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   child: InkWell(
                     borderRadius: BorderRadius.circular(12),
-                    onTap: () => c.setRecipe(i),
+                    onTap: locked ? null : () => c.setRecipe(i),
                     child: Padding(
                       padding: const EdgeInsets.all(8),
-                      child: EquationView.sides(
-                        content: content,
-                        sides: (terms(r.inputs), terms(r.outputs)),
-                        level: notation,
-                        fontSize: 15,
+                      child: Opacity(
+                        opacity: locked ? 0.45 : 1,
+                        child: Row(
+                          children: [
+                            if (locked)
+                              const Padding(
+                                padding: EdgeInsets.only(right: 6),
+                                child: Icon(Icons.lock, color: Colors.white70, size: 20),
+                              ),
+                            Expanded(
+                              child: EquationView.sides(
+                                content: content,
+                                sides: (terms(r.inputs), terms(r.outputs)),
+                                level: notation,
+                                fontSize: 15,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
               ),
             );
+            if (locked) {
+              children.add(
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.science, color: Color(0xFFFFE066), size: 18),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          l.recipeLocked,
+                          style: const TextStyle(color: Color(0xFFFFE066)),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+          }
+          final r = s.recipeOf(e);
+          if (r != null && r.catalysts.isNotEmpty) {
+            children.add(section(l.catalyst));
+            for (final k in r.catalysts) {
+              final have = s.unlocks.contains('cat.$k');
+              children.add(
+                ListTile(
+                  dense: true,
+                  selected: e.catalyst == k,
+                  selectedTileColor: const Color(0xFF3D5A80),
+                  leading: MatterDot(content, k, size: 22),
+                  title: Text(
+                    notation >= 2
+                        ? formulaFor(content, k, Localizations.localeOf(context).languageCode)
+                        : wordFor(content, k, Localizations.localeOf(context).languageCode),
+                    style: TextStyle(color: have ? Colors.white : Colors.white38),
+                  ),
+                  subtitle: have
+                      ? null
+                      : Text(l.catalystMissing, style: const TextStyle(color: Colors.white54)),
+                  trailing: Icon(
+                    e.catalyst == k ? Icons.check_circle : Icons.add_circle_outline,
+                    color: have ? Colors.white : Colors.white38,
+                  ),
+                  onTap: have ? () => c.setCatalyst(e.catalyst == k ? null : k) : null,
+                ),
+              );
+            }
           }
         }
         children.add(
@@ -615,14 +720,14 @@ class _Inspector extends StatelessWidget {
           ),
         );
     }
-    return Container(
-      width: 330,
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xF0263238),
-        borderRadius: BorderRadius.circular(16),
+    // A Material, not a decorated box: list tiles paint their highlight on it.
+    return Material(
+      color: const Color(0xF0263238),
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        width: 330,
+        child: ListView(padding: const EdgeInsets.all(12), children: children),
       ),
-      child: ListView(children: children),
     );
   }
 }

@@ -24,17 +24,19 @@ disku (`rsync` bez `build/`, `.dart_tool/`, `run/`).
 - `packages/chem_core/` — čistý Dart: vzorce, bilance, modely, `Vessel`, `ReactionEngine`, pH, `Tuning`
 - `packages/factory_core/` — čistý Dart: Fabrika (mřížka, pásy, potrubí, stroje, energie, Sklad, zakázky, uložení, dopočet)
 - `packages/chem_content/data/` — veškerá chemie v JSON (jediný zdroj pravdy, U2)
-- `packages/chem_content/lib/` — loader, validátor (§11); `bin/validate.dart`
+- `packages/chem_content/lib/` — loader, validátor (§11), rodiny pravidel (`families.dart`),
+  graf odemykání (`game_reach.dart`); `bin/validate.dart`
 - `app/` — Flutter + Flame: `lib/lab/` logika stolu (čistý Dart), `lib/lab/scene/` Flame, `lib/lab/widgets/`
   `lib/lexikon/` Lexikon, úrovně zápisu, periodická tabulka; `lib/journal/` Deník;
-  `lib/factory/` Fabrika (controller, Flame mapa, obrazovka)
+  `lib/factory/` Fabrika (controller, Flame mapa, obrazovka, Portfolio); `app_state.dart` most LAB ↔ Fabrika
 - `tools/` — `pubchem_fetch` (GHS z PubChem), `gen_sounds` (WAV), `gen_icon` (FLUX přes `sparkctl exec`)
 - `docs/` — GitHub Pages (index, privacy, support) a `release.md` s ručními kroky
 - `HANDOFF.md` — stav milníků, kde pokračovat, rozhodnutí bez plánu
 
 ## Invarianty
 - Ústava U1–U8 (plán §2) má přednost před vším. Žádná síť v appce, žádný tracking.
-- Kód neobsahuje chemii natvrdo; reakce jen v `reactions.json`, vyčíslené, s kartou a štítkem.
+- Kód neobsahuje chemii natvrdo; ruční reakce v `reactions.json`, odvozené jen rodinami pravidel
+  (§6.4 B) z iontů v datech; vše vyčíslené, s kartou a štítkem.
 - Chemii nevymýšlej: reakce mimo plán §8 do dat nepatří. Hodnoty látek z PubChem, zdroj do `source`.
 - Změna dat = `content_version` +1 v `data/meta.json` + řádek v `CONTENT_CHANGELOG.md`.
 - Laditelné konstanty LABu jen v `chem_core/lib/src/tuning.dart`.

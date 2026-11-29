@@ -135,6 +135,18 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
     c.onJournal = save;
     void push(Widget page) =>
         Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
+    Widget factoryScreen(FactoryController f) => FactoryScreen(
+      controller: f,
+      notation: () => c.progress.notation,
+      onLab: () => Navigator.popUntil(context, (r) => r.isFirst),
+    );
+    c.onMakeBig = f == null
+        ? null
+        : (machine) {
+            Navigator.popUntil(context, (r) => r.isFirst);
+            f.focusMachine(machine);
+            push(factoryScreen(f));
+          };
     return LabScreen(
       controller: c,
       onProgress: save,
@@ -149,15 +161,7 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
       ),
       onJournal: () => push(JournalScreen(controller: c, onSave: save)),
       onSettings: () => push(SettingsScreen(controller: c, onSave: save)),
-      onFactory: f == null
-          ? null
-          : () => push(
-              FactoryScreen(
-                controller: f,
-                notation: () => c.progress.notation,
-                onLab: () => Navigator.popUntil(context, (r) => r.isFirst),
-              ),
-            ),
+      onFactory: f == null ? null : () => push(factoryScreen(f)),
     );
   }
 }

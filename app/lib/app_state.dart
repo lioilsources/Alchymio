@@ -68,8 +68,50 @@ final factoryControllerProvider = FutureProvider<FactoryController>((ref) async 
       // A broken map starts again; the LAB, Lexikon and journal stay.
     }
   }
+  linkLabAndFactory(lab, f);
   return f;
 });
+
+/// The bridge between LAB and Factory (§14 M4): discoveries send blueprints
+/// to the Factory; warehouse samples put bottles on the shelf; what the
+/// Factory builds and makes unlocks Lexikon cards.
+void linkLabAndFactory(LabController lab, FactoryController f) {
+  lab.onBlueprint = f.blueprint;
+  syncFromFactory(lab, f);
+  f.addListener(() => syncFromFactory(lab, f));
+}
+
+/// Copies Factory progress into the LAB progress. Cheap: set unions only.
+void syncFromFactory(LabController lab, FactoryController f) {
+  final p = lab.progress;
+  final s = f.state;
+  final c = lab.content;
+  var changed = false;
+  final fresh = s.samples.difference(p.samples);
+  if (fresh.isNotEmpty) {
+    p.samples.addAll(fresh);
+    p.seen.addAll(fresh);
+    for (final b in c.reagents.values) {
+      if (b.later && fresh.contains(b.storage)) f.news.add(FactoryNews.bottle(b.id));
+    }
+    lab.refreshShelf();
+    changed = true;
+  }
+  for (final k in c.cards.values) {
+    if (p.cards.contains(k.id)) continue;
+    final open = switch (k.type) {
+      'machine' => s.built.contains(k.subject),
+      'spell' => k.rx.any((r) => s.recipesRun.contains(r) || s.recipesRun.contains('$r:reverse')),
+      'process' => k.process != null && s.recipesRun.contains(k.process),
+      _ => false,
+    };
+    if (open) {
+      p.cards.add(k.id);
+      changed = true;
+    }
+  }
+  if (changed) lab.onJournal?.call();
+}
 
 /// Puts the Factory into the progress before saving.
 void storeFactory(LabController lab, FactoryController f, DateTime now) {

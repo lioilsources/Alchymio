@@ -208,6 +208,7 @@ class Reagent {
     required this.shelf,
     required this.safety,
     this.later = false,
+    this.storage,
     this.fine = false,
     this.label,
     this.reviewed = false,
@@ -220,6 +221,10 @@ class Reagent {
 
   /// On the school shelf only in a later milestone.
   final bool later;
+
+  /// A later bottle that appears for good once the warehouse first holds
+  /// 10 packets of this substance (§5.8).
+  final String? storage;
 
   /// Solid in a fine form (powder, wool) — needed by e.g. burning iron.
   final bool fine;
@@ -235,6 +240,7 @@ class Reagent {
     shelf: _enum(Shelf.values, j['shelf'], 'shelf'),
     safety: _enum(Safety.values, j['safety'], 'safety'),
     later: _opt<bool>(j, 'later') ?? false,
+    storage: _opt<String>(j, 'storage'),
     fine: _opt<bool>(j, 'fine') ?? false,
     label: _optL10n(j, 'label'),
     reviewed: _opt<bool>(j, 'reviewed') ?? false,
