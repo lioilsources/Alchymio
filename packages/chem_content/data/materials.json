@@ -212,5 +212,29 @@
     "safety": "school",
     "hazards": [],
     "reviewed": false
+  },
+  {
+    "id": "mat.plastovy_odpad",
+    "names": {
+      "cs": "plastový odpad",
+      "en": "plastic waste"
+    },
+    "state": "s",
+    "color": "#B0BEC5",
+    "safety": "home_ok",
+    "hazards": [],
+    "reviewed": false
+  },
+  {
+    "id": "mat.pet",
+    "names": {
+      "cs": "PET (granulát)",
+      "en": "PET pellets"
+    },
+    "state": "s",
+    "color": "#B3E5FC",
+    "safety": "home_ok",
+    "hazards": [],
+    "reviewed": false
   }
 ]

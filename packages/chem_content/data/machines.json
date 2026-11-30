@@ -323,7 +323,10 @@
       },
       {
         "rx": "rx.sabatier",
-        "cycle": 20
+        "cycle": 20,
+        "maps": [
+          "map.mars"
+        ]
       },
       {
         "process": "pr.krakovani",
@@ -505,7 +508,12 @@
     "chapter": 7,
     "recipes": [],
     "cost": 80,
-    "power": 0
+    "power": 0,
+    "extract": {
+      "what": "soil",
+      "per_tick": 0.04,
+      "on": "soil"
+    }
   },
   {
     "id": "m.fermentor",
@@ -584,6 +592,29 @@
     ],
     "cost": 250,
     "power": -20
+  },
+  {
+    "id": "m.recycler",
+    "names": {
+      "cs": "Recyklační linka",
+      "en": "Recycling line"
+    },
+    "size": [
+      2,
+      2
+    ],
+    "caps": [
+      "liquid"
+    ],
+    "chapter": 8,
+    "recipes": [
+      {
+        "process": "pr.recyklace",
+        "cycle": 20
+      }
+    ],
+    "cost": 200,
+    "power": -10
   },
   {
     "id": "m.solar_panel",

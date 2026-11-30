@@ -535,4 +535,48 @@ class AppLocalizationsCs extends AppLocalizations {
   String testDrop(String name) {
     return 'Kápni: $name';
   }
+
+  @override
+  String get buildNeedsSoil => 'Farma patří na pole.';
+
+  @override
+  String get endlessMissed => 'Zakázka vypršela. Tady je nová.';
+
+  @override
+  String mapOpened(String name) {
+    return 'Otevřela se nová mapa: $name';
+  }
+
+  @override
+  String get mapsTitle => 'Mapy';
+
+  @override
+  String get newFactory => 'Nová fabrika';
+
+  @override
+  String newFactoryInfo(int n) {
+    return 'Začneš tuhle mapu znovu od první zakázky. Lexikon, LAB, police i Portfolio zůstanou. Každá zakázka pak vynese o $n % víc mincí.';
+  }
+
+  @override
+  String get newFactoryGo => 'Začít znovu';
+
+  @override
+  String get cancel => 'Zrušit';
+
+  @override
+  String contractGreen(int n) {
+    return 'Do komína smíš pustit jen $n škodlivých balíčků';
+  }
+
+  @override
+  String contractSpeed(int n) {
+    return 'Zbývá $n s';
+  }
+
+  @override
+  String get sectionMolecule => 'Molekula';
+
+  @override
+  String get moleculeTap => 'Ťukni na kuličku a uvidíš, který je to prvek.';
 }

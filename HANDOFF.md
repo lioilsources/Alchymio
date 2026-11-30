@@ -1,6 +1,70 @@
 # HANDOFF
 
-## Stav: M5 — K4–K6 a chytřejší LAB (2026-11-29)
+## Stav: M6 — Organika a nekonečno (2026-11-30)
+
+Větev `m6-organika-nekonecno`, PR do `main`. M5 je na `main` (PR #5); tag v0.1.0 existuje,
+release běhy čekají na secrets (viz `docs/release.md`).
+
+Hotové:
+- **Fabrika K7–K8:** pole s cukrovou řepou a olejninami (Farma stojí na poli), ložiska ropy
+  a staré skládky; Fermentor (droždí a octové bakterie ve slotu), Destilační kolona,
+  Polymerační reaktor, nová Recyklační linka (PE plave, PET klesne). Zakázky 29–38: cukr,
+  líh, ocet, ovocná vůně, mýdlo + glycerol; benzín, asfalt, ethen, polyethylen, PET.
+  `released_chapters: 8`.
+- **Hoření organiky** jako rodina pravidel: CxHyOz + O2 → CO2 + H2O, vyčíslené ze vzorce
+  (12 reakcí; ruční hoření lihu a methanu vyhrávají). Dohromady 49 odvozených reakcí.
+- **Prohlížeč molekul** v kartě látky: 2D kresba atomů a vazeb z PubChem (`molecules.json`,
+  85 látek, nástroj `tools/bin/molecule_fetch.dart`), ťuknutí pojmenuje prvek.
+- **Nekonečno:** po příběhu mapy přicházejí generované zakázky ze seedu (množství, kombinace,
+  „zelená“ s limitem na komín, „na čas“); propadlá se bez ztráty nahradí novou. **Nová
+  fabrika** začne mapu znovu (+25 % mincí za zakázky za každou), Lexikon, LAB, police,
+  Portfolio a plánky zůstanou.
+- **Druhý biom Mars** (otevře ho poslední zakázka K8): led místo moře (pumpa dává vodu),
+  sběrač dává CO2, vlastní start a 5 zakázek (voda, kyslík, methan, palivo); Sabatier je
+  recept jen pro Mars, Palivový článek. Každá mapa má vlastní fabriku a mince
+  (`FactoryWorld`), přepínač map v horní liště.
+- **Pokusy M6:** Ovocná vůně, Mýdlo z tuku, Černý had (v digestoři), Lihový plamen, Cukr
+  v plameni; Mars: Rezavá planeta, Plyn z Marsu, Kyslík pro posádku, Palivo pro raketu,
+  Šumivý kámen (v katalogu až po otevření Marsu).
+
+Akceptace M6:
+- Po K8 hra nabízí novou zakázku bez konce: `packages/factory_core/test/m6_test.dart`
+  (100 zakázek po sobě, deterministicky ze seedu).
+- Druhý biom má aspoň 5 vlastních reakcí, karet a pokusů: validátor bod 11
+  (`own_reactions`, `own_cards`, pokusy s `needs.unlock: map.mars`), všechno dosažitelné
+  v grafu odemykání.
+
+## Co je na Ol1novi
+
+1. **Vzhled:** dlaždice, stroje a zadavatelé jsou pořád ikony.
+2. Merge PR M6; TestFlight a dogfooding (viz `docs/release.md` — ruční kroky v účtech; tag
+   v0.1.0 stačí po nastavení secrets znovu pustit).
+3. Čísla zakázek K3–K8 a Marsu jsou odhad; K4–K8 a Mars zatím bez dynamického průchodu
+   (jen graf odemykání a běh každého receptu ve stroji). Generované zakázky: tempo růstu
+   a odměny (`endless.dart`) ladit dogfoodingem.
+
+## Kde pokračovat: M7 — Vydání, plán §14 a přírůstek 01
+
+## Otevřené body (pro Ol1na)
+
+- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže
+  (`ca_oh_2` rozpustnost, GHS u skalice, …); nově GHS dusičnanu vápenatého (PubChem dal jen
+  GHS07, CLP možná víc).
+- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
+- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings`.
+- Hlas maskota (§12) zatím není.
+- Domácí návody čekají na učitele (`home_reviewed`).
+- 60 fps na zařízení neověřeno.
+- Bílý dým (NH3 + HCl) jako pokus odložen: reakce je v datech „za sucha“ z plynů a LAB
+  zatím neumí nechat potkat plyny ze dvou nádob. Ze stejného důvodu nejde vápenná voda
+  + sodovka: CO2 ze sodovky uteče dřív, než zakalí vápennou vodu (Mars má místo toho
+  hoření uhlíku).
+- Recyklace (`pr.recyklace`, 10 odpadu → 6 PE + 4 PET) a Recyklační linka nejsou v §8.3
+  ani v tabulce strojů; vycházejí z nápadu §17.8 a M6 „recyklace“. Poměr je herní.
+
+## Historie
+
+### M5 — K4–K6 a chytřejší LAB (2026-11-29)
 
 Větev `m5-kovy-sklo-dusik`, PR do `main`. M4 je na `main` (PR #4).
 
@@ -26,30 +90,6 @@ Akceptace M5:
   (`app/test/lab_controller_test.dart`).
 - Neznámý vzorek má vždy právě jedno řešení: test přes 366 dní
   (`packages/chem_content/test/unknown_test.dart`).
-
-## Co je na Ol1novi
-
-1. **Vzhled:** dlaždice, stroje a zadavatelé jsou pořád ikony.
-2. Merge PR M5; TestFlight a dogfooding (viz `docs/release.md` — ruční kroky v účtech).
-3. Čísla zakázek K3–K6 jsou odhad; K4–K6 zatím bez dynamického průchodu (jen graf odemykání
-   a běh každého receptu ve stroji).
-
-## Kde pokračovat: M6 — Organika a nekonečno, plán §14
-
-## Otevřené body (pro Ol1na)
-
-- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže
-  (`ca_oh_2` rozpustnost, GHS u skalice, …); nově GHS dusičnanu vápenatého (PubChem dal jen
-  GHS07, CLP možná víc).
-- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
-- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings`.
-- Hlas maskota (§12) zatím není.
-- Domácí návody čekají na učitele (`home_reviewed`).
-- 60 fps na zařízení neověřeno.
-- Bílý dým (NH3 + HCl) jako pokus odložen: reakce je v datech „za sucha“ z plynů a LAB
-  zatím neumí nechat potkat plyny ze dvou nádob.
-
-## Historie
 
 ### M4 — Propojení a K3
 
@@ -264,4 +304,36 @@ Akceptace M3:
 69. **Plamenová zkouška:** sůl v kleštích nebo kelímku v plameni obarví plamen podle kationtu.
 70. **Neznámý vzorek:** 12 lahví z police, 6 zkoušek, 4 možnosti; výsledky zkoušek počítá
     stejný engine jako stůl; možnosti se vybírají tak, aby je dostupné zkoušky rozlišily.
-
+71. **Druhý biom = Mars** (z možností §5.10 jediný, pro který má §8 reakce: Sabatier
+    „(Mars)“, palivový článek). „Vlastní reakce“ biomu = recept jen pro tu mapu nebo
+    úspěch pokusu, který čeká na otevření biomu; žádná nová chemie mimo §8. Vlastní:
+    Sabatier, H2 + O2 (Palivový článek), hoření železa (rezavá planeta), hoření uhlíku
+    (CO2 jako vzduch Marsu), hořčík + HCl (vodík pro raketu), CaCO3 + HCl (uhličitany
+    z Marsu).
+72. **Mars v datech:** `map.mars` s `unlock`, `look: mars`, vlastním startem (2500 mincí,
+    pumpa, sběrač, elektrolyzér, solár, díly), `extract` přepisuje těžbu (pumpa na ledu
+    → voda, sběrač → CO2); recept Sabatier má `maps: [map.mars]`. Zakázky mají `map`.
+73. **Každá mapa má vlastní fabriku a mince** (`FactoryWorld`); LAB, Lexikon, plánky, police
+    a Portfolio jsou společné. Uložení: `{version 2, active, maps}`, starý save s jednou
+    mapou se načte.
+74. **Generované zakázky** (`endless.dart`): chtějí jen produkty receptů, které fabrika už
+    vyrobila a má z nich vzorek (ne vzduch a vodu); 20 + 10·n balíčků (nejvýš 500),
+    12 mincí/balíček +5 % za každou; zelená (limit 5 škodlivých balíčků do komína)
+    a na čas (4 s/balíček + minuta) mají +50 %. Nesplnitelná se nahradí novou; nic se
+    neztratí.
+75. **Nová fabrika:** jen po dokončení příběhu mapy; +25 % mincí za každou zakázku za každou
+    Novou fabriku. Odemčení biomu zůstává.
+76. **K7–K8 zakázky** (plán je neuvádí): 29 cukrářka cukr 40; 30 lékárnice líh 40; 31 kuchař
+    ocet 40; 32 parfumérka ester 30; 33 mydlář mýdlo 30 + glycerol 10; 34 autoservis benzín
+    40; 35 silničář asfalt 30; 36 ovocnářka ethen 30; 37 výrobce hraček PE 10;
+    38 ekoložka PET 20 → Mars. Farma, Fermentor a droždí přicházejí s poslední zakázkou K6.
+77. **Farma** stojí na poli (`soils` v mapě: `f` řepa → sacharóza, `e` olejniny → tuk
+    C57H110O6). Tuk ze Skladu postaví na polici láhev `bottle.olej` (pokus Mýdlo).
+78. **Hoření organiky:** hoří molekulové látky a kyseliny jen z C, H, O, které ještě
+    potřebují kyslík (H2CO3 ne). Pevné a kapalné za sucha v plameni, plyny zapálením;
+    štítek nejméně `school`.
+79. **Prohlížeč molekul:** PubChem 2D konformer, iontové „vazby“ (řád 7) vynechané, soli
+    se kreslí jako ionty s nábojem; validátor hlídá, že atomy přesně odpovídají vzorci.
+80. **Palivový článek** zůstává v kapitole 10; v liště se ukáže, jakmile je odemčený (na
+    Marsu), stejně jako každý odemčený stroj.
+81. **Pokusy s digestoří bez kahanu** (Černý had) začínají s nádobou v digestoři.

@@ -1158,7 +1158,34 @@
       "cs": "Tuk je tu zjednodušeně tristearan glycerolu; skutečné tuky a oleje jsou směsí.",
       "en": "Fat is simplified to glyceryl tristearate; real fats and oils are mixtures."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Tuk, louh a teplo. Když se dobře promíchají, vznikne něco, co tuk zase umyje.",
+      "en": "Fat, lye and heat. Stir them well and you get something that washes fat away again."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Louh rozdělí tuk na dva kousky: na mýdlo a na sladký glycerol. Mýdlo má jeden konec, který má rád vodu, a druhý, který má rád mastnotu.",
+        "en": "Lye splits fat into two parts: soap and sweet glycerol. Soap has one end that likes water and another end that likes grease."
+      },
+      "apprentice": {
+        "cs": "Molekula tuku je jako písmeno E: na kostře z glycerolu visí tři dlouhé řetězce mastných kyselin. Hydroxid sodný je odtrhne, z každého řetězce se stane mýdlo a kostra zbude jako glycerol. Mýdlo pak obalí kapičku mastnoty dlouhými konci a krátkými konci ji drží ve vodě, takže se dá spláchnout.",
+        "en": "A fat molecule looks like the letter E: three long fatty-acid chains hang on a glycerol backbone. Sodium hydroxide tears them off; each chain becomes soap and the backbone is left as glycerol. Soap then wraps a droplet of grease with its long ends and holds it in water with its short ends, so it can be rinsed away."
+      },
+      "master": {
+        "cs": "C57H110O6 + 3 NaOH → C3H8O3 + 3 C17H35COONa. Jde o zásaditou hydrolýzu esteru. Stearan sodný má nepolární uhlovodíkový řetězec a polární karboxylátovou skupinu; ve vodě tvoří micely, uvnitř kterých se drží tuk. Proto se zmýdelnění odehrává za horka a pomalu.",
+        "en": "C57H110O6 + 3 NaOH → C3H8O3 + 3 C17H35COONa. It is the basic hydrolysis of an ester. Sodium stearate has a non-polar hydrocarbon chain and a polar carboxylate group; in water it forms micelles that hold fat inside. That is why saponification needs heat and takes its time."
+      }
+    },
+    "where": {
+      "cs": "Mýdlárny vaří mýdlo z rostlinných olejů a živočišných tuků. Dříve se louh dělal z popela, odtud starý název „potaš“. Glycerol z výroby mýdla končí v krémech a zubních pastách.",
+      "en": "Soap makers boil soap from plant oils and animal fats. Lye used to be made from ashes, which is where the old name potash comes from. Glycerol from soap making ends up in creams and toothpastes."
+    },
+    "related": [
+      "sub.naoh",
+      "sub.c18h35nao2",
+      "sub.c3h8o3"
+    ]
   },
   {
     "id": "spell.horeni_methanu",
@@ -2030,7 +2057,34 @@
       "cs": "Souhrnná rovnice; oxidaci řídí enzymy octových bakterií.",
       "en": "Summary equation; enzymes of acetic acid bacteria drive the oxidation."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Nech láhev vína otevřenou a malí pomocníci ze vzduchu z ní udělají něco kyselého.",
+      "en": "Leave a bottle of wine open and tiny helpers from the air turn it into something sour."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Octové bakterie jedí líh a pomáhají si kyslíkem ze vzduchu. Z lihu tak vznikne ocet, který je kyselý.",
+        "en": "Vinegar bacteria eat alcohol and use oxygen from the air. The alcohol turns into vinegar, which is sour."
+      },
+      "apprentice": {
+        "cs": "Octové bakterie potřebují vzduch, kvasinky při kvašení naopak ne. Proto se otevřené víno časem zkazí na ocet. V octárnách se líh nechává pomalu stékat přes hobliny nebo se do kádí vhání vzduch, aby měly bakterie dost kyslíku. Kyselina octová dává octu kyselou chuť i ostrou vůni.",
+        "en": "Vinegar bacteria need air, unlike yeast during fermentation. That is why open wine slowly turns into vinegar. In vinegar works the alcohol trickles over wood shavings or air is blown into vats, so the bacteria get enough oxygen. Acetic acid gives vinegar its sour taste and sharp smell."
+      },
+      "master": {
+        "cs": "C2H5OH + O2 → CH3COOH + H2O. Ethanol se oxiduje přes acetaldehyd na kyselinu octovou; kroky řídí enzymy bakterií rodu Acetobacter. Kuchyňský ocet obsahuje 4 až 8 % kyseliny octové.",
+        "en": "C2H5OH + O2 → CH3COOH + H2O. Ethanol is oxidised through acetaldehyde to acetic acid; enzymes of Acetobacter bacteria drive the steps. Kitchen vinegar holds 4 to 8 % acetic acid."
+      }
+    },
+    "where": {
+      "cs": "V octárnách, které vyrábějí kvasný ocet z lihu, vína nebo jablečného moštu. Stejné bakterie žijí i na ovoci a v kombuche.",
+      "en": "In vinegar works that make vinegar from spirit, wine or apple juice. The same bacteria live on fruit and in kombucha."
+    },
+    "related": [
+      "sub.c2h5oh",
+      "sub.ch3cooh",
+      "spell.kvaseni"
+    ]
   },
   {
     "id": "spell.hydrolyza_sacharozy",
@@ -2515,7 +2569,35 @@
       "cs": "Frakce se dělí podle teploty varu; poměr ve hře je zjednodušený.",
       "en": "Fractions separate by boiling point; the game ratio is simplified."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Černá kapalina ze země je směs mnoha látek. Zahřej ji ve vysoké věži a nech páry stoupat.",
+      "en": "The black liquid from the ground is a mixture of many substances. Heat it in a tall tower and let the vapours rise."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Ropa je směs mnoha látek. Ve věži se rozdělí podle toho, při jakém teple se vaří: lehké nahoře, těžké dole.",
+        "en": "Crude oil is a mixture of many substances. In the tower it splits by how hot it must be to boil: light ones at the top, heavy ones at the bottom."
+      },
+      "apprentice": {
+        "cs": "Ropa se zahřeje skoro na 400 °C a páry stoupají vysokou kolonou. Čím výš, tím je chladněji. Látky s krátkými molekulami se vaří snadno a dostanou se až nahoru jako plyn nebo benzín. Delší molekuly zkapalní níž jako nafta a nejtěžší zbytek, asfalt, zůstane dole.",
+        "en": "Crude oil is heated to almost 400 °C and the vapours rise through a tall column. The higher up, the cooler it is. Substances with short molecules boil easily and reach the top as gas or petrol. Longer molecules turn liquid lower down as diesel, and the heaviest leftover, bitumen, stays at the bottom."
+      },
+      "master": {
+        "cs": "Frakční destilace dělí uhlovodíky podle teploty varu: plyny C1–C4, benzín zhruba C5–C12, petrolej a nafta C10–C20, mazací oleje a asfalt přes C20. Patra kolony fungují jako mnoho destilací za sebou. Poměr 2 : 3 : 3 : 2 je herní; skutečný výtěžek závisí na druhu ropy.",
+        "en": "Fractional distillation separates hydrocarbons by boiling point: gases C1–C4, petrol about C5–C12, kerosene and diesel C10–C20, lubricating oils and bitumen above C20. The trays of the column act like many distillations in a row. The 2 : 3 : 3 : 2 ratio is a game value; the real yield depends on the kind of crude."
+      }
+    },
+    "where": {
+      "cs": "V rafineriích; v Česku v Litvínově a v Kralupech nad Vltavou. Ropa sem přitéká potrubím až z dalekých zemí.",
+      "en": "In refineries; in Czechia at Litvínov and Kralupy nad Vltavou. The crude arrives by pipeline from far-away countries."
+    },
+    "related": [
+      "proc.krakovani",
+      "sub.benzin",
+      "sub.asfalt",
+      "mach.distillation_column"
+    ]
   },
   {
     "id": "proc.krakovani",
@@ -2533,7 +2615,34 @@
       "cs": "Benzín je směs; dlouhé řetězce se štěpí na kratší. Poměr je herní.",
       "en": "Petrol is a mixture; long chains split into shorter ones. The ratio is a game value."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Dlouhé molekuly z benzínu se dají v horku rozlámat. Co z nich bude?",
+      "en": "Long molecules from petrol can be broken apart in great heat. What will they become?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Horko rozláme dlouhé řetězce molekul na krátké kousky. Jedním z nich je plyn ethen, ze kterého se dělá plast.",
+        "en": "Heat breaks long chains of molecules into short pieces. One of them is ethene gas, which plastic is made from."
+      },
+      "apprentice": {
+        "cs": "Molekuly v benzínu jsou řetízky z uhlíků a vodíků. Když se smíchají s párou a na zlomek sekundy zahřejí na víc než 800 °C, řetízky se rozlámou. Vznikne hlavně ethen, nejmenší molekula se dvojnou vazbou. Té dvojné vazby se pak chytají další molekuly a skládají se do plastu.",
+        "en": "The molecules in petrol are little chains of carbon and hydrogen. Mixed with steam and heated above 800 °C for a split second, the chains break. Mostly ethene forms, the smallest molecule with a double bond. Other molecules latch on to that double bond and build up into plastic."
+      },
+      "master": {
+        "cs": "Parní krakování benzínové frakce (naftasu) dává ethen, propen a další nenasycené uhlovodíky; katalytické krakování na zeolitech zase štěpí těžké frakce na benzín. Ve hře 2 balíčky benzínu → 3 balíčky ethenu; poměr je herní.",
+        "en": "Steam cracking of the naphtha fraction gives ethene, propene and other unsaturated hydrocarbons; catalytic cracking on zeolites splits heavy fractions into petrol. In the game 2 packets of petrol → 3 packets of ethene; the ratio is a game value."
+      }
+    },
+    "where": {
+      "cs": "V petrochemických závodech; v Česku stojí parní krakovací jednotka v Litvínově. Ethen z ní jde potrubím rovnou do výroby plastů.",
+      "en": "In petrochemical plants; in Czechia a steam cracker stands at Litvínov. Its ethene goes by pipe straight into plastic production."
+    },
+    "related": [
+      "sub.c2h4",
+      "proc.polymerace",
+      "proc.destilace_ropy"
+    ]
   },
   {
     "id": "proc.polymerace",
@@ -2551,7 +2660,34 @@
       "cs": "Řetězec má tisíce jednotek; ve hře 10 balíčků dá 1 granulát.",
       "en": "A chain has thousands of units; in the game 10 packets give 1 pellet."
     },
-    "reviewed": false
+    "reviewed": false,
+    "hint": {
+      "cs": "Tisíce malých molekul plynu se chytí za ruce. Vznikne něco, co se dá tvarovat.",
+      "en": "Thousands of small gas molecules hold hands. You get something you can shape."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Malé molekuly ethenu se spojí do obřího řetězu. Z plynu je najednou pevný plast.",
+        "en": "Small ethene molecules join into a giant chain. The gas suddenly becomes solid plastic."
+      },
+      "apprentice": {
+        "cs": "Ethen má mezi uhlíky dvojnou vazbu. Katalyzátor nebo velký tlak ji „rozepne“ a molekula se může chytit souseda. Tak se řetěz prodlužuje o tisíce článků. Dlouhé řetězce se do sebe zamotají jako špagety, a proto je polyethylen pevný, ale ohebný.",
+        "en": "Ethene has a double bond between its carbons. A catalyst or high pressure opens it up and the molecule can grab its neighbour. The chain grows by thousands of links. The long chains tangle like spaghetti, which is why polyethylene is strong but bendy."
+      },
+      "master": {
+        "cs": "n CH2=CH2 → (–CH2–CH2–)n. Měkký polyethylen (LDPE) vzniká za tlaku stovek až tisíců atmosfér, tvrdší HDPE za nízkého tlaku na Zieglerových–Nattových katalyzátorech. Ve hře 10 balíčků ethenu → 1 granulát.",
+        "en": "n CH2=CH2 → (–CH2–CH2–)n. Soft polyethylene (LDPE) forms at pressures of hundreds to thousands of atmospheres, harder HDPE at low pressure on Ziegler–Natta catalysts. In the game 10 packets of ethene → 1 pellet."
+      }
+    },
+    "where": {
+      "cs": "V chemických závodech, které z ethenu dělají granulát. Z granulátu se pak vyfukují sáčky, lahve a fólie.",
+      "en": "In chemical plants that turn ethene into pellets. The pellets are then blown into bags, bottles and film."
+    },
+    "related": [
+      "sub.c2h4",
+      "sub.polyethylen",
+      "mach.polymerization_reactor"
+    ]
   },
   {
     "id": "proc.krystalizace",
@@ -5882,6 +6018,592 @@
       "sub.na2co3",
       "sub.nahco3",
       "mach.glassworks"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "spell.rodina_horeni",
+    "type": "spell",
+    "kid_name": {
+      "cs": "Všechno živé hoří",
+      "en": "Everything alive burns"
+    },
+    "name": {
+      "cs": "Hoření organických látek",
+      "en": "Burning of organic substances"
+    },
+    "rx": [],
+    "hint": {
+      "cs": "Cukr, líh, tuk i vosk z rostlin a zvířat mají v sobě uhlík a vodík. Co z nich zbude v plameni?",
+      "en": "Sugar, spirit, fat and wax from plants and animals hold carbon and hydrogen. What is left of them in a flame?"
+    },
+    "why": {
+      "wizard": {
+        "cs": "Látky z rostlin a zvířat jsou postavené hlavně z uhlíku a vodíku. V plameni se spojí s kyslíkem a odletí jako oxid uhličitý a vodní pára.",
+        "en": "Substances from plants and animals are built mostly of carbon and hydrogen. In a flame they join with oxygen and fly off as carbon dioxide and water vapour."
+      },
+      "apprentice": {
+        "cs": "Platí jedno pravidlo pro všechny: uhlík s kyslíkem dá oxid uhličitý, vodík s kyslíkem dá vodu. Čím víc uhlíku a vodíku látka má, tím víc kyslíku spotřebuje a tím víc tepla dá. Když kyslík nestačí, plamen čadí a zbyde černé saze, jako u cukru, který se nejdřív zkaramelizuje.",
+        "en": "One rule works for all of them: carbon with oxygen gives carbon dioxide, hydrogen with oxygen gives water. The more carbon and hydrogen a substance has, the more oxygen it uses and the more heat it gives. When there is not enough oxygen the flame smokes and black soot is left, as with sugar, which caramelises first."
+      },
+      "master": {
+        "cs": "CxHyOz + (x + y/4 − z/2) O2 → x CO2 + y/2 H2O. Hra rovnici vyčíslí sama ze vzorce, například C6H12O6 + 6 O2 → 6 CO2 + 6 H2O. Látka, která už kyslík nepotřebuje (H2CO3), nehoří. Nedokonalé hoření s CO a sazemi hra nepočítá.",
+        "en": "CxHyOz + (x + y/4 − z/2) O2 → x CO2 + y/2 H2O. The game balances the equation from the formula by itself, for example C6H12O6 + 6 O2 → 6 CO2 + 6 H2O. A substance that needs no more oxygen (H2CO3) does not burn. Incomplete burning with CO and soot is not modelled."
+      }
+    },
+    "where": {
+      "cs": "Ve svíčce, v kamnech na dřevo, v motoru auta i v tvém těle: buňky „spalují“ cukr pomalu a bez plamene a získávají z něj energii.",
+      "en": "In a candle, in a wood stove, in a car engine and in your body: your cells \"burn\" sugar slowly, without a flame, to get energy from it."
+    },
+    "related": [
+      "spell.horeni_lihu",
+      "spell.horeni_methanu",
+      "sub.co2",
+      "sub.h2o",
+      "sub.c12h22o11"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "proc.recyklace",
+    "type": "process",
+    "kid_name": {
+      "cs": "Plast plave, plast se potápí",
+      "en": "Plastic floats, plastic sinks"
+    },
+    "name": {
+      "cs": "Recyklace plastů",
+      "en": "Plastic recycling"
+    },
+    "process": "pr.recyklace",
+    "hint": {
+      "cs": "Rozdrcený plastový odpad hoď do vody. Jeden plast plave, druhý klesne ke dnu.",
+      "en": "Throw shredded plastic waste into water. One plastic floats, the other sinks to the bottom."
+    },
+    "why": {
+      "wizard": {
+        "cs": "Plasty se dají roztřídit vodou: lehčí plave, těžší klesne. Pak se roztaví na nové zrníčko, ze kterého je nová věc.",
+        "en": "Plastics can be sorted with water: the lighter one floats, the heavier one sinks. Then they are melted into new pellets that become new things."
+      },
+      "apprentice": {
+        "cs": "Každý plast má jinou hustotu. Polyethylen je lehčí než voda, a proto plave. PET z lahví je těžší a klesne ke dnu. V recyklační lince se odpad nadrtí na šupinky, umyje a ve vodní nádrži se rozdělí. Každý druh se pak zvlášť roztaví a nakrájí na granulát.",
+        "en": "Every plastic has a different density. Polyethylene is lighter than water, so it floats. PET from bottles is heavier and sinks. In a recycling line the waste is shredded into flakes, washed and split in a water tank. Each kind is then melted separately and cut into pellets."
+      },
+      "master": {
+        "cs": "Hustota PE je 0,91–0,97 g/cm³, PET asi 1,38 g/cm³, voda 1,00 g/cm³. Plovací třídění se doplňuje tříděním podle barvy a infračerveným světlem. Poměr 10 → 6 PE + 4 PET je herní.",
+        "en": "The density of PE is 0.91–0.97 g/cm³, of PET about 1.38 g/cm³, of water 1.00 g/cm³. Float-sink sorting is backed up by sorting by colour and by infrared light. The 10 → 6 PE + 4 PET ratio is a game value."
+      }
+    },
+    "where": {
+      "cs": "Ve třídírnách a recyklačních závodech. Z PET lahví se vyrábějí nové lahve i vlákna do fleecových mikin.",
+      "en": "In sorting and recycling plants. PET bottles become new bottles and the fibres of fleece jackets."
+    },
+    "simplification": {
+      "cs": "Skutečný odpad obsahuje víc druhů plastů i nečistoty; hra ho dělí jen na PE a PET.",
+      "en": "Real waste holds more kinds of plastic and dirt; the game splits it only into PE and PET."
+    },
+    "related": [
+      "sub.polyethylen",
+      "sub.pet",
+      "mach.recycler"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.farm",
+    "type": "machine",
+    "machine": "m.farm",
+    "kid_name": {
+      "cs": "Pole",
+      "en": "Field"
+    },
+    "name": {
+      "cs": "Farma",
+      "en": "Farm"
+    },
+    "hint": {
+      "cs": "Rostliny si vyrobí sladké i mastné samy, ze vzduchu, vody a slunce. Postav je na úrodnou půdu.",
+      "en": "Plants make sweet and fatty things by themselves, from air, water and sunlight. Put them on fertile soil."
+    },
+    "about": {
+      "cs": "Farma pěstuje cukrovou řepu nebo olejniny a posílá z nich cukr a tuk. Rostliny si cukr vyrábějí fotosyntézou: v listech spojují oxid uhličitý ze vzduchu s vodou a pomáhá jim přitom sluneční světlo. Cukrová řepa ho má v bulvě až pětinu své váhy. Z cukru si rostliny dělají i tuky a ukládají je do semínek.",
+      "en": "The farm grows sugar beet or oilseeds and sends out sugar and fat. Plants make sugar by photosynthesis: in their leaves they join carbon dioxide from the air with water, helped by sunlight. Sugar beet stores up to a fifth of its weight as sugar in its root. Plants also turn sugar into fats and store them in their seeds."
+    },
+    "where": {
+      "cs": "Cukrová řepa roste v Polabí a na Hané, řepka v květnu barví pole dožluta. Z řepky se lisuje olej.",
+      "en": "Sugar beet grows in the Elbe lowlands and in Haná; in May oilseed rape turns the fields yellow. Oil is pressed from rapeseed."
+    },
+    "related": [
+      "sub.c12h22o11",
+      "sub.co2",
+      "sub.h2o"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.fermentor",
+    "type": "machine",
+    "machine": "m.fermentor",
+    "kid_name": {
+      "cs": "Kvasná káď",
+      "en": "Brewing vat"
+    },
+    "name": {
+      "cs": "Fermentor",
+      "en": "Fermenter"
+    },
+    "hint": {
+      "cs": "Uvnitř pracují drobní živí pomocníci. Dej jim sladké a teplo a nezapomeň je tam pustit.",
+      "en": "Tiny living helpers work inside. Give them sweet things and warmth, and don’t forget to let them in."
+    },
+    "about": {
+      "cs": "Fermentor je velká nádrž, ve které pracují kvasinky nebo bakterie. Ve hře v něm kvasinky mění hroznový cukr na líh a octové bakterie líh na ocet; mikroby se vkládají do slotu jako katalyzátor. Skutečný fermentor hlídá teplotu, míchá obsah a podle potřeby přivádí nebo nepouští vzduch, aby se mikrobům dařilo.",
+      "en": "A fermenter is a big tank where yeast or bacteria work. In the game, yeast turns grape sugar into alcohol and vinegar bacteria turn alcohol into vinegar; the microbes go into the slot like a catalyst. A real fermenter keeps the temperature right, stirs the contents and lets air in or keeps it out, so the microbes thrive."
+    },
+    "where": {
+      "cs": "V pivovarech, vinařstvích, octárnách a v továrnách na kvasnice, jogurty nebo léky.",
+      "en": "In breweries, wineries, vinegar works and factories that make yeast, yoghurt or medicines."
+    },
+    "related": [
+      "spell.kvaseni",
+      "spell.ocet_vyroba",
+      "sub.drozdi"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.distillation_column",
+    "type": "machine",
+    "machine": "m.distillation_column",
+    "kid_name": {
+      "cs": "Věž na páry",
+      "en": "Vapour tower"
+    },
+    "name": {
+      "cs": "Destilační kolona",
+      "en": "Distillation column"
+    },
+    "hint": {
+      "cs": "Směs kapalin se dá rozdělit, když víš, co se vaří dřív.",
+      "en": "A mixture of liquids can be split if you know what boils first."
+    },
+    "about": {
+      "cs": "Destilační kolona dělí směs kapalin podle teploty varu. Dole se směs zahřívá, páry stoupají vzhůru přes řadu pater a cestou chladnou. Na každém patře zkapalní jiná látka a odtéká vlastní trubkou. Ve hře dělí ropu na plyn, benzín, naftu a asfalt. Rafinérské kolony bývají vysoké jako desetipatrový dům.",
+      "en": "A distillation column splits a mixture of liquids by boiling point. The mixture is heated at the bottom; the vapours rise through a row of trays and cool on the way. A different substance turns liquid on each tray and flows off through its own pipe. In the game it splits crude oil into gas, petrol, diesel and bitumen. Refinery columns can be as tall as a ten-storey building."
+    },
+    "where": {
+      "cs": "V rafineriích, v lihovarech a v závodech, které dělí vzduch na kyslík a dusík.",
+      "en": "In refineries, distilleries and plants that split air into oxygen and nitrogen."
+    },
+    "related": [
+      "proc.destilace_ropy",
+      "proc.destilace",
+      "sub.benzin"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.polymerization_reactor",
+    "type": "machine",
+    "machine": "m.polymerization_reactor",
+    "kid_name": {
+      "cs": "Výrobna řetězů",
+      "en": "Chain maker"
+    },
+    "name": {
+      "cs": "Polymerační reaktor",
+      "en": "Polymerisation reactor"
+    },
+    "hint": {
+      "cs": "Malé molekuly se tu chytají za ruce. Přiveď plyn z krakování.",
+      "en": "Small molecules hold hands in here. Bring the gas from cracking."
+    },
+    "about": {
+      "cs": "Polymerační reaktor spojuje malé molekuly ethenu do dlouhých řetězců polyethylenu. Podle druhu plastu pracuje buď za obrovského tlaku, nebo s katalyzátorem za tlaku menšího. Hotový plast odchází jako bílý granulát, drobná zrníčka, která se v jiných továrnách roztaví a vyfouknou nebo vylisují do tvaru.",
+      "en": "The polymerisation reactor joins small ethene molecules into long chains of polyethylene. Depending on the plastic, it works either at huge pressure or with a catalyst at lower pressure. The finished plastic leaves as white pellets, small grains that other factories melt and blow or press into shape."
+    },
+    "where": {
+      "cs": "V petrochemických závodech; v Česku například v Litvínově.",
+      "en": "In petrochemical plants; in Czechia, for example, at Litvínov."
+    },
+    "related": [
+      "proc.polymerace",
+      "sub.c2h4",
+      "sub.polyethylen"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.recycler",
+    "type": "machine",
+    "machine": "m.recycler",
+    "kid_name": {
+      "cs": "Druhý život plastu",
+      "en": "Plastic’s second life"
+    },
+    "name": {
+      "cs": "Recyklační linka",
+      "en": "Recycling line"
+    },
+    "hint": {
+      "cs": "Stará skládka skrývá spoustu plastu. Rozdrť ho a nech vodu, ať ho roztřídí.",
+      "en": "The old landfill hides lots of plastic. Shred it and let water sort it."
+    },
+    "about": {
+      "cs": "Recyklační linka mění plastový odpad zpět na granulát. Odpad se nadrtí, umyje a ve vodě se roztřídí: polyethylen plave, PET klesne. Každý druh se pak roztaví a nakrájí na nová zrníčka. Recyklace šetří ropu i místo na skládkách, ale plast se při ní pokaždé trochu poškodí, takže se nedá recyklovat donekonečna.",
+      "en": "The recycling line turns plastic waste back into pellets. The waste is shredded, washed and sorted in water: polyethylene floats, PET sinks. Each kind is then melted and cut into new grains. Recycling saves crude oil and landfill space, but the plastic is damaged a little each time, so it cannot be recycled forever."
+    },
+    "where": {
+      "cs": "Ve třídírnách odpadu a recyklačních závodech. Do žlutého kontejneru patří plasty, které tam pak skončí.",
+      "en": "In waste sorting and recycling plants. The plastics you put into the yellow bin end up there."
+    },
+    "related": [
+      "proc.recyklace",
+      "sub.pet",
+      "sub.polyethylen"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "mach.fuel_cell",
+    "type": "machine",
+    "machine": "m.fuel_cell",
+    "kid_name": {
+      "cs": "Tichá elektrárna",
+      "en": "Silent power plant"
+    },
+    "name": {
+      "cs": "Palivový článek",
+      "en": "Fuel cell"
+    },
+    "hint": {
+      "cs": "Vodík a kyslík se umí spojit i bez výbuchu. Co z toho dostaneš kromě vody?",
+      "en": "Hydrogen and oxygen can join without a bang. What do you get besides water?"
+    },
+    "about": {
+      "cs": "Palivový článek spojuje vodík s kyslíkem na vodu, ale bez plamene. Na platinovém katalyzátoru se vodík rozdělí na protony a elektrony; elektrony běží drátem k druhé straně a cestou dávají proud. Ve hře vyrábí energii a čistou vodu. Palivové články napájely kosmické lodě Apollo a voda z nich sloužila astronautům k pití.",
+      "en": "A fuel cell joins hydrogen with oxygen into water, but without a flame. On a platinum catalyst, hydrogen splits into protons and electrons; the electrons run along a wire to the other side and make a current on the way. In the game it makes energy and clean water. Fuel cells powered the Apollo spacecraft, and the water they made was drunk by the astronauts."
+    },
+    "where": {
+      "cs": "Ve vodíkových autobusech a autech, v záložních zdrojích a v kosmických lodích.",
+      "en": "In hydrogen buses and cars, in backup power units and in spacecraft."
+    },
+    "related": [
+      "spell.stekajici_vodik",
+      "sub.h2",
+      "sub.o2",
+      "concept.isru"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.c2h4",
+    "type": "substance",
+    "substance": "c2h4",
+    "kid_name": {
+      "cs": "plyn, který zraje",
+      "en": "the ripening gas"
+    },
+    "name": {
+      "cs": "ethen",
+      "en": "ethene"
+    },
+    "hint": {
+      "cs": "Malý plyn s dvojnou vazbou. Banány ho dýchají a ostatní ovoce pak dozraje rychleji.",
+      "en": "A small gas with a double bond. Bananas breathe it out and the fruit next to them ripens faster."
+    },
+    "about": {
+      "cs": "Ethen je bezbarvý hořlavý plyn s nasládlou vůní. Jeho dvě uhlíková jádra drží dvojná vazba, a proto se molekuly snadno spojují do dlouhých řetězců plastu. Je to nejvyráběnější organická látka na světě. Rostliny ho uvolňují jako signál ke zrání: zralé jablko v sáčku pomůže dozrát zelenému banánu.",
+      "en": "Ethene is a colourless, flammable gas with a sweetish smell. A double bond holds its two carbon atoms together, so its molecules easily join into long plastic chains. It is the most produced organic substance in the world. Plants give it off as a signal to ripen: a ripe apple in a bag helps a green banana ripen."
+    },
+    "where": {
+      "cs": "V petrochemii jako surovina pro polyethylen a v dozrávárnách ovoce, kde se banány nechávají dozrát.",
+      "en": "In petrochemistry as the raw material for polyethylene, and in fruit ripening rooms where bananas are left to ripen."
+    },
+    "related": [
+      "proc.krakovani",
+      "proc.polymerace",
+      "spell.rodina_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.c3h8o3",
+    "type": "substance",
+    "substance": "c3h8o3",
+    "kid_name": {
+      "cs": "sladký sirup z mýdla",
+      "en": "sweet syrup from soap"
+    },
+    "name": {
+      "cs": "glycerol",
+      "en": "glycerol"
+    },
+    "hint": {
+      "cs": "Při výrobě mýdla zbyde ještě jedna látka. Je hustá, sladká a drží vláhu.",
+      "en": "When soap is made, one more substance is left over. It is thick, sweet and holds moisture."
+    },
+    "about": {
+      "cs": "Glycerol je bezbarvá, hustá a sladká kapalina, která se dobře mísí s vodou a přitahuje vlhkost ze vzduchu. Tvoří kostru každé molekuly tuku: když se tuk zmýdelní, glycerol se uvolní. Proto vzniká jako vedlejší produkt mýdláren. Ve hře se z něj dá v plameni udělat jen oxid uhličitý a voda.",
+      "en": "Glycerol is a colourless, thick and sweet liquid that mixes well with water and pulls moisture from the air. It forms the backbone of every fat molecule: when fat is saponified, glycerol is set free. That is why soap works make it as a by-product. In the game a flame turns it only into carbon dioxide and water."
+    },
+    "where": {
+      "cs": "V krémech na ruce, v zubních pastách, v náplních do elektronických cigaret a jako přísada E 422 v potravinách.",
+      "en": "In hand creams, toothpastes, e-cigarette liquids and as the food additive E 422."
+    },
+    "related": [
+      "spell.mydlo",
+      "sub.c18h35nao2"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.ch3cooc2h5",
+    "type": "substance",
+    "substance": "ch3cooc2h5",
+    "kid_name": {
+      "cs": "ovocná vůně",
+      "en": "fruity smell"
+    },
+    "name": {
+      "cs": "ethylacetát",
+      "en": "ethyl acetate"
+    },
+    "hint": {
+      "cs": "Kyselina a líh se spojí a voní jako hruškové bonbóny.",
+      "en": "An acid and spirit join and smell like pear drops."
+    },
+    "about": {
+      "cs": "Ethylacetát je bezbarvá, snadno hořlavá kapalina s ovocnou vůní. Patří mezi estery, látky, které vznikají spojením kyseliny s alkoholem a odštěpením vody. Estery dávají vůni ovoci a květinám. Ethylacetát rozpouští laky a lepidla a rychle se odpařuje.",
+      "en": "Ethyl acetate is a colourless, highly flammable liquid with a fruity smell. It is an ester, a substance formed when an acid joins an alcohol and water splits off. Esters give fruit and flowers their scent. Ethyl acetate dissolves varnishes and glues and evaporates quickly."
+    },
+    "where": {
+      "cs": "V odlakovačích na nehty, v lepidlech a jako vůně v bonbónech. Malé množství vzniká i ve víně.",
+      "en": "In nail polish removers, in glues and as a flavour in sweets. Small amounts also form in wine."
+    },
+    "related": [
+      "spell.ovocna_vune",
+      "sub.ch3cooh",
+      "sub.c2h5oh"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.ch4",
+    "type": "substance",
+    "substance": "ch4",
+    "kid_name": {
+      "cs": "zemní plyn",
+      "en": "natural gas"
+    },
+    "name": {
+      "cs": "methan",
+      "en": "methane"
+    },
+    "hint": {
+      "cs": "Nejjednodušší látka z uhlíku a vodíku. Hoří modrým plamenem v plynovém sporáku.",
+      "en": "The simplest substance made of carbon and hydrogen. It burns with a blue flame in a gas cooker."
+    },
+    "about": {
+      "cs": "Methan je bezbarvý plyn bez zápachu a hlavní složka zemního plynu. Plyn ve sporáku voní jen proto, že se do něj přidává páchnoucí látka, aby se poznal únik. Methan vzniká i v bažinách a v žaludcích krav. Ve vzduchu zadržuje teplo mnohem silněji než oxid uhličitý. Na Marsu se dá vyrobit Sabatierovou reakcí a sloužit jako raketové palivo.",
+      "en": "Methane is a colourless, odourless gas and the main part of natural gas. Cooker gas only smells because a stinky substance is added so that leaks are noticed. Methane also forms in swamps and in the stomachs of cows. In the air it traps heat much more strongly than carbon dioxide. On Mars it can be made by the Sabatier reaction and used as rocket fuel."
+    },
+    "where": {
+      "cs": "V plynových sporácích a kotlích, v bioplynových stanicích a v nových raketách, které létají na methan a kyslík.",
+      "en": "In gas cookers and boilers, in biogas plants and in new rockets that fly on methane and oxygen."
+    },
+    "related": [
+      "spell.horeni_methanu",
+      "spell.sabatier",
+      "spell.vodik_z_plynu"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.benzin",
+    "type": "substance",
+    "substance": "mat.benzin",
+    "kid_name": {
+      "cs": "palivo do aut",
+      "en": "car fuel"
+    },
+    "name": {
+      "cs": "benzín",
+      "en": "petrol"
+    },
+    "hint": {
+      "cs": "Lehká část ropy, která se snadno odpaří a ještě snadněji hoří.",
+      "en": "The light part of crude oil that evaporates easily and burns even more easily."
+    },
+    "about": {
+      "cs": "Benzín je směs mnoha uhlovodíků s krátkými řetězci, zhruba od pěti do dvanácti uhlíků. Je to čirá, těkavá a velmi hořlavá kapalina. Vzniká destilací ropy a krakováním těžších frakcí. Kromě paliva je i surovinou: krakováním se z něj vyrábí ethen pro plasty.",
+      "en": "Petrol is a mixture of many hydrocarbons with short chains, roughly five to twelve carbons. It is a clear, volatile and highly flammable liquid. It comes from distilling crude oil and from cracking heavier fractions. Besides being a fuel it is a raw material: cracking turns it into ethene for plastics."
+    },
+    "where": {
+      "cs": "V nádržích aut a motorek, v sekačkách na trávu a v petrochemii jako surovina.",
+      "en": "In the tanks of cars and motorbikes, in lawnmowers and in petrochemistry as a raw material."
+    },
+    "related": [
+      "proc.destilace_ropy",
+      "proc.krakovani",
+      "spell.rodina_horeni"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.asfalt",
+    "type": "substance",
+    "substance": "mat.asfalt",
+    "kid_name": {
+      "cs": "černé lepidlo silnic",
+      "en": "the black glue of roads"
+    },
+    "name": {
+      "cs": "asfalt",
+      "en": "bitumen"
+    },
+    "hint": {
+      "cs": "Nejtěžší zbytek ropy. Když se zahřeje, je měkký a lepí kamínky dohromady.",
+      "en": "The heaviest leftover of crude oil. Warm, it is soft and glues little stones together."
+    },
+    "about": {
+      "cs": "Asfalt je černá, lepkavá směs nejdelších molekul z ropy, které se při destilaci neodpaří. V teple měkne a v chladu tuhne. Silnice nejsou z čistého asfaltu: asfaltový beton je hlavně štěrk a písek a asfalt je jen spojuje, tvoří asi dvacetinu směsi. Asfalt se vyskytuje i v přírodě, v asfaltových jezerech.",
+      "en": "Bitumen is a black, sticky mixture of the longest molecules in crude oil, the ones that do not evaporate when it is distilled. It softens when warm and sets when cold. Roads are not pure bitumen: asphalt concrete is mostly gravel and sand, and bitumen only binds them, making up about a twentieth of the mix. Bitumen also occurs in nature, in pitch lakes."
+    },
+    "where": {
+      "cs": "Na silnicích a chodnících, na střechách jako lepenka a jako izolace proti vodě.",
+      "en": "On roads and pavements, on roofs as roofing felt and as waterproofing."
+    },
+    "related": [
+      "proc.destilace_ropy",
+      "mach.distillation_column"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.polyethylen",
+    "type": "substance",
+    "substance": "mat.polyethylen",
+    "kid_name": {
+      "cs": "nejčastější plast",
+      "en": "the most common plastic"
+    },
+    "name": {
+      "cs": "polyethylen",
+      "en": "polyethylene"
+    },
+    "hint": {
+      "cs": "Obří řetěz z malých molekul plynu. Je lehčí než voda.",
+      "en": "A giant chain of small gas molecules. It is lighter than water."
+    },
+    "about": {
+      "cs": "Polyethylen je plast z dlouhých řetězců ethenu. Je ohebný, nepropouští vodu, odolává kyselinám a je lehčí než voda, takže plave. Je to nejrozšířenější plast na světě. V přírodě se rozkládá stovky let, a proto patří do žlutého kontejneru a k recyklaci, ne do lesa ani do moře.",
+      "en": "Polyethylene is a plastic made of long ethene chains. It is bendy, waterproof, resists acids and is lighter than water, so it floats. It is the most common plastic in the world. In nature it takes hundreds of years to break down, which is why it belongs in the yellow bin and in recycling, not in the woods or the sea."
+    },
+    "where": {
+      "cs": "V sáčcích, fóliích, kanystrech, hračkách, trubkách a lahvičkách od šampónu.",
+      "en": "In bags, film, canisters, toys, pipes and shampoo bottles."
+    },
+    "related": [
+      "proc.polymerace",
+      "proc.recyklace",
+      "sub.c2h4"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "sub.pet",
+    "type": "substance",
+    "substance": "mat.pet",
+    "kid_name": {
+      "cs": "plast z lahví",
+      "en": "bottle plastic"
+    },
+    "name": {
+      "cs": "PET",
+      "en": "PET"
+    },
+    "hint": {
+      "cs": "Průhledný plast z lahví od vody. Ve vodě na rozdíl od polyethylenu klesne.",
+      "en": "The clear plastic of water bottles. Unlike polyethylene, it sinks in water."
+    },
+    "about": {
+      "cs": "PET (polyethylentereftalát) je pevný a průhledný plast. Je těžší než voda, a proto se při recyklaci dá oddělit od polyethylenu, který plave. Z recyklovaného PET se vyrábějí nové lahve, ale také vlákna do fleecových mikin, koberců a výplní spacáků.",
+      "en": "PET (polyethylene terephthalate) is a strong, clear plastic. It is heavier than water, so recycling can separate it from polyethylene, which floats. Recycled PET becomes new bottles, but also fibres for fleece jackets, carpets and sleeping-bag fillings."
+    },
+    "where": {
+      "cs": "V lahvích od vody a limonád, v obalech na potraviny a ve fleecových mikinách.",
+      "en": "In water and soft-drink bottles, in food packaging and in fleece jackets."
+    },
+    "related": [
+      "proc.recyklace",
+      "sub.polyethylen"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "concept.mars",
+    "type": "concept",
+    "kid_name": {
+      "cs": "Rezavá planeta",
+      "en": "The rusty planet"
+    },
+    "name": {
+      "cs": "Chemie Marsu",
+      "en": "Chemistry of Mars"
+    },
+    "hint": {
+      "cs": "Proč je Mars červený? Zkus spálit železnou vatu a podívej se, co z železa zbude.",
+      "en": "Why is Mars red? Burn some steel wool and look at what is left of the iron."
+    },
+    "about": {
+      "cs": "Mars je červený, protože jeho prach a kameny obsahují oxidy železa, něco jako rez. Atmosféra je asi ze 95 % z oxidu uhličitého a je velmi řídká, tlak je méně než setina toho pozemského. Průměrná teplota je kolem −60 °C. Na pólech leží čepičky z vodního ledu a v zimě i ze zmrzlého oxidu uhličitého, suchého ledu. Roku 2021 přístroj MOXIE na vozítku Perseverance poprvé vyrobil kyslík přímo z marsovského vzduchu.",
+      "en": "Mars is red because its dust and rocks contain iron oxides, something like rust. Its atmosphere is about 95 % carbon dioxide and very thin, with less than a hundredth of Earth’s pressure. The average temperature is around −60 °C. The poles have caps of water ice, and in winter also of frozen carbon dioxide, dry ice. In 2021 the MOXIE instrument on the Perseverance rover made oxygen straight from Martian air for the first time."
+    },
+    "where": {
+      "cs": "Na Marsu jezdí vozítka Curiosity a Perseverance a zkoumají jeho kameny. Na Zemi se stejná rez tvoří na starém železe.",
+      "en": "The Curiosity and Perseverance rovers drive on Mars and study its rocks. On Earth, the same rust forms on old iron."
+    },
+    "simplification": {
+      "cs": "Ve hře je led na mapě rovnou zdrojem vody a sběrač vzduchu dává čistý oxid uhličitý.",
+      "en": "In the game the ice on the map is a direct source of water and the air collector gives pure carbon dioxide."
+    },
+    "related": [
+      "concept.isru",
+      "spell.horeni_zeleza",
+      "sub.co2",
+      "sub.fe3o4"
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "concept.isru",
+    "type": "concept",
+    "kid_name": {
+      "cs": "Žít z toho, co je na místě",
+      "en": "Living off the land"
+    },
+    "name": {
+      "cs": "Využití místních zdrojů",
+      "en": "In-situ resource utilisation"
+    },
+    "hint": {
+      "cs": "Na Mars se nedá přivézt všechno. Co se dá vyrobit z ledu a vzduchu, který tam už je?",
+      "en": "You cannot bring everything to Mars. What can you make from the ice and air that are already there?"
+    },
+    "about": {
+      "cs": "Každý kilogram, který raketa veze ze Země, je velmi drahý. Proto vědci plánují vyrábět potřebné věci přímo na Marsu. Z ledu se roztavením získá voda na pití. Elektrolýzou se voda rozdělí na vodík a kyslík na dýchání. Vodík s oxidem uhličitým ze vzduchu dá Sabatierovou reakcí methan a vodu. Methan s kyslíkem pak může pohánět raketu na cestu zpátky domů.",
+      "en": "Every kilogram a rocket carries from Earth is very expensive. So scientists plan to make what they need right on Mars. Melting ice gives drinking water. Electrolysis splits water into hydrogen and into oxygen for breathing. Hydrogen with carbon dioxide from the air gives methane and water by the Sabatier reaction. Methane with oxygen can then power a rocket for the trip back home."
+    },
+    "where": {
+      "cs": "Na Mezinárodní vesmírné stanici se kyslík vyrábí elektrolýzou vody a zařízení se Sabatierovou reakcí z vydechnutého oxidu uhličitého získává zpět vodu.",
+      "en": "On the International Space Station, oxygen is made by electrolysing water, and a Sabatier unit turns exhaled carbon dioxide back into water."
+    },
+    "related": [
+      "concept.mars",
+      "spell.sabatier",
+      "spell.elektrolyza_vody",
+      "mach.fuel_cell"
     ],
     "reviewed": false
   }

@@ -4,6 +4,17 @@ import 'content_models.dart';
 import 'lab_reach.dart';
 import 'loader.dart';
 
+/// What one map's factory reaches on its own (§5.10: biomes are separate
+/// factories; LAB, Lexikon and blueprints are shared).
+class MapReach {
+  MapReach(this.map);
+  final FactoryMap map;
+  final Set<String> unlocks = {};
+  final List<String> done = [];
+  final Set<String> makes = {};
+  final Set<String> recipes = {};
+}
+
 /// The unlock graph of the whole game (validator §11.6): plays Factory and
 /// LAB together from the start state until nothing new opens.
 ///
@@ -46,19 +57,33 @@ class GameReach {
   /// Experiments whose bottles are all on the shelf.
   final Set<String> experiments = {};
 
+  /// Per map (biome): what its own factory unlocked and makes.
+  final Map<String, MapReach> maps = {};
+
   factory GameReach.of(ChemContent c) {
-    final g = GameReach._(c)..unlocks.addAll(c.factory.startUnlocks);
+    final g = GameReach._(c);
+    for (final m in c.factory.maps.values) {
+      g.maps[m.id] = MapReach(m)..unlocks.addAll(c.factory.startUnlocksOf(m.id));
+    }
     var changed = true;
     while (changed) {
       final before = g._size;
-      g._factory();
-      g._contracts();
+      for (final r in g.maps.values) {
+        if (!g.mapOpen(r.map)) continue;
+        g._factory(r);
+        g._contracts(r);
+      }
+      g._merge();
       g._lab();
       changed = g._size != before;
     }
     g._cards();
     return g;
   }
+
+  /// A biome opens with its unlock from any factory (`map.mars`).
+  bool mapOpen(FactoryMap m) =>
+      m.unlock == null || maps.values.any((r) => r.unlocks.contains(m.unlock));
 
   int get _size =>
       unlocks.length +
@@ -68,31 +93,42 @@ class GameReach {
       tools.length +
       contractsDone.length;
 
-  void _factory() {
-    final f = c.factory;
+  void _merge() {
+    for (final r in maps.values) {
+      unlocks.addAll(r.unlocks);
+      factoryMakes.addAll(r.makes);
+      recipes.addAll(r.recipes);
+      for (final k in r.done) {
+        if (!contractsDone.contains(k)) contractsDone.add(k);
+      }
+    }
+  }
+
+  void _factory(MapReach r) {
+    final map = r.map;
+    bool inPlot(int x, int y) => map.plots.any(
+      (p) => (p.unlock == null || r.unlocks.contains(p.unlock)) && x < p.width && y < p.height,
+    );
     for (final m in c.machines.values) {
-      if (!unlocks.contains(m.id)) continue;
+      if (!r.unlocks.contains(m.id)) continue;
       final e = m.extract;
       if (e == null) continue;
-      if (e.what != 'deposit') {
-        factoryMakes.add(e.what);
+      if (e.what != 'deposit' && e.what != 'soil') {
+        r.makes.add(map.extract[m.id] ?? e.what);
         continue;
       }
-      for (final map in f.maps.values) {
-        for (var y = 0; y < map.height; y++) {
-          for (var x = 0; x < map.width; x++) {
-            final t = map.rows[y][x];
-            final sub = map.deposits[t];
-            if (sub == null) continue;
+      for (var y = 0; y < map.height; y++) {
+        for (var x = 0; x < map.width; x++) {
+          final t = map.rows[y][x];
+          final String? sub;
+          if (e.what == 'soil') {
+            sub = map.soils[t];
+          } else {
             final need = map.depositUnlocks[t];
-            if (need != null && !unlocks.contains(need)) continue;
-            final inPlot = map.plots.any(
-              (p) =>
-                  (p.unlock == null || unlocks.contains(p.unlock)) && x < p.width && y < p.height,
-            );
-            if (!inPlot) continue;
-            factoryMakes.add(sub);
+            sub = need != null && !r.unlocks.contains(need) ? null : map.deposits[t];
           }
+          if (sub == null || !inPlot(x, y)) continue;
+          r.makes.add(sub);
         }
       }
     }
@@ -100,17 +136,18 @@ class GameReach {
     while (more) {
       more = false;
       for (final m in c.machines.values) {
-        if (!unlocks.contains(m.id)) continue;
-        for (final r in m.recipes) {
-          final io = _io(r);
+        if (!r.unlocks.contains(m.id)) continue;
+        for (final rec in m.recipes) {
+          if (!rec.onMap(map.id)) continue;
+          final io = _io(rec);
           if (io == null) continue;
           final (key, ins, outs, cats, x) = io;
-          if (recipes.contains(key)) continue;
-          if (x?.blueprint == m.id && !unlocks.contains('bp.${x!.id}')) continue;
-          if (!cats.every((k) => unlocks.contains('cat.$k'))) continue;
-          if (!ins.every(factoryMakes.contains)) continue;
-          recipes.add(key);
-          factoryMakes.addAll(outs);
+          if (r.recipes.contains(key)) continue;
+          if (x?.blueprint == m.id && !r.unlocks.contains('bp.${x!.id}')) continue;
+          if (!cats.every((k) => r.unlocks.contains('cat.$k'))) continue;
+          if (!ins.every(r.makes.contains)) continue;
+          r.recipes.add(key);
+          r.makes.addAll(outs);
           more = true;
         }
       }
@@ -132,20 +169,18 @@ class GameReach {
         : (x.id, left, right, x.conditions.catalysts, x);
   }
 
-  bool _chapterOpen(int chapter) =>
-      chapter <= 1 ||
-      unlocks.contains('chapter.$chapter') ||
-      c.factory.contracts
-          .where((k) => k.chapter < chapter)
-          .every((k) => contractsDone.contains(k.id));
-
-  void _contracts() {
-    for (final k in c.factory.contracts) {
-      if (contractsDone.contains(k.id)) continue;
-      if (!_chapterOpen(k.chapter)) break; // contracts come in order
-      if (!k.wants.keys.every(factoryMakes.contains)) break;
-      contractsDone.add(k.id);
-      unlocks.addAll(k.unlock);
+  void _contracts(MapReach r) {
+    final list = c.factory.contractsOf(r.map.id);
+    bool chapterOpen(int chapter) =>
+        chapter <= 1 ||
+        r.unlocks.contains('chapter.$chapter') ||
+        list.where((k) => k.chapter < chapter).every((k) => r.done.contains(k.id));
+    for (final k in list) {
+      if (r.done.contains(k.id)) continue;
+      if (!chapterOpen(k.chapter)) break; // contracts come in order
+      if (!k.wants.keys.every(r.makes.contains)) break;
+      r.done.add(k.id);
+      r.unlocks.addAll(k.unlock);
     }
   }
 
@@ -159,13 +194,20 @@ class GameReach {
     lab = LabReach.of(c, bottles: bottles, tools: tools);
     for (final id in lab.reactions) {
       final x = c.reactions[id.split(':').first]!;
-      if (x.blueprint != null && !id.contains(':')) unlocks.add('bp.${x.id}');
+      if (x.blueprint != null && !id.contains(':')) {
+        for (final r in maps.values) {
+          r.unlocks.add('bp.${x.id}');
+        }
+        unlocks.add('bp.${x.id}');
+      }
     }
   }
 
   void _cards() {
     for (final x in c.experiments.values) {
-      if (x.bottles.every(bottles.contains) && x.equipment.every(tools.contains)) {
+      if (x.bottles.every(bottles.contains) &&
+          x.equipment.every(tools.contains) &&
+          (x.unlock == null || unlocks.contains(x.unlock))) {
         experiments.add(x.id);
       }
     }

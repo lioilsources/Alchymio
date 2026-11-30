@@ -7,4 +7,5 @@ export 'src/game_reach.dart';
 export 'src/unknown.dart';
 export 'src/lab_reach.dart';
 export 'src/loader.dart';
+export 'src/molecule.dart';
 export 'src/validator.dart';

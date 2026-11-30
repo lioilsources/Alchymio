@@ -63,7 +63,7 @@ final factoryControllerProvider = FutureProvider<FactoryController>((ref) async 
   final saved = lab.progress.factory;
   if (saved != null) {
     try {
-      f.state = FactoryState.fromJson(f.catalog, saved);
+      f.world = FactoryWorld.fromJson(f.catalog, saved);
     } catch (_) {
       // A broken map starts again; the LAB, Lexikon and journal stay.
     }
@@ -84,10 +84,18 @@ void linkLabAndFactory(LabController lab, FactoryController f) {
 /// Copies Factory progress into the LAB progress. Cheap: set unions only.
 void syncFromFactory(LabController lab, FactoryController f) {
   final p = lab.progress;
-  final s = f.state;
+  final w = f.world;
   final c = lab.content;
   var changed = false;
-  final fresh = s.samples.difference(p.samples);
+  final built = w.built, run = w.recipesRun;
+  for (final x in c.experiments.values) {
+    final u = x.unlock;
+    if (u != null && !p.unlocks.contains(u) && w.states.values.any((s) => s.unlocks.contains(u))) {
+      p.unlocks.add(u);
+      changed = true;
+    }
+  }
+  final fresh = w.samples.difference(p.samples);
   if (fresh.isNotEmpty) {
     p.samples.addAll(fresh);
     p.seen.addAll(fresh);
@@ -100,9 +108,9 @@ void syncFromFactory(LabController lab, FactoryController f) {
   for (final k in c.cards.values) {
     if (p.cards.contains(k.id)) continue;
     final open = switch (k.type) {
-      'machine' => s.built.contains(k.subject),
-      'spell' => k.rx.any((r) => s.recipesRun.contains(r) || s.recipesRun.contains('$r:reverse')),
-      'process' => k.process != null && s.recipesRun.contains(k.process),
+      'machine' => built.contains(k.subject),
+      'spell' => k.rx.any((r) => run.contains(r) || run.contains('$r:reverse')),
+      'process' => k.process != null && run.contains(k.process),
       _ => false,
     };
     if (open) {
@@ -115,7 +123,7 @@ void syncFromFactory(LabController lab, FactoryController f) {
 
 /// Puts the Factory into the progress before saving.
 void storeFactory(LabController lab, FactoryController f, DateTime now) {
-  lab.progress.factory = f.state.toJson();
+  lab.progress.factory = f.world.toJson();
   lab.progress.factorySavedAt = now;
 }
 
@@ -123,7 +131,7 @@ void storeFactory(LabController lab, FactoryController f, DateTime now) {
 Map<String, double> catchUpFactory(LabController lab, FactoryController f, DateTime now) {
   final at = lab.progress.factorySavedAt;
   if (at == null) return {};
-  final added = f.state.catchUp(now.difference(at).inSeconds);
+  final added = f.world.catchUp(now.difference(at).inSeconds);
   lab.progress.factorySavedAt = now;
   return added;
 }

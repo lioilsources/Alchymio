@@ -7,6 +7,8 @@ class FactoryNews {
   FactoryNews.bonus(this.coins) : kind = 'bonus', id = null;
   FactoryNews.blueprint(String rx) : kind = 'blueprint', id = rx, coins = 0;
   FactoryNews.bottle(String bottle) : kind = 'bottle', id = bottle, coins = 0;
+  FactoryNews.missed() : kind = 'missed', id = null, coins = 0;
+  FactoryNews.map(String map) : kind = 'map', id = map, coins = 0;
   final String kind;
   final String? id;
   final int coins;
@@ -29,12 +31,69 @@ class GuideStep {
 /// and the guide. Pure logic; widgets and the Flame view only read and call.
 class FactoryController extends ChangeNotifier {
   FactoryController(this.content, {FactoryState? state}) : catalog = FactoryCatalog(content) {
-    this.state = state ?? FactoryState(catalog, content.factory.maps.keys.first);
+    world = FactoryWorld(catalog);
+    if (state != null) this.state = state;
   }
 
   final ChemContent content;
   final FactoryCatalog catalog;
-  late FactoryState state;
+
+  /// Every map's factory (§5.10); one of them is on screen.
+  FactoryWorld get world => _world;
+  set world(FactoryWorld w) {
+    _world = w;
+    _missed = w.state.endlessMissed;
+    _maps = w.openMaps.length;
+  }
+
+  late FactoryWorld _world;
+  int _missed = 0;
+  int _maps = 1;
+
+  /// The factory on screen.
+  FactoryState get state => world.state;
+  set state(FactoryState s) {
+    world.states[s.mapId] = s;
+    world.active = s.mapId;
+  }
+
+  /// Goes to another map (biome); its factory starts on the first visit.
+  void enterMap(String map) {
+    if (map == world.active || !world.enter(map)) return;
+    _resetTools();
+    _missed = state.endlessMissed;
+    _changed();
+    notifyListeners();
+  }
+
+  /// "Nová fabrika" (§5.10): this map starts again with a lasting bonus.
+  bool newFactory() {
+    final s = world.newFactory(world.active);
+    if (s == null) return false;
+    _resetTools();
+    _missed = 0;
+    _changed();
+    notifyListeners();
+    return true;
+  }
+
+  void _resetTools() {
+    tool = FactoryTool.inspect;
+    selected = null;
+    inspected = null;
+    flows = false;
+  }
+
+  /// Watches what the simulation did on its own: a missed endless
+  /// contract, a biome that opened.
+  void _watch() {
+    final s = state;
+    if (s.endlessMissed > _missed) news.add(FactoryNews.missed());
+    _missed = s.endlessMissed;
+    final open = world.openMaps;
+    if (open.length > _maps) news.add(FactoryNews.map(open.last.id));
+    _maps = open.length;
+  }
 
   FactoryTool tool = FactoryTool.inspect;
 
@@ -68,7 +127,10 @@ class FactoryController extends ChangeNotifier {
       state.step();
       ran = true;
     }
-    if (ran) notifyListeners();
+    if (ran) {
+      _watch();
+      notifyListeners();
+    }
   }
 
   // ------------------------------------------------------------------ toolbar
@@ -78,7 +140,7 @@ class FactoryController extends ChangeNotifier {
     for (final p in content.factory.parts.values)
       if (p.kind != 'storage') p.id,
     for (final m in content.machines.values)
-      if (m.chapter <= content.releasedChapters) m.id,
+      if (m.chapter <= content.releasedChapters || unlocked(m.id)) m.id,
   ];
 
   bool unlocked(String def) => state.unlocks.contains(def);
@@ -238,6 +300,7 @@ class FactoryController extends ChangeNotifier {
     final ok = state.deliver(contract);
     if (ok) {
       if (state.lastBonus > 0) news.add(FactoryNews.bonus(state.lastBonus));
+      _watch();
       _changed();
     }
     notifyListeners();
@@ -253,8 +316,10 @@ class FactoryController extends ChangeNotifier {
   /// Recipes the released chapters can run at all (others stay hidden).
   late final Set<String> _playable = GameReach.of(content).recipes;
 
-  bool recipeShown(MachineEntity m, int index) =>
-      _playable.contains(catalog.machines[m.def]!.recipes[index].key);
+  bool recipeShown(MachineEntity m, int index) {
+    final r = catalog.machines[m.def]!.recipes[index];
+    return r.onMap(state.mapId) && _playable.contains(r.key);
+  }
 
   /// Whether recipe [index] of the inspected machine still waits for its
   /// LAB discovery (blueprint).
@@ -265,7 +330,7 @@ class FactoryController extends ChangeNotifier {
 
   /// A LAB discovery brings a blueprint (§14 M4).
   void blueprint(String rx) {
-    if (state.unlocks.add(FactoryState.blueprintUnlock(rx))) {
+    if (world.blueprint(rx)) {
       news.add(FactoryNews.blueprint(rx));
       _changed();
       notifyListeners();
@@ -317,7 +382,8 @@ class FactoryController extends ChangeNotifier {
   /// The next guide piece not built yet, or null once the first contract
   /// is done (the guide is only for the first minutes).
   GuideStep? get nextGuide {
-    if (state.contractsDone.isNotEmpty) return null;
+    if (state.contractsDone.isNotEmpty || state.generation > 0) return null;
+    if (state.mapId != content.factory.maps.keys.first) return null;
     for (final g in guide) {
       final e = state.at((g.x, g.y));
       if (e == null || e.def != g.def) return g;

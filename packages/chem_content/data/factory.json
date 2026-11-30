@@ -115,9 +115,9 @@
     "~~~~~..............#............................",
     "~~~~~.............................##............",
     "~~~~~...........................................",
-    "~~~~............................................",
-    "~~~~.......................##...................",
-    "~~~~........................#...................",
+    "~~~~....................................ooo.....",
+    "~~~~.......................##...........ooo.....",
+    "~~~~........................#...........ooo.....",
     "~~~~............................................",
     "~~~~~~..........................................",
     "~~~~~~..........................................",
@@ -129,9 +129,9 @@
     "~~~~......#...............mmm...................",
     "~~~~.................#....mmm...................",
     "~~~~......................mmm...................",
-    "~~~~............................................",
-    "~~~............##...............................",
-    "~~~.........................................#...",
+    "~~~~.............................www............",
+    "~~~............##................www............",
+    "~~~..............................www........#...",
     "~~~.........................................#...",
     "~~~~............................................",
     "~~~~............................................",
@@ -144,10 +144,10 @@
     "~~~~~...............pppp........................",
     "~~~~............................................",
     "~~~~..........................#.................",
-    "~~~~............................................",
-    "~~~~.....................................##.....",
-    "~~~~~...........................................",
-    "~~~~............................................",
+    "~~~~....ffffff..eeeeee..........................",
+    "~~~~....ffffff..eeeeee...................##.....",
+    "~~~~~...ffffff..eeeeee..........................",
+    "~~~~....ffffff..eeeeee..........................",
     "~~~~............................................"
    ],
    "deposits": {
@@ -158,7 +158,9 @@
     "h": "fe2o3",
     "b": "al2o3",
     "p": "sio2",
-    "g": "ch4"
+    "g": "ch4",
+    "o": "mat.ropa",
+    "w": "mat.plastovy_odpad"
    },
    "deposit_unlocks": {
     "c": "dep.uhli",
@@ -168,7 +170,9 @@
     "h": "dep.hematit",
     "b": "dep.bauxit",
     "p": "dep.pisek",
-    "g": "dep.plyn"
+    "g": "dep.plyn",
+    "o": "dep.ropa",
+    "w": "dep.skladka"
    },
    "storage_at": [
     11,
@@ -195,6 +199,104 @@
       48
      ]
     }
+   ],
+   "soils": {
+    "f": "c12h22o11",
+    "e": "c57h110o6"
+   }
+  },
+  {
+   "id": "map.mars",
+   "names": {
+    "cs": "Mars",
+    "en": "Mars"
+   },
+   "chapter": 9,
+   "unlock": "map.mars",
+   "look": "mars",
+   "rows": [
+    "~~~~~~~~........................",
+    "~~~~~~~~........................",
+    "~~~~~~~~........................",
+    "~~~~~~~~......##................",
+    "~~~~~~~~......#.................",
+    "~~~~~...........................",
+    "~~~~~...........................",
+    "~~~~~...........................",
+    "~~~~~.................##........",
+    "~~~....................#........",
+    "~~~.............................",
+    "~~~.............................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+    ".........##.....................",
+    "................................",
+    "................................",
+    "................................",
+    "..........................##....",
+    "...........................#....",
+    "................................",
+    ".....#..........................",
+    "..................#.............",
+    "................................",
+    "................................",
+    "................................"
+   ],
+   "deposits": {},
+   "deposit_unlocks": {},
+   "extract": {
+    "m.pump": "h2o",
+    "m.air_collector": "co2"
+   },
+   "storage_at": [
+    12,
+    12
+   ],
+   "plots": [
+    {
+     "size": [
+      32,
+      32
+     ]
+    }
+   ],
+   "start_coins": 2500,
+   "start_unlocks": [
+    "m.pump",
+    "m.air_collector",
+    "m.solar_panel",
+    "m.electrolyzer",
+    "m.chimney",
+    "p.belt",
+    "p.pipe",
+    "p.splitter",
+    "p.merger",
+    "p.sorter",
+    "p.bridge",
+    "p.tank",
+    "p.storage"
+   ],
+   "own_reactions": [
+    "rx.sabatier",
+    "rx.h2_o2",
+    "rx.fe_horeni",
+    "rx.c_horeni",
+    "rx.mg_hcl",
+    "rx.caco3_hcl"
+   ],
+   "own_cards": [
+    "concept.mars",
+    "concept.isru",
+    "mach.fuel_cell",
+    "spell.sabatier",
+    "spell.horeni_zeleza",
+    "spell.horeni_uhliku"
    ]
   }
  ],
@@ -422,6 +524,86 @@
     "en": "farmer"
    },
    "color": "#D4E157"
+  },
+  {
+   "id": "npc.cukrarka",
+   "names": {
+    "cs": "cukrářka",
+    "en": "confectioner"
+   },
+   "color": "#F48FB1"
+  },
+  {
+   "id": "npc.lekarnice",
+   "names": {
+    "cs": "lékárnice",
+    "en": "pharmacist"
+   },
+   "color": "#80CBC4"
+  },
+  {
+   "id": "npc.nakladacka",
+   "names": {
+    "cs": "kuchař z jídelny",
+    "en": "canteen cook"
+   },
+   "color": "#AED581"
+  },
+  {
+   "id": "npc.parfumerka",
+   "names": {
+    "cs": "parfumérka",
+    "en": "perfumer"
+   },
+   "color": "#CE93D8"
+  },
+  {
+   "id": "npc.silnicar",
+   "names": {
+    "cs": "silničář",
+    "en": "road builder"
+   },
+   "color": "#90A4AE"
+  },
+  {
+   "id": "npc.ovocnar",
+   "names": {
+    "cs": "ovocnářka",
+    "en": "fruit seller"
+   },
+   "color": "#FFD54F"
+  },
+  {
+   "id": "npc.hrackarka",
+   "names": {
+    "cs": "výrobce hraček",
+    "en": "toymaker"
+   },
+   "color": "#4FC3F7"
+  },
+  {
+   "id": "npc.ekolozka",
+   "names": {
+    "cs": "ekoložka",
+    "en": "ecologist"
+   },
+   "color": "#81C784"
+  },
+  {
+   "id": "npc.astronautka",
+   "names": {
+    "cs": "astronautka",
+    "en": "astronaut"
+   },
+   "color": "#FF8A65"
+  },
+  {
+   "id": "npc.pilotka",
+   "names": {
+    "cs": "pilotka rakety",
+    "en": "rocket pilot"
+   },
+   "color": "#FFB74D"
   }
  ],
  "contracts": [
@@ -896,9 +1078,270 @@
    "reward": {
     "coins": 1500,
     "unlock": [
-     "chapter.7"
+     "chapter.7",
+     "m.farm",
+     "m.fermentor",
+     "cat.mat.drozdi"
     ]
    }
+  },
+  {
+   "id": "c.k7.cukr",
+   "giver": "npc.cukrarka",
+   "chapter": 7,
+   "wants": [
+    {
+     "s": "c12h22o11",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 1500,
+    "unlock": []
+   }
+  },
+  {
+   "id": "c.k7.lih",
+   "giver": "npc.lekarnice",
+   "chapter": 7,
+   "wants": [
+    {
+     "s": "c2h5oh",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 1600,
+    "unlock": [
+     "cat.mat.octove_bakterie"
+    ]
+   }
+  },
+  {
+   "id": "c.k7.ocet",
+   "giver": "npc.nakladacka",
+   "chapter": 7,
+   "wants": [
+    {
+     "s": "ch3cooh",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 1600,
+    "unlock": [
+     "cat.h2so4"
+    ]
+   }
+  },
+  {
+   "id": "c.k7.vune",
+   "giver": "npc.parfumerka",
+   "chapter": 7,
+   "wants": [
+    {
+     "s": "ch3cooc2h5",
+     "n": 30
+    }
+   ],
+   "reward": {
+    "coins": 1800,
+    "unlock": []
+   }
+  },
+  {
+   "id": "c.k7.mydlo",
+   "giver": "npc.mydlar",
+   "chapter": 7,
+   "wants": [
+    {
+     "s": "c18h35nao2",
+     "n": 30
+    },
+    {
+     "s": "c3h8o3",
+     "n": 10
+    }
+   ],
+   "reward": {
+    "coins": 2000,
+    "unlock": [
+     "chapter.8",
+     "dep.ropa",
+     "m.distillation_column"
+    ]
+   }
+  },
+  {
+   "id": "c.k8.benzin",
+   "giver": "npc.autoservis",
+   "chapter": 8,
+   "wants": [
+    {
+     "s": "mat.benzin",
+     "n": 40
+    }
+   ],
+   "reward": {
+    "coins": 1800,
+    "unlock": [
+     "m.polymerization_reactor"
+    ]
+   }
+  },
+  {
+   "id": "c.k8.asfalt",
+   "giver": "npc.silnicar",
+   "chapter": 8,
+   "wants": [
+    {
+     "s": "mat.asfalt",
+     "n": 30
+    }
+   ],
+   "reward": {
+    "coins": 1800,
+    "unlock": []
+   }
+  },
+  {
+   "id": "c.k8.ethen",
+   "giver": "npc.ovocnar",
+   "chapter": 8,
+   "wants": [
+    {
+     "s": "c2h4",
+     "n": 30
+    }
+   ],
+   "reward": {
+    "coins": 2000,
+    "unlock": []
+   }
+  },
+  {
+   "id": "c.k8.polyethylen",
+   "giver": "npc.hrackarka",
+   "chapter": 8,
+   "wants": [
+    {
+     "s": "mat.polyethylen",
+     "n": 10
+    }
+   ],
+   "reward": {
+    "coins": 2500,
+    "unlock": [
+     "dep.skladka",
+     "m.recycler"
+    ]
+   }
+  },
+  {
+   "id": "c.k8.recyklace",
+   "giver": "npc.ekolozka",
+   "chapter": 8,
+   "wants": [
+    {
+     "s": "mat.pet",
+     "n": 20
+    }
+   ],
+   "reward": {
+    "coins": 3000,
+    "unlock": [
+     "map.mars"
+    ]
+   }
+  },
+  {
+   "id": "c.mars.voda",
+   "giver": "npc.astronautka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "h2o",
+     "n": 50
+    }
+   ],
+   "reward": {
+    "coins": 400,
+    "unlock": []
+   },
+   "map": "map.mars"
+  },
+  {
+   "id": "c.mars.kyslik",
+   "giver": "npc.astronautka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "o2",
+     "n": 60
+    }
+   ],
+   "reward": {
+    "coins": 600,
+    "unlock": [
+     "m.catalytic_reactor",
+     "cat.ni"
+    ]
+   },
+   "map": "map.mars"
+  },
+  {
+   "id": "c.mars.methan",
+   "giver": "npc.pilotka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "ch4",
+     "n": 60
+    }
+   ],
+   "reward": {
+    "coins": 900,
+    "unlock": [
+     "m.fuel_cell"
+    ]
+   },
+   "map": "map.mars"
+  },
+  {
+   "id": "c.mars.noc",
+   "giver": "npc.astronautka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "h2o",
+     "n": 120
+    }
+   ],
+   "reward": {
+    "coins": 900,
+    "unlock": []
+   },
+   "map": "map.mars"
+  },
+  {
+   "id": "c.mars.palivo",
+   "giver": "npc.pilotka",
+   "chapter": 1,
+   "wants": [
+    {
+     "s": "ch4",
+     "n": 100
+    },
+    {
+     "s": "o2",
+     "n": 200
+    }
+   ],
+   "reward": {
+    "coins": 1800,
+    "unlock": []
+   },
+   "map": "map.mars"
   }
  ]
 }

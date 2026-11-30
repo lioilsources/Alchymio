@@ -726,7 +726,7 @@ class _Catalog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final exps = controller.content.experiments.values.toList();
+    final exps = controller.content.experiments.values.where(controller.experimentOpen).toList();
     return Positioned.fill(
       child: ColoredBox(
         color: const Color(0xF0263238),

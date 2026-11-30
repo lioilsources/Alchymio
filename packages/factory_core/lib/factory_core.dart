@@ -3,6 +3,8 @@
 library;
 
 export 'src/catalog.dart';
+export 'src/endless.dart';
 export 'src/entities.dart';
 export 'src/geometry.dart';
 export 'src/state.dart';
+export 'src/world.dart';

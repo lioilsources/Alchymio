@@ -150,6 +150,9 @@ class LabController extends ChangeNotifier {
   bool onShelf(Reagent r) =>
       !r.later || (r.storage != null && progress.samples.contains(r.storage));
 
+  /// An experiment of a biome waits until that biome opens (§14 M6).
+  bool experimentOpen(Experiment x) => x.unlock == null || progress.unlocks.contains(x.unlock);
+
   Set<String> get shelfIds => {
     for (final r in content.reagents.values)
       if (onShelf(r)) r.id,
@@ -283,7 +286,7 @@ class LabController extends ChangeNotifier {
   /// The catalogue experiment that unlocks [cardId], if any.
   Experiment? experimentFor(String cardId) {
     for (final x in content.experiments.values) {
-      if (x.rewardCards.contains(cardId)) return x;
+      if (x.rewardCards.contains(cardId) && experimentOpen(x)) return x;
     }
     return null;
   }
@@ -369,6 +372,13 @@ class LabController extends ChangeNotifier {
     final hood = content.reactions[x.success.rx]?.conditions.hood ?? false;
     if (x.equipment.contains('eq.burner')) burnerX = hood ? 1460 : 1040;
     if (x.equipment.contains('eq.tripod')) tripod = true;
+    // Without a burner, vessels of a hood experiment start in the hood.
+    if (hood && burnerX == null) {
+      var i = 0;
+      for (final tv in vessels) {
+        tv.x = LabLayout.hoodLeft + 100 + 150.0 * i++;
+      }
+    }
     // Vessels that heat on the tripod start on it; tongs wait next to the flame.
     for (final tv in vessels) {
       if (burnerX == null) continue;

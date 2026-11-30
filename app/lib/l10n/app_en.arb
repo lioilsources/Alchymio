@@ -171,5 +171,17 @@
   "unknownSolvedToday": "Today's sample is solved. A new one comes tomorrow.",
   "testPaper": "Paper",
   "testFlame": "Flame",
-  "testDrop": "Add a drop: {name}"
+  "testDrop": "Add a drop: {name}",
+  "buildNeedsSoil": "A farm goes on a field.",
+  "endlessMissed": "The contract ran out. Here is a new one.",
+  "mapOpened": "A new map opened: {name}",
+  "mapsTitle": "Maps",
+  "newFactory": "New factory",
+  "newFactoryInfo": "You start this map again from the first contract. The Lexikon, LAB, shelf and Portfolio stay. Every contract then pays {n} % more coins.",
+  "newFactoryGo": "Start again",
+  "cancel": "Cancel",
+  "contractGreen": "You may let only {n} harmful packets up the chimney",
+  "contractSpeed": "{n} s left",
+  "sectionMolecule": "Molecule",
+  "moleculeTap": "Tap a ball to see which element it is."
 }

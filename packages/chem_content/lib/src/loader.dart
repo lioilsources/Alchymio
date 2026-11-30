@@ -4,6 +4,7 @@ import 'package:chem_core/chem_core.dart';
 
 import 'content_models.dart';
 import 'families.dart';
+import 'molecule.dart';
 import 'unknown.dart';
 
 /// One problem found while loading or validating content.
@@ -37,6 +38,7 @@ const contentFiles = [
   'forbidden.json',
   'families.json',
   'unknowns.json',
+  'molecules.json',
 ];
 
 /// All content, parsed. Malformed records are skipped and reported in
@@ -75,6 +77,9 @@ class ChemContent {
   final Map<String, Experiment> experiments = {};
   final Map<String, HomeGuide> homeGuides = {};
   FactoryData factory = FactoryData.empty();
+
+  /// Substance id → 2D drawing from PubChem (molecule viewer, §14 M6).
+  final Map<String, Molecule> molecules = {};
 
   /// Element symbol → names, in Z order.
   final Map<String, ElementInfo> elements = {};
@@ -175,6 +180,17 @@ class ChemContent {
       for (final e in (el['elements'] as List? ?? const [])) {
         final info = ElementInfo.fromJson((e as Map).cast<String, Object?>());
         elements[info.symbol] = info;
+      }
+    }
+    final mj = raw['molecules.json'];
+    if (mj is Map) {
+      for (final m in (mj['molecules'] as List? ?? const [])) {
+        try {
+          final mol = Molecule.fromJson((m as Map).cast<String, Object?>());
+          molecules[mol.id] = mol;
+        } catch (e) {
+          loadIssues.add(Issue('molecules.json', '${(m as Map?)?['id']}', e.toString()));
+        }
       }
     }
     final fj = raw['factory.json'];

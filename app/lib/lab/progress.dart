@@ -101,12 +101,15 @@ class ProgressStore {
   /// Experiments whose Big Show was played (DECISIONS §2.1).
   final Set<String> shows = {};
 
+  /// Factory unlocks some LAB experiments wait for (a biome: `map.mars`).
+  final Set<String> unlocks = {};
+
   /// Notation level 0–3 (§3); default 1.
   int notation = 1;
 
   final List<JournalEntry> journal = [];
 
-  /// The Factory map (`FactoryState.toJson`) and when it was saved, for
+  /// The Factory (`FactoryWorld.toJson`, every map) and when it was saved, for
   /// the offline catch-up (§5.11).
   Map<String, Object?>? factory;
   DateTime? factorySavedAt;
@@ -128,6 +131,7 @@ class ProgressStore {
     'seen': seen.toList()..sort(),
     'samples': samples.toList()..sort(),
     'shows': shows.toList()..sort(),
+    'unlocks': unlocks.toList()..sort(),
     'unknowns_solved': unknownsSolved.toList()..sort(),
     'notation': notation,
     'journal': [for (final e in journal) e.toJson()],
@@ -145,6 +149,7 @@ class ProgressStore {
     p.seen.addAll(((j['seen'] as List?) ?? const []).cast<String>());
     p.samples.addAll(((j['samples'] as List?) ?? const []).cast<String>());
     p.shows.addAll(((j['shows'] as List?) ?? const []).cast<String>());
+    p.unlocks.addAll(((j['unlocks'] as List?) ?? const []).cast<String>());
     p.unknownsSolved.addAll(((j['unknowns_solved'] as List?) ?? const []).cast<int>());
     p.notation = ((j['notation'] as int?) ?? 1).clamp(0, 3);
     p.factory = (j['factory'] as Map?)?.cast<String, Object?>();
