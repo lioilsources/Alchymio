@@ -104,6 +104,9 @@ class ProgressStore {
   /// Factory unlocks some LAB experiments wait for (a biome: `map.mars`).
   final Set<String> unlocks = {};
 
+  /// The full game was bought (§13). The store is asked again on Restore.
+  bool fullGame = false;
+
   /// Notation level 0–3 (§3); default 1.
   int notation = 1;
 
@@ -134,6 +137,7 @@ class ProgressStore {
     'unlocks': unlocks.toList()..sort(),
     'unknowns_solved': unknownsSolved.toList()..sort(),
     'notation': notation,
+    if (fullGame) 'full_game': true,
     'journal': [for (final e in journal) e.toJson()],
     'factory': ?factory,
     'factory_saved_at': ?factorySavedAt?.toIso8601String(),
@@ -152,6 +156,7 @@ class ProgressStore {
     p.unlocks.addAll(((j['unlocks'] as List?) ?? const []).cast<String>());
     p.unknownsSolved.addAll(((j['unknowns_solved'] as List?) ?? const []).cast<int>());
     p.notation = ((j['notation'] as int?) ?? 1).clamp(0, 3);
+    p.fullGame = j['full_game'] == true;
     p.factory = (j['factory'] as Map?)?.cast<String, Object?>();
     final at = j['factory_saved_at'] as String?;
     p.factorySavedAt = at == null ? null : DateTime.parse(at);

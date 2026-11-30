@@ -1,6 +1,7 @@
 /// ChemoMat content: JSON data, loader and validator (§10, §11).
 library;
 
+export 'src/changelog.dart';
 export 'src/content_models.dart';
 export 'src/families.dart';
 export 'src/game_reach.dart';

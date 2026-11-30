@@ -63,6 +63,10 @@ class FactoryState {
 
   final FactoryCatalog catalog;
   final String mapId;
+
+  /// The last chapter the player may play (§13: K1–K3 are free); null when
+  /// the whole game is bought. Not saved: it follows the purchase.
+  int? chapterLimit;
   final FactoryMap map;
 
   /// How many times this map was started again as a New factory (§5.10).
@@ -676,6 +680,7 @@ class FactoryState {
     final out = <Contract>[];
     for (final k in story) {
       if (contractsDone.contains(k.id)) continue;
+      if (chapterLimit != null && k.chapter > chapterLimit!) continue;
       if (k.chapter > 1 && !unlocks.contains('chapter.${k.chapter}') && !_chapterOpen(k.chapter)) {
         continue;
       }
@@ -687,6 +692,18 @@ class FactoryState {
       if (endless != null) out.add(endless!);
     }
     return out;
+  }
+
+  /// Every free contract is done and the story goes on in the full game.
+  bool get waitsForFullGame {
+    final limit = chapterLimit;
+    if (limit == null) return false;
+    var more = false;
+    for (final k in story) {
+      if (k.chapter <= limit && !contractsDone.contains(k.id)) return false;
+      if (k.chapter > limit && !contractsDone.contains(k.id)) more = true;
+    }
+    return more;
   }
 
   /// A chapter opens once every contract of the previous one is done.
@@ -705,6 +722,7 @@ class FactoryState {
         ? endless
         : story.where((c) => c.id == contractId).firstOrNull;
     if (k == null || contractsDone.contains(k.id) || !canDeliver(k)) return false;
+    if (chapterLimit != null && k.chapter > chapterLimit!) return false;
     k.wants.forEach((s, n) => storage[s] = (storage[s] ?? 0) - n);
     final coins = coinsFor(k);
     lastBonus = ecoScore >= ecoBonusFrom ? (coins * ecoBonusShare).round() : 0;

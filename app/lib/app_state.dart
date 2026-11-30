@@ -9,6 +9,7 @@ import 'package:path_provider/path_provider.dart';
 import 'factory/factory_controller.dart';
 import 'lab/lab_controller.dart';
 import 'lab/progress.dart';
+import 'store/free_tier.dart';
 
 /// All content, read from the chem_content package assets (no network, U7).
 final contentProvider = FutureProvider<ChemContent>((ref) async {
@@ -68,8 +69,14 @@ final factoryControllerProvider = FutureProvider<FactoryController>((ref) async 
       // A broken map starts again; the LAB, Lexikon and journal stay.
     }
   }
+  f.chapterLimit = lab.progress.fullGame ? null : FreeTier.chapters;
   linkLabAndFactory(lab, f);
   return f;
+});
+
+/// The changes of the content, newest first (Corrections screen, DECISIONS §2.4).
+final changelogProvider = FutureProvider<List<ChangelogEntry>>((ref) async {
+  return parseChangelog(await rootBundle.loadString('packages/chem_content/CONTENT_CHANGELOG.md'));
 });
 
 /// The bridge between LAB and Factory (§14 M4): discoveries send blueprints

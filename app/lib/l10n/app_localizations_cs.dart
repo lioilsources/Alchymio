@@ -579,4 +579,66 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get moleculeTap => 'Ťukni na kuličku a uvidíš, který je to prvek.';
+
+  @override
+  String get fullGame => 'Celá hra';
+
+  @override
+  String get fullGameOnly => 'V celé hře';
+
+  @override
+  String get fullGameStory => 'Další kapitoly Fabriky jsou v celé hře.';
+
+  @override
+  String get fullGameParents => 'Pro rodiče';
+
+  @override
+  String get fullGameIntro =>
+      'Zdarma jsou kapitoly 1–3 Fabriky, pokusy s jednou a dvěma hvězdami a jejich karty v Lexikonu. Jeden nákup odemkne zbytek natrvalo. Bez předplatného, bez reklam, appka nic neodesílá.';
+
+  @override
+  String fullGameChapters(int last, int n) {
+    return 'Fabrika: kapitoly 4–$last, dalších $n zakázek';
+  }
+
+  @override
+  String fullGameExperiments(int n) {
+    return '$n pokusů se třemi hvězdami';
+  }
+
+  @override
+  String get fullGameMars => 'Druhý svět Mars, nekonečné zakázky a Nová fabrika';
+
+  @override
+  String fullGameBuy(String price) {
+    return 'Koupit za $price';
+  }
+
+  @override
+  String get fullGameRestore => 'Obnovit nákup';
+
+  @override
+  String get fullGameOwned => 'Celá hra je odemčená. Děkujeme!';
+
+  @override
+  String get fullGameUnavailable =>
+      'Obchod teď není dostupný. Zkuste to později s připojením k internetu.';
+
+  @override
+  String get fullGameFailed => 'Nákup se nedokončil.';
+
+  @override
+  String get fullGameWaiting => 'Čeká se na obchod…';
+
+  @override
+  String get corrections => 'Opravy';
+
+  @override
+  String get correctionsIntro =>
+      'Co se v obsahu hry opravilo nebo přibylo. Chybu nahlásíte tlačítkem „Našel jsi chybu?“ na kartě.';
+
+  @override
+  String contentVersion(int n) {
+    return 'Verze obsahu $n';
+  }
 }

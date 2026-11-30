@@ -1196,6 +1196,108 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Ťukni na kuličku a uvidíš, který je to prvek.'**
   String get moleculeTap;
+
+  /// No description provided for @fullGame.
+  ///
+  /// In cs, this message translates to:
+  /// **'Celá hra'**
+  String get fullGame;
+
+  /// No description provided for @fullGameOnly.
+  ///
+  /// In cs, this message translates to:
+  /// **'V celé hře'**
+  String get fullGameOnly;
+
+  /// No description provided for @fullGameStory.
+  ///
+  /// In cs, this message translates to:
+  /// **'Další kapitoly Fabriky jsou v celé hře.'**
+  String get fullGameStory;
+
+  /// No description provided for @fullGameParents.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pro rodiče'**
+  String get fullGameParents;
+
+  /// No description provided for @fullGameIntro.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zdarma jsou kapitoly 1–3 Fabriky, pokusy s jednou a dvěma hvězdami a jejich karty v Lexikonu. Jeden nákup odemkne zbytek natrvalo. Bez předplatného, bez reklam, appka nic neodesílá.'**
+  String get fullGameIntro;
+
+  /// No description provided for @fullGameChapters.
+  ///
+  /// In cs, this message translates to:
+  /// **'Fabrika: kapitoly 4–{last}, dalších {n} zakázek'**
+  String fullGameChapters(int last, int n);
+
+  /// No description provided for @fullGameExperiments.
+  ///
+  /// In cs, this message translates to:
+  /// **'{n} pokusů se třemi hvězdami'**
+  String fullGameExperiments(int n);
+
+  /// No description provided for @fullGameMars.
+  ///
+  /// In cs, this message translates to:
+  /// **'Druhý svět Mars, nekonečné zakázky a Nová fabrika'**
+  String get fullGameMars;
+
+  /// No description provided for @fullGameBuy.
+  ///
+  /// In cs, this message translates to:
+  /// **'Koupit za {price}'**
+  String fullGameBuy(String price);
+
+  /// No description provided for @fullGameRestore.
+  ///
+  /// In cs, this message translates to:
+  /// **'Obnovit nákup'**
+  String get fullGameRestore;
+
+  /// No description provided for @fullGameOwned.
+  ///
+  /// In cs, this message translates to:
+  /// **'Celá hra je odemčená. Děkujeme!'**
+  String get fullGameOwned;
+
+  /// No description provided for @fullGameUnavailable.
+  ///
+  /// In cs, this message translates to:
+  /// **'Obchod teď není dostupný. Zkuste to později s připojením k internetu.'**
+  String get fullGameUnavailable;
+
+  /// No description provided for @fullGameFailed.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nákup se nedokončil.'**
+  String get fullGameFailed;
+
+  /// No description provided for @fullGameWaiting.
+  ///
+  /// In cs, this message translates to:
+  /// **'Čeká se na obchod…'**
+  String get fullGameWaiting;
+
+  /// No description provided for @corrections.
+  ///
+  /// In cs, this message translates to:
+  /// **'Opravy'**
+  String get corrections;
+
+  /// No description provided for @correctionsIntro.
+  ///
+  /// In cs, this message translates to:
+  /// **'Co se v obsahu hry opravilo nebo přibylo. Chybu nahlásíte tlačítkem „Našel jsi chybu?“ na kartě.'**
+  String get correctionsIntro;
+
+  /// No description provided for @contentVersion.
+  ///
+  /// In cs, this message translates to:
+  /// **'Verze obsahu {n}'**
+  String contentVersion(int n);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

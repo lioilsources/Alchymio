@@ -17,3 +17,4 @@ executables:
 flutter:
   assets:
     - data/
+    - CONTENT_CHANGELOG.md

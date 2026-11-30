@@ -329,6 +329,12 @@ class FactoryController extends ChangeNotifier {
   }
 
   /// A LAB discovery brings a blueprint (§14 M4).
+  /// The last free chapter (§13); null once the full game is bought.
+  set chapterLimit(int? v) {
+    world.chapterLimit = v;
+    notifyListeners();
+  }
+
   void blueprint(String rx) {
     if (world.blueprint(rx)) {
       news.add(FactoryNews.blueprint(rx));

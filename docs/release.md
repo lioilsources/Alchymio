@@ -14,15 +14,26 @@ Spouští ji tag `v*`; postup vydání popisuje skill `release-flutter`. Tyhle k
    - Privacy Policy URL: `https://lioilsources.github.io/Alchymio/privacy.html`
    - Support URL: `https://lioilsources.github.io/Alchymio/support.html`
    - Marketing URL: `https://olin.now/chemomat`
-   - Věková kategorie a dětská kategorie: rozhodnout před M7 podle aktuálních pravidel (plán §13).
-   - App Privacy: „Data Not Collected“ (appka nic neodesílá).
+   - Věk a dětská kategorie podle `docs/kids-category.md`: dotazník → 4+, doporučeno
+     Made for Kids, pásmo 9–11 (**nevratné**, rozhoduje Ol1n).
+   - Kategorie Education, vedlejší Games.
+   - App Privacy: „Data Not Collected“ (appka nic neodesílá; nákup vyřizuje Apple).
+4. Nákup v appce: Non-Consumable `com.ol1n.chemomat.pack.full`, cena USD 0,99 (ostatní měny
+   automaticky), název cs „Celá hra“ / en „Full game“, popis z `docs/store-listing.md`,
+   screenshot stránky Celá hra pro review. Přidat ho k první verzi, která jde do review.
+5. Sandbox tester (Users and Access → Sandbox) pro zkoušku nákupu v TestFlightu.
 
 ## Google Play
 
 1. Firemní účet, nová appka `com.ol1n.chemomat`, rovnou produkce.
 2. Upload keystore do `Distribution/Android/Alchymio/upload-keystore.jks`.
-3. Zásady ochrany soukromí: odkaz výše. Data safety: nic se nesbírá ani nesdílí.
-4. Cílová skupina zahrnuje děti → program Families; ověřit požadavky před M7.
+3. Zásady ochrany soukromí: odkaz výše. Data safety: nic se nesbírá ani nesdílí;
+   zaškrtnout „Committed to follow the Play Families Policy“.
+4. App content: Ads → bez reklam; Target audience 9–12 (podle `docs/kids-category.md`);
+   IARC dotazník pravdivě (chemie bez násilí).
+5. Monetize → In-app products: `com.ol1n.chemomat.pack.full`, USD 0,99, aktivní. Produkt jde
+   založit až po nahrání prvního buildu s billingem (stačí interní test).
+6. License testing: přidat testovací účet, ať nákup nic nestojí.
 
 ## Firebase App Distribution
 
@@ -37,5 +48,9 @@ Appka `com.ol1n.chemomat` pro iOS i Android v projektu Distribution.
 ## Lokalizované jméno appky
 
 - Android: `res/values/strings.xml` (Alchymio) a `res/values-cs/strings.xml` (ChemoMat).
-- iOS: `CFBundleDisplayName` je zatím jen Alchymio. České jméno potřebuje
-  `cs.lproj/InfoPlist.strings` přidaný do Xcode projektu (otevřený bod).
+- iOS: `en.lproj/InfoPlist.strings` (Alchymio) a `cs.lproj/InfoPlist.strings` (ChemoMat),
+  `CFBundleLocalizations` en + cs.
+
+## Texty do obchodů a screenshoty
+
+`docs/store-listing.md`; screenshoty dělá `app/test/store_shots_test.dart` (viz tamtéž).

@@ -4,6 +4,7 @@ import 'package:chem_content/chem_content.dart';
 import 'package:chem_core/chem_core.dart';
 import 'package:flutter/foundation.dart';
 
+import '../store/free_tier.dart';
 import 'progress.dart';
 import 'supply.dart';
 import 'tracker.dart';
@@ -153,6 +154,9 @@ class LabController extends ChangeNotifier {
   /// An experiment of a biome waits until that biome opens (§14 M6).
   bool experimentOpen(Experiment x) => x.unlock == null || progress.unlocks.contains(x.unlock);
 
+  /// An experiment of the full game while it is not bought (§13).
+  bool experimentPaid(Experiment x) => !progress.fullGame && !FreeTier.experimentFree(x);
+
   Set<String> get shelfIds => {
     for (final r in content.reagents.values)
       if (onShelf(r)) r.id,
@@ -286,7 +290,7 @@ class LabController extends ChangeNotifier {
   /// The catalogue experiment that unlocks [cardId], if any.
   Experiment? experimentFor(String cardId) {
     for (final x in content.experiments.values) {
-      if (x.rewardCards.contains(cardId) && experimentOpen(x)) return x;
+      if (x.rewardCards.contains(cardId) && experimentOpen(x) && !experimentPaid(x)) return x;
     }
     return null;
   }
@@ -519,6 +523,12 @@ class LabController extends ChangeNotifier {
   }
 
   /// Notation level 0–3 for every equation (§3).
+  /// The full game was bought: every experiment opens (§13).
+  void setFullGame() {
+    progress.fullGame = true;
+    notifyListeners();
+  }
+
   void setNotation(int level) {
     progress.notation = level.clamp(0, 3);
     notifyListeners();

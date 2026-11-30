@@ -183,5 +183,22 @@
   "contractGreen": "You may let only {n} harmful packets up the chimney",
   "contractSpeed": "{n} s left",
   "sectionMolecule": "Molecule",
-  "moleculeTap": "Tap a ball to see which element it is."
+  "moleculeTap": "Tap a ball to see which element it is.",
+  "fullGame": "Full game",
+  "fullGameOnly": "In the full game",
+  "fullGameStory": "More Factory chapters are in the full game.",
+  "fullGameParents": "For parents",
+  "fullGameIntro": "Chapters 1–3 of the Factory, the one- and two-star experiments and their Lexicon cards are free. One purchase unlocks the rest for good. No subscription, no ads, the app sends nothing.",
+  "fullGameChapters": "Factory: chapters 4–{last}, {n} more contracts",
+  "fullGameExperiments": "{n} three-star experiments",
+  "fullGameMars": "A second world, Mars; endless contracts and New factory",
+  "fullGameBuy": "Buy for {price}",
+  "fullGameRestore": "Restore purchase",
+  "fullGameOwned": "The full game is unlocked. Thank you!",
+  "fullGameUnavailable": "The store is not available now. Try again later with an internet connection.",
+  "fullGameFailed": "The purchase did not finish.",
+  "fullGameWaiting": "Waiting for the store…",
+  "corrections": "Corrections",
+  "correctionsIntro": "What was corrected or added to the game content (the list is in Czech). Report a mistake with “Did you find a mistake?” on a card.",
+  "contentVersion": "Content version {n}"
 }

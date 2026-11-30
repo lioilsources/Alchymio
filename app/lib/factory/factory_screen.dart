@@ -17,8 +17,17 @@ const minBuildZoom = 0.6;
 /// The Factory: the map in the middle, coins and energy on top, the
 /// toolbar below, contracts on the right, the inspector on the left.
 class FactoryScreen extends StatefulWidget {
-  const FactoryScreen({super.key, required this.controller, required this.notation, this.onLab});
+  const FactoryScreen({
+    super.key,
+    required this.controller,
+    required this.notation,
+    this.onLab,
+    this.onFullGame,
+  });
   final FactoryController controller;
+
+  /// Opens the full-game page (behind the parental gate, §13).
+  final VoidCallback? onFullGame;
 
   /// Notation level for recipe equations (§3).
   final int Function() notation;
@@ -146,7 +155,11 @@ class _FactoryScreenState extends State<FactoryScreen> {
                         );
                       },
                     ),
-                    Positioned(right: 8, top: 8, child: _Contracts(controller: c)),
+                    Positioned(
+                      right: 8,
+                      top: 8,
+                      child: _Contracts(controller: c, onFullGame: widget.onFullGame),
+                    ),
                     if (c.inspectedEntity != null)
                       Positioned(
                         left: 8,
@@ -472,8 +485,9 @@ Future<void> _confirmNewFactory(BuildContext context, FactoryController c) async
 // ------------------------------------------------------------------ contracts
 
 class _Contracts extends StatelessWidget {
-  const _Contracts({required this.controller});
+  const _Contracts({required this.controller, this.onFullGame});
   final FactoryController controller;
+  final VoidCallback? onFullGame;
 
   @override
   Widget build(BuildContext context) {
@@ -485,6 +499,38 @@ class _Contracts extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
+        // The free story is over: no pressure, one quiet card (§13, U5).
+        if (s.waitsForFullGame)
+          Container(
+            width: 250,
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              color: const Color(0xEE37474F),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    const Icon(Icons.lock, color: Colors.white70),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l.fullGameStory,
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800),
+                      ),
+                    ),
+                  ],
+                ),
+                if (onFullGame != null)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(onPressed: onFullGame, child: Text(l.fullGameParents)),
+                  ),
+              ],
+            ),
+          ),
         for (final k in open)
           Container(
             width: 250,

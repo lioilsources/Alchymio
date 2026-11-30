@@ -256,5 +256,53 @@
     }
   },
   "sectionMolecule": "Molekula",
-  "moleculeTap": "Ťukni na kuličku a uvidíš, který je to prvek."
+  "moleculeTap": "Ťukni na kuličku a uvidíš, který je to prvek.",
+  "fullGame": "Celá hra",
+  "fullGameOnly": "V celé hře",
+  "fullGameStory": "Další kapitoly Fabriky jsou v celé hře.",
+  "fullGameParents": "Pro rodiče",
+  "fullGameIntro": "Zdarma jsou kapitoly 1–3 Fabriky, pokusy s jednou a dvěma hvězdami a jejich karty v Lexikonu. Jeden nákup odemkne zbytek natrvalo. Bez předplatného, bez reklam, appka nic neodesílá.",
+  "fullGameChapters": "Fabrika: kapitoly 4–{last}, dalších {n} zakázek",
+  "@fullGameChapters": {
+    "placeholders": {
+      "last": {
+        "type": "int"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fullGameExperiments": "{n} pokusů se třemi hvězdami",
+  "@fullGameExperiments": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "fullGameMars": "Druhý svět Mars, nekonečné zakázky a Nová fabrika",
+  "fullGameBuy": "Koupit za {price}",
+  "@fullGameBuy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "fullGameRestore": "Obnovit nákup",
+  "fullGameOwned": "Celá hra je odemčená. Děkujeme!",
+  "fullGameUnavailable": "Obchod teď není dostupný. Zkuste to později s připojením k internetu.",
+  "fullGameFailed": "Nákup se nedokončil.",
+  "fullGameWaiting": "Čeká se na obchod…",
+  "corrections": "Opravy",
+  "correctionsIntro": "Co se v obsahu hry opravilo nebo přibylo. Chybu nahlásíte tlačítkem „Našel jsi chybu?“ na kartě.",
+  "contentVersion": "Verze obsahu {n}",
+  "@contentVersion": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  }
 }

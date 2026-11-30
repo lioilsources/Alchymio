@@ -27,6 +27,7 @@ Future<void> shot(String name) async {
 Widget wrap(Widget home, {Locale locale = const Locale('cs')}) => RepaintBoundary(
   key: _shotKey,
   child: MaterialApp(
+    debugShowCheckedModeBanner: false,
     locale: locale,
     theme: chemoTheme(),
     localizationsDelegates: const [

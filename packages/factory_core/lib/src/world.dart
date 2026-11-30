@@ -17,6 +17,17 @@ class FactoryWorld {
   final Map<String, FactoryState> states = {};
   late String active;
 
+  int? _chapterLimit;
+
+  /// The last free chapter for every factory; null once the game is bought.
+  int? get chapterLimit => _chapterLimit;
+  set chapterLimit(int? v) {
+    _chapterLimit = v;
+    for (final s in states.values) {
+      s.chapterLimit = v;
+    }
+  }
+
   FactoryData get data => catalog.data;
   FactoryState get state => states[active]!;
 
@@ -34,6 +45,7 @@ class FactoryWorld {
   bool enter(String map) {
     if (!isOpen(map)) return false;
     final s = states.putIfAbsent(map, () => FactoryState(catalog, map));
+    s.chapterLimit = _chapterLimit;
     s.unlocks.addAll(blueprints);
     active = map;
     return true;
@@ -62,7 +74,8 @@ class FactoryWorld {
   FactoryState? newFactory(String map) {
     final old = states[map];
     if (old == null || !old.storyDone) return null;
-    final s = FactoryState(catalog, map, generation: old.generation + 1);
+    final s = FactoryState(catalog, map, generation: old.generation + 1)
+      ..chapterLimit = _chapterLimit;
     s.delivered.addAll(old.delivered);
     old.medals.forEach((k, v) => s.medals[k] = {...v});
     s.samples.addAll(old.samples);
