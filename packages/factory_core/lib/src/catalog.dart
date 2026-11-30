@@ -20,7 +20,12 @@ class RecipeDef {
     this.heat = 0,
     this.reaction,
     this.reverse = false,
+    this.maps,
   });
+
+  /// Maps where the recipe exists; null = everywhere.
+  final List<String>? maps;
+  bool onMap(String map) => maps == null || maps!.contains(map);
 
   /// `rx.id`, `rx.id:reverse` or `pr.id`.
   final String key;
@@ -79,6 +84,7 @@ class FactoryCatalog {
         inputs: [for (final e in p.inputs.entries) Amount(e.key, e.value)],
         outputs: [for (final e in p.outputs.entries) Amount(e.key, e.value)],
         cycle: r.cycle,
+        maps: r.maps,
       );
     }
     final x = content.reactions[r.rx];
@@ -95,6 +101,7 @@ class FactoryCatalog {
       heat: rev ? (x.reverse?.heat ?? -x.heat) : x.heat,
       reaction: x,
       reverse: rev,
+      maps: r.maps,
     );
   }
 

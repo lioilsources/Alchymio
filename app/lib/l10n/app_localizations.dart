@@ -1124,6 +1124,78 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Kápni: {name}'**
   String testDrop(String name);
+
+  /// No description provided for @buildNeedsSoil.
+  ///
+  /// In cs, this message translates to:
+  /// **'Farma patří na pole.'**
+  String get buildNeedsSoil;
+
+  /// No description provided for @endlessMissed.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zakázka vypršela. Tady je nová.'**
+  String get endlessMissed;
+
+  /// No description provided for @mapOpened.
+  ///
+  /// In cs, this message translates to:
+  /// **'Otevřela se nová mapa: {name}'**
+  String mapOpened(String name);
+
+  /// No description provided for @mapsTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Mapy'**
+  String get mapsTitle;
+
+  /// No description provided for @newFactory.
+  ///
+  /// In cs, this message translates to:
+  /// **'Nová fabrika'**
+  String get newFactory;
+
+  /// No description provided for @newFactoryInfo.
+  ///
+  /// In cs, this message translates to:
+  /// **'Začneš tuhle mapu znovu od první zakázky. Lexikon, LAB, police i Portfolio zůstanou. Každá zakázka pak vynese o {n} % víc mincí.'**
+  String newFactoryInfo(int n);
+
+  /// No description provided for @newFactoryGo.
+  ///
+  /// In cs, this message translates to:
+  /// **'Začít znovu'**
+  String get newFactoryGo;
+
+  /// No description provided for @cancel.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zrušit'**
+  String get cancel;
+
+  /// No description provided for @contractGreen.
+  ///
+  /// In cs, this message translates to:
+  /// **'Do komína smíš pustit jen {n} škodlivých balíčků'**
+  String contractGreen(int n);
+
+  /// No description provided for @contractSpeed.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zbývá {n} s'**
+  String contractSpeed(int n);
+
+  /// No description provided for @sectionMolecule.
+  ///
+  /// In cs, this message translates to:
+  /// **'Molekula'**
+  String get sectionMolecule;
+
+  /// No description provided for @moleculeTap.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ťukni na kuličku a uvidíš, který je to prvek.'**
+  String get moleculeTap;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

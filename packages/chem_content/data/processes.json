@@ -95,5 +95,19 @@
     "nominal": true,
     "card": "proc.polymerace",
     "safety": "game_only"
+  },
+  {
+    "id": "pr.recyklace",
+    "type": "process",
+    "in": {
+      "mat.plastovy_odpad": 10
+    },
+    "out": {
+      "mat.polyethylen": 6,
+      "mat.pet": 4
+    },
+    "nominal": true,
+    "card": "proc.recyklace",
+    "safety": "game_only"
   }
 ]

@@ -143,11 +143,16 @@ class HomeGuide {
 
 /// A Factory recipe: a reaction (optionally in reverse) or a process.
 class Recipe {
-  Recipe({this.rx, this.process, this.reverse = false, required this.cycle});
+  Recipe({this.rx, this.process, this.reverse = false, required this.cycle, this.maps});
   final String? rx;
   final String? process;
   final bool reverse;
   final int cycle;
+
+  /// Maps (biomes) where this recipe exists; null = everywhere.
+  final List<String>? maps;
+
+  bool onMap(String map) => maps == null || maps!.contains(map);
 
   factory Recipe.fromJson(Map<String, Object?> j) {
     final rx = j['rx'] as String?;
@@ -160,6 +165,7 @@ class Recipe {
       process: process,
       reverse: j['dir'] == 'reverse',
       cycle: j['cycle'] as int? ?? 20,
+      maps: (j['maps'] as List?)?.cast<String>().toList(),
     );
   }
 }
@@ -222,11 +228,12 @@ class Machine {
 class Extract {
   Extract({required this.what, required this.perTick, this.on});
 
-  /// A substance/material id, or `deposit` (whatever lies under the drill).
+  /// A substance/material id, `deposit` (whatever lies under the drill) or
+  /// `soil` (whatever grows on the field under the farm).
   final String what;
   final double perTick;
 
-  /// `water`, `deposit` or null (anywhere on ground).
+  /// `water`, `deposit`, `soil` or null (anywhere on ground).
   final String? on;
 
   factory Extract.fromJson(Map<String, Object?> j) => Extract(
@@ -276,11 +283,40 @@ class FactoryMap {
     required this.depositUnlocks,
     required this.plots,
     required this.storageAt,
+    this.soils = const {},
+    this.extract = const {},
+    this.startCoins,
+    this.startUnlocks,
+    this.unlock,
+    this.look = 'earth',
+    this.ownReactions = const [],
+    this.ownCards = const [],
   });
   final String id;
   final L10n names;
   final int chapter;
   final List<String> rows;
+
+  /// Field tile letter → crop substance a farm grows there (§5.2).
+  final Map<String, String> soils;
+
+  /// Machine id → what it takes here instead of its usual material (on Mars
+  /// the pump melts ice into water, the air collector gets CO2).
+  final Map<String, String> extract;
+
+  /// A biome starts with its own coins and toolbar; null = the game's start.
+  final int? startCoins;
+  final Set<String>? startUnlocks;
+
+  /// Unlock that opens this map (`map.mars`); null for the first map.
+  final String? unlock;
+
+  /// How the map is drawn: `earth` or `mars`.
+  final String look;
+
+  /// Reactions and cards that come with this biome (§14 M6 acceptance).
+  final List<String> ownReactions;
+  final List<String> ownCards;
 
   /// Tile letter → substance id.
   final Map<String, String> deposits;
@@ -327,6 +363,14 @@ class FactoryMap {
                 ),
             ],
       storageAt: (at[0], at[1]),
+      soils: m('soils'),
+      extract: m('extract'),
+      startCoins: j['start_coins'] as int?,
+      startUnlocks: (j['start_unlocks'] as List?)?.cast<String>().toSet(),
+      unlock: j['unlock'] as String?,
+      look: j['look'] as String? ?? 'earth',
+      ownReactions: ((j['own_reactions'] as List?) ?? const []).cast<String>().toList(),
+      ownCards: ((j['own_cards'] as List?) ?? const []).cast<String>().toList(),
     );
   }
 }
@@ -351,15 +395,43 @@ class Contract {
     required this.wants,
     required this.coins,
     required this.unlock,
+    this.map,
+    this.kind = 'story',
+    this.ventLimit,
+    this.ticks,
   });
   final String id;
   final String giver;
   final int chapter;
 
+  /// Map whose factory takes the contract; null = the first map.
+  final String? map;
+
+  /// `story`, or for generated contracts (§5.10) `amount`, `combo`,
+  /// `green` (at most [ventLimit] harmful packets vented meanwhile) and
+  /// `speed` (done within [ticks]).
+  final String kind;
+  final double? ventLimit;
+  final int? ticks;
+
   /// Substance id → packets.
   final Map<String, int> wants;
   final int coins;
   final List<String> unlock;
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'giver': giver,
+    'chapter': chapter,
+    if (map != null) 'map': map,
+    if (kind != 'story') 'kind': kind,
+    if (ventLimit != null) 'vent_limit': ventLimit,
+    if (ticks != null) 'ticks': ticks,
+    'wants': [
+      for (final w in wants.entries) {'s': w.key, 'n': w.value},
+    ],
+    'reward': {'coins': coins, 'unlock': unlock},
+  };
 
   factory Contract.fromJson(Map<String, Object?> j) {
     final reward = (j['reward'] as Map).cast<String, Object?>();
@@ -372,6 +444,10 @@ class Contract {
       },
       coins: reward['coins'] as int? ?? 0,
       unlock: ((reward['unlock'] as List<Object?>?) ?? const []).cast<String>().toList(),
+      map: j['map'] as String?,
+      kind: j['kind'] as String? ?? 'story',
+      ventLimit: (j['vent_limit'] as num?)?.toDouble(),
+      ticks: j['ticks'] as int?,
     );
   }
 }
@@ -398,6 +474,19 @@ class FactoryData {
 
   /// In story order.
   final List<Contract> contracts;
+
+  /// The map a contract belongs to.
+  String mapOf(Contract k) => k.map ?? maps.keys.first;
+
+  /// Story contracts of one map, in order.
+  List<Contract> contractsOf(String map) => [
+    for (final k in contracts)
+      if (mapOf(k) == map) k,
+  ];
+
+  /// What a map starts with: its own coins and toolbar, or the game's.
+  int startCoinsOf(String map) => maps[map]?.startCoins ?? startCoins;
+  Set<String> startUnlocksOf(String map) => maps[map]?.startUnlocks ?? startUnlocks;
 
   static FactoryData empty() => FactoryData(
     startCoins: 0,
@@ -690,9 +779,13 @@ class Experiment {
     required this.homeReviewed,
     this.home,
     this.show = false,
+    this.unlock,
   });
   final String id;
   final int stars;
+
+  /// A Factory unlock the experiment waits for (a biome: `map.mars`).
+  final String? unlock;
 
   /// Has a Big Show (XXL) version, unlocked by the prediction star
   /// (DECISIONS §2.1). It never takes anything from the warehouse.
@@ -735,6 +828,7 @@ class Experiment {
       homeReviewed: j['home_reviewed'] as bool? ?? false,
       home: j['home'] as String?,
       show: j['show'] as bool? ?? false,
+      unlock: needs['unlock'] as String?,
     );
   }
 }

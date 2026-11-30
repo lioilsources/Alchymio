@@ -27,7 +27,7 @@ void main() {
     final r = validate(loadReal());
     expect(r.errors.map((e) => e.toString()), isEmpty);
     expect(r.reactionCount, 59);
-    expect(r.processCount, 7);
+    expect(r.processCount, 8);
   });
 
   test('h2 + o2 -> h2o fails on oxygen', () {

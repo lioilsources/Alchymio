@@ -4,11 +4,22 @@ import 'dart:math' as math;
 import 'package:chem_content/chem_content.dart';
 
 import 'catalog.dart';
+import 'endless.dart';
 import 'entities.dart';
 import 'geometry.dart';
 
 /// Why something cannot be built here.
-enum BuildCheck { ok, locked, noCoins, outOfPlot, blocked, needsWater, needsDeposit, unique }
+enum BuildCheck {
+  ok,
+  locked,
+  noCoins,
+  outOfPlot,
+  blocked,
+  needsWater,
+  needsDeposit,
+  needsSoil,
+  unique,
+}
 
 /// Ticks per second of the simulation (§5.1).
 const ticksPerSecond = 10;
@@ -37,12 +48,15 @@ const ecoBonusShare = 0.2;
 /// Offline production is capped at two hours (§5.11).
 const maxOfflineSeconds = 2 * 60 * 60;
 
+/// Each New factory adds this share to the coins of every contract (§5.10).
+const restartBonus = 0.25;
+
 /// The whole Factory of one map. Deterministic: no clock, no randomness;
 /// the same state and inputs always give the same result (§5.1).
 class FactoryState {
-  FactoryState(this.catalog, this.mapId) : map = catalog.data.maps[mapId]! {
-    coins = catalog.data.startCoins;
-    unlocks.addAll(catalog.data.startUnlocks);
+  FactoryState(this.catalog, this.mapId, {this.generation = 0}) : map = catalog.data.maps[mapId]! {
+    coins = catalog.data.startCoinsOf(mapId);
+    unlocks.addAll(catalog.data.startUnlocksOf(mapId));
     final (sx, sy) = map.storageAt;
     _add(Storage(_nextId++, 'p.storage', sx, sy));
   }
@@ -50,6 +64,19 @@ class FactoryState {
   final FactoryCatalog catalog;
   final String mapId;
   final FactoryMap map;
+
+  /// How many times this map was started again as a New factory (§5.10).
+  /// Every one adds [restartBonus] to the coins of each contract, for good.
+  final int generation;
+
+  /// Endless contracts after the story (§5.10), see `endless.dart`.
+  Contract? endless;
+  int endlessIndex = 0;
+  int endlessStart = 0;
+  double endlessVentAt = 0;
+
+  /// Endless contracts that ran out (time or vent limit) and were replaced.
+  int endlessMissed = 0;
 
   int tick = 0;
   int coins = 0;
@@ -128,6 +155,9 @@ class FactoryState {
   /// Tile letter: `.` ground, `~` water, `#` rock, or a deposit letter.
   String tile(Cell c) => map.rows[c.$2][c.$1];
 
+  /// Crop of a field tile (farm, §5.2).
+  String? soilAt(Cell c) => map.soils[tile(c)];
+
   /// Substance of a deposit tile, if it may be drilled now.
   String? depositAt(Cell c) {
     final t = tile(c);
@@ -196,7 +226,14 @@ class FactoryState {
 
   String? _extracted(MachineEntity m) {
     final e = catalog.machines[m.def]!.machine.extract!;
-    if (e.what != 'deposit') return e.what;
+    if (e.what == 'soil') {
+      for (final c in cellsOf(m)) {
+        final s = soilAt(c);
+        if (s != null) return s;
+      }
+      return null;
+    }
+    if (e.what != 'deposit') return map.extract[m.def] ?? e.what;
     for (final c in cellsOf(m)) {
       final s = depositAt(c);
       if (s != null) return s;
@@ -225,6 +262,7 @@ class FactoryState {
     if (on == 'deposit' && !cells.any((c) => depositAt(c) != null)) {
       return BuildCheck.needsDeposit;
     }
+    if (on == 'soil' && !cells.any((c) => soilAt(c) != null)) return BuildCheck.needsSoil;
     return BuildCheck.ok;
   }
 
@@ -238,8 +276,12 @@ class FactoryState {
     if (part == null) {
       e = MachineEntity(id, def, x, y, rot % 4);
       final d = catalog.machines[def]!;
-      if (d.recipes.length == 1 && !recipeLocked(d, d.recipes.first)) {
-        (e as MachineEntity).recipe = 0;
+      final here = [
+        for (var i = 0; i < d.recipes.length; i++)
+          if (d.recipes[i].onMap(mapId)) i,
+      ];
+      if (here.length == 1 && !recipeLocked(d, d.recipes[here.single])) {
+        (e as MachineEntity).recipe = here.single;
       }
       built.add(def);
     } else {
@@ -291,6 +333,7 @@ class FactoryState {
   /// A recipe whose reaction must first be discovered in the LAB: the
   /// blueprint (`bp.<rx>`) comes from the discovery (§14 M4).
   bool recipeLocked(MachineDef d, RecipeDef r) {
+    if (!r.onMap(mapId)) return true;
     final x = r.reaction;
     return x != null && x.blueprint == d.id && !unlocks.contains(blueprintUnlock(x.id));
   }
@@ -481,6 +524,13 @@ class FactoryState {
           _stepMachine(e, factor);
       }
     }
+    if (tick % 10 == 0) {
+      if (endless == null) {
+        ensureEndless();
+      } else {
+        _checkEndless();
+      }
+    }
     if (tick % _bucketTicks == 0) {
       _flow.add({});
       if (_flow.length > _buckets + 1) _flow.removeAt(0);
@@ -614,10 +664,17 @@ class FactoryState {
 
   // ------------------------------------------------------------------ contracts
 
-  /// Contracts not done yet whose chapter is open, at most [count].
+  /// Story contracts of this map, in order.
+  List<Contract> get story => data.contractsOf(mapId);
+
+  /// Every story contract of this map is done: endless ones follow.
+  bool get storyDone => story.every((k) => contractsDone.contains(k.id));
+
+  /// Contracts not done yet whose chapter is open, at most [count]; after
+  /// the story, the current endless contract (§5.10).
   List<Contract> openContracts({int count = 2}) {
     final out = <Contract>[];
-    for (final k in data.contracts) {
+    for (final k in story) {
       if (contractsDone.contains(k.id)) continue;
       if (k.chapter > 1 && !unlocks.contains('chapter.${k.chapter}') && !_chapterOpen(k.chapter)) {
         continue;
@@ -625,26 +682,66 @@ class FactoryState {
       out.add(k);
       if (out.length >= count) break;
     }
+    if (out.isEmpty && storyDone) {
+      ensureEndless();
+      if (endless != null) out.add(endless!);
+    }
     return out;
   }
 
   /// A chapter opens once every contract of the previous one is done.
   bool _chapterOpen(int chapter) =>
-      data.contracts.where((k) => k.chapter < chapter).every((k) => contractsDone.contains(k.id));
+      story.where((k) => k.chapter < chapter).every((k) => contractsDone.contains(k.id));
 
   bool canDeliver(Contract k) =>
       k.wants.entries.every((w) => (storage[w.key] ?? 0) >= w.value - 1e-9);
 
+  /// Coins of a contract with the New factory bonus.
+  int coinsFor(Contract k) => (k.coins * (1 + restartBonus * generation)).round();
+
   /// Hands the goods over: coins and unlocks (§5.9).
   bool deliver(String contractId) {
-    final k = data.contracts.where((c) => c.id == contractId).firstOrNull;
+    final k = contractId == endless?.id
+        ? endless
+        : story.where((c) => c.id == contractId).firstOrNull;
     if (k == null || contractsDone.contains(k.id) || !canDeliver(k)) return false;
     k.wants.forEach((s, n) => storage[s] = (storage[s] ?? 0) - n);
-    lastBonus = ecoScore >= ecoBonusFrom ? (k.coins * ecoBonusShare).round() : 0;
-    coins += k.coins + lastBonus;
-    contractsDone.add(k.id);
-    unlocks.addAll(k.unlock);
+    final coins = coinsFor(k);
+    lastBonus = ecoScore >= ecoBonusFrom ? (coins * ecoBonusShare).round() : 0;
+    this.coins += coins + lastBonus;
+    if (k == endless) {
+      endless = null;
+      endlessIndex++;
+      ensureEndless();
+    } else {
+      contractsDone.add(k.id);
+      unlocks.addAll(k.unlock);
+    }
     return true;
+  }
+
+  /// Makes the next endless contract once the story is done.
+  void ensureEndless() {
+    if (endless != null || !storyDone) return;
+    final k = makeEndless(this, endlessIndex);
+    if (k == null) return;
+    endless = k;
+    endlessStart = tick;
+    endlessVentAt = harmfulVented;
+  }
+
+  /// Green and speed contracts that can no longer be met are replaced by a
+  /// new one; nothing is lost but time (never a defeat, §5.7).
+  void _checkEndless() {
+    final k = endless;
+    if (k == null) return;
+    final late = k.ticks != null && tick - endlessStart > k.ticks!;
+    final dirty = k.ventLimit != null && harmfulVented - endlessVentAt > k.ventLimit! + 1e-9;
+    if (!late && !dirty) return;
+    endless = null;
+    endlessIndex++;
+    endlessMissed++;
+    ensureEndless();
   }
 
   /// Eco score 0–100: falls with every harmful packet vented (§5.7).
@@ -686,6 +783,12 @@ class FactoryState {
     return {
       'version': 1,
       'map': mapId,
+      'generation': generation,
+      if (endless != null) 'endless': endless!.toJson(),
+      'endless_index': endlessIndex,
+      'endless_start': endlessStart,
+      'endless_vent_at': endlessVentAt,
+      'endless_missed': endlessMissed,
       'tick': tick,
       'coins': coins,
       'next_id': _nextId,
@@ -705,7 +808,13 @@ class FactoryState {
   }
 
   factory FactoryState.fromJson(FactoryCatalog catalog, Map<String, Object?> j) {
-    final f = FactoryState(catalog, j['map'] as String);
+    final f = FactoryState(catalog, j['map'] as String, generation: j['generation'] as int? ?? 0);
+    final e = j['endless'];
+    if (e != null) f.endless = Contract.fromJson((e as Map).cast<String, Object?>());
+    f.endlessIndex = j['endless_index'] as int? ?? 0;
+    f.endlessStart = j['endless_start'] as int? ?? 0;
+    f.endlessVentAt = (j['endless_vent_at'] as num?)?.toDouble() ?? 0;
+    f.endlessMissed = j['endless_missed'] as int? ?? 0;
     f.entities.clear();
     f._occupied.clear();
     f.unlocks

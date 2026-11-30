@@ -79,12 +79,14 @@ class FactoryGame extends FlameGame {
     return ((p.dx / cellPx).floor(), (p.dy / cellPx).floor());
   }
 
-  bool _fitted = false;
+  String? _fitted;
 
-  /// First view: zoomed so building is possible, the warehouse in the middle.
+  /// First view of a map: zoomed so building is possible, the warehouse in
+  /// the middle. Again after a switch to another map.
   void fitOnce(Size view) {
-    if (_fitted || view.isEmpty) return;
-    _fitted = true;
+    final id = '${controller.state.mapId}/${controller.state.generation}';
+    if (_fitted == id || view.isEmpty) return;
+    _fitted = id;
     zoom = 0.8;
     final (sx, sy) = controller.state.map.storageAt;
     final centre = Offset((sx - 2.5) * cellPx, (sy - 2.0) * cellPx);
@@ -182,9 +184,12 @@ class _MapLayer extends Component {
 
   void _tiles(Canvas canvas) {
     final m = s.map;
-    final ground = Paint()..color = const Color(0xFF8BAF6A);
-    final water = Paint()..color = const Color(0xFF4F9FD8);
-    final rock = Paint()..color = const Color(0xFF7D7D7D);
+    final mars = m.look == 'mars';
+    // Mars: rusty dust, white polar ice instead of sea, dark rocks.
+    final ground = Paint()..color = mars ? const Color(0xFFC1663A) : const Color(0xFF8BAF6A);
+    final water = Paint()..color = mars ? const Color(0xFFE8F1F8) : const Color(0xFF4F9FD8);
+    final rock = Paint()..color = mars ? const Color(0xFF6D3B26) : const Color(0xFF7D7D7D);
+    final soil = Paint()..color = const Color(0xFF7A5A3A);
     final grid = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
@@ -193,11 +198,22 @@ class _MapLayer extends Component {
       for (var x = 0; x < m.width; x++) {
         final t = m.rows[y][x];
         final r = cellRect((x, y));
+        final crop = m.soils[t];
         canvas.drawRect(r, switch (t) {
           '~' => water,
           '#' => rock,
+          _ when crop != null => soil,
           _ => ground,
         });
+        if (crop != null) {
+          // Rows of plants: green beet leaves, yellow-flowering oilseed.
+          final leaf = Paint()
+            ..color = crop == 'c12h22o11' ? const Color(0xFF66BB6A) : const Color(0xFFFDD835);
+          for (var k = 0; k < 3; k++) {
+            canvas.drawCircle(r.topLeft + Offset(12.0 + k * 16, 16), 5, leaf);
+            canvas.drawCircle(r.topLeft + Offset(20.0 + k * 12, 40), 5, leaf);
+          }
+        }
         final dep = m.deposits[t];
         if (dep != null) {
           final col = color(dep);
@@ -212,7 +228,7 @@ class _MapLayer extends Component {
             canvas.drawRect(r, Paint()..color = const Color(0x66000000));
           }
         }
-        if (t == '~') {
+        if (t == '~' && !mars) {
           final wave = math.sin(game._time * 2 + x + y) * 3;
           canvas.drawLine(
             r.centerLeft + Offset(8, wave),

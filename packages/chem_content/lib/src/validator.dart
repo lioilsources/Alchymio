@@ -246,6 +246,67 @@ ValidationReport validate(ChemContent c) {
     r.notes.add('family pair left out: $p');
   }
 
+  // Molecule drawings (§14 M6): the atoms are exactly the formula.
+  c.molecules.forEach((id, m) {
+    final sub = c.substances[id];
+    if (sub == null) {
+      r.errors.add(Issue('molecules.json', id, 'unknown substance'));
+    } else if (Formula.hillKey(m.composition) != Formula.hillKey(sub.formula.composition)) {
+      r.errors.add(
+        Issue(
+          'molecules.json',
+          id,
+          'atoms ${Formula.hillKey(m.composition)} differ from ${sub.formula.text}',
+        ),
+      );
+    }
+    for (final b in m.bonds) {
+      if (b.a >= m.atoms.length || b.b >= m.atoms.length || b.order < 1 || b.order > 3) {
+        r.errors.add(Issue('molecules.json', id, 'bad bond'));
+      }
+    }
+  });
+
+  // 11 (§14 M6): every biome brings at least five reactions, cards and
+  // experiments of its own, all reachable in the game.
+  for (final m in c.factory.maps.values) {
+    if (m.unlock == null) continue;
+    final mr = game.maps[m.id]!;
+    if (!game.mapOpen(m)) err(m.id, 'point 11: biome never opens');
+    final exps = [
+      for (final x in c.experiments.values)
+        if (x.unlock == m.unlock) x,
+    ];
+    for (final id in m.ownReactions) {
+      if (!c.reactions.containsKey(id)) {
+        err(m.id, 'point 11: unknown own reaction "$id"');
+        continue;
+      }
+      final used =
+          mr.recipes.contains(id) ||
+          exps.any((x) => x.success.rx == id && game.experiments.contains(x.id));
+      if (!used) {
+        err(m.id, 'point 11: own reaction $id is neither a recipe here nor its experiment');
+      }
+    }
+    for (final id in m.ownCards) {
+      if (!c.cards.containsKey(id)) {
+        err(m.id, 'point 11: unknown own card "$id"');
+      } else if (!game.cards.contains(id)) {
+        err(m.id, 'point 11: own card $id is never unlocked');
+      }
+    }
+    if (m.ownReactions.length < 5) err(m.id, 'point 11: fewer than 5 own reactions');
+    if (m.ownCards.length < 5) err(m.id, 'point 11: fewer than 5 own cards');
+    if (exps.length < 5) err(m.id, 'point 11: fewer than 5 own experiments');
+    for (final k in c.factory.contractsOf(m.id)) {
+      if (!mr.done.contains(k.id)) {
+        final missing = k.wants.keys.where((s) => !mr.makes.contains(s));
+        err(k.id, 'point 11: biome contract never done: ${missing.join(', ')}');
+      }
+    }
+  }
+
   // 7: cs and en texts for everything the released build can unlock.
   final reach = game;
   for (final id in reach.cards) {
@@ -475,9 +536,37 @@ ValidationReport validate(ChemContent c) {
         if (p.unlock != null) p.unlock!,
     for (var k = 1; k <= 10; k++) 'chapter.$k',
     for (final x in c.reactions.values) ...x.conditions.catalysts.map((k) => 'cat.$k'),
+    for (final m in f.maps.values)
+      if (m.unlock != null) m.unlock!,
   };
   for (final u in f.startUnlocks) {
     if (!unlockable.contains(u)) ferr('start_unlocks', 'unknown "$u"');
+  }
+  for (final m in f.maps.values) {
+    for (final u in m.startUnlocks ?? const <String>{}) {
+      if (!unlockable.contains(u)) ferr(m.id, 'start_unlocks: unknown "$u"');
+    }
+    m.extract.forEach((mach, what) {
+      if (!c.machines.containsKey(mach)) ferr(m.id, 'extract: unknown machine "$mach"');
+      if (!isMatter(what)) ferr(m.id, 'extract: unknown "$what"');
+    });
+    m.soils.forEach((k, sub) {
+      if (!isMatter(sub)) ferr(m.id, 'soil "$k" is unknown "$sub"');
+      if (m.deposits.containsKey(k)) ferr(m.id, 'tile "$k" is both soil and deposit');
+    });
+    if (!const {'earth', 'mars'}.contains(m.look)) ferr(m.id, 'unknown look "${m.look}"');
+  }
+  for (final x in c.experiments.values) {
+    if (x.unlock != null && !unlockable.contains(x.unlock)) {
+      err(x.id, 'needs unknown unlock "${x.unlock}"');
+    }
+  }
+  for (final mach in c.machines.values) {
+    for (final rec in mach.recipes) {
+      for (final mp in rec.maps ?? const <String>[]) {
+        if (!f.maps.containsKey(mp)) err(mach.id, 'recipe on unknown map "$mp"');
+      }
+    }
   }
   for (final p in f.parts.values) {
     _names(p.id, p.names, ferr);
@@ -488,7 +577,9 @@ ValidationReport validate(ChemContent c) {
     if (m.rows.any((row) => row.length != m.width)) ferr(m.id, 'rows differ in length');
     for (final row in m.rows) {
       for (final ch in row.split('')) {
-        if (!'.~#'.contains(ch) && !m.deposits.containsKey(ch)) ferr(m.id, 'unknown tile "$ch"');
+        if (!'.~#'.contains(ch) && !m.deposits.containsKey(ch) && !m.soils.containsKey(ch)) {
+          ferr(m.id, 'unknown tile "$ch"');
+        }
       }
     }
     m.deposits.forEach((k, sub) {
@@ -511,6 +602,7 @@ ValidationReport validate(ChemContent c) {
   for (final k in f.contracts) {
     if (!contractIds.add(k.id)) ferr(k.id, 'duplicate contract');
     if (!f.givers.containsKey(k.giver)) ferr(k.id, 'unknown giver "${k.giver}"');
+    if (k.map != null && !f.maps.containsKey(k.map)) ferr(k.id, 'unknown map "${k.map}"');
     k.wants.forEach((sub, n) {
       if (!isMatter(sub)) ferr(k.id, 'wants unknown "$sub"');
       if (n <= 0) ferr(k.id, 'wants a positive amount');
@@ -521,7 +613,7 @@ ValidationReport validate(ChemContent c) {
   }
   for (final m in c.machines.values) {
     final e = m.extract;
-    if (e != null && e.what != 'deposit' && !isMatter(e.what)) {
+    if (e != null && e.what != 'deposit' && e.what != 'soil' && !isMatter(e.what)) {
       err(m.id, 'extracts unknown "${e.what}"');
     }
   }

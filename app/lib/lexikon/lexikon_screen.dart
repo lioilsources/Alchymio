@@ -9,6 +9,7 @@ import '../lab/widgets/painters.dart';
 import '../parental_gate.dart';
 import '../factory/factory_view.dart' show machineIcon;
 import 'equation_view.dart';
+import 'molecule_view.dart';
 import 'notation.dart';
 
 const _bg = Color(0xFF263238);
@@ -481,7 +482,12 @@ class _CardPageState extends State<CardPage> {
     final s = content.substances[k.subject];
     if (s == null) return const [];
     final symbols = s.formula.composition.keys.toList();
+    final mol = content.molecules[s.id];
     return [
+      if (mol != null) ...[
+        _Section(l.sectionMolecule),
+        MoleculeView(content: content, molecule: mol, symbols: level >= 1),
+      ],
       if (level >= 2) ...[
         _Section(l.sectionFormula),
         Text(

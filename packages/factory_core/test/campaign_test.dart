@@ -491,7 +491,7 @@ void main() {
     done('c.k3.skalice', p.deliverNext());
 
     final k3 = [
-      for (final k in content.factory.contracts)
+      for (final k in content.factory.contractsOf(f.mapId))
         if (k.chapter <= 3) k.id,
     ];
     expect(f.contractsDone, k3);

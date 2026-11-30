@@ -216,5 +216,45 @@
         "type": "String"
       }
     }
-  }
+  },
+  "buildNeedsSoil": "Farma patří na pole.",
+  "endlessMissed": "Zakázka vypršela. Tady je nová.",
+  "mapOpened": "Otevřela se nová mapa: {name}",
+  "@mapOpened": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mapsTitle": "Mapy",
+  "newFactory": "Nová fabrika",
+  "newFactoryInfo": "Začneš tuhle mapu znovu od první zakázky. Lexikon, LAB, police i Portfolio zůstanou. Každá zakázka pak vynese o {n} % víc mincí.",
+  "@newFactoryInfo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "newFactoryGo": "Začít znovu",
+  "cancel": "Zrušit",
+  "contractGreen": "Do komína smíš pustit jen {n} škodlivých balíčků",
+  "@contractGreen": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "contractSpeed": "Zbývá {n} s",
+  "@contractSpeed": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "sectionMolecule": "Molekula",
+  "moleculeTap": "Ťukni na kuličku a uvidíš, který je to prvek."
 }

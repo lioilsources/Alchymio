@@ -1748,5 +1748,556 @@
     },
     "safety": "school",
     "home_reviewed": false
+  },
+  {
+    "id": "exp.ovocna_vune",
+    "stars": 3,
+    "title": {
+      "cs": "Ovocná vůně",
+      "en": "Fruity smell"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube",
+        "eq.burner",
+        "eq.dropper"
+      ],
+      "bottles": [
+        "bottle.ocet",
+        "bottle.lih",
+        "bottle.h2so4_konc"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.ocet",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.lih",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.h2so4_konc",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.smoke",
+            "fx.color"
+          ],
+          "answer": 0
+        }
+      },
+      {
+        "do": "heat",
+        "in": "eq.test_tube"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.esterifikace"
+    },
+    "rewards": {
+      "cards": [
+        "spell.ovocna_vune"
+      ],
+      "stars": 1
+    },
+    "safety": "game_only",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.mydlo",
+    "stars": 3,
+    "title": {
+      "cs": "Mýdlo z tuku",
+      "en": "Soap from fat"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker",
+        "eq.burner",
+        "eq.rod"
+      ],
+      "bottles": [
+        "bottle.olej",
+        "bottle.naoh"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.olej",
+        "to": "eq.beaker",
+        "min": 1
+      },
+      {
+        "do": "add",
+        "what": "bottle.naoh",
+        "to": "eq.beaker",
+        "min": 3
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.foam",
+            "fx.flame"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "heat",
+        "in": "eq.beaker"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.zmydelneni"
+    },
+    "rewards": {
+      "cards": [
+        "spell.mydlo"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.cerny_had",
+    "stars": 2,
+    "title": {
+      "cs": "Černý had",
+      "en": "Black snake"
+    },
+    "needs": {
+      "equipment": [
+        "eq.beaker"
+      ],
+      "bottles": [
+        "bottle.cukr",
+        "bottle.h2so4_konc"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.cukr",
+        "to": "eq.beaker",
+        "min": 2
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.smoke",
+            "fx.bubbles"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.h2so4_konc",
+        "to": "eq.beaker",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.cukr_dehydratace"
+    },
+    "rewards": {
+      "cards": [
+        "spell.cerny_had"
+      ],
+      "stars": 1
+    },
+    "safety": "game_only",
+    "home_reviewed": false,
+    "show": true
+  },
+  {
+    "id": "exp.lihovy_plamen",
+    "stars": 1,
+    "title": {
+      "cs": "Lihový plamen",
+      "en": "Spirit flame"
+    },
+    "needs": {
+      "equipment": [
+        "eq.dish",
+        "eq.burner",
+        "eq.splint"
+      ],
+      "bottles": [
+        "bottle.lih"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.lih",
+        "to": "eq.dish",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.flame",
+            "fx.bang"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "ignite",
+        "at": "eq.dish"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.lih_horeni"
+    },
+    "rewards": {
+      "cards": [
+        "spell.horeni_lihu"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.cukr_hori",
+    "stars": 1,
+    "title": {
+      "cs": "Cukr v plameni",
+      "en": "Sugar in the flame"
+    },
+    "needs": {
+      "equipment": [
+        "eq.crucible",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.cukr"
+      ]
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.cukr",
+        "to": "eq.crucible",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.flame",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "flame",
+        "in": "eq.crucible"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "fam.combustion.c12h22o11"
+    },
+    "rewards": {
+      "cards": [
+        "spell.rodina_horeni"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.rezava_planeta",
+    "stars": 2,
+    "title": {
+      "cs": "Rezavá planeta",
+      "en": "The rusty planet"
+    },
+    "needs": {
+      "equipment": [
+        "eq.tongs",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.ocelova_vata"
+      ],
+      "unlock": "map.mars"
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.ocelova_vata",
+        "to": "eq.tongs",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.light",
+            "fx.bubbles"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "flame",
+        "in": "eq.tongs"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.fe_horeni"
+    },
+    "rewards": {
+      "cards": [
+        "spell.horeni_zeleza",
+        "concept.mars"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.dech_marsu",
+    "stars": 1,
+    "title": {
+      "cs": "Plyn z Marsu",
+      "en": "The gas of Mars"
+    },
+    "needs": {
+      "equipment": [
+        "eq.crucible",
+        "eq.burner"
+      ],
+      "bottles": [
+        "bottle.c"
+      ],
+      "unlock": "map.mars"
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.c",
+        "to": "eq.crucible",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.flame",
+            "fx.bubbles"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "flame",
+        "in": "eq.crucible"
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.c_horeni"
+    },
+    "rewards": {
+      "cards": [
+        "spell.horeni_uhliku"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.kyslik_pro_posadku",
+    "stars": 1,
+    "title": {
+      "cs": "Kyslík pro posádku",
+      "en": "Oxygen for the crew"
+    },
+    "needs": {
+      "equipment": [
+        "eq.flask",
+        "eq.spoon"
+      ],
+      "bottles": [
+        "bottle.peroxid",
+        "bottle.burel"
+      ],
+      "unlock": "map.mars"
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.peroxid",
+        "to": "eq.flask",
+        "min": 2
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.burel",
+        "to": "eq.flask",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.peroxid_rozklad"
+    },
+    "rewards": {
+      "cards": [
+        "concept.isru"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.palivo_pro_raketu",
+    "stars": 2,
+    "title": {
+      "cs": "Palivo pro raketu",
+      "en": "Rocket fuel"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube",
+        "eq.rack"
+      ],
+      "bottles": [
+        "bottle.mg",
+        "bottle.hcl"
+      ],
+      "unlock": "map.mars"
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.mg",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.color"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.test_tube",
+        "min": 2
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.mg_hcl"
+    },
+    "rewards": {
+      "cards": [
+        "spell.horcik_kyselina"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
+  },
+  {
+    "id": "exp.kamen_z_marsu",
+    "stars": 1,
+    "title": {
+      "cs": "Šumivý kámen",
+      "en": "Fizzing stone"
+    },
+    "needs": {
+      "equipment": [
+        "eq.test_tube"
+      ],
+      "bottles": [
+        "bottle.skorapka",
+        "bottle.hcl"
+      ],
+      "unlock": "map.mars"
+    },
+    "steps": [
+      {
+        "do": "add",
+        "what": "bottle.skorapka",
+        "to": "eq.test_tube",
+        "min": 1
+      },
+      {
+        "predict": {
+          "options": [
+            "fx.nothing",
+            "fx.bubbles",
+            "fx.flame"
+          ],
+          "answer": 1
+        }
+      },
+      {
+        "do": "add",
+        "what": "bottle.hcl",
+        "to": "eq.test_tube",
+        "min": 1
+      }
+    ],
+    "success": {
+      "event": "reaction",
+      "rx": "rx.caco3_hcl"
+    },
+    "rewards": {
+      "cards": [
+        "spell.vapenec_kyselina"
+      ],
+      "stars": 1
+    },
+    "safety": "school",
+    "home_reviewed": false
   }
 ]

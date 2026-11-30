@@ -51,6 +51,41 @@ void main() {
     expect(g.experiments, containsAll(c.experiments.keys));
   });
 
+  test('organic substances burn to CO2 and water with the smallest coefficients', () {
+    String eq(String id) => c.reactions[id]!.equation.text;
+    expect(eq('fam.combustion.c6h12o6'), 'c6h12o6 + 6 o2 -> 6 co2 + 6 h2o');
+    expect(eq('fam.combustion.c12h22o11'), 'c12h22o11 + 12 o2 -> 12 co2 + 11 h2o');
+    expect(eq('fam.combustion.c57h110o6'), '2 c57h110o6 + 163 o2 -> 114 co2 + 110 h2o');
+    expect(eq('fam.combustion.c2h4'), 'c2h4 + 3 o2 -> 2 co2 + 2 h2o');
+    expect(c.reactions['fam.combustion.c2h4']!.conditions.ignite, isTrue);
+    // Fully burnt already; hand-written burning of spirit and methane wins.
+    expect(c.reactions.containsKey('fam.combustion.h2co3'), isFalse);
+    expect(c.reactions.containsKey('fam.combustion.c2h5oh'), isFalse);
+    expect(c.reactions.containsKey('fam.combustion.ch4'), isFalse);
+  });
+
+  test('chapter 8 opens Mars; its contracts and experiments are reachable', () {
+    final g = GameReach.of(c);
+    expect(g.contractsDone, contains('c.k8.recyklace'));
+    final mars = c.factory.maps['map.mars']!;
+    expect(g.mapOpen(mars), isTrue);
+    expect(g.maps['map.mars']!.done, [for (final k in c.factory.contractsOf('map.mars')) k.id]);
+    expect(g.maps['map.mars']!.recipes, contains('rx.sabatier'));
+    expect(g.maps['map.k1']!.recipes, isNot(contains('rx.sabatier')));
+    expect(g.experiments, containsAll(['exp.rezava_planeta', 'exp.kamen_z_marsu']));
+  });
+
+  test('point 11: a biome with too few experiments fails', () {
+    final files = rawFiles();
+    final ex = (jsonDecode(files['experiments.json']!) as List).cast<Map<String, Object?>>();
+    for (final x in ex) {
+      if (x['id'] == 'exp.kamen_z_marsu') (x['needs'] as Map).remove('unlock');
+    }
+    files['experiments.json'] = jsonEncode(ex);
+    final r = validate(ChemContent.fromStrings(files));
+    expect(r.errors.any((e) => e.message.contains('fewer than 5 own experiments')), isTrue);
+  });
+
   test('point 6 finds a contract that can never be done', () {
     final files = rawFiles();
     final fj = jsonDecode(files['factory.json']!) as Map<String, Object?>;

@@ -128,4 +128,65 @@ void main() {
     f.advance(0.1);
     expect(lab.progress.cards, contains('mach.evaporator'));
   });
+
+  test('Mars opens for Factory and LAB; each map keeps its own factory (§14 M6)', () {
+    final lab = LabController(content)..wearGoggles();
+    final f = FactoryController(content);
+    linkLabAndFactory(lab, f);
+    final mars = content.experiments['exp.rezava_planeta']!;
+    expect(lab.experimentOpen(mars), isFalse);
+    expect(lab.experimentFor('spell.horeni_zeleza'), isNull);
+
+    final k1 = f.state;
+    k1.contractsDone.addAll(content.factory.contractsOf('map.k1').map((k) => k.id));
+    k1.unlocks.add('map.mars');
+    f.advance(0.1);
+    expect(f.drainNews().map((n) => n.kind), contains('map'));
+    expect(lab.experimentOpen(mars), isTrue);
+
+    // On the harbour map the Sabatier recipe is hidden; on Mars it is there.
+    k1.coins = 5000;
+    k1.unlocks.add('m.catalytic_reactor');
+    final r1 = k1.build('m.catalytic_reactor', 8, 6) as MachineEntity;
+    final sab = f.catalog.machines['m.catalytic_reactor']!.recipes.indexWhere(
+      (r) => r.key == 'rx.sabatier',
+    );
+    expect(f.recipeShown(r1, sab), isFalse);
+    f.enterMap('map.mars');
+    expect(f.state.mapId, 'map.mars');
+    expect(f.state.coins, content.factory.maps['map.mars']!.startCoins);
+    f.state.unlocks.add('m.catalytic_reactor');
+    final r2 = f.state.build('m.catalytic_reactor', 18, 14) as MachineEntity;
+    expect(f.recipeShown(r2, sab), isTrue);
+    expect(f.state.openContracts().first.id, 'c.mars.voda');
+    expect(f.nextGuide, isNull);
+
+    // Both maps go through the save file.
+    storeFactory(lab, f, DateTime(2027));
+    final back = FactoryController(content)
+      ..world = FactoryWorld.fromJson(
+        f.catalog,
+        jsonDecode(jsonEncode(lab.progress.factory)) as Map<String, Object?>,
+      );
+    expect(back.world.states.keys, containsAll(['map.k1', 'map.mars']));
+    expect(back.state.mapId, 'map.mars');
+    expect(
+      back.world.states['map.k1']!.coins,
+      5000 - content.machines['m.catalytic_reactor']!.cost,
+    );
+  });
+
+  test('a New factory starts the map again with a bonus and keeps the Portfolio', () {
+    final f = FactoryController(content);
+    f.state.contractsDone.addAll(content.factory.contractsOf('map.k1').map((k) => k.id));
+    f.state.delivered['nacl'] = 30;
+    expect(f.world.canRestart('map.k1'), isTrue);
+    expect(f.newFactory(), isTrue);
+    expect(f.state.generation, 1);
+    expect(f.state.contractsDone, isEmpty);
+    expect(f.world.delivered['nacl'], 30);
+    expect(f.nextGuide, isNull);
+    final k = f.state.openContracts().first;
+    expect(f.state.coinsFor(k), greaterThan(k.coins));
+  });
 }

@@ -535,4 +535,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String testDrop(String name) {
     return 'Add a drop: $name';
   }
+
+  @override
+  String get buildNeedsSoil => 'A farm goes on a field.';
+
+  @override
+  String get endlessMissed => 'The contract ran out. Here is a new one.';
+
+  @override
+  String mapOpened(String name) {
+    return 'A new map opened: $name';
+  }
+
+  @override
+  String get mapsTitle => 'Maps';
+
+  @override
+  String get newFactory => 'New factory';
+
+  @override
+  String newFactoryInfo(int n) {
+    return 'You start this map again from the first contract. The Lexikon, LAB, shelf and Portfolio stay. Every contract then pays $n % more coins.';
+  }
+
+  @override
+  String get newFactoryGo => 'Start again';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String contractGreen(int n) {
+    return 'You may let only $n harmful packets up the chimney';
+  }
+
+  @override
+  String contractSpeed(int n) {
+    return '$n s left';
+  }
+
+  @override
+  String get sectionMolecule => 'Molecule';
+
+  @override
+  String get moleculeTap => 'Tap a ball to see which element it is.';
 }

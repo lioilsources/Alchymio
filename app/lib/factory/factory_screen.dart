@@ -58,6 +58,8 @@ class _FactoryScreenState extends State<FactoryScreen> {
       final text = switch (n.kind) {
         'bonus' => l.ecoBonus(n.coins),
         'blueprint' => l.newBlueprint,
+        'missed' => l.endlessMissed,
+        'map' => l.mapOpened(tr(context, c.content.factory.maps[n.id]!.names)),
         _ => l.newBottle(tr(context, c.content.reagents[n.id]!.names)),
       };
       ScaffoldMessenger.of(
@@ -171,6 +173,7 @@ String buildCheckText(AppLocalizations l, BuildCheck r) => switch (r) {
   BuildCheck.blocked => l.buildBlocked,
   BuildCheck.needsWater => l.buildNeedsWater,
   BuildCheck.needsDeposit => l.buildNeedsDeposit,
+  BuildCheck.needsSoil => l.buildNeedsSoil,
   BuildCheck.unique => l.buildUnique,
   BuildCheck.ok => '',
 };
@@ -250,6 +253,18 @@ class _TopBar extends StatelessWidget {
           ),
           chip(Icons.eco, '${s.ecoScore}', const Color(0xFF81C784), tip: l.eco),
           const Spacer(),
+          if (controller.world.openMaps.length > 1)
+            button(
+              Icons.public,
+              l.mapsTitle,
+              () => _pickMap(context, controller),
+              on: controller.state.map.look == 'mars',
+            ),
+          if (controller.world.canRestart(controller.state.mapId)) ...[
+            const SizedBox(width: 6),
+            button(Icons.restart_alt, l.newFactory, () => _confirmNewFactory(context, controller)),
+          ],
+          const SizedBox(width: 6),
           if (onPortfolio != null) button(Icons.emoji_events, l.portfolio, onPortfolio!),
           const SizedBox(width: 6),
           button(Icons.timeline, l.flows, controller.toggleFlows, on: controller.flows),
@@ -390,6 +405,70 @@ class _ToolTileState extends State<_ToolTile> with SingleTickerProviderStateMixi
   }
 }
 
+/// The open maps (biomes); a tap goes there.
+void _pickMap(BuildContext context, FactoryController c) {
+  final l = AppLocalizations.of(context);
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: const Color(0xFF263238),
+    builder: (ctx) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              l.mapsTitle,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+          ),
+          for (final m in c.world.openMaps)
+            ListTile(
+              leading: Icon(
+                m.look == 'mars' ? Icons.rocket_launch : Icons.factory,
+                color: m.look == 'mars' ? const Color(0xFFFF8A65) : const Color(0xFF81C784),
+                size: 36,
+              ),
+              title: Text(
+                tr(context, m.names),
+                style: const TextStyle(color: Colors.white, fontSize: 20),
+              ),
+              trailing: m.id == c.state.mapId
+                  ? const Icon(Icons.check_circle, color: Color(0xFFFFE066))
+                  : null,
+              onTap: () {
+                Navigator.pop(ctx);
+                c.enterMap(m.id);
+              },
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A New factory starts the map again: say what stays and what is gained.
+Future<void> _confirmNewFactory(BuildContext context, FactoryController c) async {
+  final l = AppLocalizations.of(context);
+  final bonus = ((c.state.generation + 1) * restartBonus * 100).round();
+  final yes = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(l.newFactory),
+      content: Text(l.newFactoryInfo(bonus)),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.newFactoryGo)),
+      ],
+    ),
+  );
+  if (yes ?? false) c.newFactory();
+}
+
 // ------------------------------------------------------------------ contracts
 
 class _Contracts extends StatelessWidget {
@@ -453,11 +532,32 @@ class _Contracts extends StatelessWidget {
                       ),
                     ],
                   ),
+                if (k.ventLimit != null)
+                  _Condition(
+                    icon: Icons.eco,
+                    color: const Color(0xFF81C784),
+                    text: l.contractGreen(
+                      (k.ventLimit! - (s.harmfulVented - s.endlessVentAt))
+                          .clamp(0, k.ventLimit!)
+                          .floor(),
+                    ),
+                  ),
+                if (k.ticks != null)
+                  _Condition(
+                    icon: Icons.timer,
+                    color: const Color(0xFFFFB74D),
+                    text: l.contractSpeed(
+                      ((k.ticks! - (s.tick - s.endlessStart)) / ticksPerSecond).ceil().clamp(
+                        0,
+                        k.ticks! ~/ ticksPerSecond,
+                      ),
+                    ),
+                  ),
                 const SizedBox(height: 6),
                 Row(
                   children: [
                     const Icon(Icons.monetization_on, color: Color(0xFFFFD54F), size: 20),
-                    Text(' ${k.coins}', style: const TextStyle(color: Colors.white)),
+                    Text(' ${s.coinsFor(k)}', style: const TextStyle(color: Colors.white)),
                     const Spacer(),
                     Stack(
                       clipBehavior: Clip.none,
@@ -482,6 +582,31 @@ class _Contracts extends StatelessWidget {
       ],
     );
   }
+}
+
+/// A condition of an endless contract: vent limit or time left.
+class _Condition extends StatelessWidget {
+  const _Condition({required this.icon, required this.color, required this.text});
+  final IconData icon;
+  final Color color;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: 4),
+    child: Row(
+      children: [
+        Icon(icon, color: color, size: 20),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: TextStyle(color: color, fontWeight: FontWeight.w700),
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 // ------------------------------------------------------------------ inspector

@@ -3,6 +3,8 @@ import 'package:chem_core/chem_core.dart';
 /// Rule families (§6.4 B): reactions derived from ion tables for any pair
 /// of substances, instead of being written one by one.
 ///
+/// M6 adds the burning of organic substances: CxHyOz + O2 → CO2 + H2O.
+///
 /// M4 brings two families:
 /// - neutralisation: acid + hydroxide → salt + water,
 /// - carbonate + acid: → salt + CO2 + water.
@@ -28,6 +30,7 @@ const familyCards = {
   'precipitation': 'spell.rodina_srazeni',
   'metal_acid': 'spell.rodina_kov_kyselina',
   'displacement': 'spell.rodina_vytesnovani',
+  'combustion': 'spell.rodina_horeni',
 };
 
 /// Tables the rules read (`families.json`): the reactivity series and the
@@ -275,8 +278,62 @@ FamilyResult deriveFamilies(
       add('displacement', [m, s], [salt.id, noble.id], Rate.slow, 4);
     }
   }
+
+  // Burning of organic substances (§6.4 B, M6): CxHyOz + O2 → CO2 + H2O.
+  // Only what still needs oxygen burns (H2CO3 is as burnt as it gets).
+  for (final id in ids) {
+    final s = substances[id]!;
+    final eq = combustionOf(s);
+    if (eq == null || !substances.containsKey('o2')) continue;
+    final key = ([id, 'o2']..sort()).join('+');
+    if (taken.contains(key)) continue;
+    if (!substances.containsKey('co2') || !substances.containsKey('h2o')) continue;
+    final gas = s.state == MatterState.g;
+    final rid = 'fam.combustion.$id';
+    out.reactions.add(
+      Reaction(
+        id: rid,
+        equation: eq,
+        conditions: gas
+            ? const Conditions(ignite: true)
+            : const Conditions(medium: Medium.dry, temp: TempLevel.flame),
+        rate: Rate.medium,
+        heat: 30,
+        fx: [
+          FxSpec('flame', const {'color': '#FFB347', 'size': 'medium'}),
+        ],
+        safety: s.safety.index > Safety.school.index && s.safety != Safety.alarm
+            ? s.safety
+            : Safety.school,
+        card: familyCards['combustion']!,
+      ),
+    );
+    out.familyOf[rid] = 'combustion';
+    taken.add(key);
+  }
   return out;
 }
+
+/// CxHyOz + O2 → CO2 + H2O with the smallest whole coefficients, or null
+/// when [s] is not such a substance or needs no oxygen.
+Equation? combustionOf(Substance s) {
+  if (s.cls != SubstanceClass.molecular && s.cls != SubstanceClass.acid) return null;
+  final comp = s.formula.composition;
+  if (comp.keys.any((e) => !const {'C', 'H', 'O'}.contains(e))) return null;
+  final x = comp['C'] ?? 0, y = comp['H'] ?? 0, z = comp['O'] ?? 0;
+  if (x == 0 || y == 0) return null;
+  // 4 CxHyOz + (4x + y − 2z) O2 → 4x CO2 + 2y H2O, then divided down.
+  final o2 = 4 * x + y - 2 * z;
+  if (o2 <= 0) return null;
+  var g = _gcd(_gcd(4, o2), _gcd(4 * x, 2 * y));
+  if (g < 1) g = 1;
+  String t(int n, String id) => n == 1 ? id : '$n $id';
+  return Equation.parse(
+    '${t(4 ~/ g, s.id)} + ${t(o2 ~/ g, 'o2')} -> ${t(4 * x ~/ g, 'co2')} + ${t(2 * y ~/ g, 'h2o')}',
+  );
+}
+
+int _gcd(int a, int b) => b == 0 ? a : _gcd(b, a % b);
 
 /// A hydroxide is a base, not a salt: `Cu^2+` + `OH-` → copper hydroxide.
 Substance? _hydroxide(Map<String, Substance> substances, String cation, String anion) {

@@ -229,4 +229,32 @@ void main() {
       await shot('lab_${id.substring(4)}');
     }
   });
+
+  testWidgets('M6: Mars, endless contract, molecule viewer', (t) async {
+    setSize(t);
+    final c = FactoryController(content);
+    c.state.contractsDone.addAll(content.factory.contractsOf('map.k1').map((k) => k.id));
+    c.state
+      ..unlocks.add('map.mars')
+      ..recipesRun.add('rx.zmydelneni')
+      ..samples.addAll(['c18h35nao2', 'c3h8o3'])
+      ..storage['c18h35nao2'] = 12;
+    await t.pumpWidget(wrap(FactoryScreen(controller: c, notation: () => 1)));
+    await frames(t, 0.3);
+    expect(c.state.openContracts().single.id, startsWith('gen.'));
+    await shot('factory_endless');
+    c.enterMap('map.mars');
+    await frames(t, 0.3);
+    await shot('factory_mars');
+
+    final lab = LabController(content)..progress.cards.addAll(['sub.c6h12o6', 'sub.nacl']);
+    for (final id in ['sub.c6h12o6', 'sub.nacl']) {
+      await t.pumpWidget(
+        wrap(CardPage(key: ValueKey(id), controller: lab, card: content.cards[id]!, onTry: (_) {})),
+      );
+      await frames(t, 0.3);
+      expect(find.text('Molekula'), findsOneWidget);
+      await shot('lexikon_molecule_${id.substring(4)}');
+    }
+  });
 }
