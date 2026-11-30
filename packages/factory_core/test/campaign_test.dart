@@ -264,9 +264,10 @@ Set<String> shelf(FactoryState f) => {
 };
 
 void main() {
-  test('chapters 1 to 3 play through without debug unlocking', () {
+  test('chapters 1 to 3 play through without debug unlocking, in the free game', () {
     final p = Play();
-    final f = p.f;
+    // A clean install that has bought nothing (§13, M7 acceptance).
+    final f = p.f..chapterLimit = 3;
     final ticks = <String, int>{};
 
     void done(String id, int t) {
@@ -496,6 +497,11 @@ void main() {
     ];
     expect(f.contractsDone, k3);
     expect(f.unlocks, contains('chapter.4'));
+    // The story goes on in the full game; buying it opens chapter 4.
+    expect(f.openContracts(), isEmpty);
+    expect(f.waitsForFullGame, isTrue);
+    f.chapterLimit = null;
+    expect(f.openContracts().first.chapter, 4);
     // ignore: avoid_print
     print('ticks per contract: $ticks, coins ${f.coins}, eco ${f.ecoScore}');
   });

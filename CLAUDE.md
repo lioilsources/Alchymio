@@ -29,10 +29,12 @@ disku (`rsync` bez `build/`, `.dart_tool/`, `run/`).
   graf odemykání (`game_reach.dart`), Neznámý vzorek (`unknown.dart`); `bin/validate.dart`
 - `app/` — Flutter + Flame: `lib/lab/` logika stolu (čistý Dart), `lib/lab/scene/` Flame, `lib/lab/widgets/`
   `lib/lexikon/` Lexikon, úrovně zápisu, periodická tabulka; `lib/journal/` Deník;
-  `lib/factory/` Fabrika (controller, Flame mapa, obrazovka, Portfolio); `app_state.dart` most LAB ↔ Fabrika
+  `lib/factory/` Fabrika (controller, Flame mapa, obrazovka, Portfolio); `app_state.dart` most LAB ↔ Fabrika;
+  `lib/store/` Celá hra (nákup, `FreeTier`), `parental_gate.dart`
 - `tools/` — `pubchem_fetch` (GHS z PubChem), `molecule_fetch` (2D molekuly z PubChem), `gen_sounds` (WAV),
   `gen_icon` (FLUX přes `sparkctl exec`)
-- `docs/` — GitHub Pages (index, privacy, support) a `release.md` s ručními kroky
+- `docs/` — GitHub Pages (index, privacy, support), `release.md` ruční kroky, `kids-category.md`,
+  `store-listing.md`
 - `HANDOFF.md` — stav milníků, kde pokračovat, rozhodnutí bez plánu
 
 ## Invarianty

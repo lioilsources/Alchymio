@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app_state.dart';
+import 'corrections_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'factory/factory_controller.dart';
 import 'factory/factory_screen.dart';
@@ -16,6 +17,9 @@ import 'lab/lab_screen.dart';
 import 'lexikon/lexikon_screen.dart';
 import 'lexikon/notation.dart';
 import 'settings_screen.dart';
+import 'store/free_tier.dart';
+import 'store/full_game_screen.dart';
+import 'store/shop.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -64,6 +68,7 @@ class _Home extends ConsumerStatefulWidget {
 class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
   Timer? _autosave;
   bool _caughtUp = false;
+  Shop? _shop;
 
   @override
   void initState() {
@@ -76,6 +81,7 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
   @override
   void dispose() {
     _autosave?.cancel();
+    _shop?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -130,15 +136,31 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
     );
   }
 
+  /// The full-game purchase; it listens for purchases the store finishes
+  /// late (no network on its own, U7).
+  Shop _shopFor(LabController c) => _shop ??= Shop(
+    StoreBackend(),
+    FreeTier.product,
+    owned: c.progress.fullGame,
+    onOwned: () {
+      c.setFullGame();
+      ref.read(factoryControllerProvider).value?.chapterLimit = null;
+      _save();
+    },
+  )..listen();
+
   Widget _lab(BuildContext context, LabController c, FactoryController? f) {
     void save() => _save();
     c.onJournal = save;
     void push(Widget page) =>
         Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
+    final shop = _shopFor(c);
+    void fullGame() => openFullGame(context, shop, c.content);
     Widget factoryScreen(FactoryController f) => FactoryScreen(
       controller: f,
       notation: () => c.progress.notation,
       onLab: () => Navigator.popUntil(context, (r) => r.isFirst),
+      onFullGame: fullGame,
     );
     c.onMakeBig = f == null
         ? null
@@ -160,7 +182,18 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
         ),
       ),
       onJournal: () => push(JournalScreen(controller: c, onSave: save)),
-      onSettings: () => push(SettingsScreen(controller: c, onSave: save)),
+      onSettings: () => push(
+        SettingsScreen(
+          controller: c,
+          onSave: save,
+          onFullGame: fullGame,
+          onCorrections: () async {
+            final entries = await ref.read(changelogProvider.future);
+            if (mounted) push(CorrectionsScreen(entries: entries));
+          },
+        ),
+      ),
+      onFullGame: fullGame,
       onFactory: f == null ? null : () => push(factoryScreen(f)),
     );
   }

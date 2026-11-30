@@ -1,6 +1,72 @@
 # HANDOFF
 
-## Stav: M6 — Organika a nekonečno (2026-11-30)
+## Stav: M7 — Vydání (2026-11-30)
+
+Větev `m7-vydani`, PR do `main`. M6 je na `main` (PR #6); tag v0.1.0 existuje, release běhy
+čekají na secrets (viz `docs/release.md`).
+
+Hotové:
+- **Celá hra (nákup):** jeden Non-Consumable `com.ol1n.chemomat.pack.full` (USD 0,99,
+  `rules/flutter.md`) přes `in_app_purchase` (`app/lib/store/`). Zdarma jsou kapitoly 1–3
+  Fabriky a pokusy ★ a ★★ (`FreeTier`), Lexikon jde s nimi. Fabrika po K3 ukáže jednu tichou
+  kartu „Další kapitoly jsou v celé hře“; pokusy ★★★ mají v katalogu zámek; Vyzkoušej
+  z karty placený pokus nespustí (volný stůl). Koupeno = `progress.fullGame`, Obnovit nákup.
+- **Rodičovská brána** před stránkou Celá hra (nákup i obnovení) a před e-mailem; nově
+  dvouciferné × jednociferné a po chybě nová otázka (`docs/kids-category.md`).
+- **Síť (U7):** obchod se ptá až po otevření stránky Celá hra; při startu se jen poslouchá
+  fronta nákupů. Offline: „Obchod teď není dostupný“, hra jde dál.
+- **Nastavení → Opravy:** tabulka z `CONTENT_CHANGELOG.md` (asset `chem_content`), verze obsahu.
+- **Obchody:** rešerše pravidel dětských kategorií `docs/kids-category.md`, texty
+  `docs/store-listing.md`, kroky v účtech (IAP, Families, Data safety) v `docs/release.md`,
+  screenshoty `app/test/store_shots_test.dart` (4 velikosti × cs/en × 5 scén).
+- **iOS:** `PrivacyInfo.xcprivacy` (bez trackingu), české jméno (`cs.lproj/InfoPlist.strings`).
+  **Android:** AD_ID výslovně odebrané. **Privacy:** nákup a nahlášení chyby.
+
+Akceptace M7:
+- Vydávací build projde validátorem (CI; `reviewed` je jen informační, přírůstek 01 §2.3).
+- Čistá instalace odehraje K1–K3 bez nákupu a bez sítě: `campaign_test.dart` hraje K1–K3
+  s `chapterLimit = 3` a končí kartou celé hry; `app/test/store_test.dart` ověří, že obchod
+  se do otevření stránky na nic neptá a offline nic neodemkne. Na zařízení v letadlovém
+  režimu zatím neověřeno.
+
+## Co je na Ol1novi
+
+1. **Ol1n Pass** (§13): v žádném repu není definovaný. Jak má fungovat (sdílený nákup napříč
+   appkami potřebuje server nebo účet, což U7 vylučuje)? Zatím jen jednotlivý nákup.
+2. **Made for Kids na iOS** je nevratné; doporučení ano, pásmo 9–11 (`docs/kids-category.md`).
+   Google Play: cílovka 9–12.
+3. Ruční kroky v účtech (`docs/release.md`): App ID, profily, ASC appka + IAP produkt, Play
+   appka + IAP produkt, Families a Data safety, secrets. Pak znovu pustit release běhy v0.1.0
+   (nebo nový tag) a zkusit nákup se sandbox testerem.
+4. **Vzhled:** dlaždice, stroje, zadavatelé a ikony pořád zástupné; finální screenshoty až po
+   kurátorství. Video do obchodů zatím není.
+5. Čísla zakázek K3–K8, Marsu a generovaných zakázek ladit dogfoodingem.
+
+## Kde pokračovat
+
+Všechny milníky M0–M7 jsou v kódu. Dál: dogfooding, kurátorství vzhledu, vydání
+(rozhoduje Ol1n), zásobník nápadů §18 jen přes přírůstkový plán.
+
+## Otevřené body (pro Ol1na)
+
+- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže
+  (`ca_oh_2` rozpustnost, GHS u skalice, …); nově GHS dusičnanu vápenatého (PubChem dal jen
+  GHS07, CLP možná víc).
+- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
+- Obrazovka Opravy ukazuje changelog jen česky (i v angličtině; úvod to říká).
+- Hlas maskota (§12) zatím není.
+- Domácí návody čekají na učitele (`home_reviewed`).
+- 60 fps na zařízení neověřeno.
+- Bílý dým (NH3 + HCl) jako pokus odložen: reakce je v datech „za sucha“ z plynů a LAB
+  zatím neumí nechat potkat plyny ze dvou nádob. Ze stejného důvodu nejde vápenná voda
+  + sodovka: CO2 ze sodovky uteče dřív, než zakalí vápennou vodu (Mars má místo toho
+  hoření uhlíku).
+- Recyklace (`pr.recyklace`, 10 odpadu → 6 PE + 4 PET) a Recyklační linka nejsou v §8.3
+  ani v tabulce strojů; vycházejí z nápadu §17.8 a M6 „recyklace“. Poměr je herní.
+
+## Historie
+
+### M6 — Organika a nekonečno (2026-11-30)
 
 Větev `m6-organika-nekonecno`, PR do `main`. M5 je na `main` (PR #5); tag v0.1.0 existuje,
 release běhy čekají na secrets (viz `docs/release.md`).
@@ -34,35 +100,6 @@ Akceptace M6:
   (`own_reactions`, `own_cards`, pokusy s `needs.unlock: map.mars`), všechno dosažitelné
   v grafu odemykání.
 
-## Co je na Ol1novi
-
-1. **Vzhled:** dlaždice, stroje a zadavatelé jsou pořád ikony.
-2. Merge PR M6; TestFlight a dogfooding (viz `docs/release.md` — ruční kroky v účtech; tag
-   v0.1.0 stačí po nastavení secrets znovu pustit).
-3. Čísla zakázek K3–K8 a Marsu jsou odhad; K4–K8 a Mars zatím bez dynamického průchodu
-   (jen graf odemykání a běh každého receptu ve stroji). Generované zakázky: tempo růstu
-   a odměny (`endless.dart`) ladit dogfoodingem.
-
-## Kde pokračovat: M7 — Vydání, plán §14 a přírůstek 01
-
-## Otevřené body (pro Ol1na)
-
-- Odborná kontrola (neblokuje): `reviewed` všude `false`; pochybnosti z M2 viz níže
-  (`ca_oh_2` rozpustnost, GHS u skalice, …); nově GHS dusičnanu vápenatého (PubChem dal jen
-  GHS07, CLP možná víc).
-- Licence dat z PubChem/ECHA ověřit před vydáním (plán §8.2).
-- iOS české jméno appky: chybí `cs.lproj/InfoPlist.strings`.
-- Hlas maskota (§12) zatím není.
-- Domácí návody čekají na učitele (`home_reviewed`).
-- 60 fps na zařízení neověřeno.
-- Bílý dým (NH3 + HCl) jako pokus odložen: reakce je v datech „za sucha“ z plynů a LAB
-  zatím neumí nechat potkat plyny ze dvou nádob. Ze stejného důvodu nejde vápenná voda
-  + sodovka: CO2 ze sodovky uteče dřív, než zakalí vápennou vodu (Mars má místo toho
-  hoření uhlíku).
-- Recyklace (`pr.recyklace`, 10 odpadu → 6 PE + 4 PET) a Recyklační linka nejsou v §8.3
-  ani v tabulce strojů; vycházejí z nápadu §17.8 a M6 „recyklace“. Poměr je herní.
-
-## Historie
 
 ### M5 — K4–K6 a chytřejší LAB (2026-11-29)
 
@@ -337,3 +374,15 @@ Akceptace M3:
 80. **Palivový článek** zůstává v kapitole 10; v liště se ukáže, jakmile je odemčený (na
     Marsu), stejně jako každý odemčený stroj.
 81. **Pokusy s digestoří bez kahanu** (Černý had) začínají s nádobou v digestoři.
+82. **Zdarma = K1–K3 Fabriky + pokusy s `stars` ≤ 2** (§13 „pokusy ★ a ★★“ čteno jako
+    obtížnost `stars`, ne hvězdy za výsledek). Mars a K4+ pokusy zavírá už Fabrika.
+83. **Hranice v kódu, ne v datech:** `FreeTier` v appce, `chapterLimit` ve `factory_core`
+    (neukládá se, řídí ho nákup). Obsah chemie se nemění, `content_version` zůstává 9.
+84. **Produkt `com.ol1n.chemomat.pack.full`** podle konvence `com.ol1n.<app>.pack.<packId>`.
+85. **Nákup bez tlaku (U5):** po K3 jedna karta s „Pro rodiče“, žádné vyskakování; placené
+    pokusy v katalogu se zámkem, Vyzkoušej z Lexikonu je neotevírá.
+86. **Brána:** 12–98 × 3–9, po chybě nová otázka (rešerše: malá násobilka je pro 9–11 slabá).
+87. **Ol1n Pass** neimplementován: chybí definice a sdílený nárok mezi appkami by potřeboval
+    síť nebo účet (U7). Otevřený bod pro Ol1na.
+88. **Screenshoty do obchodů** generuje test s fonty z Flutter SDK (Material ikony, Roboto),
+    jen při `SHOTS=true`; běžný gate se nemění.

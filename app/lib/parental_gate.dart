@@ -9,19 +9,16 @@ import 'l10n/app_localizations.dart';
 /// Asks a sum a young child is unlikely to solve; links out only after it
 /// (§13: everything that leaves the app is behind the parental gate).
 Future<bool> parentalGate(BuildContext context, {math.Random? random}) async {
-  final r = random ?? math.Random();
-  final a = 11 + r.nextInt(9), b = 3 + r.nextInt(7);
   final ok = await showDialog<bool>(
     context: context,
-    builder: (_) => _GateDialog(a: a, b: b),
+    builder: (_) => _GateDialog(random: random ?? math.Random()),
   );
   return ok ?? false;
 }
 
 class _GateDialog extends StatefulWidget {
-  const _GateDialog({required this.a, required this.b});
-  final int a;
-  final int b;
+  const _GateDialog({required this.random});
+  final math.Random random;
 
   @override
   State<_GateDialog> createState() => _GateDialogState();
@@ -30,6 +27,20 @@ class _GateDialog extends StatefulWidget {
 class _GateDialogState extends State<_GateDialog> {
   final _text = TextEditingController();
   bool _wrong = false;
+  late int _a, _b;
+
+  @override
+  void initState() {
+    super.initState();
+    _next();
+  }
+
+  /// Two digits times one (beyond the times table of a 9–11 year old,
+  /// docs/kids-category.md); a wrong answer gets a new question.
+  void _next() {
+    _a = 12 + widget.random.nextInt(87);
+    _b = 3 + widget.random.nextInt(7);
+  }
 
   @override
   void dispose() {
@@ -38,10 +49,14 @@ class _GateDialogState extends State<_GateDialog> {
   }
 
   void _check() {
-    if (int.tryParse(_text.text.trim()) == widget.a * widget.b) {
+    if (int.tryParse(_text.text.trim()) == _a * _b) {
       Navigator.pop(context, true);
     } else {
-      setState(() => _wrong = true);
+      setState(() {
+        _wrong = true;
+        _text.clear();
+        _next();
+      });
     }
   }
 
@@ -53,7 +68,7 @@ class _GateDialogState extends State<_GateDialog> {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(l.gateQuestion(widget.a, widget.b)),
+          Text(l.gateQuestion(_a, _b)),
           TextField(
             controller: _text,
             keyboardType: TextInputType.number,

@@ -24,9 +24,13 @@ class LabScreen extends StatefulWidget {
     this.onJournal,
     this.onSettings,
     this.onFactory,
+    this.onFullGame,
   });
   final LabController controller;
   final VoidCallback? onFactory;
+
+  /// Opens the full-game page (behind the parental gate, §13).
+  final VoidCallback? onFullGame;
   final VoidCallback? onLexikon;
   final VoidCallback? onJournal;
   final VoidCallback? onSettings;
@@ -120,6 +124,7 @@ class _LabScreenState extends State<LabScreen> with SingleTickerProviderStateMix
               if (_catalog)
                 _Catalog(
                   controller: c,
+                  onFullGame: widget.onFullGame,
                   onPick: (id) {
                     c.startExperiment(id);
                     setState(() => _catalog = false);
@@ -717,8 +722,10 @@ class _Catalog extends StatelessWidget {
     required this.onPick,
     required this.onShow,
     required this.onClose,
+    this.onFullGame,
   });
   final LabController controller;
+  final VoidCallback? onFullGame;
   final ValueChanged<String> onPick;
   final ValueChanged<String> onShow;
   final VoidCallback onClose;
@@ -761,11 +768,17 @@ class _Catalog extends StatelessWidget {
                 children: [
                   for (final x in exps)
                     Material(
-                      color: _playable(x) ? const Color(0xFF3D5A80) : const Color(0xFF37474F),
+                      color: _playable(x) && !controller.experimentPaid(x)
+                          ? const Color(0xFF3D5A80)
+                          : const Color(0xFF37474F),
                       borderRadius: BorderRadius.circular(20),
                       child: InkWell(
                         borderRadius: BorderRadius.circular(20),
-                        onTap: _playable(x) ? () => onPick(x.id) : null,
+                        onTap: controller.experimentPaid(x)
+                            ? onFullGame
+                            : _playable(x)
+                            ? () => onPick(x.id)
+                            : null,
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -795,7 +808,19 @@ class _Catalog extends StatelessWidget {
                                   ),
                               ],
                             ),
-                            if (!_playable(x))
+                            if (controller.experimentPaid(x))
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.lock, color: Colors.white54, size: 18),
+                                  const SizedBox(width: 4),
+                                  Text(
+                                    l.fullGameOnly,
+                                    style: const TextStyle(color: Colors.white54, fontSize: 12),
+                                  ),
+                                ],
+                              )
+                            else if (!_playable(x))
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 8),
                                 child: Row(
@@ -817,7 +842,10 @@ class _Catalog extends StatelessWidget {
                               Tooltip(
                                 message: l.bigShowLocked,
                                 child: TextButton.icon(
-                                  onPressed: controller.progress.showUnlocked(x) && _playable(x)
+                                  onPressed:
+                                      controller.progress.showUnlocked(x) &&
+                                          _playable(x) &&
+                                          !controller.experimentPaid(x)
                                       ? () => onShow(x.id)
                                       : null,
                                   icon: Icon(

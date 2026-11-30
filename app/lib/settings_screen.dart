@@ -6,9 +6,21 @@ import 'lexikon/equation_view.dart';
 
 /// Settings: the notation level (§3), with a live sample equation.
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({super.key, required this.controller, required this.onSave});
+  const SettingsScreen({
+    super.key,
+    required this.controller,
+    required this.onSave,
+    this.onFullGame,
+    this.onCorrections,
+  });
   final LabController controller;
   final VoidCallback onSave;
+
+  /// Parental gate, then the full-game page (§13).
+  final VoidCallback? onFullGame;
+
+  /// The content changelog (DECISIONS §2.4).
+  final VoidCallback? onCorrections;
 
   @override
   Widget build(BuildContext context) {
@@ -55,6 +67,30 @@ class SettingsScreen extends StatelessWidget {
                   reaction: sample,
                   level: controller.progress.notation,
                 ),
+              ),
+            const SizedBox(height: 24),
+            if (onFullGame != null)
+              ListTile(
+                leading: Icon(
+                  controller.progress.fullGame ? Icons.verified : Icons.lock,
+                  color: Colors.white70,
+                ),
+                title: Text(l.fullGame, style: const TextStyle(color: Colors.white, fontSize: 20)),
+                subtitle: Text(l.fullGameParents, style: const TextStyle(color: Colors.white54)),
+                onTap: onFullGame,
+              ),
+            if (onCorrections != null)
+              ListTile(
+                leading: const Icon(Icons.fact_check, color: Colors.white70),
+                title: Text(
+                  l.corrections,
+                  style: const TextStyle(color: Colors.white, fontSize: 20),
+                ),
+                subtitle: Text(
+                  l.contentVersion(controller.content.contentVersion),
+                  style: const TextStyle(color: Colors.white54),
+                ),
+                onTap: onCorrections,
               ),
           ],
         ),

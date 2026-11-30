@@ -579,4 +579,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moleculeTap => 'Tap a ball to see which element it is.';
+
+  @override
+  String get fullGame => 'Full game';
+
+  @override
+  String get fullGameOnly => 'In the full game';
+
+  @override
+  String get fullGameStory => 'More Factory chapters are in the full game.';
+
+  @override
+  String get fullGameParents => 'For parents';
+
+  @override
+  String get fullGameIntro =>
+      'Chapters 1–3 of the Factory, the one- and two-star experiments and their Lexicon cards are free. One purchase unlocks the rest for good. No subscription, no ads, the app sends nothing.';
+
+  @override
+  String fullGameChapters(int last, int n) {
+    return 'Factory: chapters 4–$last, $n more contracts';
+  }
+
+  @override
+  String fullGameExperiments(int n) {
+    return '$n three-star experiments';
+  }
+
+  @override
+  String get fullGameMars => 'A second world, Mars; endless contracts and New factory';
+
+  @override
+  String fullGameBuy(String price) {
+    return 'Buy for $price';
+  }
+
+  @override
+  String get fullGameRestore => 'Restore purchase';
+
+  @override
+  String get fullGameOwned => 'The full game is unlocked. Thank you!';
+
+  @override
+  String get fullGameUnavailable =>
+      'The store is not available now. Try again later with an internet connection.';
+
+  @override
+  String get fullGameFailed => 'The purchase did not finish.';
+
+  @override
+  String get fullGameWaiting => 'Waiting for the store…';
+
+  @override
+  String get corrections => 'Corrections';
+
+  @override
+  String get correctionsIntro =>
+      'What was corrected or added to the game content (the list is in Czech). Report a mistake with “Did you find a mistake?” on a card.';
+
+  @override
+  String contentVersion(int n) {
+    return 'Content version $n';
+  }
 }
