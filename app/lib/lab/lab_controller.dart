@@ -155,7 +155,8 @@ class LabController extends ChangeNotifier {
   bool experimentOpen(Experiment x) => x.unlock == null || progress.unlocks.contains(x.unlock);
 
   /// An experiment of the full game while it is not bought (§13).
-  bool experimentPaid(Experiment x) => !progress.fullGame && !FreeTier.experimentFree(x);
+  bool experimentPaid(Experiment x) =>
+      !FreeTier.open(progress.fullGame) && !FreeTier.experimentFree(x);
 
   Set<String> get shelfIds => {
     for (final r in content.reagents.values)
