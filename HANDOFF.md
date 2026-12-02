@@ -1,6 +1,10 @@
 # HANDOFF
 
-## Stav: M7 — Vydání (2026-11-30)
+## Stav: M7 — Vydání (2026-12-02)
+
+**Celá hra je zdarma** (Ol1n 2026-12-02): `FreeTier.sale = false`, nic se nezamyká a obchod
+se vůbec neptá; kód nákupu zůstává pro pozdější Ol1n Pass. Made for Kids na iOS ne.
+v0.1.3 je v TestFlightu a ve Firebase; do review zatím ne.
 
 Větev `m7-vydani`, PR do `main`. M6 je na `main` (PR #6); tag v0.1.0 existuje, release běhy
 čekají na secrets (viz `docs/release.md`).
@@ -31,13 +35,10 @@ Akceptace M7:
 
 ## Co je na Ol1novi
 
-1. **Ol1n Pass** (§13): v žádném repu není definovaný. Jak má fungovat (sdílený nákup napříč
-   appkami potřebuje server nebo účet, což U7 vylučuje)? Zatím jen jednotlivý nákup.
-2. **Made for Kids na iOS** je nevratné; doporučení ano, pásmo 9–11 (`docs/kids-category.md`).
-   Google Play: cílovka 9–12.
-3. Ruční kroky v účtech (`docs/release.md`): App ID, profily, ASC appka + IAP produkt, Play
-   appka + IAP produkt, Families a Data safety, secrets. Pak znovu pustit release běhy v0.1.0
-   (nebo nový tag) a zkusit nákup se sandbox testerem.
+1. **Ol1n Pass** (§13): Ol1n ho dotáhne později; do té doby je hra zdarma (rozhodnutí 89).
+2. **Obchody:** listing, věkové hodnocení, App Privacy / Data safety a Play cílovka podle
+   `docs/release.md`; do review až na pokyn.
+3. Ověřit na zařízení v letadlovém režimu.
 4. **Vzhled:** dlaždice, stroje, zadavatelé a ikony pořád zástupné; finální screenshoty až po
    kurátorství. Video do obchodů zatím není.
 5. Čísla zakázek K3–K8, Marsu a generovaných zakázek ladit dogfoodingem.
@@ -386,3 +387,7 @@ Akceptace M3:
     síť nebo účet (U7). Otevřený bod pro Ol1na.
 88. **Screenshoty do obchodů** generuje test s fonty z Flutter SDK (Material ikony, Roboto),
     jen při `SHOTS=true`; běžný gate se nemění.
+89. **Bez monetizace (Ol1n 2026-12-02):** přepínač `FreeTier.sale` (vypnutý) místo mazání
+    kódu nákupu; bez prodeje se `Shop` nevytváří (žádný dotaz na obchod) a vstupy Celá hra
+    se neukazují. IAP produkt v obchodech se nezakládá.
+90. **Made for Kids na iOS ne** (Ol1n 2026-12-02); texty v obchodech proto neříkají „pro děti“.

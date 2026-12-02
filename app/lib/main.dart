@@ -154,8 +154,11 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
     c.onJournal = save;
     void push(Widget page) =>
         Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
-    final shop = _shopFor(c);
-    void fullGame() => openFullGame(context, shop, c.content);
+    // Without a sale no store is asked at all and no full-game entry shows.
+    final shop = FreeTier.sale ? _shopFor(c) : null;
+    final VoidCallback? fullGame = shop == null
+        ? null
+        : () => openFullGame(context, shop, c.content);
     Widget factoryScreen(FactoryController f) => FactoryScreen(
       controller: f,
       notation: () => c.progress.notation,

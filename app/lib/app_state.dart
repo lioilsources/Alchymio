@@ -69,7 +69,7 @@ final factoryControllerProvider = FutureProvider<FactoryController>((ref) async 
       // A broken map starts again; the LAB, Lexikon and journal stay.
     }
   }
-  f.chapterLimit = lab.progress.fullGame ? null : FreeTier.chapters;
+  f.chapterLimit = FreeTier.open(lab.progress.fullGame) ? null : FreeTier.chapters;
   linkLabAndFactory(lab, f);
   return f;
 });

@@ -56,6 +56,21 @@ Widget wrap(Widget child) => MaterialApp(
 );
 
 void main() {
+  test('no sale: the whole game is open and nothing waits (owner, 2026-12-02)', () {
+    expect(FreeTier.sale, isFalse);
+    final lab = LabController(content, progress: ProgressStore());
+    expect(content.experiments.values.where(lab.experimentPaid), isEmpty);
+    expect(FreeTier.open(false), isTrue);
+  });
+
+  group('with a sale', () {
+    setUp(() => FreeTier.sale = true);
+    tearDown(() => FreeTier.sale = false);
+    _saleTests();
+  });
+}
+
+void _saleTests() {
   test('the free game: three-star experiments wait, the rest plays (§13)', () {
     final lab = LabController(content, progress: ProgressStore());
     final paid = content.experiments.values.where(lab.experimentPaid).toList();
