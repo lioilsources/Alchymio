@@ -5,7 +5,8 @@ Návrh pro App Store Connect a Google Play Console (M7). Bez Made for Kids na iO
 `docs/kids-category.md`). Appka je zdarma, bez nákupů v aplikaci.
 
 Screenshoty: `app/test/store_shots_test.dart` (iPad 13″, iPhone 6,9″, Play tablet a telefon,
-cs + en, 5 scén). Grafika je zatím zástupná; finální screenshoty až po kurátorství vzhledu.
+cs + en, 5 scén). Screenshoty z v0.1.4 jsou v obou obchodech (ASC verze 1.0, Play koncept). Grafika hry je zatím
+zástupná; po kurátorství vzhledu se screenshoty vyrobí znovu.
 
 ## Čeština
 
@@ -34,8 +35,8 @@ Pásy, potrubí a stroje, zakázky od kuchařky, hasičů i nemocnice. A nakonec
 
 ## English
 
-- **Name:** Alchymio: Chemistry Factory & Lab
-- **Subtitle (iOS, max 30 chars):** Real experiments, your factory
+- **Name:** Alchymio (původní „Alchymio: Chemistry Factory & Lab“ přesahuje limit 30 znaků na Play)
+- **Subtitle (iOS, max 30 chars):** Chemistry Factory & Lab
 - **Short description (Play, max 80 chars):** Real chemistry experiments, a spell lexicon and your own factory. No ads.
 - **Keywords (iOS):** chemistry,experiments,lab,science,elements,reactions,molecules,periodic table,school
 
