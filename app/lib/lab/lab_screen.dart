@@ -782,9 +782,15 @@ class _Catalog extends StatelessWidget {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
-                            CustomPaint(
-                              size: const Size(80, 80),
-                              painter: FxIconPainter(_picture(x)),
+                            // The picture gives way on short tiles (phones).
+                            Flexible(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 80, maxHeight: 80),
+                                child: AspectRatio(
+                                  aspectRatio: 1,
+                                  child: CustomPaint(painter: FxIconPainter(_picture(x))),
+                                ),
+                              ),
                             ),
                             Text(
                               tr(context, x.title),
