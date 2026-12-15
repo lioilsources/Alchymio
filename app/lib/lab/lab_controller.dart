@@ -249,6 +249,9 @@ class LabController extends ChangeNotifier {
 
   /// Seconds between winning and showing the result.
   static const resultDelay = 2.5;
+
+  /// The Big Show is the effect itself: it plays longer before the result.
+  static const showResultDelay = 6.0;
   MascotLine? line = const SimpleLine('welcome');
   final List<LabFx> _fx = [];
 
@@ -384,13 +387,15 @@ class LabController extends ChangeNotifier {
         tv.x = LabLayout.hoodLeft + 100 + 150.0 * i++;
       }
     }
-    // Vessels that heat on the tripod start on it; tongs wait next to the flame.
+    // Vessels that heat on the tripod start on it; tongs wait next to the
+    // flame, side by side when there are several (flame colours).
+    var held = 0;
     for (final tv in vessels) {
       if (burnerX == null) continue;
       if (tv.equipment.heat == 'stand' && !vessels.any((o) => o != tv && o.x == burnerX)) {
         tv.x = burnerX!;
       } else if (tv.equipment.heat == 'flame') {
-        tv.x = burnerX! - 220;
+        tv.x = burnerX! - 220 - 150.0 * held++;
       }
     }
     _layout();
@@ -1175,7 +1180,7 @@ class LabController extends ChangeNotifier {
     );
     // Let the effect play before the result covers the table.
     _pending = ExperimentResult(x.id, stars, x.rewardCards);
-    _pendingIn = resultDelay;
+    _pendingIn = bigShow ? showResultDelay : resultDelay;
     say(const SimpleLine('success'));
     return true;
   }

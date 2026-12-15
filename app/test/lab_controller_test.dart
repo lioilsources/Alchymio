@@ -160,6 +160,17 @@ LabController play(
 }
 
 void main() {
+  test('flame colours: the tongs stand side by side, not on one spot', () {
+    final c = LabController(content, progress: withSamples())..wearGoggles();
+    c.startExperiment('exp.plamenove_zkousky');
+    final xs = [
+      for (final v in c.vessels)
+        if (v.equipment.id == 'eq.tongs') v.x,
+    ];
+    expect(xs, hasLength(3));
+    expect(xs.toSet(), hasLength(3));
+  });
+
   group('all catalogue experiments can be finished by tapping', () {
     for (final id in content.experiments.keys) {
       test(id, () {
