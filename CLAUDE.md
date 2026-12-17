@@ -32,7 +32,7 @@ disku (`rsync` bez `build/`, `.dart_tool/`, `run/`).
   `lib/factory/` Fabrika (controller, Flame mapa, obrazovka, Portfolio); `app_state.dart` most LAB ↔ Fabrika;
   `lib/store/` Celá hra (nákup, `FreeTier`), `parental_gate.dart`
 - `tools/` — `pubchem_fetch` (GHS z PubChem), `molecule_fetch` (2D molekuly z PubChem), `gen_sounds` (WAV),
-  `gen_icon` a `gen_art` (FLUX přes `sparkctl exec`, viz `docs/art-direction.md`)
+  `gen_icon` a `gen_art` (Qwen-Image v ComfyUI, viz `docs/art-direction.md`)
 - `docs/` — GitHub Pages (index, privacy, support), `release.md` ruční kroky, `kids-category.md`,
   `store-listing.md`
 - `HANDOFF.md` — stav milníků, kde pokračovat, rozhodnutí bez plánu

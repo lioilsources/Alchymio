@@ -1,9 +1,9 @@
-// Generates app icon candidates with FLUX.1-dev in ComfyUI on SPARK.
+// Generates app icon candidates in ComfyUI (Qwen-Image by default, see comfy.dart).
 //
 // Run through the broker (it heartbeats and reports done/fail):
 //   sparkctl exec chemomat comfyui 20 10 "chemomat icon" -- \
-//     dart run chemomat_tools:gen_icon --seeds 4
-// Outputs run/icon/candidate-<seed>.png. Last stdout line is the metrics JSON.
+//     dart run chemomat_tools:gen_icon --seeds 4 [--model flux]
+// Outputs run/icon/<model>/candidate-<seed>.png. Last stdout line is the metrics JSON.
 // COMFY_URL comes from the environment or .env (see .env.example).
 import 'dart:convert';
 import 'dart:io';
@@ -25,21 +25,23 @@ Future<void> main(List<String> args) async {
 
   final seeds = opt('seeds', 4);
   final first = opt('first-seed', 4201);
-  final steps = opt('steps', 28);
+  final model = modelArg(args);
+  final steps = opt('steps', model.defaultSteps);
   final pi = args.indexOf('--prompt');
   final prompt = pi >= 0 ? args[pi + 1] : defaultPrompt;
   final base = comfyBase();
-  final out = Directory('run/icon')..createSync(recursive: true);
+  final out = Directory('run/icon/${model.name}')..createSync(recursive: true);
   final client = HttpClient();
   var ok = 0, failed = 0;
 
   for (var seed = first; seed < first + seeds; seed++) {
     try {
-      final bytes = await renderFlux(
+      final bytes = await renderImage(
         client,
         base,
         prompt,
         seed: seed,
+        model: model,
         steps: steps,
         prefix: 'chemomat_icon',
       );
