@@ -9,7 +9,7 @@ enum Pack {
   colors,
   lab,
 
-  /// Chapters 4–10 of the Factory with Mars; the Mars experiments wait for
+  /// Chapters 4–8 of the Factory with the Mars map; the Mars experiments wait for
   /// the Mars map anyway, so they come with it.
   factory,
 
