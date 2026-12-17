@@ -1,0 +1,139 @@
+{
+  "_comment": "Full look-curation batch (docs/art-direction.md): every style x group subject x seed. Generated from factory.json and machines.json.",
+  "seeds": [
+    6101,
+    6102,
+    6103,
+    6104
+  ],
+  "styles": {
+    "a-flat": "flat vector illustration, bold simple shapes, soft gradients, limited teal and warm orange palette, subtle shadow",
+    "b-clay": "soft 3D clay render, rounded chunky forms, matte plasticine texture, gentle studio lighting, pastel colors",
+    "c-storybook": "hand-painted storybook gouache illustration, visible brush texture, warm paper tones, cozy atmosphere",
+    "d-cartoon": "bold cartoon style with thick dark outlines, cel shading, saturated bright colors, playful energy"
+  },
+  "groups": {
+    "mascot": {
+      "suffix": "for a children's chemistry game, friendly and warm, clean readable silhouette, plain light background, no text, no letters, no logo, no watermark",
+      "subjects": {
+        "wave": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, tiny safety goggles on its head, waving hello, full body",
+        "happy": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, tiny safety goggles on its head, laughing happily, full body",
+        "surprised": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, tiny safety goggles on its head, surprised with wide eyes and open mouth, full body",
+        "thinking": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, tiny safety goggles on its head, thinking with one hand on its chin, full body",
+        "cheer": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, tiny safety goggles on its head, cheering with both arms up and little sparkles, full body",
+        "worried": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, tiny safety goggles on its head, worried, sweating a little, full body",
+        "sleepy": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, tiny safety goggles on its head, sleepy, yawning, full body"
+      }
+    },
+    "givers": {
+      "suffix": "for a children's chemistry game, friendly and warm, clean readable silhouette, plain light background, no text, no letters, no logo, no watermark",
+      "subjects": {
+        "kucharka": "a friendly cook, half-body portrait, holding a typical tool of the job, smiling",
+        "akvaristka": "a friendly aquarium keeper, half-body portrait, holding a typical tool of the job, smiling",
+        "svarec": "a friendly welder, half-body portrait, holding a typical tool of the job, smiling",
+        "zmrzlinar": "a friendly ice-cream maker, half-body portrait, holding a typical tool of the job, smiling",
+        "meteorolozka": "a friendly meteorologist, half-body portrait, holding a typical tool of the job, smiling",
+        "limonadnik": "a friendly lemonade maker, half-body portrait, holding a typical tool of the job, smiling",
+        "zednik": "a friendly bricklayer, half-body portrait, holding a typical tool of the job, smiling",
+        "naterka": "a friendly painter, half-body portrait, holding a typical tool of the job, smiling",
+        "nemocnice": "a friendly hospital, half-body portrait, holding a typical tool of the job, smiling",
+        "hasici": "a friendly firefighters, half-body portrait, holding a typical tool of the job, smiling",
+        "vinar": "a friendly winemaker, half-body portrait, holding a typical tool of the job, smiling",
+        "autoservis": "a friendly car mechanic, half-body portrait, holding a typical tool of the job, smiling",
+        "stukater": "a friendly plasterer, half-body portrait, holding a typical tool of the job, smiling",
+        "mydlar": "a friendly soap maker, half-body portrait, holding a typical tool of the job, smiling",
+        "plavcik": "a friendly lifeguard, half-body portrait, holding a typical tool of the job, smiling",
+        "zamecnice": "a friendly metalworker, half-body portrait, holding a typical tool of the job, smiling",
+        "zahradnik": "a friendly gardener, half-body portrait, holding a typical tool of the job, smiling",
+        "kovar": "a friendly blacksmith, half-body portrait, holding a typical tool of the job, smiling",
+        "elektrikarka": "a friendly electrician, half-body portrait, holding a typical tool of the job, smiling",
+        "cyklistka": "a friendly cyclist, half-body portrait, holding a typical tool of the job, smiling",
+        "pradlena": "a friendly laundress, half-body portrait, holding a typical tool of the job, smiling",
+        "sklar": "a friendly glassblower, half-body portrait, holding a typical tool of the job, smiling",
+        "ucitelka": "a friendly chemistry teacher, half-body portrait, holding a typical tool of the job, smiling",
+        "raketarka": "a friendly rocket engineer, half-body portrait, holding a typical tool of the job, smiling",
+        "rybarka": "a friendly fisherwoman, half-body portrait, holding a typical tool of the job, smiling",
+        "barvirka": "a friendly dyer, half-body portrait, holding a typical tool of the job, smiling",
+        "zemedelec": "a friendly farmer, half-body portrait, holding a typical tool of the job, smiling",
+        "farmarka": "a friendly farmer, half-body portrait, holding a typical tool of the job, smiling",
+        "cukrarka": "a friendly confectioner, half-body portrait, holding a typical tool of the job, smiling",
+        "lekarnice": "a friendly pharmacist, half-body portrait, holding a typical tool of the job, smiling",
+        "nakladacka": "a friendly canteen cook, half-body portrait, holding a typical tool of the job, smiling",
+        "parfumerka": "a friendly perfumer, half-body portrait, holding a typical tool of the job, smiling",
+        "silnicar": "a friendly road builder, half-body portrait, holding a typical tool of the job, smiling",
+        "ovocnar": "a friendly fruit seller, half-body portrait, holding a typical tool of the job, smiling",
+        "hrackarka": "a friendly toymaker, half-body portrait, holding a typical tool of the job, smiling",
+        "ekolozka": "a friendly ecologist, half-body portrait, holding a typical tool of the job, smiling",
+        "astronautka": "a friendly astronaut, half-body portrait, holding a typical tool of the job, smiling",
+        "pilotka": "a friendly rocket pilot, half-body portrait, holding a typical tool of the job, smiling"
+      }
+    },
+    "machines": {
+      "suffix": "isolated game asset seen from above at a three-quarter angle, centered, plain pure white background, no shadow on the background, for a children's chemistry factory game, no text, no letters, no logo",
+      "subjects": {
+        "drill": "a small chunky industrial drill machine",
+        "pump": "a small chunky industrial pump machine",
+        "air_collector": "a small chunky industrial air collector machine",
+        "evaporator": "a small chunky industrial evaporator machine",
+        "air_separator": "a small chunky industrial air separator machine",
+        "electrolyzer": "a small chunky industrial electrolyser machine",
+        "furnace": "a small chunky industrial furnace machine",
+        "stirred_reactor": "a small chunky industrial stirred reactor machine",
+        "boiler": "a small chunky industrial boiler machine",
+        "catalytic_reactor": "a small chunky industrial catalytic reactor machine",
+        "absorber": "a small chunky industrial absorber machine",
+        "crystallizer": "a small chunky industrial crystalliser machine",
+        "scrubber": "a small chunky industrial gas scrubber machine",
+        "blast_furnace": "a small chunky industrial blast furnace machine",
+        "glassworks": "a small chunky industrial glassworks machine",
+        "solvay_tower": "a small chunky industrial solvay tower machine",
+        "farm": "a small chunky industrial farm machine",
+        "fermentor": "a small chunky industrial fermenter machine",
+        "distillation_column": "a small chunky industrial distillation column machine",
+        "polymerization_reactor": "a small chunky industrial polymerisation reactor machine",
+        "recycler": "a small chunky industrial recycling line machine",
+        "solar_panel": "a small chunky industrial solar panel machine",
+        "fuel_cell": "a small chunky industrial fuel cell machine",
+        "chimney": "a small chunky industrial chimney machine"
+      }
+    },
+    "tiles": {
+      "suffix": "seamless top-down game terrain texture, flat even lighting, no objects, no horizon, no text",
+      "subjects": {
+        "grass": "green grass meadow",
+        "water": "calm blue sea water",
+        "rock": "grey rocky ground",
+        "soil": "brown farm soil",
+        "sand": "beach sand",
+        "salt": "white salt flat crystals",
+        "mars": "red dusty Mars ground",
+        "mars-ice": "Mars ground with patches of white ice"
+      }
+    },
+    "chapters": {
+      "suffix": "wide scene, for a children's chemistry game, friendly and warm, clean readable silhouette, no text, no letters, no logo, no watermark",
+      "width": 1344,
+      "height": 768,
+      "subjects": {
+        "k1": "sea water, air and salt: a sunny harbour with salt pans and wind",
+        "k2": "fire: a glowing furnace and burning lime kiln",
+        "k3": "acids and bases: colourful indicator flasks changing colour",
+        "k4": "metals: shiny iron, copper and aluminium ingots and a forge",
+        "k5": "glass and soda: a glassblower shaping glowing glass",
+        "k6": "nitrogen for fields: green fields with fertiliser and an ammonia plant",
+        "k7": "chemistry of everyday life: sugar, bread dough rising, soap bubbles",
+        "k8": "oil and plastics: a refinery tower and colourful plastic toys",
+        "k9": "pharmacy and dyes: medicine bottles and bright dye vats",
+        "k10": "energy and space: a fuel cell and a rocket on Mars"
+      }
+    },
+    "lab": {
+      "suffix": "for a children's chemistry game, friendly and warm, clean readable silhouette, no text, no letters, no logo, no watermark",
+      "width": 1344,
+      "height": 768,
+      "subjects": {
+        "table": "a wooden school chemistry lab table seen from the front with glass bottles on a shelf, a beaker, a burner and test tubes, empty space in the middle, game background"
+      }
+    }
+  }
+}
