@@ -12,6 +12,9 @@ import 'package:chemomat/factory/factory_screen.dart';
 import 'package:chemomat/lab/lab_controller.dart';
 import 'package:chemomat/lab/lab_screen.dart';
 import 'package:chemomat/lexikon/lexikon_screen.dart';
+import 'package:chemomat/store/free_tier.dart';
+import 'package:chemomat/store/shop.dart';
+import 'package:chemomat/store/shop_screen.dart';
 import 'package:flutter/material.dart' hide Card;
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -150,7 +153,35 @@ void main() {
         mars.enterMap('map.mars');
         await frames(t, 0.3);
         await pic('mars');
+
+        // 6. The shop page, for the in-app purchase review (not a store screenshot).
+        final buyer = LabController(content);
+        final shop = Shop(_UsdStore(), owned: {}, onOwned: buyer.own);
+        await t.pumpWidget(const SizedBox()); // drops the Mars snack bar
+        await t.pumpWidget(page(ShopScreen(key: const ValueKey('shop'), shop: shop, lab: buyer)));
+        await frames(t, 0.3);
+        await pic('shop');
       });
     }
   }
+}
+
+/// US prices as the stores show them, for the shop picture.
+class _UsdStore implements ShopBackend {
+  @override
+  Future<bool> isAvailable() async => true;
+
+  @override
+  Future<Map<String, String>> prices(Set<String> products) async => {
+    for (final p in products) p: p == FreeTier.full ? r'$4.99' : r'$0.99',
+  };
+
+  @override
+  Future<void> buy(String product) async {}
+
+  @override
+  Future<void> restore() async {}
+
+  @override
+  Stream<(String, ShopEvent)> events() => const Stream.empty();
 }
