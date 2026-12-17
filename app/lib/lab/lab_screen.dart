@@ -8,6 +8,8 @@ import 'package:flutter/material.dart' hide Card;
 import '../l10n/app_localizations.dart';
 import '../lexikon/equation_view.dart';
 import '../lexikon/lexikon_screen.dart' show equipmentIcon;
+import '../store/free_tier.dart';
+import '../store/shop_screen.dart' show packTitle;
 import 'lab_controller.dart';
 import 'scene/lab_game.dart';
 import 'widgets/bits.dart';
@@ -821,7 +823,7 @@ class _Catalog extends StatelessWidget {
                                   const Icon(Icons.lock, color: Colors.white54, size: 18),
                                   const SizedBox(width: 4),
                                   Text(
-                                    l.fullGameOnly,
+                                    l.packOnly(packTitle(l, FreeTier.packOf(x)!)),
                                     style: const TextStyle(color: Colors.white54, fontSize: 12),
                                   ),
                                 ],

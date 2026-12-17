@@ -1,0 +1,10 @@
+{
+  "products": [
+    {"id": "metals", "tier": "pack", "product_id": "com.ol1n.chemomat.pack.metals", "title": {"cs": "Kovy a oheň", "en": "Metals and fire"}},
+    {"id": "colors", "tier": "pack", "product_id": "com.ol1n.chemomat.pack.colors", "title": {"cs": "Barvy a sraženiny", "en": "Colours and precipitates"}},
+    {"id": "lab", "tier": "pack", "product_id": "com.ol1n.chemomat.pack.lab", "title": {"cs": "Laboratoř", "en": "Lab techniques"}},
+    {"id": "factory", "tier": "pack", "product_id": "com.ol1n.chemomat.pack.factory", "title": {"cs": "Fabrika a Mars", "en": "Factory and Mars"}},
+    {"id": "full", "tier": "all", "product_id": "com.ol1n.chemomat.pack.full", "title": {"cs": "Celá hra", "en": "Full game"}}
+  ],
+  "_note": "Mirrors app/lib/store/free_tier.dart. The Art styles pack (com.ol1n.chemomat.pack.styles) is added once the art is in the app."
+}

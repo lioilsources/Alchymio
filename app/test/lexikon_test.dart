@@ -1,5 +1,6 @@
 import 'package:chem_content/chem_content.dart';
 import 'package:chemomat/lab/lab_controller.dart';
+import 'package:chemomat/store/free_tier.dart';
 import 'package:chemomat/lab/progress.dart';
 import 'package:chemomat/lexikon/notation.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +43,10 @@ void main() {
     for (final k in content.cards.values.where((k) => k.type == 'spell')) {
       if (!reach.cards.contains(k.id)) continue;
       test(k.id, () {
-        final c = LabController(content)..wearGoggles();
+        // The whole game: a card of a locked pack has nothing to prepare.
+        final c = LabController(content)
+          ..own(FreeTier.full)
+          ..wearGoggles();
         c.tryCard(k.id);
         final x = c.experimentFor(k.id);
         if (x != null) {

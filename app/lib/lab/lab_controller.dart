@@ -154,9 +154,18 @@ class LabController extends ChangeNotifier {
   /// An experiment of a biome waits until that biome opens (§14 M6).
   bool experimentOpen(Experiment x) => x.unlock == null || progress.unlocks.contains(x.unlock);
 
-  /// An experiment of the full game while it is not bought (§13).
-  bool experimentPaid(Experiment x) =>
-      !FreeTier.open(progress.fullGame) && !FreeTier.experimentFree(x);
+  /// Whether the player has [p]: no sale, the full game or the pack itself.
+  bool owns(Pack p) => !FreeTier.sale || progress.fullGame || progress.packs.contains(p.name);
+
+  /// Packs on sale the player has bought one by one (the full-game discount).
+  int get packsOwned =>
+      Pack.values.where((p) => p.onSale && progress.packs.contains(p.name)).length;
+
+  /// An experiment of a pack the player does not have (§13).
+  bool experimentPaid(Experiment x) => switch (FreeTier.packOf(x)) {
+    null => false,
+    final p => !owns(p),
+  };
 
   Set<String> get shelfIds => {
     for (final r in content.reagents.values)
@@ -529,9 +538,13 @@ class LabController extends ChangeNotifier {
   }
 
   /// Notation level 0–3 for every equation (§3).
-  /// The full game was bought: every experiment opens (§13).
-  void setFullGame() {
-    progress.fullGame = true;
+  /// A store product was bought or restored: the full game or one pack.
+  void own(String product) {
+    if (FreeTier.isFull(product)) {
+      progress.fullGame = true;
+    } else if (Pack.ofProduct(product) case final p?) {
+      progress.packs.add(p.name);
+    }
     notifyListeners();
   }
 

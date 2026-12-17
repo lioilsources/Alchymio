@@ -18,7 +18,7 @@ import 'lexikon/lexikon_screen.dart';
 import 'lexikon/notation.dart';
 import 'settings_screen.dart';
 import 'store/free_tier.dart';
-import 'store/full_game_screen.dart';
+import 'store/shop_screen.dart';
 import 'store/shop.dart';
 
 Future<void> main() async {
@@ -136,15 +136,18 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
     );
   }
 
-  /// The full-game purchase; it listens for purchases the store finishes
-  /// late (no network on its own, U7).
+  /// The pack and full-game purchases; it listens for purchases the store
+  /// finishes late (no network on its own, U7).
   Shop _shopFor(LabController c) => _shop ??= Shop(
     StoreBackend(),
-    FreeTier.product,
-    owned: c.progress.fullGame,
-    onOwned: () {
-      c.setFullGame();
-      ref.read(factoryControllerProvider).value?.chapterLimit = null;
+    owned: {
+      if (c.progress.fullGame) FreeTier.full,
+      for (final p in Pack.values)
+        if (c.progress.packs.contains(p.name)) p.product,
+    },
+    onOwned: (product) {
+      c.own(product);
+      if (c.owns(Pack.factory)) ref.read(factoryControllerProvider).value?.chapterLimit = null;
       _save();
     },
   )..listen();
@@ -154,11 +157,9 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
     c.onJournal = save;
     void push(Widget page) =>
         Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
-    // Without a sale no store is asked at all and no full-game entry shows.
+    // Without a sale no store is asked at all and no shop entry shows.
     final shop = FreeTier.sale ? _shopFor(c) : null;
-    final VoidCallback? fullGame = shop == null
-        ? null
-        : () => openFullGame(context, shop, c.content);
+    final VoidCallback? fullGame = shop == null ? null : () => openShop(context, shop, c);
     Widget factoryScreen(FactoryController f) => FactoryScreen(
       controller: f,
       notation: () => c.progress.notation,

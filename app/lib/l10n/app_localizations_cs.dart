@@ -584,26 +584,14 @@ class AppLocalizationsCs extends AppLocalizations {
   String get fullGame => 'Celá hra';
 
   @override
-  String get fullGameOnly => 'V celé hře';
-
-  @override
-  String get fullGameStory => 'Další kapitoly Fabriky jsou v celé hře.';
+  String get fullGameStory => 'Další kapitoly Fabriky jsou v sadě Fabrika a Mars.';
 
   @override
   String get fullGameParents => 'Pro rodiče';
 
   @override
-  String get fullGameIntro =>
-      'Zdarma jsou kapitoly 1–3 Fabriky, pokusy s jednou a dvěma hvězdami a jejich karty v Lexikonu. Jeden nákup odemkne zbytek natrvalo. Bez předplatného, bez reklam, appka nic neodesílá.';
-
-  @override
   String fullGameChapters(int last, int n) {
     return 'Fabrika: kapitoly 4–$last, dalších $n zakázek';
-  }
-
-  @override
-  String fullGameExperiments(int n) {
-    return '$n pokusů se třemi hvězdami';
   }
 
   @override
@@ -629,6 +617,51 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get fullGameWaiting => 'Čeká se na obchod…';
+
+  @override
+  String get shop => 'Sady a celá hra';
+
+  @override
+  String get shopIntro =>
+      'Zdarma je Kuchyně (pokusy, které zvládneš i doma), kapitoly 1–3 Fabriky a jejich karty v Lexikonu. Další sady se kupují jednotlivě, nebo všechno najednou jako celá hra. Za každou koupenou sadu je celá hra levnější. Bez předplatného, bez reklam, appka nic neodesílá.';
+
+  @override
+  String packOnly(String pack) {
+    return 'V sadě $pack';
+  }
+
+  @override
+  String get packMetals => 'Kovy a oheň';
+
+  @override
+  String get packColors => 'Barvy a sraženiny';
+
+  @override
+  String get packLab => 'Laboratoř';
+
+  @override
+  String get packFactory => 'Fabrika a Mars';
+
+  @override
+  String get packStyles => 'Styly obrázků';
+
+  @override
+  String packExperiments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n pokusů',
+      few: '$n pokusy',
+      one: '1 pokus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packOwned => 'Máš';
+
+  @override
+  String get fullGameAll => 'Všechny sady, i ty, které přibudou';
 
   @override
   String get corrections => 'Opravy';

@@ -75,7 +75,7 @@ class SettingsScreen extends StatelessWidget {
                   controller.progress.fullGame ? Icons.verified : Icons.lock,
                   color: Colors.white70,
                 ),
-                title: Text(l.fullGame, style: const TextStyle(color: Colors.white, fontSize: 20)),
+                title: Text(l.shop, style: const TextStyle(color: Colors.white, fontSize: 20)),
                 subtitle: Text(l.fullGameParents, style: const TextStyle(color: Colors.white54)),
                 onTap: onFullGame,
               ),

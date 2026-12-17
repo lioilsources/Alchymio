@@ -2,17 +2,17 @@
 
 ## Stav: M7 — Vydání (2026-12-02)
 
-**Celá hra je zdarma** (Ol1n 2026-12-02): `FreeTier.sale = false`, nic se nezamyká a obchod
-se vůbec neptá; kód nákupu zůstává pro pozdější Ol1n Pass. Made for Kids na iOS ne.
+**Sady a celá hra** (Ol1n 2026-12-17, rozhodnutí 91): Kuchyně, K1–K3 a plochý styl zdarma,
+sady po USD 0,99, celá hra USD 4,99 se slevou za koupené sady. Made for Kids na iOS ne.
 v0.1.3 je v TestFlightu a ve Firebase; do review zatím ne.
 
 Větev `m7-vydani`, PR do `main`. M6 je na `main` (PR #6); tag v0.1.0 existuje, release běhy
 čekají na secrets (viz `docs/release.md`).
 
 Hotové:
-- **Celá hra (nákup):** jeden Non-Consumable `com.ol1n.chemomat.pack.full` (USD 0,99,
-  `rules/flutter.md`) přes `in_app_purchase` (`app/lib/store/`). Zdarma jsou kapitoly 1–3
-  Fabriky a pokusy ★ a ★★ (`FreeTier`), Lexikon jde s nimi. Fabrika po K3 ukáže jednu tichou
+- **Sady a celá hra (nákupy):** Non-Consumable produkty přes `in_app_purchase` (`app/lib/store/`,
+  seznam v `FreeTier` a `Pack`, kroky v účtech `docs/release.md`). Zdarma jsou kapitoly 1–3
+  Fabriky a Kuchyně (10 pokusů ★), Lexikon jde s nimi. Fabrika po K3 ukáže jednu tichou
   kartu „Další kapitoly jsou v celé hře“; pokusy ★★★ mají v katalogu zámek; Vyzkoušej
   z karty placený pokus nespustí (volný stůl). Koupeno = `progress.fullGame`, Obnovit nákup.
 - **Rodičovská brána** před stránkou Celá hra (nákup i obnovení) a před e-mailem; nově
@@ -35,7 +35,7 @@ Akceptace M7:
 
 ## Co je na Ol1novi
 
-1. **Ol1n Pass** (§13): Ol1n ho dotáhne později; do té doby je hra zdarma (rozhodnutí 89).
+1. **Ol1n Pass** (§13): Ol1n ho dotáhne později; zatím sady a celá hra (rozhodnutí 91).
 2. **Obchody:** listing, věkové hodnocení, App Privacy / Data safety a Play cílovka podle
    `docs/release.md`; do review až na pokyn.
 3. Ověřit na zařízení v letadlovém režimu.
@@ -391,3 +391,9 @@ Akceptace M3:
     kódu nákupu; bez prodeje se `Shop` nevytváří (žádný dotaz na obchod) a vstupy Celá hra
     se neukazují. IAP produkt v obchodech se nezakládá.
 90. **Made for Kids na iOS ne** (Ol1n 2026-12-02); texty v obchodech proto neříkají „pro děti“.
+91. **Sady místo jednoho nákupu (Ol1n 2026-12-17)** ruší 82 a 89: `FreeTier.sale = true`.
+    Zdarma Kuchyně (7 domácích pokusů + 3 další ★), K1–K3 a plochý styl. Sady po USD 0,99:
+    Kovy a oheň, Barvy a sraženiny, Laboratoř, Fabrika a Mars (K4–K10 i pokusy na Marsu,
+    protože ty čekají na mapu Marsu), Styly obrázků (prodávají se, až bude grafika v appce).
+    Celá hra USD 4,99, s každou koupenou sadou o stupeň `_s1`–`_s4` levnější (`rules/stores.md`).
+    Rozdělení pokusů je v `FreeTier.experiments`, ne v datech: chemie se nemění.
