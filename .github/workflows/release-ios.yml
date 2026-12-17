@@ -12,7 +12,10 @@ permissions:
 jobs:
   build-ios:
     name: Build & Release iOS
-    runs-on: macos-26
+    # GitHub's xcode-27 image (iOS 27 SDK; Apple rejects older SDKs from April 2027,
+    # ITMS-90725). Same default as Distribution/workflows/release-ios.yml.
+    runs-on: xcode-27
+    timeout-minutes: 90
 
     steps:
       - name: Checkout
