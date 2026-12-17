@@ -1,6 +1,6 @@
 # Kurátorství vzhledu
 
-Plán §12 a STOP body M1 a M3. Grafika ve hře je zatím zástupná: Fabrika kreslí dlaždice
+Plán §12 a STOP body M1 a M3. Rozhodnutí mimo plán jsou níže. Grafika ve hře je zatím zástupná: Fabrika kreslí dlaždice
 a stroje barevnými obdélníky (`app/lib/factory/factory_view.dart`), zadavatelé mají jen barvu
 (`factory.json` → `givers[].color`), maskot Bublík nemá obrázek.
 
@@ -28,14 +28,28 @@ a stroje barevnými obdélníky (`app/lib/factory/factory_view.dart`), zadavatel
    zadavatel má portrét, Bublík ve hlášce.
 5. Nové screenshoty do obchodů (`app/test/store_shots_test.dart`).
 
+## Styly v appce
+
+Rozhodnutí Olina 17. 12.: plochý vektor (a) je výchozí a zdarma. Ostatní tři styly odemkne
+jeden nákup za $0,99 za rodičovskou bránou. Proto se generují všechny čtyři styly.
+
+## Model a licence
+
+Generuje se **Qwen-Image** (Apache 2.0), výstupy smí do appky i do placeného obsahu.
+FLUX.1-dev zůstává jen pro srovnání (`--model flux`). Jeho licence (FLUX.1 [dev] Non-Commercial
+License) sice komerční využití výstupů výslovně dovoluje, ale zakazuje produkční použití dat
+z modelu, takže pro grafiku ve hře a pro ikonu appky není jistá.
+
 ## Generování
 
-FLUX.1-dev v ComfyUI na SPARKu, jen přes broker:
+ComfyUI na SPARKu (přes broker) nebo na L40S (fronta `qctl`, okno s profilem D):
 
 ```
 sparkctl exec chemomat comfyui 60 10 "chemomat art pilot" -- \
   dart run chemomat_tools:gen_art tools/art/pilot.json
 ```
 
-Výstup jde do gitignorovaného `run/art/<spec>/<styl>/`. Hotové soubory se přeskakují,
+Qwen-Image potřebuje 20–35 s na obrázek, plná dávka (`tools/art/full.json`, 1408 obrázků)
+se proto pouští po částech: `--seeds 2` vezme jen první dva seedy, zbytek doplní další běh.
+Výstup jde do gitignorovaného `run/art/<model>/<spec>/<styl>/`. Hotové soubory se přeskakují,
 takže přerušená dávka pokračuje. Vybrané obrázky se kopírují do `app/assets/art/`.
