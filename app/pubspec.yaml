@@ -48,5 +48,5 @@ flutter_launcher_icons:
   remove_alpha_ios: true
   # Full-bleed art as the adaptive background; transparent foreground, so the
   # launcher mask crops the art itself instead of shrinking it again.
-  adaptive_icon_background: assets/icon/icon.png
+  adaptive_icon_background: assets/icon/icon_android.png
   adaptive_icon_foreground: assets/icon/icon_foreground.png
