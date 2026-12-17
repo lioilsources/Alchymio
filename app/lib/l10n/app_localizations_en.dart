@@ -584,26 +584,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullGame => 'Full game';
 
   @override
-  String get fullGameOnly => 'In the full game';
-
-  @override
-  String get fullGameStory => 'More Factory chapters are in the full game.';
+  String get fullGameStory => 'More Factory chapters are in the Factory and Mars pack.';
 
   @override
   String get fullGameParents => 'For parents';
 
   @override
-  String get fullGameIntro =>
-      'Chapters 1–3 of the Factory, the one- and two-star experiments and their Lexicon cards are free. One purchase unlocks the rest for good. No subscription, no ads, the app sends nothing.';
-
-  @override
   String fullGameChapters(int last, int n) {
     return 'Factory: chapters 4–$last, $n more contracts';
-  }
-
-  @override
-  String fullGameExperiments(int n) {
-    return '$n three-star experiments';
   }
 
   @override
@@ -629,6 +617,50 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fullGameWaiting => 'Waiting for the store…';
+
+  @override
+  String get shop => 'Packs and full game';
+
+  @override
+  String get shopIntro =>
+      'The Kitchen (experiments you can also do at home), chapters 1–3 of the Factory and their Lexicon cards are free. More packs can be bought one by one, or everything at once as the full game. Each pack you buy makes the full game cheaper. No subscription, no ads, the app sends nothing.';
+
+  @override
+  String packOnly(String pack) {
+    return 'In the $pack pack';
+  }
+
+  @override
+  String get packMetals => 'Metals and fire';
+
+  @override
+  String get packColors => 'Colours and precipitates';
+
+  @override
+  String get packLab => 'Lab techniques';
+
+  @override
+  String get packFactory => 'Factory and Mars';
+
+  @override
+  String get packStyles => 'Art styles';
+
+  @override
+  String packExperiments(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n experiments',
+      one: '1 experiment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packOwned => 'Owned';
+
+  @override
+  String get fullGameAll => 'Every pack, including those still to come';
 
   @override
   String get corrections => 'Corrections';

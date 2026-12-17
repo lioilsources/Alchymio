@@ -4,7 +4,7 @@ Pravidla pro ChemoMat platí ke dni 30. 11. 2026. Profil aplikace:
 
 - vzdělávací chemická hra pro děti 8–13 let,
 - bez reklam, analytiky, trackingu a účtu, funguje offline,
-- jediný jednorázový (non-consumable) nákup v obchodě odemyká celou hru,
+- jednorázové (non-consumable) nákupy v obchodě odemykají sady a celou hru (od 2026-12-17; dřív jeden nákup),
 - před nákupem a před odkazem `mailto` je rodičovská brána s otázkou na násobení,
 - iOS a Android, orientace na šířku.
 

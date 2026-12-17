@@ -2,7 +2,8 @@
 
 Návrh pro App Store Connect a Google Play Console (M7). Bez Made for Kids na iOS
 (rozhodnutí 2026-12-02), proto texty neříkají „pro děti“ (pravidlo 2.3.8,
-`docs/kids-category.md`). Appka je zdarma, bez nákupů v aplikaci.
+`docs/kids-category.md`). Hra je zdarma ke stažení. Sady pokusů, Fabrika s Marsem a celá hra jsou nákupy
+v aplikaci (rozhodnutí 2026-12-17).
 
 Screenshoty: `app/test/store_shots_test.dart` (iPad 13″, iPhone 6,9″, Play tablet a telefon,
 cs + en, 5 scén). Screenshoty z v0.1.4 jsou v obou obchodech (ASC verze 1.0, Play koncept). Grafika hry je zatím
@@ -12,7 +13,7 @@ zástupná; po kurátorství vzhledu se screenshoty vyrobí znovu.
 
 - **Název:** ChemoMat
 - **Podtitul (iOS, max. 30 znaků):** Chemická fabrika a laboratoř
-- **Krátký popis (Play, max. 80 znaků):** Skutečné pokusy, kouzla chemie a vlastní fabrika. Zdarma, bez reklam a bez sítě.
+- **Krátký popis (Play, max. 80 znaků):** Skutečné pokusy, kouzla chemie a vlastní fabrika. Bez reklam a bez sítě.
 - **Klíčová slova (iOS):** chemie,pokusy,laboratoř,fabrika,prvky,reakce,škola,věda,molekuly,periodická tabulka
 
 **Popis:**
@@ -31,7 +32,7 @@ Pásy, potrubí a stroje, zakázky od kuchařky, hasičů i nemocnice. A nakonec
 
 - Zápis rovnic ve čtyřech úrovních: od obrázků po vzorce.
 - Funguje offline. Žádné reklamy, žádné sledování, žádný účet.
-- Celá hra zdarma, bez nákupů v aplikaci.
+- Zdarma Kuchyně a první kapitoly Fabriky; další sady nebo celou hru koupí rodič za rodičovskou bránou.
 
 ## English
 
@@ -56,4 +57,4 @@ Belts, pipes and machines, orders from a cook, firefighters and a hospital. And 
 
 - Equations at four levels: from pictures to formulas.
 - Works offline. No ads, no tracking, no account.
-- The whole game is free, with no in-app purchases.
+- The Kitchen and the first Factory chapters are free; a parent can buy more packs or the full game behind a parental gate.

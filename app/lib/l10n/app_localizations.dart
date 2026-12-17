@@ -76,19 +76,13 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+      <LocalizationsDelegate<dynamic>>[delegate, ...GlobalMaterialLocalizations.delegates];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('cs'), Locale('en')];
@@ -1203,16 +1197,10 @@ abstract class AppLocalizations {
   /// **'Celá hra'**
   String get fullGame;
 
-  /// No description provided for @fullGameOnly.
-  ///
-  /// In cs, this message translates to:
-  /// **'V celé hře'**
-  String get fullGameOnly;
-
   /// No description provided for @fullGameStory.
   ///
   /// In cs, this message translates to:
-  /// **'Další kapitoly Fabriky jsou v celé hře.'**
+  /// **'Další kapitoly Fabriky jsou v sadě Fabrika a Mars.'**
   String get fullGameStory;
 
   /// No description provided for @fullGameParents.
@@ -1221,23 +1209,11 @@ abstract class AppLocalizations {
   /// **'Pro rodiče'**
   String get fullGameParents;
 
-  /// No description provided for @fullGameIntro.
-  ///
-  /// In cs, this message translates to:
-  /// **'Zdarma jsou kapitoly 1–3 Fabriky, pokusy s jednou a dvěma hvězdami a jejich karty v Lexikonu. Jeden nákup odemkne zbytek natrvalo. Bez předplatného, bez reklam, appka nic neodesílá.'**
-  String get fullGameIntro;
-
   /// No description provided for @fullGameChapters.
   ///
   /// In cs, this message translates to:
   /// **'Fabrika: kapitoly 4–{last}, dalších {n} zakázek'**
   String fullGameChapters(int last, int n);
-
-  /// No description provided for @fullGameExperiments.
-  ///
-  /// In cs, this message translates to:
-  /// **'{n} pokusů se třemi hvězdami'**
-  String fullGameExperiments(int n);
 
   /// No description provided for @fullGameMars.
   ///
@@ -1280,6 +1256,72 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Čeká se na obchod…'**
   String get fullGameWaiting;
+
+  /// No description provided for @shop.
+  ///
+  /// In cs, this message translates to:
+  /// **'Sady a celá hra'**
+  String get shop;
+
+  /// No description provided for @shopIntro.
+  ///
+  /// In cs, this message translates to:
+  /// **'Zdarma je Kuchyně (pokusy, které zvládneš i doma), kapitoly 1–3 Fabriky a jejich karty v Lexikonu. Další sady se kupují jednotlivě, nebo všechno najednou jako celá hra. Za každou koupenou sadu je celá hra levnější. Bez předplatného, bez reklam, appka nic neodesílá.'**
+  String get shopIntro;
+
+  /// No description provided for @packOnly.
+  ///
+  /// In cs, this message translates to:
+  /// **'V sadě {pack}'**
+  String packOnly(String pack);
+
+  /// No description provided for @packMetals.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kovy a oheň'**
+  String get packMetals;
+
+  /// No description provided for @packColors.
+  ///
+  /// In cs, this message translates to:
+  /// **'Barvy a sraženiny'**
+  String get packColors;
+
+  /// No description provided for @packLab.
+  ///
+  /// In cs, this message translates to:
+  /// **'Laboratoř'**
+  String get packLab;
+
+  /// No description provided for @packFactory.
+  ///
+  /// In cs, this message translates to:
+  /// **'Fabrika a Mars'**
+  String get packFactory;
+
+  /// No description provided for @packStyles.
+  ///
+  /// In cs, this message translates to:
+  /// **'Styly obrázků'**
+  String get packStyles;
+
+  /// No description provided for @packExperiments.
+  ///
+  /// In cs, this message translates to:
+  /// **'{n, plural, =1{1 pokus} few{{n} pokusy} other{{n} pokusů}}'**
+  String packExperiments(int n);
+
+  /// No description provided for @packOwned.
+  ///
+  /// In cs, this message translates to:
+  /// **'Máš'**
+  String get packOwned;
+
+  /// No description provided for @fullGameAll.
+  ///
+  /// In cs, this message translates to:
+  /// **'Všechny sady, i ty, které přibudou'**
+  String get fullGameAll;
 
   /// No description provided for @corrections.
   ///
