@@ -1,0 +1,17 @@
+{
+  "_comment": "Style pilot for the look curation (plan §12): every style x subject x seed. Text-free; labels are set in the app.",
+  "seeds": [5101, 5102],
+  "suffix": "for a children's chemistry game, friendly and warm, clean readable silhouette, plain light background, no text, no letters, no logo, no watermark",
+  "styles": {
+    "a-flat": "flat vector illustration, bold simple shapes, soft gradients, limited teal and warm orange palette, subtle shadow",
+    "b-clay": "soft 3D clay render, rounded chunky forms, matte plasticine texture, gentle studio lighting, pastel colors",
+    "c-storybook": "hand-painted storybook gouache illustration, visible brush texture, warm paper tones, cozy atmosphere",
+    "d-cartoon": "bold cartoon style with thick dark outlines, cel shading, saturated bright colors, playful energy"
+  },
+  "subjects": {
+    "mascot": "a cute round bubble-shaped mascot character named Bublik, made of shimmering green liquid, big friendly eyes, wearing tiny safety goggles on its head, waving, full body",
+    "giver-cook": "a cheerful cook woman in a white apron and chef hat holding a salt shaker, half-body portrait, friendly smile",
+    "machine-evaporator": "a single small industrial evaporator machine seen from a top-down three-quarter angle, a shallow steel pan heated from below with steam rising and white salt crystals at the edges, isolated game asset",
+    "lab-table": "a wooden school chemistry lab table seen from the front with glass bottles on a shelf, a beaker, a burner and test tubes, empty space in the middle, game background"
+  }
+}
