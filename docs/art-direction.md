@@ -53,3 +53,11 @@ Qwen-Image potřebuje 20–35 s na obrázek, plná dávka (`tools/art/full.json`
 se proto pouští po částech: `--seeds 2` vezme jen první dva seedy, zbytek doplní další běh.
 Výstup jde do gitignorovaného `run/art/<model>/<spec>/<styl>/`. Hotové soubory se přeskakují,
 takže přerušená dávka pokračuje. Vybrané obrázky se kopírují do `app/assets/art/`.
+
+## Ikona appky
+
+Od 17. 12. je ikona z Qwen-Image, návrh 1 (`gen_icon`, seed 4401). Qwen vždy kreslí ikonu jako
+zaoblenou dlaždici na pozadí, a to ani s promptem „full-bleed“ nevynechá. Proto se z obrázku
+vyřízne vnitřní čtverec bez zaoblených rohů (725 px od 150, 150) a s okrajem roztaženým z krajních
+pixelů se uloží jako `app/assets/icon/icon.png` (motiv na 88 %). `icon_android.png` je totéž
+s motivem na 67 %, protože adaptivní ikona Androidu ukazuje jen střed.
