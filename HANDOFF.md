@@ -393,7 +393,7 @@ Akceptace M3:
 90. **Made for Kids na iOS ne** (Ol1n 2026-12-02); texty v obchodech proto neříkají „pro děti“.
 91. **Sady místo jednoho nákupu (Ol1n 2026-12-17)** ruší 82 a 89: `FreeTier.sale = true`.
     Zdarma Kuchyně (7 domácích pokusů + 3 další ★), K1–K3 a plochý styl. Sady po USD 0,99:
-    Kovy a oheň, Barvy a sraženiny, Laboratoř, Fabrika a Mars (K4–K10 i pokusy na Marsu,
+    Kovy a oheň, Barvy a sraženiny, Laboratoř, Fabrika a Mars (K4–K8 s Marsem i pokusy na Marsu,
     protože ty čekají na mapu Marsu), Styly obrázků (prodávají se, až bude grafika v appce).
     Celá hra USD 4,99, s každou koupenou sadou o stupeň `_s1`–`_s4` levnější (`rules/stores.md`).
     Rozdělení pokusů je v `FreeTier.experiments`, ne v datech: chemie se nemění.
