@@ -319,5 +319,6 @@
         "type": "int"
       }
     }
-  }
+  },
+  "rateApp": "Ohodnotit appku"
 }

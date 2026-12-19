@@ -1340,6 +1340,12 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Verze obsahu {n}'**
   String contentVersion(int n);
+
+  /// No description provided for @rateApp.
+  ///
+  /// In cs, this message translates to:
+  /// **'Ohodnotit appku'**
+  String get rateApp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

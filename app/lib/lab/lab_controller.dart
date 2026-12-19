@@ -249,6 +249,9 @@ class LabController extends ChangeNotifier {
   /// Called when a journal page or a card was added (to save progress).
   VoidCallback? onJournal;
 
+  /// Called when an experiment was won (the app's core action).
+  VoidCallback? onExperimentDone;
+
   ExperimentTracker? tracker;
 
   /// Set when an experiment was won; the UI shows the result.
@@ -1195,6 +1198,7 @@ class LabController extends ChangeNotifier {
     _pending = ExperimentResult(x.id, stars, x.rewardCards);
     _pendingIn = bigShow ? showResultDelay : resultDelay;
     say(const SimpleLine('success'));
+    onExperimentDone?.call();
     return true;
   }
 }

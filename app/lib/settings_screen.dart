@@ -12,6 +12,7 @@ class SettingsScreen extends StatelessWidget {
     required this.onSave,
     this.onFullGame,
     this.onCorrections,
+    this.onRate,
   });
   final LabController controller;
   final VoidCallback onSave;
@@ -21,6 +22,9 @@ class SettingsScreen extends StatelessWidget {
 
   /// The content changelog (DECISIONS §2.4).
   final VoidCallback? onCorrections;
+
+  /// Parental gate, then the store page ("Rate the app").
+  final VoidCallback? onRate;
 
   @override
   Widget build(BuildContext context) {
@@ -91,6 +95,14 @@ class SettingsScreen extends StatelessWidget {
                   style: const TextStyle(color: Colors.white54),
                 ),
                 onTap: onCorrections,
+              ),
+            if (onRate != null)
+              ListTile(
+                key: const Key('rateApp'),
+                leading: const Icon(Icons.star_rate, color: Colors.white70),
+                title: Text(l.rateApp, style: const TextStyle(color: Colors.white, fontSize: 20)),
+                subtitle: Text(l.fullGameParents, style: const TextStyle(color: Colors.white54)),
+                onTap: onRate,
               ),
           ],
         ),

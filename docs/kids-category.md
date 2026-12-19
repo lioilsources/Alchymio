@@ -6,6 +6,9 @@ Pravidla pro ChemoMat platí ke dni 30. 11. 2026. Profil aplikace:
 - bez reklam, analytiky, trackingu a účtu, funguje offline,
 - jednorázové (non-consumable) nákupy v obchodě odemykají sady a celou hru (od 2026-12-17; dřív jeden nákup),
 - před nákupem a před odkazem `mailto` je rodičovská brána s otázkou na násobení,
+- hodnocení (`ol1n_liveops`, `kids: true`): automatická žádost dítěti nikdy; řádek „Ohodnotit appku“
+  v Nastavení otevře stránku v obchodě až za bránou, systémový dialog jen po nákupu v obchodě hry,
+  nic se neměří (od 2026-12-19),
 - iOS a Android, orientace na šířku.
 
 > Čísla pravidel a citace pocházejí z primárních zdrojů v sekci 4. Co se ověřit nepodařilo, je označené **[neověřeno]**.

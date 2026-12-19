@@ -27,6 +27,10 @@ dependencies:
   path_provider: ^2.1.6
   url_launcher: ^6.3.2
   in_app_purchase: ^3.3.1
+  ol1n_liveops:
+    git:
+      url: https://github.com/lioilsources/ol1n_liveops.git
+      ref: v0.1.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

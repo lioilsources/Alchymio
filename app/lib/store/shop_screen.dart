@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart' hide Card;
+import 'package:ol1n_liveops/ol1n_liveops.dart';
 
 import '../l10n/app_localizations.dart';
 import '../lab/lab_controller.dart';
@@ -29,9 +30,17 @@ String packTitle(AppLocalizations l, Pack p) => switch (p) {
 
 /// The packs on sale and the full game, prices from the store, Buy and Restore.
 class ShopScreen extends StatefulWidget {
-  const ShopScreen({super.key, required this.shop, required this.lab});
+  const ShopScreen({super.key, required this.shop, required this.lab, this.onBought, this.onLeft});
   final Shop shop;
   final LabController lab;
+
+  /// A purchase made on this screen went through: the parent zone's happy
+  /// moment (kids app: the only place the review prompt may come from).
+  final void Function(String product)? onBought;
+
+  /// The parent zone was left: cancels a review prompt still waiting, so it
+  /// can never pop up in front of the child.
+  final VoidCallback? onLeft;
 
   @override
   State<ShopScreen> createState() => _ShopScreenState();
@@ -50,9 +59,32 @@ class _ShopScreenState extends State<ShopScreen> {
 
   bool get _fullOwned => widget.lab.progress.fullGame || _packs.every(widget.lab.owns);
 
+  String? _asked;
+  bool _bought = false;
+
+  void _onLab() {
+    final p = _asked;
+    if (p == null || _bought) return;
+    final pack = Pack.ofProduct(p);
+    final done = pack == null ? widget.lab.progress.fullGame || _fullOwned : widget.lab.owns(pack);
+    if (!done) return;
+    _bought = true;
+    (widget.onBought ?? _happy)(p);
+  }
+
+  static void _happy(String _) => Ol1nLiveOps.review.happyMoment('pack_bought', parentZone: true);
+
+  @override
+  void dispose() {
+    widget.lab.removeListener(_onLab);
+    (widget.onLeft ?? Ol1nLiveOps.paywallClosed)();
+    super.dispose();
+  }
+
   @override
   void initState() {
     super.initState();
+    widget.lab.addListener(_onLab);
     if (!_fullOwned) {
       // Every tier: buying a pack here moves the full game to the next one.
       widget.shop.load({
@@ -83,7 +115,12 @@ class _ShopScreenState extends State<ShopScreen> {
     final price = s.prices[product];
     return FilledButton(
       key: key,
-      onPressed: s.status == ShopStatus.ready && price != null ? () => s.buy(product) : null,
+      onPressed: s.status == ShopStatus.ready && price != null
+          ? () {
+              _asked = product;
+              s.buy(product);
+            }
+          : null,
       child: Text(price == null ? '…' : l.fullGameBuy(price)),
     );
   }
