@@ -673,4 +673,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String contentVersion(int n) {
     return 'Content version $n';
   }
+
+  @override
+  String get rateApp => 'Rate the app';
 }

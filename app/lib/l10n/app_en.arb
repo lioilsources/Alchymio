@@ -208,5 +208,6 @@
   "fullGameAll": "Every pack, including those still to come",
   "corrections": "Corrections",
   "correctionsIntro": "What was corrected or added to the game content (the list is in Czech). Report a mistake with “Did you find a mistake?” on a card.",
-  "contentVersion": "Content version {n}"
+  "contentVersion": "Content version {n}",
+  "rateApp": "Rate the app"
 }

@@ -674,4 +674,7 @@ class AppLocalizationsCs extends AppLocalizations {
   String contentVersion(int n) {
     return 'Verze obsahu $n';
   }
+
+  @override
+  String get rateApp => 'Ohodnotit appku';
 }

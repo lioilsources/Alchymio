@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:ol1n_liveops/ol1n_liveops.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'app_state.dart';
 import 'corrections_screen.dart';
@@ -20,6 +22,7 @@ import 'settings_screen.dart';
 import 'store/free_tier.dart';
 import 'store/shop_screen.dart';
 import 'store/shop.dart';
+import 'store/rating.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,6 +31,7 @@ Future<void> main() async {
     DeviceOrientation.landscapeRight,
   ]);
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  unawaited(getApplicationSupportDirectory().then(initRating).catchError((Object _) {}));
   runApp(const ProviderScope(child: ChemoMatApp()));
 }
 
@@ -155,6 +159,7 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
   Widget _lab(BuildContext context, LabController c, FactoryController? f) {
     void save() => _save();
     c.onJournal = save;
+    c.onExperimentDone = () => Ol1nLiveOps.coreAction(kCoreAction);
     void push(Widget page) =>
         Navigator.push(context, MaterialPageRoute<void>(builder: (_) => page));
     // Without a sale no store is asked at all and no shop entry shows.
@@ -191,6 +196,7 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
           controller: c,
           onSave: save,
           onFullGame: fullGame,
+          onRate: () => rateApp(context),
           onCorrections: () async {
             final entries = await ref.read(changelogProvider.future);
             if (mounted) push(CorrectionsScreen(entries: entries));

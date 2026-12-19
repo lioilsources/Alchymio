@@ -397,3 +397,7 @@ Akceptace M3:
     protože ty čekají na mapu Marsu), Styly obrázků (prodávají se, až bude grafika v appce).
     Celá hra USD 4,99, s každou koupenou sadou o stupeň `_s1`–`_s4` levnější (`rules/stores.md`).
     Rozdělení pokusů je v `FreeTier.experiments`, ne v datech: chemie se nemění.
+92. **Hodnocení přes `ol1n_liveops` (Ol1n 2026-12-19, pro všechny appky)**: ChemoMat je dětská
+    (`kids: true`), takže žádný automatický dialog dítěti. Řádek „Ohodnotit appku“ v Nastavení za
+    rodičovskou bránou, `happyMoment(parentZone: true)` jen po nákupu v obchodě hry,
+    `coreAction` = vyhraný pokus. Stav v `liveops.json` vedle postupu, nic se neměří.

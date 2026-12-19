@@ -28,8 +28,11 @@ LabController play(
   bool predictRight = true,
   bool show = false,
   ProgressStore? progress,
+  void Function()? onDone,
 }) {
-  final c = LabController(content, progress: progress ?? withSamples())..wearGoggles();
+  final c = LabController(content, progress: progress ?? withSamples())
+    ..onExperimentDone = onDone
+    ..wearGoggles();
   c.startExperiment(id, show: show);
   final x = content.experiments[id]!;
   final perKind = <String, int>{};
