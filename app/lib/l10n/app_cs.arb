@@ -320,5 +320,12 @@
       }
     }
   },
-  "rateApp": "Ohodnotit appku"
+  "rateApp": "Ohodnotit appku",
+  "styleTitle": "Styl obrázků",
+  "styleFlat": "Plochý",
+  "styleClay": "Modelína",
+  "styleStorybook": "Pohádka",
+  "styleCartoon": "Kreslený",
+  "stylesLocked": "Další tři styly jsou v sadě Styly obrázků (pro rodiče).",
+  "packStylesWhat": "Modelína, pohádková kniha a kreslený seriál: Bublík, zadavatelé i stroje."
 }

@@ -5,6 +5,8 @@ import 'package:chem_core/chem_core.dart' hide Material;
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart' hide Card;
 
+import '../art.dart';
+
 import '../l10n/app_localizations.dart';
 import '../lexikon/equation_view.dart';
 import '../lexikon/lexikon_screen.dart' show equipmentIcon;
@@ -117,7 +119,11 @@ class _LabScreenState extends State<LabScreen> with SingleTickerProviderStateMix
                   ),
                 ],
               ),
-              Positioned(left: 8, bottom: 104, child: _Mascot(line: c.line)),
+              Positioned(
+                left: 8,
+                bottom: 104,
+                child: _Mascot(line: c.line, style: c.artStyle),
+              ),
               if (c.tracker != null)
                 Positioned(right: 8, top: 132, child: _StepsPanel(controller: c)),
               if (c.tracker?.wantsPrediction ?? false) _Prediction(controller: c),
@@ -463,9 +469,21 @@ class _ToolTile extends StatelessWidget {
 
 // ------------------------------------------------------------------ mascot
 
+/// Bublík's face for a line: waving hello, cheering a win, worried at a
+/// warning, thinking while explaining why.
+Mood mascotMood(MascotLine? line) => switch (line) {
+  null => Mood.wave,
+  SimpleLine(key: 'welcome') => Mood.wave,
+  SimpleLine(key: 'success') => Mood.cheer,
+  SimpleLine(key: 'alarm' || 'goggles' || 'hood') => Mood.worried,
+  WhyLine() => Mood.thinking,
+  _ => Mood.happy,
+};
+
 class _Mascot extends StatefulWidget {
-  const _Mascot({required this.line});
+  const _Mascot({required this.line, required this.style});
   final MascotLine? line;
+  final ArtStyle style;
 
   @override
   State<_Mascot> createState() => _MascotState();
@@ -490,11 +508,22 @@ class _MascotState extends State<_Mascot> with SingleTickerProviderStateMixin {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        AnimatedBuilder(
-          animation: _a,
-          builder: (_, _) => CustomPaint(
-            size: const Size(84, 100),
-            painter: MascotPainter(_a.value * 60, happy: !sad),
+        ClipOval(
+          child: Image.asset(
+            Art.mascot(widget.style, mascotMood(line)),
+            key: const Key('mascotArt'),
+            width: 96,
+            height: 96,
+            fit: BoxFit.cover,
+            gaplessPlayback: true,
+            // Without the picture, the drawn Bublík.
+            errorBuilder: (_, _, _) => AnimatedBuilder(
+              animation: _a,
+              builder: (_, _) => CustomPaint(
+                size: const Size(84, 100),
+                painter: MascotPainter(_a.value * 60, happy: !sad),
+              ),
+            ),
           ),
         ),
         if (line != null)

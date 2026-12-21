@@ -68,6 +68,11 @@ void main() {
         var n = 0;
         Future<void> pic(String what) async {
           n++;
+          // Pictures (WebP assets, Flame sprites) decode in real time.
+          for (var i = 0; i < 3; i++) {
+            await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
+            await t.pump(const Duration(milliseconds: 50));
+          }
           final box = t.renderObject<RenderRepaintBoundary>(find.byKey(_key));
           await t.runAsync(() async {
             final image = await box.toImage(pixelRatio: ratio);

@@ -20,7 +20,7 @@ Spouští ji tag `v*`; postup vydání popisuje skill `release-flutter`. Tyhle k
    - App Privacy: „Data Not Collected“ (appka nic neodesílá; nákup vyřizuje Apple).
 4. Nákupy v appce (Non-Consumable, ostatní měny automaticky, seznam v `app/lib/store/free_tier.dart`):
    - sady za USD 0,99: `com.ol1n.chemomat.pack.metals` (Kovy a oheň), `.colors` (Barvy a sraženiny),
-     `.lab` (Laboratoř), `.factory` (Fabrika a Mars); `.styles` (Styly obrázků) až s grafikou v appce;
+     `.lab` (Laboratoř), `.factory` (Fabrika a Mars), `.styles` (Styly obrázků, od 21. 12.);
    - celá hra `com.ol1n.chemomat.pack.full` USD 4,99 a slevové stupně `.full_s1`–`.full_s4`
      za 3,99 / 2,99 / 1,99 / 0,99 (bez promoted purchase);
    - screenshot stránky Sady a celá hra pro review. Přidat je k první verzi, která jde do review.

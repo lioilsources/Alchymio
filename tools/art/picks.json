@@ -1,0 +1,429 @@
+{
+ "_comment": "Chosen variant per subject and style from the full batch (1 = first seed, 2 = second; 0 = none usable, the game draws the plain shape). Packed by tools/bin/pack_art.dart. Terrain tiles are left out: the model drew scenes, not repeatable textures.",
+ "seeds": [
+  6101,
+  6102
+ ],
+ "picks": {
+  "chapters/k1": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "chapters/k10": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "givers/akvaristka": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "givers/astronautka": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "givers/autoservis": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "givers/barvirka": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "givers/cukrarka": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "givers/cyklistka": [
+   1,
+   1,
+   2,
+   1
+  ],
+  "givers/ekolozka": [
+   2,
+   1,
+   2,
+   2
+  ],
+  "givers/elektrikarka": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "givers/farmarka": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "givers/hasici": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "givers/hrackarka": [
+   1,
+   2,
+   2,
+   1
+  ],
+  "givers/kovar": [
+   1,
+   2,
+   2,
+   1
+  ],
+  "givers/kucharka": [
+   2,
+   1,
+   1,
+   2
+  ],
+  "givers/lekarnice": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "givers/limonadnik": [
+   2,
+   2,
+   1,
+   2
+  ],
+  "givers/meteorolozka": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "givers/mydlar": [
+   1,
+   2,
+   2,
+   2
+  ],
+  "givers/nakladacka": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "givers/naterka": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "givers/nemocnice": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "givers/ovocnar": [
+   2,
+   2,
+   1,
+   2
+  ],
+  "givers/parfumerka": [
+   2,
+   1,
+   1,
+   2
+  ],
+  "givers/pilotka": [
+   2,
+   2,
+   1,
+   2
+  ],
+  "givers/plavcik": [
+   2,
+   2,
+   1,
+   2
+  ],
+  "givers/pradlena": [
+   1,
+   1,
+   2,
+   1
+  ],
+  "givers/raketarka": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "givers/rybarka": [
+   2,
+   2,
+   1,
+   2
+  ],
+  "givers/silnicar": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "givers/sklar": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "givers/stukater": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "givers/svarec": [
+   1,
+   2,
+   2,
+   1
+  ],
+  "givers/ucitelka": [
+   2,
+   1,
+   1,
+   2
+  ],
+  "givers/vinar": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "givers/zahradnik": [
+   1,
+   1,
+   2,
+   2
+  ],
+  "givers/zamecnice": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "givers/zednik": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "givers/zemedelec": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "givers/zmrzlinar": [
+   2,
+   1,
+   1,
+   2
+  ],
+  "machines/absorber": [
+   1,
+   2,
+   1,
+   2
+  ],
+  "machines/air_collector": [
+   1,
+   2,
+   1,
+   2
+  ],
+  "machines/air_separator": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "machines/blast_furnace": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "machines/boiler": [
+   1,
+   2,
+   1,
+   2
+  ],
+  "machines/catalytic_reactor": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/chimney": [
+   2,
+   2,
+   1,
+   2
+  ],
+  "machines/crystallizer": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/distillation_column": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/drill": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "machines/electrolyzer": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/evaporator": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/farm": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/fermentor": [
+   2,
+   1,
+   1,
+   1
+  ],
+  "machines/fuel_cell": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/furnace": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/glassworks": [
+   1,
+   1,
+   1,
+   2
+  ],
+  "machines/polymerization_reactor": [
+   2,
+   1,
+   2,
+   1
+  ],
+  "machines/pump": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/recycler": [
+   1,
+   2,
+   1,
+   1
+  ],
+  "machines/scrubber": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/solar_panel": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "machines/solvay_tower": [
+   2,
+   0,
+   0,
+   2
+  ],
+  "machines/stirred_reactor": [
+   2,
+   1,
+   2,
+   2
+  ],
+  "mascot/cheer": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "mascot/happy": [
+   1,
+   1,
+   2,
+   1
+  ],
+  "mascot/thinking": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "mascot/wave": [
+   1,
+   1,
+   1,
+   1
+  ],
+  "mascot/worried": [
+   2,
+   1,
+   1,
+   1
+  ]
+ },
+ "styles": [
+  "a-flat",
+  "b-clay",
+  "c-storybook",
+  "d-cartoon"
+ ]
+}

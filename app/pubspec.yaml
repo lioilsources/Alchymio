@@ -44,6 +44,22 @@ flutter:
   generate: true
   assets:
     - assets/audio/
+    - assets/art/a-flat/chapters/
+    - assets/art/a-flat/givers/
+    - assets/art/a-flat/machines/
+    - assets/art/a-flat/mascot/
+    - assets/art/b-clay/chapters/
+    - assets/art/b-clay/givers/
+    - assets/art/b-clay/machines/
+    - assets/art/b-clay/mascot/
+    - assets/art/c-storybook/chapters/
+    - assets/art/c-storybook/givers/
+    - assets/art/c-storybook/machines/
+    - assets/art/c-storybook/mascot/
+    - assets/art/d-cartoon/chapters/
+    - assets/art/d-cartoon/givers/
+    - assets/art/d-cartoon/machines/
+    - assets/art/d-cartoon/mascot/
 
 flutter_launcher_icons:
   image_path: assets/icon/icon.png

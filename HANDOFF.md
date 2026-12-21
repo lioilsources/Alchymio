@@ -401,3 +401,7 @@ Akceptace M3:
     (`kids: true`), takže žádný automatický dialog dítěti. Řádek „Ohodnotit appku“ v Nastavení za
     rodičovskou bránou, `happyMoment(parentZone: true)` jen po nákupu v obchodě hry,
     `coreAction` = vyhraný pokus. Stav v `liveops.json` vedle postupu, nic se neměří.
+93. **Obrázky ve hře a sada Styly obrázků (Ol1n 2026-12-21 „1 a“)**: varianty vybral Claude,
+    Olin schvaluje ve hře. Plochý styl zdarma, modelína, pohádka a kreslený v sadě
+    `com.ol1n.chemomat.pack.styles` (USD 0,99, teď v prodeji). Styl se volí v Nastavení. Co zůstalo
+    mimo hru a proč: `docs/art-direction.md`.

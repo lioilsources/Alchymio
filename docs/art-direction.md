@@ -1,8 +1,9 @@
 # Kurátorství vzhledu
 
-Plán §12 a STOP body M1 a M3. Rozhodnutí mimo plán jsou níže. Grafika ve hře je zatím zástupná: Fabrika kreslí dlaždice
-a stroje barevnými obdélníky (`app/lib/factory/factory_view.dart`), zadavatelé mají jen barvu
-(`factory.json` → `givers[].color`), maskot Bublík nemá obrázek.
+Plán §12 a STOP body M1 a M3. Rozhodnutí mimo plán jsou níže. Od 21. 12. má hra obrázky ve čtyřech
+stylech (`app/assets/art/<styl>/`, `app/lib/art.dart`): Bublík v LABu podle nálady hlášky, portréty
+zadavatelů u zakázek, sprity strojů na mapě Fabriky a scény map ve výběru mapy. Terén a stůl v LABu
+zůstávají kreslené kódem, stejně jako sklo a kapaliny.
 
 ## Co se mění
 
@@ -27,6 +28,27 @@ a stroje barevnými obdélníky (`app/lib/factory/factory_view.dart`), zadavatel
 4. Zapojení do appky: `app/assets/art/`, Fabrika kreslí sprity místo obdélníků,
    zadavatel má portrét, Bublík ve hlášce.
 5. Nové screenshoty do obchodů (`app/test/store_shots_test.dart`).
+
+## Výběr a zabalení (21. 12.)
+
+Z plné dávky (2 seedy) vybral Claude na pokyn Olina („1 a“) lepší variantu pro každý motiv a styl,
+Olin schvaluje výsledek ve hře. Výběr je v `tools/art/picks.json` (1 = první seed, 2 = druhý,
+0 = nic použitelného, hra pak kreslí obyčejný tvar). Zabalení do WebP (portrét 192 px, maskot 224,
+stroj 256, scéna 384 × 256; celkem asi 2,5 MB):
+
+```
+dart run chemomat_tools:pack_art      # potřebuje ImageMagick
+```
+
+Mimo hru zůstalo:
+- **dlaždice terénu**: model kreslil scény s horizontem a okraji, ne opakovatelné textury. Nový pokus
+  chce jiný prompt nebo workflow na bezešvé textury;
+- **stůl v LABu**: obrázek za sklem by zhoršil čitelnost pokusu;
+- **Solvayova věž v modelíně a pohádce**: obě varianty mají v obrázku nápis;
+- kapitoly 2–9 (hra zatím nemá obrazovku kapitol) a nálady „překvapený“ a „ospalý“.
+
+Slabší místa na přegenerování: několik zadavatelů nemá znak svého řemesla (hračkářka, nakládačka,
+sklář, učitelka; skoro všichni drží klíč) a absorbér i dělič vzduchu jsou obecné krabice.
 
 ## Styly v appce
 

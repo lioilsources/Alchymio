@@ -1346,6 +1346,48 @@ abstract class AppLocalizations {
   /// In cs, this message translates to:
   /// **'Ohodnotit appku'**
   String get rateApp;
+
+  /// No description provided for @styleTitle.
+  ///
+  /// In cs, this message translates to:
+  /// **'Styl obrázků'**
+  String get styleTitle;
+
+  /// No description provided for @styleFlat.
+  ///
+  /// In cs, this message translates to:
+  /// **'Plochý'**
+  String get styleFlat;
+
+  /// No description provided for @styleClay.
+  ///
+  /// In cs, this message translates to:
+  /// **'Modelína'**
+  String get styleClay;
+
+  /// No description provided for @styleStorybook.
+  ///
+  /// In cs, this message translates to:
+  /// **'Pohádka'**
+  String get styleStorybook;
+
+  /// No description provided for @styleCartoon.
+  ///
+  /// In cs, this message translates to:
+  /// **'Kreslený'**
+  String get styleCartoon;
+
+  /// No description provided for @stylesLocked.
+  ///
+  /// In cs, this message translates to:
+  /// **'Další tři styly jsou v sadě Styly obrázků (pro rodiče).'**
+  String get stylesLocked;
+
+  /// No description provided for @packStylesWhat.
+  ///
+  /// In cs, this message translates to:
+  /// **'Modelína, pohádková kniha a kreslený seriál: Bublík, zadavatelé i stroje.'**
+  String get packStylesWhat;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -676,4 +676,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rateApp => 'Rate the app';
+
+  @override
+  String get styleTitle => 'Picture style';
+
+  @override
+  String get styleFlat => 'Flat';
+
+  @override
+  String get styleClay => 'Clay';
+
+  @override
+  String get styleStorybook => 'Storybook';
+
+  @override
+  String get styleCartoon => 'Cartoon';
+
+  @override
+  String get stylesLocked => 'Three more styles come with the Art styles pack (for parents).';
+
+  @override
+  String get packStylesWhat => 'Clay, storybook and cartoon: Bublík, customers and machines.';
 }
