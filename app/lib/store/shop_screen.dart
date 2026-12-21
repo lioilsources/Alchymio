@@ -97,6 +97,7 @@ class _ShopScreenState extends State<ShopScreen> {
 
   String _what(AppLocalizations l, Pack p) {
     final c = widget.lab.content;
+    if (p == Pack.styles) return l.packStylesWhat;
     if (p == Pack.factory) {
       final contracts = c.factory.contracts.where((k) => k.chapter > FreeTier.chapters).length;
       return '${l.fullGameChapters(c.releasedChapters, contracts)}. ${l.fullGameMars}';
@@ -151,7 +152,11 @@ class _ShopScreenState extends State<ShopScreen> {
                 ListTile(
                   key: Key('pack.${p.name}'),
                   leading: Icon(
-                    p == Pack.factory ? Icons.factory : Icons.science,
+                    switch (p) {
+                      Pack.factory => Icons.factory,
+                      Pack.styles => Icons.palette,
+                      _ => Icons.science,
+                    },
                     color: _accent,
                     size: 32,
                   ),

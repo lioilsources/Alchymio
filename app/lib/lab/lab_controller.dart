@@ -4,6 +4,7 @@ import 'package:chem_content/chem_content.dart';
 import 'package:chem_core/chem_core.dart';
 import 'package:flutter/foundation.dart';
 
+import '../art.dart';
 import '../store/free_tier.dart';
 import 'progress.dart';
 import 'supply.dart';
@@ -548,6 +549,18 @@ class LabController extends ChangeNotifier {
     } else if (Pack.ofProduct(product) case final p?) {
       progress.packs.add(p.name);
     }
+    notifyListeners();
+  }
+
+  /// The style the pictures are drawn in: the chosen one while the styles
+  /// pack is owned, otherwise the free flat style.
+  ArtStyle get artStyle {
+    final s = ArtStyle.parse(progress.style);
+    return s.free || owns(Pack.styles) ? s : ArtStyle.flat;
+  }
+
+  void setStyle(ArtStyle s) {
+    progress.style = s.dir;
     notifyListeners();
   }
 

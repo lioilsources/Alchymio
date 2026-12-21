@@ -2,6 +2,7 @@ import 'package:factory_core/factory_core.dart';
 import 'package:flame/game.dart';
 import 'package:flutter/material.dart' hide Card;
 
+import '../art.dart';
 import '../l10n/app_localizations.dart';
 import '../lab/scene/glass.dart';
 import '../lab/widgets/bits.dart';
@@ -23,8 +24,12 @@ class FactoryScreen extends StatefulWidget {
     required this.notation,
     this.onLab,
     this.onFullGame,
+    this.style,
   });
   final FactoryController controller;
+
+  /// The picture style (sprites, portraits); flat when not given.
+  final ArtStyle Function()? style;
 
   /// Opens the full-game page (behind the parental gate, §13).
   final VoidCallback? onFullGame;
@@ -38,7 +43,7 @@ class FactoryScreen extends StatefulWidget {
 }
 
 class _FactoryScreenState extends State<FactoryScreen> {
-  late final FactoryGame game = FactoryGame(widget.controller);
+  late final FactoryGame game = FactoryGame(widget.controller, style: widget.style);
   bool _drawing = false;
   Offset _startPan = Offset.zero;
   double _startZoom = 1;
@@ -130,6 +135,7 @@ class _FactoryScreenState extends State<FactoryScreen> {
           builder: (context, _) => Column(
             children: [
               _TopBar(
+                style: game.style,
                 controller: c,
                 onLab: widget.onLab,
                 onPortfolio: () => Navigator.push(
@@ -158,7 +164,11 @@ class _FactoryScreenState extends State<FactoryScreen> {
                     Positioned(
                       right: 8,
                       top: 8,
-                      child: _Contracts(controller: c, onFullGame: widget.onFullGame),
+                      child: _Contracts(
+                        controller: c,
+                        style: game.style,
+                        onFullGame: widget.onFullGame,
+                      ),
                     ),
                     if (c.inspectedEntity != null)
                       Positioned(
@@ -199,7 +209,8 @@ String defName(BuildContext context, FactoryController c, String def) {
 // ------------------------------------------------------------------ top bar
 
 class _TopBar extends StatelessWidget {
-  const _TopBar({required this.controller, this.onLab, this.onPortfolio});
+  const _TopBar({required this.controller, required this.style, this.onLab, this.onPortfolio});
+  final ArtStyle Function() style;
   final VoidCallback? onPortfolio;
   final FactoryController controller;
   final VoidCallback? onLab;
@@ -270,7 +281,7 @@ class _TopBar extends StatelessWidget {
             button(
               Icons.public,
               l.mapsTitle,
-              () => _pickMap(context, controller),
+              () => _pickMap(context, controller, style()),
               on: controller.state.map.look == 'mars',
             ),
           if (controller.world.canRestart(controller.state.mapId)) ...[
@@ -419,7 +430,7 @@ class _ToolTileState extends State<_ToolTile> with SingleTickerProviderStateMixi
 }
 
 /// The open maps (biomes); a tap goes there.
-void _pickMap(BuildContext context, FactoryController c) {
+void _pickMap(BuildContext context, FactoryController c, ArtStyle style) {
   final l = AppLocalizations.of(context);
   showModalBottomSheet<void>(
     context: context,
@@ -441,10 +452,19 @@ void _pickMap(BuildContext context, FactoryController c) {
           ),
           for (final m in c.world.openMaps)
             ListTile(
-              leading: Icon(
-                m.look == 'mars' ? Icons.rocket_launch : Icons.factory,
-                color: m.look == 'mars' ? const Color(0xFFFF8A65) : const Color(0xFF81C784),
-                size: 36,
+              leading: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.asset(
+                  Art.map(style, m.id),
+                  width: 96,
+                  height: 64,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Icon(
+                    m.look == 'mars' ? Icons.rocket_launch : Icons.factory,
+                    color: m.look == 'mars' ? const Color(0xFFFF8A65) : const Color(0xFF81C784),
+                    size: 36,
+                  ),
+                ),
               ),
               title: Text(
                 tr(context, m.names),
@@ -485,8 +505,9 @@ Future<void> _confirmNewFactory(BuildContext context, FactoryController c) async
 // ------------------------------------------------------------------ contracts
 
 class _Contracts extends StatelessWidget {
-  const _Contracts({required this.controller, this.onFullGame});
+  const _Contracts({required this.controller, required this.style, this.onFullGame});
   final FactoryController controller;
+  final ArtStyle Function() style;
   final VoidCallback? onFullGame;
 
   @override
@@ -546,7 +567,10 @@ class _Contracts extends StatelessWidget {
                 Row(
                   children: [
                     CircleAvatar(
+                      radius: 26,
                       backgroundColor: hexColor(content.factory.givers[k.giver]!.color),
+                      foregroundImage: AssetImage(Art.giver(style(), k.giver)),
+                      onForegroundImageError: (_, _) {},
                       child: const Icon(Icons.person, color: Colors.white),
                     ),
                     const SizedBox(width: 8),

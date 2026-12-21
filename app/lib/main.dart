@@ -168,6 +168,7 @@ class _HomeState extends ConsumerState<_Home> with WidgetsBindingObserver {
     Widget factoryScreen(FactoryController f) => FactoryScreen(
       controller: f,
       notation: () => c.progress.notation,
+      style: () => c.artStyle,
       onLab: () => Navigator.popUntil(context, (r) => r.isFirst),
       onFullGame: fullGame,
     );

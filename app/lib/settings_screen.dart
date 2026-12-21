@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart' hide Card;
 
+import 'art.dart';
 import 'l10n/app_localizations.dart';
 import 'lab/lab_controller.dart';
 import 'lexikon/equation_view.dart';
+import 'store/free_tier.dart';
 
 /// Settings: the notation level (§3), with a live sample equation.
 class SettingsScreen extends StatelessWidget {
@@ -73,6 +75,33 @@ class SettingsScreen extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 24),
+            Text(
+              l.styleTitle,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 10),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              children: [
+                for (final s in ArtStyle.values)
+                  _StyleTile(
+                    controller: controller,
+                    style: s,
+                    onSave: onSave,
+                    onLocked: onFullGame,
+                  ),
+              ],
+            ),
+            if (!controller.owns(Pack.styles)) ...[
+              const SizedBox(height: 6),
+              Text(l.stylesLocked, style: const TextStyle(color: Colors.white54)),
+            ],
+            const SizedBox(height: 24),
             if (onFullGame != null)
               ListTile(
                 leading: Icon(
@@ -104,6 +133,81 @@ class SettingsScreen extends StatelessWidget {
                 subtitle: Text(l.fullGameParents, style: const TextStyle(color: Colors.white54)),
                 onTap: onRate,
               ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+String styleName(AppLocalizations l, ArtStyle s) => switch (s) {
+  ArtStyle.flat => l.styleFlat,
+  ArtStyle.clay => l.styleClay,
+  ArtStyle.storybook => l.styleStorybook,
+  ArtStyle.cartoon => l.styleCartoon,
+};
+
+/// One style: Bublík waving in it. A locked one opens the shop (behind the
+/// parental gate) instead.
+class _StyleTile extends StatelessWidget {
+  const _StyleTile({
+    required this.controller,
+    required this.style,
+    required this.onSave,
+    this.onLocked,
+  });
+  final LabController controller;
+  final ArtStyle style;
+  final VoidCallback onSave;
+  final VoidCallback? onLocked;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final locked = !style.free && !controller.owns(Pack.styles);
+    final chosen = controller.artStyle == style;
+    return InkWell(
+      key: Key('style.${style.dir}'),
+      borderRadius: BorderRadius.circular(16),
+      onTap: locked
+          ? onLocked
+          : () {
+              controller.setStyle(style);
+              onSave();
+            },
+      child: Container(
+        width: 108,
+        padding: const EdgeInsets.all(6),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: chosen ? const Color(0xFFFFE066) : Colors.white24,
+            width: chosen ? 4 : 2,
+          ),
+        ),
+        child: Column(
+          children: [
+            Stack(
+              alignment: Alignment.center,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Opacity(
+                    opacity: locked ? 0.5 : 1,
+                    child: Image.asset(
+                      Art.mascot(style, Mood.wave),
+                      width: 92,
+                      height: 92,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const SizedBox(width: 92, height: 92),
+                    ),
+                  ),
+                ),
+                if (locked) const Icon(Icons.lock, color: Colors.white, size: 36),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(styleName(l, style), style: const TextStyle(color: Colors.white, fontSize: 16)),
           ],
         ),
       ),

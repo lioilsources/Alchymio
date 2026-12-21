@@ -4,7 +4,10 @@ import 'dart:ui';
 import 'package:factory_core/factory_core.dart';
 import 'package:flame/components.dart';
 import 'package:flame/game.dart';
-import 'package:flutter/material.dart' show Icons, IconData, TextPainter, TextSpan, TextStyle;
+import 'package:flutter/material.dart'
+    show BoxFit, Icons, IconData, TextPainter, TextSpan, TextStyle, paintImage;
+
+import '../art.dart';
 
 import '../lexikon/equation_view.dart';
 import 'factory_controller.dart';
@@ -45,8 +48,26 @@ IconData machineIcon(String def) => switch (def) {
 /// The Factory map as a Flame scene: one component draws the grid, the
 /// buildings and the moving packets; the screen handles gestures.
 class FactoryGame extends FlameGame {
-  FactoryGame(this.controller);
+  FactoryGame(this.controller, {ArtStyle Function()? style})
+    : style = style ?? (() => ArtStyle.flat);
   final FactoryController controller;
+
+  /// The picture style; sprites load on first use and the old ones stay cached.
+  final ArtStyle Function() style;
+
+  final _ready = <String, Image>{};
+  final _loading = <String>{};
+
+  /// The image at [path], or null while it loads (or when it is missing: the
+  /// map then draws the plain shapes).
+  Image? sprite(String path) {
+    final img = _ready[path];
+    if (img != null) return img;
+    if (_loading.add(path)) {
+      images.load(path).then((i) => _ready[path] = i).ignore();
+    }
+    return null;
+  }
 
   /// Top-left of the view in map pixels, and the zoom.
   Offset pan = const Offset(-40, -20);
@@ -59,6 +80,7 @@ class FactoryGame extends FlameGame {
 
   @override
   Future<void> onLoad() async {
+    images.prefix = '';
     world.add(_MapLayer(this));
     camera.viewfinder.anchor = Anchor.topLeft;
   }
@@ -376,17 +398,30 @@ class _MapLayer extends Component {
     final cells = s.cellsOf(m);
     final (w, h) = s.sizeOf(m.def, m.rot);
     final r = cellRect(cells.first, w, h).deflate(4);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(r, const Radius.circular(12)),
-      Paint()..color = dim ? const Color(0xFF455A64) : const Color(0xFFCFD8DC),
-    );
-    icon(
-      canvas,
-      machineIcon(m.def),
-      r.center,
-      math.min(r.width, r.height) * 0.55,
-      const Color(0xFF37474F),
-    );
+    final rr = RRect.fromRectAndRadius(r, const Radius.circular(12));
+    canvas.drawRRect(rr, Paint()..color = dim ? const Color(0xFF455A64) : const Color(0xFFCFD8DC));
+    final img = game.sprite(Art.machine(game.style(), m.def));
+    if (img != null) {
+      canvas.save();
+      canvas.clipRRect(rr);
+      paintImage(
+        canvas: canvas,
+        rect: r,
+        image: img,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+      );
+      if (dim) canvas.drawRRect(rr, Paint()..color = const Color(0x99000000));
+      canvas.restore();
+    } else {
+      icon(
+        canvas,
+        machineIcon(m.def),
+        r.center,
+        math.min(r.width, r.height) * 0.55,
+        const Color(0xFF37474F),
+      );
+    }
     // Ports: the substance each one carries, blanked when unused (§5.4).
     for (final p in s.portsOf(m)) {
       final sub = s.portSubstance(m, p);

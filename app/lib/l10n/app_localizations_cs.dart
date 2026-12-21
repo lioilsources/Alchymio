@@ -677,4 +677,26 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get rateApp => 'Ohodnotit appku';
+
+  @override
+  String get styleTitle => 'Styl obrázků';
+
+  @override
+  String get styleFlat => 'Plochý';
+
+  @override
+  String get styleClay => 'Modelína';
+
+  @override
+  String get styleStorybook => 'Pohádka';
+
+  @override
+  String get styleCartoon => 'Kreslený';
+
+  @override
+  String get stylesLocked => 'Další tři styly jsou v sadě Styly obrázků (pro rodiče).';
+
+  @override
+  String get packStylesWhat =>
+      'Modelína, pohádková kniha a kreslený seriál: Bublík, zadavatelé i stroje.';
 }

@@ -112,7 +112,7 @@ void main() {
     expect(FreeTier.fullFor(3), '${FreeTier.full}_s3');
     expect(FreeTier.fullFor(5), '${FreeTier.full}_s4');
     expect(Pack.ofProduct('com.ol1n.chemomat.pack.lab'), Pack.lab);
-    expect(Pack.styles.onSale, isFalse); // until the art is in the app
+    expect(Pack.values.where((p) => p.onSale), hasLength(5)); // styles too, now that the art is in
   });
 
   test('the Factory stops after chapter 3 until its pack is bought', () {
@@ -186,7 +186,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ShopScreen), findsOneWidget);
     expect(find.textContaining('4,99 €'), findsOneWidget);
-    expect(find.textContaining('0,99 €', skipOffstage: false), findsNWidgets(4));
+    expect(find.textContaining('0,99 €', skipOffstage: false), findsNWidgets(5));
 
     await tester.tap(
       find.descendant(

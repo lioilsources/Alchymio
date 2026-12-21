@@ -19,8 +19,8 @@ enum Pack {
   /// `com.ol1n.<app>.pack.<packId>` (non-consumable).
   String get product => 'com.ol1n.chemomat.pack.$name';
 
-  /// Sold now. The styles wait until the art is in the app.
-  bool get onSale => this != styles;
+  /// Sold now (all of them since the art is in the app, 2026-12-21).
+  bool get onSale => true;
 
   static Pack? ofProduct(String product) => values.where((p) => p.product == product).firstOrNull;
 }

@@ -113,6 +113,9 @@ class ProgressStore {
   /// Notation level 0–3 (§3); default 1.
   int notation = 1;
 
+  /// The picture style (`ArtStyle.dir`); the paid ones need the styles pack.
+  String style = 'a-flat';
+
   final List<JournalEntry> journal = [];
 
   /// The Factory (`FactoryWorld.toJson`, every map) and when it was saved, for
@@ -140,6 +143,7 @@ class ProgressStore {
     'unlocks': unlocks.toList()..sort(),
     'unknowns_solved': unknownsSolved.toList()..sort(),
     'notation': notation,
+    if (style != 'a-flat') 'style': style,
     if (fullGame) 'full_game': true,
     if (packs.isNotEmpty) 'packs': packs.toList()..sort(),
     'journal': [for (final e in journal) e.toJson()],
@@ -160,6 +164,7 @@ class ProgressStore {
     p.unlocks.addAll(((j['unlocks'] as List?) ?? const []).cast<String>());
     p.unknownsSolved.addAll(((j['unknowns_solved'] as List?) ?? const []).cast<int>());
     p.notation = ((j['notation'] as int?) ?? 1).clamp(0, 3);
+    p.style = (j['style'] as String?) ?? 'a-flat';
     p.fullGame = j['full_game'] == true;
     p.packs.addAll(((j['packs'] as List?) ?? const []).cast<String>());
     p.factory = (j['factory'] as Map?)?.cast<String, Object?>();

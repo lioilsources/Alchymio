@@ -209,5 +209,12 @@
   "corrections": "Corrections",
   "correctionsIntro": "What was corrected or added to the game content (the list is in Czech). Report a mistake with “Did you find a mistake?” on a card.",
   "contentVersion": "Content version {n}",
-  "rateApp": "Rate the app"
+  "rateApp": "Rate the app",
+  "styleTitle": "Picture style",
+  "styleFlat": "Flat",
+  "styleClay": "Clay",
+  "styleStorybook": "Storybook",
+  "styleCartoon": "Cartoon",
+  "stylesLocked": "Three more styles come with the Art styles pack (for parents).",
+  "packStylesWhat": "Clay, storybook and cartoon: Bublík, customers and machines."
 }
