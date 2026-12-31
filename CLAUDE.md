@@ -23,15 +23,15 @@ disku (`rsync` bez `build/`, `.dart_tool/`, `run/`).
 ## Mapa
 - `packages/chem_core/` — čistý Dart: vzorce, bilance, modely, `Vessel`, `ReactionEngine`, pH, `Tuning`
 - `packages/factory_core/` — čistý Dart: Fabrika (mřížka, pásy, potrubí, stroje, energie, Sklad, zakázky, uložení, dopočet);
-  `world.dart` mapy/biomy a Nová fabrika, `endless.dart` generované zakázky
+  `lib/src/world.dart` mapy/biomy a Nová fabrika, `lib/src/endless.dart` generované zakázky
 - `packages/chem_content/data/` — veškerá chemie v JSON (jediný zdroj pravdy, U2)
-- `packages/chem_content/lib/` — loader, validátor (§11), rodiny pravidel (`families.dart`),
+- `packages/chem_content/lib/src/` — loader, validátor (§11), rodiny pravidel (`families.dart`),
   graf odemykání (`game_reach.dart`), Neznámý vzorek (`unknown.dart`); `bin/validate.dart`
 - `app/` — Flutter + Flame: `lib/lab/` logika stolu (čistý Dart), `lib/lab/scene/` Flame, `lib/lab/widgets/`
   `lib/lexikon/` Lexikon, úrovně zápisu, periodická tabulka; `lib/journal/` Deník;
   `lib/factory/` Fabrika (controller, Flame mapa, obrazovka, Portfolio); `app_state.dart` most LAB ↔ Fabrika;
-  `lib/store/` Celá hra (nákup, `FreeTier`), `parental_gate.dart`
-- `tools/` — `pubchem_fetch` (GHS z PubChem), `molecule_fetch` (2D molekuly z PubChem), `gen_sounds` (WAV),
+  `lib/store/` Celá hra (nákup, `FreeTier`), `lib/parental_gate.dart`
+- `tools/bin/` — `pubchem_fetch` (GHS z PubChem), `molecule_fetch` (2D molekuly z PubChem), `gen_sounds` (WAV),
   `gen_icon` a `gen_art` (Qwen-Image v ComfyUI), `pack_art` (výběr do `app/assets/art/`), viz `docs/art-direction.md`
 - `docs/` — GitHub Pages (index, privacy, support), `release.md` ruční kroky, `kids-category.md`,
   `store-listing.md`
