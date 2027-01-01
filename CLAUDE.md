@@ -17,6 +17,8 @@ dart analyze --fatal-infos packages tools
 dart run chem_content:validate packages/chem_content/data
 (cd app && flutter analyze && flutter test)
 ```
+Robot Fabriky (`wanderer_test.dart`) jede v `dart test`; dlouhý běh: `GAME_BOT_RUNS=200 dart test test/wanderer_test.dart`,
+jeden běh znovu: `GAME_BOT_SEED=<n> … -N <messy|closed|tidy>`.
 Gate před pushem = všechny řádky. YOTTA bývá pomalá: gate jde pustit i v kopii repa na systémovém
 disku (`rsync` bez `build/`, `.dart_tool/`, `run/`).
 

@@ -48,6 +48,10 @@ const ecoBonusShare = 0.2;
 /// Offline production is capped at two hours (§5.11).
 const maxOfflineSeconds = 2 * 60 * 60;
 
+/// Flows count as steady after this many full buckets (30 s) without a
+/// change that could stop them.
+const steadyBuckets = 5;
+
 /// Each New factory adds this share to the coins of every contract (§5.10).
 const restartBonus = 0.25;
 
@@ -138,10 +142,24 @@ class FactoryState {
   final List<Entity> entities = [];
   final Map<int, int> _occupied = {};
 
-  /// Warehouse inflow in buckets of [_bucketTicks] (steady rates, §5.11).
+  /// Warehouse inflow minus what it handed out, in buckets of
+  /// [_bucketTicks] (steady rates, §5.11).
   static const _bucketTicks = 60;
   static const _buckets = 10;
   final List<Map<String, double>> _flow = [{}];
+
+  /// What the warehouse handed out while [_flow] was measured.
+  String? _flowDispense;
+  bool get _flowValid => _flowDispense == warehouse.dispense;
+
+  /// Starts measuring again: the old flows say nothing about a factory that
+  /// lost a piece or runs something else.
+  void _forgetFlow() {
+    _flow
+      ..clear()
+      ..add({});
+    _flowDispense = warehouse.dispense;
+  }
 
   FactoryData get data => catalog.data;
   Storage get warehouse => entities.whereType<Storage>().first;
@@ -306,6 +324,7 @@ class FactoryState {
     entities.remove(e);
     _occupied.removeWhere((_, v) => v == id);
     coins += catalog.cost(e.def);
+    _forgetFlow();
     return true;
   }
 
@@ -316,6 +335,7 @@ class FactoryState {
       if (e is Belt) e.dir = e.dir.cw;
       if (e is Pipe) e.dir = e.dir.cw;
       if (e is Node) e.dir = e.dir.cw;
+      if (e != null) _forgetFlow();
       return e != null;
     }
     final next = (e.rot + 1) % 4;
@@ -331,6 +351,7 @@ class FactoryState {
     for (final c in cellsOf(e)) {
       _occupied[_key(c)] = id;
     }
+    _forgetFlow();
     return true;
   }
 
@@ -361,6 +382,7 @@ class FactoryState {
     if (!catalog.machines[e.def]!.machine.caps.contains('catalyst_slot')) return false;
     if (k != null && !unlocks.contains('cat.$k')) return false;
     e.catalyst = k;
+    _forgetFlow();
     return true;
   }
 
@@ -369,7 +391,9 @@ class FactoryState {
     final e = byId(id);
     if (e is! MachineEntity) return;
     final d = catalog.machines[e.def]!;
-    if (index >= 0 && index < d.recipes.length && recipeLocked(d, d.recipes[index])) return;
+    if (index < -1 || index >= d.recipes.length) return;
+    if (index >= 0 && recipeLocked(d, d.recipes[index])) return;
+    _forgetFlow();
     e.recipe = index;
     e.progress = 0;
     final r = recipeOf(e);
@@ -481,9 +505,10 @@ class FactoryState {
   /// Harmful packets let out so far (eco score, "clean line").
   double get harmfulVented {
     var harm = 0.0;
-    vented.forEach((s, n) {
-      if (!data.harmlessVent.contains(s)) harm += n;
-    });
+    // In a fixed order: a loaded game must add up to the very same number.
+    for (final s in vented.keys.toList()..sort()) {
+      if (!data.harmlessVent.contains(s)) harm += vented[s]!;
+    }
     return harm;
   }
 
@@ -502,6 +527,7 @@ class FactoryState {
 
   /// One simulation tick (0.1 s).
   void step() {
+    if (!_flowValid) _forgetFlow();
     tick++;
     _energy();
     final factor = energyFactor;
@@ -522,7 +548,9 @@ class FactoryState {
         case Storage():
           final s = e.dispense;
           if (s != null) {
-            storage[s] = (storage[s] ?? 0) - _push(e.outPortCell, Dir.s, s, storage[s] ?? 0);
+            final n = _push(e.outPortCell, Dir.s, s, storage[s] ?? 0);
+            storage[s] = (storage[s] ?? 0) - n;
+            if (n > 0) _flow.last[s] = (_flow.last[s] ?? 0) - n;
           }
         case MachineEntity():
           _stepMachine(e, factor);
@@ -767,10 +795,12 @@ class FactoryState {
 
   // ------------------------------------------------------------------ offline
 
-  /// Steady warehouse inflow per tick, measured over the last full buckets.
+  /// Steady change of the warehouse per tick, measured over the last full
+  /// buckets: inflow minus what was handed out, so the substance being
+  /// dispensed may fall. Empty until the flows are steady.
   Map<String, double> steadyRates() {
     final full = _flow.length - 1;
-    if (full <= 0) return {};
+    if (!_flowValid || full < steadyBuckets) return {};
     final sum = <String, double>{};
     for (final b in _flow.take(full)) {
       b.forEach((k, v) => sum[k] = (sum[k] ?? 0) + v);
@@ -778,16 +808,69 @@ class FactoryState {
     return {for (final e in sum.entries) e.key: e.value / (full * _bucketTicks)};
   }
 
+  /// Substances the built machines can make from [from]: with [all] only
+  /// when every input is at hand, otherwise as soon as one input is.
+  Set<String> _madeFrom(Set<String> from, {required bool all}) {
+    final out = {...from};
+    var size = -1;
+    while (size != out.length) {
+      size = out.length;
+      for (final m in entities.whereType<MachineEntity>()) {
+        final r = recipeOf(m);
+        if (r == null || r.catalysts.any((k) => m.catalyst != k)) continue;
+        bool has(Amount a) => out.contains(a.id);
+        if (all ? r.inputs.every(has) : r.inputs.any(has)) out.addAll(r.outputs.map((a) => a.id));
+      }
+    }
+    return out;
+  }
+
+  /// Whether the other machines would lack energy without those that burn
+  /// one of [fuels].
+  bool _poweredBy(Set<String> fuels) {
+    var lent = 0.0;
+    for (final m in entities.whereType<MachineEntity>()) {
+      final r = recipeOf(m);
+      if (r == null || !m.ranLastTick || !r.inputs.any((a) => fuels.contains(a.id))) continue;
+      lent += catalog.machines[m.def]!.machine.powerWhenRunning + math.max(0, r.heat / 2);
+    }
+    return lent > 0 && energyMade - lent < energyWanted;
+  }
+
   /// Adds what the steady flows would have made while the app was closed,
-  /// at most two hours (§5.11). Returns the added packets.
+  /// at most two hours (§5.11). Goods made from the warehouse stock use it
+  /// up and stop when it is gone. Returns the added packets.
   Map<String, double> catchUp(int seconds) {
-    final ticks = math.min(math.max(seconds, 0), maxOfflineSeconds) * ticksPerSecond;
+    final ticks = (math.min(math.max(seconds, 0), maxOfflineSeconds) * ticksPerSecond).toDouble();
+    final rates = steadyRates();
+    final land = _madeFrom({
+      for (final m in entities.whereType<MachineEntity>())
+        if (catalog.machines[m.def]!.machine.extract != null) ?_extracted(m),
+    }, all: true);
+    final d = warehouse.dispense;
+    // Everything that needs the dispensed stock, and how long that lasts.
+    final fromStock = d == null ? <String>{} : _madeFrom({d}, all: false);
+    var stockTicks = ticks;
+    if (d != null) {
+      final net = rates[d] ?? 0;
+      if (net < 0) {
+        stockTicks = math.min(ticks, math.max(0, storage[d] ?? 0) / -net);
+      } else if (!land.contains(d)) {
+        stockTicks = 0;
+      }
+    }
+    final supplied = d == null ? land : _madeFrom({...land, d}, all: true);
+    final allStop = _poweredBy(fromStock);
     final added = <String, double>{};
-    steadyRates().forEach((s, rate) {
-      final n = rate * ticks;
-      if (n <= 0) return;
-      _receive(s, n);
-      added[s] = n;
+    rates.forEach((s, rate) {
+      if (!supplied.contains(s)) return; // the rest of a line that lost its source
+      final n = rate * (allStop || fromStock.contains(s) ? stockTicks : ticks);
+      if (n > 0) {
+        _receive(s, n);
+        added[s] = n;
+      } else if (n < 0) {
+        storage[s] = math.max(0, (storage[s] ?? 0) + n);
+      }
     });
     return added;
   }
@@ -815,7 +898,7 @@ class FactoryState {
       'storage': sorted(storage),
       'delivered': sorted(delivered),
       'vented': sorted(vented),
-      'flow': [for (final b in _flow) sorted(b)],
+      'flow': _flowValid ? [for (final b in _flow) sorted(b)] : [<String, double>{}],
       'samples': samples.toList()..sort(),
       'built': built.toList()..sort(),
       'recipes_run': recipesRun.toList()..sort(),
@@ -865,6 +948,7 @@ class FactoryState {
     for (final e in (j['entities'] as List)) {
       f._add(Entity.fromJson((e as Map).cast<String, Object?>()));
     }
+    f._flowDispense = f.warehouse.dispense;
     for (final m in f.entities.whereType<MachineEntity>()) {
       f.built.add(m.def); // saves from before M4
     }
