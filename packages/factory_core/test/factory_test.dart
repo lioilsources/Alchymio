@@ -159,6 +159,55 @@ void main() {
     expect(twoHours, closeTo(rate * 72000, 1e-6));
   });
 
+  test('a loop from the warehouse back to it makes nothing while the game is closed', () {
+    final f = fresh();
+    f.storage['h2o'] = 100;
+    f.warehouse.dispense = 'h2o';
+    line(f, 'p.pipe', [(12, 17, Dir.s), (12, 18, Dir.w), (11, 18, Dir.n), (11, 17, Dir.n)]);
+    run(f, 2000);
+    expect(f.delivered['h2o'], greaterThan(300)); // the water really goes round
+    final before = f.storage['h2o']!;
+    expect(f.catchUp(3600), isEmpty);
+    expect(f.storage['h2o'], closeTo(before, 1e-6));
+  });
+
+  test('goods made from the warehouse stock use it up while the game is closed', () {
+    final f = fresh()..unlocks.add('m.electrolyzer');
+    f.coins = 1000;
+    f.build('m.solar_panel', 5, 1);
+    f.build('m.solar_panel', 7, 1);
+    f.storage['h2o'] = 400;
+    f.warehouse.dispense = 'h2o';
+    line(f, 'p.pipe', [(12, 17, Dir.s), (12, 18, Dir.s)]);
+    final m = f.build('m.electrolyzer', 11, 19, rot: 1) as MachineEntity;
+    f.setRecipe(m.id, 0);
+    expect(f.build('m.chimney', 11, 21), isNotNull); // oxygen
+    line(f, 'p.pipe', [(12, 21, Dir.e), for (var y = 21; y >= 17; y--) (13, y, Dir.n)]);
+    run(f, 1500);
+    final water = f.storage['h2o']!, hydrogen = f.storage['h2']!;
+    expect(water, inInclusiveRange(150, 300));
+    expect(hydrogen, greaterThan(50));
+    f.catchUp(7200);
+    // 2 H2O → 2 H2 + O2: no more hydrogen than there was water.
+    expect(f.storage['h2o'], closeTo(0, 1e-6));
+    expect(f.storage['h2']! - hydrogen, closeTo(water, water * 0.1));
+  });
+
+  test('a line that lost its pump makes nothing while the game is closed', () {
+    final f = saltWorks();
+    run(f, 2000);
+    f.demolish(f.at((4, 10))!.id);
+    expect(f.catchUp(3600), isEmpty);
+    run(f, 400); // the rest of the sea water still runs through
+    expect(f.catchUp(3600), isEmpty);
+  });
+
+  test('vented goods add up to the same number after loading', () {
+    final f = fresh()..vented.addAll({'so2': 0.1, 'co2': 0.2, 'cl2': 0.3});
+    final back = FactoryState.fromJson(catalog, f.toJson());
+    expect(back.harmfulVented, f.harmfulVented);
+  });
+
   test('building rules: water, rock, plot, deposits, coins', () {
     final f = fresh();
     expect(f.canBuild('m.pump', 10, 10), BuildCheck.needsWater);
